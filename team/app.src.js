@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1072";   /* 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
+  var APP_VERSION = "6.9.1073";   /* 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
   /* before: */   /* 6.9.1069 (28 Nov 2026) - HIS WORDS: "make it a standard rule that at the time of challan finalization, if item included tablet salt, always ask to add service charge" and "in hisab client, master account and sites under it can have different owners ... all sites can also have different owners". Finalise asks, every time a challan carries salt and no service line: add the service charge (filled from the rate card / the client's past charge, Rs 0 when the softener is under warranty or AMC) or say why not - one of the two is required, both are audited. Master accounts: each site's owner is shown and changed on the master's card (the same PIN-checked change, from today or from the start); a new site opened under a master asks whose it is; the HISAB list names each site's owner under its builder. */
   /* before: */   /* 6.9.1068 (27 Nov 2026) - Stock in hand: MRP and value at MRP beside the purchase rate (live: 17 TOTO lines in hand, none with a purchase rate, so the value read Rs 0); names held to two lines. */
   /* before: */   /* 6.9.1067 (27 Nov 2026) - HIS WORDS: "Stock in hand section is very confusing, we have to make it simple, let us say i want to check current TOTO stock in hand its not showing any option, want proper display in table format with product pics". The Stock screen opens on "Stock in hand": a button per brand (TOTO, Huliot, ...) with how many products and their value, search, a category pick, and a table with the picture, product, category, in hand, on challans, free, rate and value - grouped by category with subtotals. The per-box ordering table he had as "All stock" is one tap away as "Ordering sheet", unchanged. */
@@ -4178,7 +4178,30 @@ window.addEventListener("beforeunload", function (ev) {
     var t = ev && ev.target;
     if (!t || !t.classList || !t.classList.contains("ppk-q")) return;
     try { ppkRefill(t); } catch (e) { }
+    try { ppkSuggest(t); } catch (e) { }   /* 6.9.1073 - the matches, under his finger */
   });
+  /* 6.9.1073 - a tap on a match picks him; "+ Add new" opens the partner form the box's own way */
+  document.addEventListener("click", function (ev) {
+    var b = ev && ev.target && ev.target.closest ? ev.target.closest(".ppk-sug-i, .ppk-sug-new") : null;
+    if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var id = b.getAttribute("data-for"), t = el(id), qb = document.querySelector('.ppk-q[data-for="' + id + '"]'), box = document.querySelector('.ppk-sug[data-for="' + id + '"]');
+    if (!t) return;
+    if (b.classList.contains("ppk-sug-new")) {
+      if (box) box.remove();
+      if (!Array.prototype.some.call(t.options, function (o) { return o.value === "__new__"; })) { var on = document.createElement("option"); on.value = "__new__"; t.appendChild(on); }
+      t.value = "__new__"; try { t.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) { }
+      return;
+    }
+    var n = b.getAttribute("data-n") || "";
+    if (!Array.prototype.some.call(t.options, function (o) { return o.value === n; })) { var op = document.createElement("option"); op.value = n; op.textContent = n; t.insertBefore(op, t.options[1] || null); }
+    t.value = n;
+    if (qb) qb.value = "";
+    if (box) box.remove();
+    try { t.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) { }
+    try { hsbPickShow(); } catch (e) { }
+    toast(n + " picked.");
+  }, true);
   document.addEventListener("keydown", function (ev) {
     var t = ev && ev.target;
     if (!t || !t.classList || ev.key !== "Enter" || !(t.classList.contains("so-pc") || t.classList.contains("so-bx"))) return;
@@ -21466,7 +21489,58 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
   function ppkHit(a, q) {
     if (!q) return true;
     var hay = [a.name, a.code, a.mobile, a.mobile2, a.location, a.area, a.role].map(function (v) { return String(v || "").toLowerCase(); }).join(" | ");
-    return q.split(/\s+/).every(function (w) { return w && hay.indexOf(w) >= 0; });
+    /* 6.9.1073 - a mobile saved as "78640 44000", "+91 78640-44000" or "078640..." matches the digits typed whole */
+    var dig = [a.mobile, a.mobile2].map(function (v) { return String(v || "").replace(/\D/g, ""); }).join(" | ");
+    return q.split(/\s+/).every(function (w) {
+      if (!w) return false;
+      if (hay.indexOf(w) >= 0) return true;
+      var wd = w.replace(/\D/g, ""); if (wd.length >= 4 && wd.length === w.replace(/[\s+\-()]/g, "").length) { wd = wd.replace(/^(91|0)(?=\d{10}$)/, ""); return dig.indexOf(wd) >= 0; }
+      return false;
+    });
+  }
+  /* ===== 6.9.1073 - THE SEARCH BOX SHOWS ITS MATCHES  (30 Nov 2026) =====
+     HIS WORDS: "searching partner by name or phone no must show suggestion to select from dropdown". Typing used to
+     refill the partner box below, closed, so nothing appeared under his finger and he could not tell a match from none.
+     Now a list opens under the box as he types: his trade first (a tap picks him into the partner box, exactly as
+     picking him there would), then the same name or number found in ANOTHER trade, greyed and not tappable (6.9.1026:
+     a slot takes its own trade only - but he sees the man is on the book, so he does not add him twice), then
+     "+ Add new <trade>", which opens the partner form the way the box's own "+ Add new partner" does. */
+  function ppkSugHtml(qb) {
+    var id = qb.getAttribute("data-for"), t = el(id); if (!t) return "";
+    var q = String(qb.value || "").trim().toLowerCase(); if (!q) return "";
+    var role = String(t.getAttribute("data-ppk-role") || "").toLowerCase(), mine = [], other = [], seen = {};
+    (S.data.associates || []).forEach(function (a) {
+      var n = String(a.name || "").trim(); if (!n || seen[n.toLowerCase()]) return; seen[n.toLowerCase()] = 1;
+      if (!ppkHit(a, q)) return;
+      (String(a.role || "").trim().toLowerCase() === role ? mine : other).push(a);
+    });
+    var srt = function (x, y) { return alpha(String(x.name || ""), String(y.name || "")); };
+    mine.sort(srt); other.sort(srt);
+    var mob = function (a) { var m = String(a.mobile || "").replace(/\D/g, "").slice(-10); return m.length === 10 ? m.slice(0, 5) + " " + m.slice(5) : ""; };
+    var row = function (a, ok) {
+      var sub = [a.code, a.location || a.area, mob(a)].filter(Boolean).join(" \u00b7 ");
+      return ok
+        ? '<button type="button" class="ppk-sug-i" data-for="' + esc(id) + '" data-n="' + esc(a.name) + '" style="display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;border-bottom:1px solid #e2e8f0;background:#fff;cursor:pointer"><b style="font-size:14px;color:#0f172a">' + esc(a.name) + '</b><div style="font-size:12px;color:#475569">' + esc(sub) + '</div></button>'
+        : '<div style="padding:6px 12px;border-bottom:1px solid #e2e8f0;background:#f8fafc;color:#64748b;font-size:13px">' + esc(a.name) + ' <span style="font-size:12px">\u00b7 ' + esc(sub) + ' \u2014 registered as ' + esc(String(a.role || "no trade").toLowerCase()) + ', not ' + esc(role || "this trade") + '</span></div>';
+    };
+    var word = role === "pmc" ? "PMC" : role ? role : "partner";
+    var h = mine.slice(0, 8).map(function (a) { return row(a, true); }).join("") +
+      (mine.length > 8 ? '<div style="padding:6px 12px;font-size:12px;color:#64748b">' + (mine.length - 8) + ' more \u2014 type a little more</div>' : "") +
+      (!mine.length ? '<div style="padding:8px 12px;font-size:13px;color:#92400e;background:#fffbeb">No ' + esc(word) + ' matches \u201c' + esc(qb.value) + '\u201d.</div>' : "") +
+      other.slice(0, 3).map(function (a) { return row(a, false); }).join("") +
+      (t.getAttribute("data-ppk-add") === "1" ? '<button type="button" class="ppk-sug-new" data-for="' + esc(id) + '" style="display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;background:#f0fdfa;color:#0f766e;font-weight:700;font-size:14px;cursor:pointer">+ Add new ' + esc(word) + '</button>' : "");
+    return h;
+  }
+  function ppkSuggest(qb) {
+    var id = qb.getAttribute("data-for"), box = document.querySelector('.ppk-sug[data-for="' + id + '"]');
+    var h = ppkSugHtml(qb);
+    if (!h) { if (box) box.remove(); return; }
+    if (!box) {
+      box = document.createElement("div"); box.className = "ppk-sug"; box.setAttribute("data-for", id);
+      box.style.cssText = "flex:1 1 100%;min-width:0;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;max-height:300px;overflow-y:auto;box-shadow:0 6px 18px rgba(15,23,42,.12);margin-top:-4px";
+      qb.parentNode.insertBefore(box, qb.nextSibling);
+    }
+    box.innerHTML = h;
   }
   function ppkOptions(role, d, cur, add, empty, mode, q) {
     role = String(role || "").toLowerCase(); cur = String(cur || "").trim(); d = String(d || ""); q = String(q || "").trim().toLowerCase();
