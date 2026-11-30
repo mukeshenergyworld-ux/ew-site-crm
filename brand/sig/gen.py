@@ -25,7 +25,7 @@ def sig(name, title, phone, email):
 </td>
 <td style="padding:2px 0 8px 14px;vertical-align:top;font-size:12px;line-height:1.55">
 <span style="font-size:16px;font-weight:bold;color:#13294b">{name}</span> <span style="color:#5a6478">&nbsp;{title}, <b style="color:#1b8a3c">Energy World</b></span><br>
-{ic('phone', 13)} <a href="tel:+919466600611" {A}>94666 00611</a> · <a href="tel:+919466701242" {A}>94667 01242</a> <span style="color:#5a6478">(Panipat)</span> · <a href="tel:+919050444139" {A}>90504 44139</a> <span style="color:#5a6478">(Sonipat)</span><br>
+{ic('phone', 13)} <a href="tel:+919466600611" {A}>94666 00611</a> <span style="color:#5a6478">(Panipat &amp; Sonipat)</span><br>
 {ic('mail', 13)} <a href="mailto:{email}" {L}>{email}</a> &nbsp;{ic('web', 13)} <a href="https://www.energyworld.co.in" {L}><b>energyworld.co.in</b></a><br>
 {ic('pin', 13)} <span style="font-size:11px;color:#5a6478">SCO 132, TDI Town Centre, TDI City, Panipat · Sec. 15, Sonipat</span><br>
 <div style="padding-top:4px">{soc}</div>
