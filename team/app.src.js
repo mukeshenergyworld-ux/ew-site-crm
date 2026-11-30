@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1078";   /* 6.9.1078 (30 Nov 2026) - HIS SCREEN: quoting for architect AR095 Mehaul Jain, tapped him in Which client? and got a New lead form saying "Not a client's number - it belongs to partner AR095" and "Already registered: site Friend Colony 45"; his words "selecting an architect for new quote saying to register it as new lead, why so?". Every quote and challan is filed on a client card (the HISAB, dues and stage live there), and a partner buying in his own name had none - so 6.9.1077 sent him through the New lead form, whose mobile check is built to stop a partner's number being typed as a client's. Now a partner tapped in Which client? gets his client card made in one confirmed step - his own name, mobile, town and area, marked as his own account, his executive as owner - and the quote goes straight on. 6.9.1077 (30 Nov 2026) - HIS WORDS (screen: "Which client? Type client name..."): "make provision to search client by its phone no, also include partners in search result, sometime challan is to be made by partners name". The box under Which client? now searches name, mobile (any part, with or without +91 / spaces), area and town of every client - across all towns when digits are typed - and every partner too. A tap on a client goes straight on; a tap on a partner uses his client card if he has one (same name or same mobile), else opens New lead with his name, mobile and town filled. 6.9.1076 (30 Nov 2026) - HIS WORDS: "fix all such duplicates, they are screwing me, and wasting lots of time". The 20 shared names were fixed on his book with his approval (2 merged, the rest renamed "Name - Town", audit partners:dedupe). This stops it coming back: a NEW partner, or a rename, whose name another partner already carries is refused, and the form offers "<name> - <city>" in one tap. 6.9.1075 (30 Nov 2026) - ALSO HIS WORDS: "once selected, show partner phone no also to cross check" - under every partner picker the picked man's number, town and mobile now show (a tap rings him); a name two partners carry says so with both. AND HIS SCREEN, on 6.9.1074: Plumber search "7864044000" -> "No plumber matches". MEASURED on his book: two partners are called "Sunil" (PL091 Panipat, PL108 Sonipat - the one with this mobile), and 21 names are carried by more than one partner. Every partner list kept the FIRST of a name and dropped the rest before searching, so PL108 could never be found. The search list now looks at every partner (by record, not by name). A partner whose name another partner also carries cannot be picked by that name - a delivery records the partner by name, so his incentive could land on the other man - so tapping him opens his card with a name of his own already written ("Sunil - Sonipat"); Save renames him everywhere and he is picked. 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
+  var APP_VERSION = "6.9.1079";   /* 6.9.1079 (30 Nov 2026) - HIS SCREEN: Ar Manish Gupta - Karnal - NK Const., plumber Vikas, rates 5/3/1 and "Earned on this client Rs 0"; his words "I have preset plumber incentive from start date and press ok, still its not calculating his incentive, do fix for all partners such issue". Every delivery there is before the incentive card started (05/10); the 5/3/1 is the card's, which pays only from that day, and before it a delivery pays the client's own rate - never typed. The client panel now says so with the amount, and "Old deliveries with no rate" (client panel and Incentives) lists every such line in the book; the ones he ticks are paid at the card's rate. 6.9.1078 (30 Nov 2026) - 6.9.1078 (30 Nov 2026) - HIS SCREEN: quoting for architect AR095 Mehaul Jain, tapped him in Which client? and got a New lead form saying "Not a client's number - it belongs to partner AR095" and "Already registered: site Friend Colony 45"; his words "selecting an architect for new quote saying to register it as new lead, why so?". Every quote and challan is filed on a client card (the HISAB, dues and stage live there), and a partner buying in his own name had none - so 6.9.1077 sent him through the New lead form, whose mobile check is built to stop a partner's number being typed as a client's. Now a partner tapped in Which client? gets his client card made in one confirmed step - his own name, mobile, town and area, marked as his own account, his executive as owner - and the quote goes straight on. 6.9.1077 (30 Nov 2026) - HIS WORDS (screen: "Which client? Type client name..."): "make provision to search client by its phone no, also include partners in search result, sometime challan is to be made by partners name". The box under Which client? now searches name, mobile (any part, with or without +91 / spaces), area and town of every client - across all towns when digits are typed - and every partner too. A tap on a client goes straight on; a tap on a partner uses his client card if he has one (same name or same mobile), else opens New lead with his name, mobile and town filled. 6.9.1076 (30 Nov 2026) - HIS WORDS: "fix all such duplicates, they are screwing me, and wasting lots of time". The 20 shared names were fixed on his book with his approval (2 merged, the rest renamed "Name - Town", audit partners:dedupe). This stops it coming back: a NEW partner, or a rename, whose name another partner already carries is refused, and the form offers "<name> - <city>" in one tap. 6.9.1075 (30 Nov 2026) - ALSO HIS WORDS: "once selected, show partner phone no also to cross check" - under every partner picker the picked man's number, town and mobile now show (a tap rings him); a name two partners carry says so with both. AND HIS SCREEN, on 6.9.1074: Plumber search "7864044000" -> "No plumber matches". MEASURED on his book: two partners are called "Sunil" (PL091 Panipat, PL108 Sonipat - the one with this mobile), and 21 names are carried by more than one partner. Every partner list kept the FIRST of a name and dropped the rest before searching, so PL108 could never be found. The search list now looks at every partner (by record, not by name). A partner whose name another partner also carries cannot be picked by that name - a delivery records the partner by name, so his incentive could land on the other man - so tapping him opens his card with a name of his own already written ("Sunil - Sonipat"); Save renames him everywhere and he is picked. 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
   /* before: */   /* 6.9.1069 (28 Nov 2026) - HIS WORDS: "make it a standard rule that at the time of challan finalization, if item included tablet salt, always ask to add service charge" and "in hisab client, master account and sites under it can have different owners ... all sites can also have different owners". Finalise asks, every time a challan carries salt and no service line: add the service charge (filled from the rate card / the client's past charge, Rs 0 when the softener is under warranty or AMC) or say why not - one of the two is required, both are audited. Master accounts: each site's owner is shown and changed on the master's card (the same PIN-checked change, from today or from the start); a new site opened under a master asks whose it is; the HISAB list names each site's owner under its builder. */
   /* before: */   /* 6.9.1068 (27 Nov 2026) - Stock in hand: MRP and value at MRP beside the purchase rate (live: 17 TOTO lines in hand, none with a purchase rate, so the value read Rs 0); names held to two lines. */
   /* before: */   /* 6.9.1067 (27 Nov 2026) - HIS WORDS: "Stock in hand section is very confusing, we have to make it simple, let us say i want to check current TOTO stock in hand its not showing any option, want proper display in table format with product pics". The Stock screen opens on "Stock in hand": a button per brand (TOTO, Huliot, ...) with how many products and their value, search, a category pick, and a table with the picture, product, category, in hand, on challans, free, rate and value - grouped by category with subtotals. The per-box ordering table he had as "All stock" is one tap away as "Ordering sheet", unchanged. */
@@ -35552,6 +35552,7 @@ function viewCatalogue() {
           (amt > 0 && rated ? '#0f766e' : '#94a3b8') + '">' + cell + '</td></tr>';
       });
       h += '</table></div>';
+      try { h += ogapNote(cl); } catch (eOg) { }   /* 6.9.1079 */
     }
     var taken = {};
     line.forEach(function (m) { taken[m.role] = 1; });
@@ -35801,6 +35802,109 @@ function viewCatalogue() {
         : { id: mintId("D"), client: cl, brand: g.brand, pct: row.pct, notes: JSON.stringify(notes) });   /* 6.9.1053 */
     });
     return { rows: out, bad: bad };
+  }
+  /* ===== OLD DELIVERIES WITH NO RATE  (6.9.1079, 30 Nov 2026) =====
+     HIS SCREEN: client "Ar Manish Gupta - Karnal - NK Const.", plumber PL217 Vikas, rates 5/3/1 on the grid and
+     "Earned on this client Rs 0" for all three; his words "I have preset plumber incentive from start date and press ok,
+     still its not calculating his incentive, do fix for all partners such issue".
+     CAUSE: every one of his deliveries there (12/09 - 03/10) is from BEFORE the incentive card's first day (05/10). The
+     5/3/1 on the grid is the CARD's rate, drawn read-only, and the card pays only from its first day. Before it a delivery
+     pays the client's own rate for that brand - and none was ever typed (rows carry only {"from":"2026-09-12"}). The only
+     way to type one was the per-delivery "Rates on" sheet (6.9.1044), which he had no reason to look for.
+     MEASURED on his book: 99 partner/executive - client pairs in the same place (the owners' own lines left out).
+     He asked to see the list first. So: this list, each line ticked or not by him, and the CARD's own rate written onto
+     the client's rate row of those days (the row's start date and discount kept; a missing row is made from the first
+     such day at the discount that day already had). A rate he did type is never in the list and never touched. */
+  function ogapAdmins() { return (S.data.team || []).filter(function (u) { return String(u.role || "").toLowerCase() === "admin"; }).map(function (u) { return dkey(u.name); }); }
+  function ogapClient(clName, st, admins) {
+    var out = [];
+    if (!st) return out;
+    admLineup(clName).forEach(function (m) {
+      if (m.role === "exec" && admins.indexOf(dkey(m.name)) > -1) return;
+      var bk = admEarnedOnClient(clName, m.name, m.role === "exec" ? "exec" : "partner"); if (!bk) return;
+      var br = {}, inc = 0;
+      (bk.rows || []).forEach(function (r) {
+        if (!(r.ymd < st) || r.pct > 0 || r.ret) return;
+        var rate = incCardRate(clName, r.brand, m.role, st, clientDiscountOn(clName, r.brand, r.ymd)) || 0;
+        if (!(rate > 0)) return;
+        var g = br[r.brand] || (br[r.brand] = { brand: r.brand, n: 0, amt: 0, rate: rate, inc: 0, days: {} });
+        var amt = Number(r.base != null ? r.base : r.amount) || 0;
+        g.n++; g.amt += amt; g.inc += amt * rate / 100; g.days[r.ymd] = 1; inc += amt * rate / 100;
+      });
+      var list = Object.keys(br).map(function (k) { return br[k]; });
+      if (list.length) out.push({ cl: clName, role: m.role, who: m.name, brands: list, inc: inc });
+    });
+    return out;
+  }
+  function ogapList(onlyCl) {
+    var st = incCard().start, admins = ogapAdmins(), out = [];
+    var cls = onlyCl ? [clientByName(onlyCl)].filter(Boolean) : (S.data.clients || []);
+    cls.forEach(function (c) { out = out.concat(ogapClient(c.name, st, admins)); });
+    return out;
+  }
+  /* The rows to write for the ticked lines: one write per rate row, however many men and days land on it. */
+  function ogapRows(items) {
+    var byId = {}, made = {}, order = [];
+    items.forEach(function (it) {
+      it.brands.forEach(function (g) {
+        var days = Object.keys(g.days).sort(), orphan = [];
+        days.forEach(function (day) {
+          var row = discRowOn(it.cl, g.brand, day);
+          if (!row || !discOwn(row, g.brand)) { orphan.push(day); return; }
+          var w = byId[row.id];
+          if (!w) { w = byId[row.id] = { id: row.id, client: row.client, brand: row.brand, pct: row.pct, notes: incMap(row) }; order.push(w); }
+          if (it.role === "exec") { w.notes.exec = g.rate; w.notes.execOn = 1; } else w.notes[it.role] = g.rate;
+        });
+        if (orphan.length) {
+          var mk = dkey(it.cl) + "|" + dkey(g.brand), first = orphan[0];
+          var w2 = made[mk];
+          if (!w2) {
+            var was = discRowOn(it.cl, g.brand, first);   /* a sister brand's row, or none */
+            w2 = made[mk] = { id: mintId("D"), client: it.cl, brand: g.brand, pct: was ? was.pct : 0, notes: { from: first } };
+            order.push(w2);
+          }
+          if (it.role === "exec") { w2.notes.exec = g.rate; w2.notes.execOn = 1; } else w2.notes[it.role] = g.rate;
+        }
+      });
+    });
+    return order.map(function (w) { return { id: w.id, client: w.client, brand: w.brand, pct: w.pct, notes: JSON.stringify(w.notes) }; });
+  }
+  function modalOldGap(onlyCl) {
+    var st = incCard().start;
+    var list = ogapList(onlyCl);
+    S._ogap = list;
+    var tot = list.reduce(function (a, x) { return a + x.inc; }, 0);
+    var h = '<h2>Old deliveries with no rate</h2>' +
+      '<p class="sub">' + (onlyCl ? esc(onlyCl) : 'Whole book') + ' &middot; deliveries before ' + esc(dmy(st)) + '</p>' + admSeal() +
+      '<div class="card" style="border-color:#fde68a;background:#fffbeb;padding:9px 12px;margin:0 0 8px"><div class="meta" style="font-size:12.5px;color:#92400e">' +
+      'The incentive card pays from <b>' + esc(dmy(st)) + '</b>. A delivery before that pays the <b>client&rsquo;s own rate</b>, and on these lines none was ever typed, so the man earns &#8377;0 on them. ' +
+      'Tick a line to pay it at the <b>card&rsquo;s rate</b> (shown). Nothing after ' + esc(dmy(st)) + ' changes, and a rate you typed yourself is never in this list.</div></div>';
+    if (!list.length) return h + '<div class="meta" style="font-size:13px">Nothing here — every old delivery has a rate.</div><div class="foot"><button class="btn ghost" data-act="close">Close</button></div>';
+    h += '<div class="acts" style="gap:6px;margin-bottom:6px"><button class="btn sm ghost" data-act="ogap-all" data-v="1">Tick all</button><button class="btn sm ghost" data-act="ogap-all" data-v="0">Untick all</button>' +
+      '<div class="grow"></div><span class="meta" style="font-size:12.5px">' + list.length + ' line' + (list.length === 1 ? '' : 's') + ' &middot; ' + money(tot) + ' if all ticked</span></div>';
+    var last = "";
+    list.forEach(function (x, i) {
+      if (x.cl !== last) { h += '<div style="font-weight:700;font-size:13px;margin:10px 0 2px;color:#0f172a">' + esc(x.cl) + '</div>'; last = x.cl; }
+      h += '<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-top:1px solid #e2e8f0;min-height:44px;cursor:pointer">' +
+        '<input type="checkbox" class="ogap-t" data-i="' + i + '" style="width:22px;height:22px;margin:2px 0 0;flex:none"/>' +
+        '<span style="flex:1;font-size:12.5px;line-height:1.45"><b>' + esc(incRoleLabel(x.role)) + '</b> ' + esc(x.who) +
+        ' <b style="float:right;color:#0f766e">' + money(x.inc) + '</b><br>' +
+        x.brands.map(function (g) { return '<span style="color:#475569">' + esc(g.brand) + ' &middot; ' + g.n + ' deliver' + (g.n === 1 ? 'y' : 'ies') + ' ' + money(g.amt) + ' @ ' + g.rate + '%</span>'; }).join('<br>') +
+        '</span></label>';
+    });
+    return h + '<div class="foot"><button class="btn ghost" data-act="close">Close</button>' +
+      '<button class="btn" data-act="ogap-apply">Pay ticked at card rate</button></div>';
+  }
+  /* For the client's own panel: one line when this client has such deliveries. */
+  function ogapNote(cl) {
+    var st = incCard().start; if (!st) return "";
+    var l = ogapClient(cl, st, ogapAdmins()); if (!l.length) return "";
+    var tot = l.reduce(function (a, x) { return a + x.inc; }, 0);
+    return '<div class="card" style="border-color:#fde68a;background:#fffbeb;padding:9px 12px;margin:8px 0 0"><div class="meta" style="font-size:12.5px;color:#92400e">' +
+      'Deliveries before <b>' + esc(dmy(st)) + '</b> (when the incentive card started) pay this client&rsquo;s own rate, and none is set: ' +
+      l.map(function (x) { return '<b>' + esc(incRoleLabel(x.role)) + ' ' + esc(x.who) + '</b> ' + money(x.inc); }).join(', ') + ' at the card&rsquo;s rate. ' +
+      'The rates above are the card&rsquo;s, from ' + esc(dmy(st)) + '.</div>' +
+      '<div class="acts" style="margin-top:6px"><div class="grow"></div><button class="btn sm" data-act="ogap-open" data-cl="' + esc(cl) + '" style="min-height:44px">Pay these at card rate (' + money(tot) + ')…</button></div></div>';
   }
   function incentiveBook(myClients, rateFor, payeeLower, deductFor) {
     var billed = 0, earned = 0, returned = 0, reversed = 0, rows = [], clientNames = {};
@@ -37120,6 +37224,7 @@ function viewCatalogue() {
       '<div class="stat ' + (tot.pending > 0 ? "alert" : "") + '"><div class="n">' + money(tot.pending) + '</div><div class="l">Still to pay</div></div>' +
       '</div>';
     try { h += pstCard(); } catch (ePst) { }   /* 6.9.789 */
+    if (roleIs("admin") && incCard().start) h += '<div class="acts" style="margin:0 0 10px"><button class="btn sm ghost" data-act="ogap-open" data-cl="" style="min-height:44px">Old deliveries with no rate\u2026</button></div>';   /* 6.9.1079 */
     try { h += xPlanCard(); } catch (eXt) { h += '<div class="card" style="color:#b91c1c">Executive plan could not be drawn: ' + esc(String(eXt && eXt.message || eXt)) + '</div>'; }   /* 6.9.937 - replaces the 6.9.930 amount targets */
     h += '<div class="empty" style="text-align:left;padding:0 0 12px">Incentive = Basic Amt (the net sale after discount, before GST) \u00d7 the rate set for that <b>client &amp; brand</b> on the discount screen, paid to whoever is that client\u2019s plumber / architect / builder / PMC. It only becomes <b>payable as the client pays</b>, and a challan counts only once its material receipt is in. A booked-in material return reverses it.</div>';
 
@@ -71625,6 +71730,29 @@ function viewCatalogue() {
         if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || v > today()) { toast("Give a date up to today, e.g. " + today() + "."); return; }
         if (v < _IC.start) { toast("The card started on " + fullDate(_IC.start) + " — a change cannot start before it."); return; }
         _go(v);
+      });
+      return;
+    }
+    if (act === "ogap-open") {   /* 6.9.1079 */
+      if (!roleIs("admin")) { toast("That is the owner’s."); return; }
+      S.modal = modalOldGap(t.getAttribute("data-cl") || ""); render(); return;
+    }
+    if (act === "ogap-all") { var _v = t.getAttribute("data-v") === "1"; document.querySelectorAll(".ogap-t").forEach(function (x) { x.checked = _v; }); return; }
+    if (act === "ogap-apply") {   /* 6.9.1079 */
+      if (!roleIs("admin")) { toast("That is the owner’s."); return; }
+      var ogL = S._ogap || [], ogPick = [];
+      document.querySelectorAll(".ogap-t").forEach(function (x) { if (x.checked && ogL[+x.getAttribute("data-i")]) ogPick.push(ogL[+x.getAttribute("data-i")]); });
+      if (!ogPick.length) { toast("Tick a line first. Nothing was saved."); return; }
+      var ogRows = ogapRows(ogPick), ogTot = ogPick.reduce(function (a, x) { return a + x.inc; }, 0);
+      askSheet({ title: "Pay " + ogPick.length + " line" + (ogPick.length === 1 ? "" : "s") + " at the card rate?",
+        body: "About <b>" + money(ogTot) + "</b> of incentive starts counting on deliveries before " + esc(dmy(incCard().start)) + ". " +
+          ogRows.length + " client rate row" + (ogRows.length === 1 ? "" : "s") + " get the card&rsquo;s rate; discounts and start dates stay as they are. It is paid as the client pays, like every incentive.",
+        yes: "Yes, pay them", no: "Go back" }).then(function (yes) {
+        if (!yes) { S.modal = modalOldGap(""); render(); return; }
+        ogRows.forEach(function (r) { save("discounts", r, true); });
+        auditFact("rate:old-card", "incentive", { start: incCard().start, lines: ogPick.map(function (x) { return { client: x.cl, role: x.role, who: x.who, brands: x.brands.map(function (g) { return g.brand + "@" + g.rate; }) }; }), rows: ogRows.length }).catch(function () { });
+        S.modal = null; render();
+        toast(ogPick.length + " line" + (ogPick.length === 1 ? "" : "s") + " now pay at the card rate.");
       });
       return;
     }
