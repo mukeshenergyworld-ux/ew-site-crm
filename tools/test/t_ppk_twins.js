@@ -26,4 +26,6 @@ var src = H.read("team/app.src.js").replace(/\/\*[\s\S]*?\*\//g, " ");
 H.ok("every picker carries the line", /class="ppk-who" data-for="/.test(src));
 H.ok("tapping a shared name opens the rename, sheet held", /data-twin"\) === "1"/.test(src) && /ppkTwinRename\(t, _ta2\)/.test(src));
 H.ok("after the rename from a picker he comes back picked, without a repaint over the sheet", /if \(S\.asReturn\) asComeBack\(an, _pl\.location\); else refresh\(\);/.test(src));
+H.ok("6.9.1076 - a NEW partner whose name is taken is refused, with Name - City offered in one tap", /if \(!id && \(S\.data\.associates \|\| \[\]\)\.some\(function \(x\) \{ return dkey\(x\.name\) === dkey\(an\); \}\)\)/.test(src) && /data-act="as-name-use"/.test(src) && /act === "as-name-use"/.test(src));
+H.ok("...and a rename onto a taken name is still refused", /that would be a merge, not a rename/.test(src));
 H.done();
