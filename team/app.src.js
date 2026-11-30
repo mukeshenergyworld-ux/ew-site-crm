@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1071";   /* 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
+  var APP_VERSION = "6.9.1072";   /* 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
   /* before: */   /* 6.9.1069 (28 Nov 2026) - HIS WORDS: "make it a standard rule that at the time of challan finalization, if item included tablet salt, always ask to add service charge" and "in hisab client, master account and sites under it can have different owners ... all sites can also have different owners". Finalise asks, every time a challan carries salt and no service line: add the service charge (filled from the rate card / the client's past charge, Rs 0 when the softener is under warranty or AMC) or say why not - one of the two is required, both are audited. Master accounts: each site's owner is shown and changed on the master's card (the same PIN-checked change, from today or from the start); a new site opened under a master asks whose it is; the HISAB list names each site's owner under its builder. */
   /* before: */   /* 6.9.1068 (27 Nov 2026) - Stock in hand: MRP and value at MRP beside the purchase rate (live: 17 TOTO lines in hand, none with a purchase rate, so the value read Rs 0); names held to two lines. */
   /* before: */   /* 6.9.1067 (27 Nov 2026) - HIS WORDS: "Stock in hand section is very confusing, we have to make it simple, let us say i want to check current TOTO stock in hand its not showing any option, want proper display in table format with product pics". The Stock screen opens on "Stock in hand": a button per brand (TOTO, Huliot, ...) with how many products and their value, search, a category pick, and a table with the picture, product, category, in hand, on challans, free, rate and value - grouped by category with subtotals. The per-box ordering table he had as "All stock" is one tap away as "Ordering sheet", unchanged. */
@@ -30079,6 +30079,123 @@ function viewCatalogue() {
     doc.setPage(pages);
     return doc;
   }
+  /* ===== CHALLAN WITH PICTURES  (CRM 6.9.1072 / Challan 1.171.0, 30 Nov 2026) =====
+     His first look: "small pics not that big, half of current size" - photo box 30 -> 15 mm, row 34 -> 19 mm.
+     HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and
+     generate with pic, sometimes it needed".
+     The 15 x 21 sheet is his everyday paper and is not touched. This is a second document, made
+     only when "With pictures" is ticked beside the PDF button: A4 portrait, one row per line with
+     the product photo, the name, the code, the unit and the quantity, so a site man who cannot
+     read a code can still match a box to a line. Same header facts as the sheet. A line with no
+     photo in the catalogue says "no photo" - it is never dropped.
+     THIS FUNCTION IS THE SAME, LETTER FOR LETTER, IN THE CRM AND THE CHALLAN APP
+     (t_chpic.js checks it). It draws only; each app gathers the facts and the photos itself. */
+  function chPicPdf(m, rows, pics) {
+    var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+    var W = 210, H = 297, L = 10, R = W - 10, CW = R - L, FOOT = H - 12;
+    var F = function (w) { doc.setFont("helvetica", w === "bold" ? "bold" : "normal"); };
+    var g = function (v) { doc.setTextColor(v, v, v); };
+    var safe = function (s) { return String(s == null ? "" : s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, "-").replace(/[^\x20-\x7e -ÿ]/g, ""); };
+    var PIC = 15, ROWH = 19, cNo = L + 2, cPic = L + 9, cName = cPic + PIC + 4, cUnit = R - 22, cQty = R - 2;
+    var nameW = cUnit - 16 - cName;
+    var head = function (first) {
+      var y = 14;
+      g(15); F("bold"); doc.setFontSize(16); doc.text("ENERGY WORLD", L, y);
+      doc.setFontSize(12); doc.text("Challan " + safe(m.no), R, y, { align: "right" });
+      F(); g(80); doc.setFontSize(9);
+      doc.text("Delivery challan - with pictures", L, y + 5);
+      doc.text(safe(m.date) + (m.book ? "   Book no " + safe(m.book) : ""), R, y + 5, { align: "right" });
+      y += 9;
+      doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.3); doc.line(L, y, R, y); y += 5;
+      if (!first) { g(60); F("bold"); doc.setFontSize(10); doc.text(safe(m.client) + "  (continued)", L, y); return y + 5; }
+      g(60); F("bold"); doc.setFontSize(8); doc.text("DELIVER TO", L, y); y += 5;
+      g(10); doc.setFontSize(13);
+      var nm = doc.splitTextToSize(safe(m.client || "-"), CW).slice(0, 2); doc.text(nm, L, y); y += nm.length * 5.5;
+      F(); g(40); doc.setFontSize(9);
+      if (m.addr) { doc.splitTextToSize(safe(m.addr), CW).slice(0, 2).forEach(function (t) { doc.text(t, L, y); y += 4; }); }
+      if (m.site) { doc.text("Site: " + safe(m.site), L, y); y += 4; }
+      var tr = [m.vehicle ? "Vehicle " + safe(m.vehicle) : "", m.driver ? "Driver " + safe(m.driver) : ""].filter(Boolean).join("     ");
+      if (tr) { doc.text(tr, L, y); y += 4; }
+      g(80); doc.setFontSize(8);
+      doc.text("Prepared by " + safe(m.by || "-") + "     Passed by " + safe(m.passedBy || "not yet"), L, y); y += 4;
+      if (m.draft) {
+        doc.setFillColor(254, 226, 226); doc.rect(L, y, CW, 7, "F");
+        doc.setTextColor(185, 28, 28); F("bold"); doc.setFontSize(10);
+        doc.text("NOT PASSED YET - material must not leave on this challan.", L + 2, y + 4.8); y += 9;
+      }
+      return y + 2;
+    };
+    var colHead = function (y) {
+      doc.setFillColor(226, 232, 240); doc.rect(L, y, CW, 7, "F");
+      g(30); F("bold"); doc.setFontSize(9);
+      doc.text("#", cNo, y + 4.8); doc.text("PICTURE", cPic, y + 4.8); doc.text("ITEM", cName, y + 4.8);
+      doc.text("UNIT", cUnit, y + 4.8, { align: "right" }); doc.text("QTY", cQty, y + 4.8, { align: "right" });
+      return y + 7;
+    };
+    var y = colHead(head(true)), total = 0;
+    rows.forEach(function (r, n) {
+      if (y + ROWH > FOOT - 4) { doc.addPage(); y = colHead(head(false)); }
+      var top = y + 2;
+      g(60); F(); doc.setFontSize(9); doc.text(String(n + 1), cNo, top + 5);
+      var p = pics && pics[n];
+      doc.setDrawColor(226, 232, 240); doc.rect(cPic, top, PIC, PIC);
+      if (p) {
+        var pw = PIC - 2, ph = PIC - 2;
+        try { var ip = doc.getImageProperties(p); var sc = Math.min((PIC - 2) / ip.width, (PIC - 2) / ip.height); pw = ip.width * sc; ph = ip.height * sc; } catch (e0) { }
+        try { doc.addImage(p, "JPEG", cPic + (PIC - pw) / 2, top + (PIC - ph) / 2, pw, ph); }
+        catch (e1) { g(150); doc.setFontSize(7); doc.text("no photo", cPic + PIC / 2, top + PIC / 2 + 1, { align: "center" }); }
+      } else { g(150); doc.setFontSize(7); doc.text("no photo", cPic + PIC / 2, top + PIC / 2, { align: "center" }); }
+      g(15); F("bold"); doc.setFontSize(10);
+      var nl = doc.splitTextToSize(safe(r.name || r.code || "-"), nameW).slice(0, 2);
+      doc.text(nl, cName, top + 5);
+      if (r.code) { F(); g(90); doc.setFontSize(8.5); doc.text("Code " + safe(r.code), cName, top + 5 + nl.length * 4.2 + 0.5); }
+      g(40); F(); doc.setFontSize(9); doc.text(safe(r.unit || ""), cUnit, top + 5, { align: "right" });
+      g(10); F("bold"); doc.setFontSize(13); doc.text(safe(r.qty), cQty, top + 5.5, { align: "right" });
+      total += Number(r.qty) || 0;
+      y += ROWH;
+      doc.setDrawColor(226, 232, 240); doc.line(L, y, R, y);
+    });
+    if (y + 26 > FOOT) { doc.addPage(); y = head(false); }
+    g(30); F("bold"); doc.setFontSize(10);
+    doc.text(rows.length + " line" + (rows.length === 1 ? "" : "s") + "   Total qty " + total, L, y + 6);
+    F(); g(60); doc.setFontSize(9);
+    doc.text("Received the above in good condition.", L, y + 13);
+    doc.setDrawColor(100, 116, 139); doc.line(L, y + 24, L + 60, y + 24); doc.line(R - 60, y + 24, R, y + 24);
+    doc.setFontSize(8); doc.text("Receiver's signature & date", L, y + 28); doc.text("For Energy World", R, y + 28, { align: "right" });
+    var np = doc.getNumberOfPages();
+    for (var i = 1; i <= np; i++) {
+      doc.setPage(i); g(120); F(); doc.setFontSize(7.5);
+      doc.text("Challan " + safe(m.no) + " - with pictures", L, H - 6);
+      doc.text("Page " + i + " of " + np, R, H - 6, { align: "right" });
+    }
+    return doc;
+  }
+  function chPicRowsC(c) {
+    var items = [];
+    try { items = JSON.parse(c.itemsJson || "[]") || []; } catch (e) { items = []; }
+    if (!items.length && c.items) {
+      items = String(c.items).split(",").map(function (t) {
+        var m = String(t).match(/^(.*)x(\d+)\s*$/);
+        return { code: "", desc: m ? m[1].trim() : String(t).trim(), unit: "", qty: m ? m[2] : "" };
+      });
+    }
+    return items.map(function (x) {
+      return { name: x.name || x.desc || x.product || x.code || "", code: x.code || "", unit: x.unit || "", qty: x.qty, pic: qPicNow(x) };
+    });
+  }
+  function chPicDocC(c) {
+    var rows = chPicRowsC(c), cl = clientByName(c.customerName) || {};
+    var s = String(c.createdAt || "").slice(0, 10);
+    var m = { no: c.challanNo, date: /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : s,
+      book: manualNoFor(c), client: c.customerName, addr: cl.address || "", site: c.site || "", vehicle: c.vehicle || "", driver: c.driver || "",
+      by: c.createdBy || "", passedBy: c.approvedBy || "", draft: chStatus(c) === "Draft" };
+    return picsForList(rows, function (r) { return r.pic; }, function (r, n) { return r.code || r.name || ("line " + (n + 1)); }, function (u) { return loadPic(u, "prod"); })
+      .then(function (pics) { if (pics.miss && pics.miss.length) toast(picMissSay(pics.miss)); return chPicPdf(m, rows, pics); });
+  }
+  /* the PDF the buttons make: with pictures when ticked on this challan, else his 15 x 21 sheet */
+  function chPicOn(c) { return !!(c && S.chPic && S.chPic[c.id]); }
+  function challanPdfChosen(c) { return chPicOn(c) ? chPicDocC(c) : loadLogo().then(function () { return challanPdf(c, c.approvedBy || ""); }); }
+  function chFileChosen(c) { return String(c.challanNo || "challan").replace(/[^\w.-]/g, "_") + (chPicOn(c) ? "_pictures" : "") + ".pdf"; }
   function challanPdf(c, approver) {
     /* v6.9.602 - the 15 x 21 cm sheet (chPrint150), his paper. A challan carrying an alteration
        sheet (altJson) keeps the landscape layout below, which is the only one that draws it. */
@@ -33905,6 +34022,8 @@ function viewCatalogue() {
       var actions =
         ((st === "Draft" || st === "Approved") && canApprove() && !chArrived(c) ? '<button class="btn sm ghost" data-act="ch-edit" data-id="' + esc(c.id) + '">Edit</button>' : "") +
         '<button class="btn sm ghost" data-act="ch-pdf" data-id="' + esc(c.id) + '">PDF</button>' +
+        /* 6.9.1072 - his words: "show option to tick and generate with pic" */
+        '<label class="btn sm ghost" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;cursor:pointer"><input type="checkbox" data-act="ch-pictick" data-id="' + esc(c.id) + '"' + (chPicOn(c) ? ' checked' : '') + ' style="width:20px;height:20px;margin:0"/>With pictures</label>' +
         /* v6.9.210 - the two buttons this whole feature exists for, and BOTH are open to anyone
            who can see the challan (the owner's decision): the godown man who loaded the tempo is
            the man holding the photo, and the sales exec standing at the site is the man who has
@@ -78130,8 +78249,7 @@ function viewCatalogue() {
         toast("The receipt for this delivery is still going up \u2014 refresh, then send.");
         return;
       }
-      waShareDoc(loadLogo().then(function () { return challanPdf(chw, chw.approvedBy || ""); }),
-        String(chw.challanNo || "challan").replace(/[^\w.-]/g, "_") + ".pdf", nw, msgw);
+      waShareDoc(challanPdfChosen(chw), chFileChosen(chw), nw, msgw);   /* 6.9.1072 - with pictures when ticked */
       return;
     }
     /* v6.9.460 - THE OLD HISAB HAS A DOOR OF ITS OWN. Every way to it used to end at the
@@ -78245,12 +78363,13 @@ function viewCatalogue() {
       _hNext();
       return;
     }
+    if (act === "ch-pictick") { S.chPic = S.chPic || {}; S.chPic[id] = !!t.checked; toast(t.checked ? "PDF and Send will carry the product pictures." : "PDF back to the usual sheet."); return; }   /* 6.9.1072 */
     if (act === "ch-pdf") {
       var ch3 = S.data.challans.filter(function (x) { return x.id === id; })[0];
       if (!ch3) return;
-      toast("Building PDF...");
-      loadLogo().then(function () { return challanPdf(ch3, ch3.approvedBy || ""); })
-        .then(function (d) { pdfOut(d, String(ch3.challanNo).replace(/[^\w.-]/g, "_") + ".pdf"); });
+      toast(chPicOn(ch3) ? "Building it with pictures..." : "Building PDF...");
+      challanPdfChosen(ch3)
+        .then(function (d) { pdfOut(d, chFileChosen(ch3)); });
       return;
     }
   });
