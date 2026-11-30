@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1070";   /* 6.9.1070 (28 Nov 2026) - HIS WORDS: "Challan above showing not passed, below its showing passed, what is this new problem, fix this". CAUSE: Finalise on a challan not yet received opens "Not counted yet" with Mark as received - and that button moved a challan that was never passed (Draft) straight to Received (28/11/2026/456; one more, 12/09/2026/098, from before). The steps strip called it Passed because Received was done, the row said not passed. Now: Mark as received refuses a Draft everywhere (that screen offers Pass & Dispatch instead); Passed is done only when a pass is on record; a delivery that skipped it says "never passed" and the owner can record the pass (audited). */
+  var APP_VERSION = "6.9.1071";   /* 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
   /* before: */   /* 6.9.1069 (28 Nov 2026) - HIS WORDS: "make it a standard rule that at the time of challan finalization, if item included tablet salt, always ask to add service charge" and "in hisab client, master account and sites under it can have different owners ... all sites can also have different owners". Finalise asks, every time a challan carries salt and no service line: add the service charge (filled from the rate card / the client's past charge, Rs 0 when the softener is under warranty or AMC) or say why not - one of the two is required, both are audited. Master accounts: each site's owner is shown and changed on the master's card (the same PIN-checked change, from today or from the start); a new site opened under a master asks whose it is; the HISAB list names each site's owner under its builder. */
   /* before: */   /* 6.9.1068 (27 Nov 2026) - Stock in hand: MRP and value at MRP beside the purchase rate (live: 17 TOTO lines in hand, none with a purchase rate, so the value read Rs 0); names held to two lines. */
   /* before: */   /* 6.9.1067 (27 Nov 2026) - HIS WORDS: "Stock in hand section is very confusing, we have to make it simple, let us say i want to check current TOTO stock in hand its not showing any option, want proper display in table format with product pics". The Stock screen opens on "Stock in hand": a button per brand (TOTO, Huliot, ...) with how many products and their value, search, a category pick, and a table with the picture, product, category, in hand, on challans, free, rate and value - grouped by category with subtotals. The per-box ordering table he had as "All stock" is one tap away as "Ordering sheet", unchanged. */
@@ -1739,13 +1739,65 @@
     try { if (S.tok && S.user) api("teamLogout", {}).catch(function () {}); } catch (e) {}
     S.tok = "";
   }
+  /* ===== 6.9.1071 - A REFUSED SIGN-IN NEVER LEAVES HIM ON "LOADING YOUR BOOK"  (30 Nov 2026) =====
+     HIS SCREEN: "Loading your book... Signed in as EX01 Mukesh Verma", "14 items waiting to upload",
+     and nothing he could press would get him in. Read off his own Mac: no session, no book and no
+     book base left on the device; the crash log shows the book going 1849 min, then 29,932,782 min
+     (no book at all) old while the window stayed open. The saved sign-in (a token, B9) had been
+     refused - a token runs out after 60 days, and his dates from 30 Sep. Three places then cleared
+     S.pin but never S.tok, so render() still saw a sign-in and drew the Loading screen, and every
+     pull went up with the dead token and was refused again, every six seconds, silently.
+     The Challan app has handled this since 1.132.1 (jrnRefuse). The CRM gets the same rule:
+       - one function decides what a refused sign-in does, and it clears BOTH the PIN and the token;
+       - the sign-in screen stays up (render() honours S.authDead) with the server's own words and
+         his name already typed, so he types only the PIN;
+       - the book on this device is kept - it is his own book and he is about to sign in again.
+         Only a refusal that says he is off the team throws it away (v6.9.262's rule, unchanged);
+       - nothing held is dropped: the records waiting go up as soon as he is in;
+       - every refusal is written to the crash log, so the next one is read, not guessed. */
+  var AUTH_REFUSED = /wrong name or pin|not signed in|locked for|sign in again|token|removed from the team|not on the team/i;
+  var AUTH_GONE = /removed|not on the team|not allowed|blocked/i;
+  var _authAsked = 0;
+  function authLog(where, why) {
+    try {
+      var k = "ew_crash_log", a = [];
+      try { a = JSON.parse(localStorage.getItem(k) || "[]") || []; } catch (e0) { a = []; }
+      a.push({ t: new Date().toISOString(), v: APP_VERSION, tab: S.tab || "", user: S.user || "", where: "sign-in refused - " + where, msg: String(why || "no reason given").slice(0, 200), stack: "" });
+      if (a.length > 40) a = a.slice(a.length - 40);
+      localStorage.setItem(k, JSON.stringify(a));
+    } catch (e) { }
+  }
+  function authDead(where, why, gone) {
+    why = String(why || "no reason given");
+    try { authLog(where, why); } catch (e) { }
+    S.pin = ""; S.tok = "";
+    try { localStorage.removeItem(STORE); } catch (e) { }
+    if (gone) {
+      S.data = null; S.warmStart = false;
+      try { bigDel(snapKey()); } catch (e) { }
+      try { rawForget(S.user); } catch (e) { }
+    }
+    var held = 0; try { held = pendCount(); } catch (e) { }
+    S.authDead = true;
+    S.authDeadWhy = (gone ? "This device may no longer sign in. " : "Your saved sign-in has run out - type your PIN to carry on. ") +
+      "The server says: " + why.slice(0, 90) + "." +
+      (held ? " " + plural(held, "record") + " kept on this device go up as soon as you are in - nothing is lost." : "");
+    renderLogin(S.authDeadWhy);
+  }
+  /* a held save refused because the sign-in is dead: once per flush, not once per record */
+  function authRefusedSave(why) {
+    if (!AUTH_REFUSED.test(String(why || ""))) return;
+    if (Date.now() - _authAsked < 15000) return;
+    _authAsked = Date.now();
+    authDead("sending held records", why, false);
+  }
   function api(action, extra, ms) {
     var p = apiRaw(action, extra, ms);
     /* v6.9.589 - V138 hands a signed Cloudflare read pass on every sign-in check. Kept in memory
        only: it is not a secret (it names this person and runs out in 12 hours), but nothing needs
        it after the tab closes. */
     if (action === "teamAuth") p = p.then(function (r) { try { if (r && r.ok && r.cf && r.cf.tok) S.cf = r.cf; } catch (e) { } return r; });
-    if (action === "teamAuth") p = p.then(function (r) { credTook(r); return r; });   /* 6.9.669 - B9 */
+    if (action === "teamAuth") p = p.then(function (r) { credTook(r); if (r && r.ok) { S.authDead = false; S.authDeadWhy = ""; } return r; });   /* 6.9.669 - B9; 6.9.1071 - a good sign-in lifts the sign-in screen */
     if (!API_READS[action]) return p;
     return p.catch(function (e) {
       if (!apiDropped(e)) throw e;
@@ -1807,6 +1859,7 @@
     try { if (!body.app) body.app = "CRM " + APP_VERSION; } catch (eApp) { }   /* 6.9.785 - the server write log names the app (V160) */
     if (S.tok) body.tok = S.tok;   /* B9 - the saved sign-in's token (server V142) */
     if (action === "teamAuth" && !(extra && Object.prototype.hasOwnProperty.call(extra, "pin"))) body.keep = 1;   /* a sign-in, not a PIN re-check: ask for a token */
+    else if (action === "teamAuth" && extra && extra.pin && !S.authDead) body.keep = 1;   /* 6.9.1071 - his own PIN typed again (passing a challan): renew the saved sign-in while he is here, so it never runs out under a man who uses the app every day */
     /* 6.9.669 - in pieces, on a device where a big request does not get through */
     if (body._nopieces) delete body._nopieces;
     else if (action !== "callPart" && !(extra && extra.pdfBase64) && piecesOn() && JSON.stringify(body).length > PIECE_OVER) return apiPieces(action, body, ms);
@@ -2054,7 +2107,7 @@
           if (r && r.ok) {
             var arr = S.data[e.tab] || []; for (var j = 0; j < arr.length; j++) { if (arr[j] && natEq(arr[j], e.row)) { Object.assign(arr[j], r.row); break; } }
             pendDrop(e.pk); okCount++;
-          } else { pendMark(e.pk, (r && r.error) || "server refused"); }
+          } else { pendMark(e.pk, (r && r.error) || "server refused"); authRefusedSave(r && r.error); }
         }).catch(function (err) {
           pendMark(e.pk, (err && err.message) ? String(err.message).slice(0, 120) : "no answer from the server");
         });
@@ -2091,7 +2144,7 @@
         if (r && r.ok) {
           var arr = S.data[e.tab] || []; for (var j = 0; j < arr.length; j++) { if (arr[j] && natEq(arr[j], e.row)) { Object.assign(arr[j], r.row); break; } }
           pendDrop(e.pk); okCount++;          /* list shifted left — same index now holds the next record */
-        } else { pendMark(e.pk, (r && r.error) || "server refused"); i++; }
+        } else { pendMark(e.pk, (r && r.error) || "server refused"); authRefusedSave(r && r.error); i++; }
         step();
       }).catch(function (err) {
         /* v6.9.261 - it used to write the words "network error" whatever had happened, so
@@ -3556,6 +3609,9 @@ window.addEventListener("beforeunload", function (ev) {
     if (snap && snap.ok) { S.data = snap; applyPending(); applyConfirmed(); applyMoves(); applyRtMoves(); splitCancelled(); S.busy = false; render(); }
     return teamGetD().then(function (r) {
       S.busy = false;
+      if (r && r.ok === false && AUTH_REFUSED.test(String(r.error || ""))) { authDead("loading the book", r.error, AUTH_GONE.test(String(r.error || "")) && !/wrong name or pin|token/i.test(String(r.error || ""))); return; }   /* 6.9.1071 */
+      if (!r || !r.ok) S.bookWhy = String((r && r.error) || "the server sent no book");
+      else S.bookWhy = "";
       syncAt = Date.now();
       if (r && r.ok) { S.data = r; reconcilePending(); applyPending(); applyConfirmed(); applyMoves(); applyRtMoves(); splitCancelled(); snapSave(); }
       render(); syncBanner();
@@ -3569,6 +3625,10 @@ window.addEventListener("beforeunload", function (ev) {
       try { setTimeout(function () { try { rsAutoTick(); } catch (e) { } }, 6000); if (!_rsTick) _rsTick = setInterval(function () { try { rsAutoTick(); } catch (e) { } }, 1800000); } catch (e) { }   /* 6.9.639 - the reports send themselves */
       try { if (roleAny(["admin", "accounts"]) && !_stkNagDone) ensureStock(); } catch (e) { }   /* 6.9.607 - bills to upload */
       try { billRescue(); } catch (e) { }   /* 6.9.814 */
+    }, function (e) {
+      S.busy = false;   /* 6.9.1071 - a pull that failed is said on the Loading screen, never left spinning */
+      S.bookWhy = (e && e.message) ? String(e.message).slice(0, 160) : "no answer from the server";
+      if (!S.data) render();
     });
   }
 
@@ -50805,7 +50865,7 @@ function viewCatalogue() {
       S.user = saved.user; S.pin = saved.pin || ""; S.tok = saved.tok || "";   /* B9 */
       api("teamAuth", { ua: navigator.userAgent }).then(function (r) {
         if (!r || !r.ok) { localStorage.removeItem(BIO_KEY);
-      try { bigDel(snapKey()); } catch (e) { } S.pin = ""; renderLogin("Saved sign-in no longer valid."); return; }
+          authDead("Face ID unlock", (r && r.error) || "saved sign-in no longer valid", AUTH_GONE.test(String((r && r.error) || "")) && !/wrong name or pin|token/i.test(String((r && r.error) || ""))); return; }   /* 6.9.1071 */
         S.user = r.user.name; S.role = r.user.role; S.pinSet = r.user.pinSet;
         try { beatStart(); watchStart(); } catch (e) {}          /* v6.9.314 - from here it asks on its own */
         try { waProbe(); } catch (e) {}            /* v6.9.548 - and asks once whether WhatsApp is on the server */
@@ -53479,7 +53539,7 @@ function viewCatalogue() {
       '<p>Your own name and your own PIN. Never share them.</p>' +
       (err ? '<div class="loginmsg">' + esc(err) + '</div>' : '') +
       '<label for="ln">Your name</label>' +
-      '<input id="ln" placeholder="e.g. Vivek Verma" autocomplete="username"/>' +
+      '<input id="ln" placeholder="e.g. Vivek Verma" autocomplete="username" value="' + esc(S.authDead ? (S.user || "") : "") + '"/>' +
       '<label for="lp">Your PIN</label>' +
       '<input id="lp" type="password" inputmode="numeric" autocomplete="current-password" placeholder="4-digit PIN"/>' +
       '<div style="height:18px"></div>' +
@@ -53546,11 +53606,12 @@ function viewCatalogue() {
     var pin = val("lp"), name = val("ln");
     if (!name) { renderLogin("Enter your name."); return; }
     if (!pin) { renderLogin("Enter your PIN."); return; }
-    S.user = name; S.pin = pin;
+    S.user = name; S.pin = pin; S.tok = "";   /* 6.9.1071 - a typed PIN is a fresh sign-in; a dead token sent beside it must not get it refused */
     var _sb = el("root") && el("root").querySelector('[data-act="login"], #loginBtn');
     if (_sb) { _sb.disabled = true; _sb.textContent = "Signing in..."; }
     authOnce(1).then(function (r) {
-      if (!r || !r.ok) { S.pin = ""; renderLogin((r && r.error) || "Could not sign in."); return; }
+      if (!r || !r.ok) { S.pin = ""; S.tok = ""; renderLogin((r && r.error) || "Could not sign in."); return; }
+      S.authDead = false; S.authDeadWhy = "";
       S.user = r.user.name; S.role = r.user.role; S.pinSet = r.user.pinSet;
         try { beatStart(); watchStart(); } catch (e) {}          /* v6.9.314 - from here it asks on its own */
         try { waProbe(); } catch (e) {}            /* v6.9.548 - and asks once whether WhatsApp is on the server */
@@ -66963,13 +67024,18 @@ function viewCatalogue() {
       LOGO_PRE = 1;
       setTimeout(function () { try { preloadLogos(); } catch (e) { } }, 4000);
     }
+    if (S.authDead) { if (!el("lp")) renderLogin(S.authDeadWhy || "Sign in again."); return; }   /* 6.9.1071 - not redrawn over a PIN he is typing */
     if (!S.pin && !S.tok) { renderLogin(); return; }
     /* p747b 12 Oct 2026 - signed in but no book on this device yet: say so, never draw a view that reads it */
     if (!S.data) {
       document.getElementById("root").innerHTML = '<div style="max-width:520px;margin:12vh auto;padding:24px;text-align:center;font-size:16px;color:#0f172a">' +
         '<div style="font-size:20px;font-weight:800;margin-bottom:8px">Loading your book&hellip;</div>' +
         '<div style="color:#475569;margin-bottom:18px">Signed in as <b>' + esc(S.user || "") + '</b>. The book is on its way from the server; this screen opens by itself when it lands.</div>' +
-        '<button class="btn" data-act="book-retry" style="min-height:44px;padding:0 22px">Try again now</button></div>';
+        (S.bookWhy ? '<div style="color:#b45309;margin-bottom:14px;font-size:14px">Last try: ' + esc(S.bookWhy) + '</div>' : '') +
+        '<button class="btn" data-act="book-retry" style="min-height:44px;padding:0 22px">Try again now</button>' +
+        (S.bookWhy ? ' <button class="btn ghost" data-act="auth-again" style="min-height:44px;padding:0 22px">Sign in again</button>' +
+          '<div style="color:#64748b;font-size:13px;margin-top:12px">Signing in again keeps everything waiting on this device.</div>' : '') +
+        '</div>';
       if (!_noBookT) _noBookT = setTimeout(function () { _noBookT = null; if (!S.data && (S.pin || S.tok)) { try { refresh(); } catch (e) { } } }, 6000);
       return;
     }
@@ -67781,6 +67847,7 @@ function viewCatalogue() {
 
     if (act === "login") { doLogin(); return; }
     if (act === "book-retry") { toast("Fetching your book\u2026"); try { refresh(); } catch (e2) { } return; }   /* p747b */
+    if (act === "auth-again") { authDead("his own tap on Sign in again", S.bookWhy || "asked by hand", false); return; }   /* 6.9.1071 */
     if (act === "pin-change") { renderPinChange(); return; }
     if (act === "bio-on") { bioEnrol(); return; }
     if (act === "bio-off") { bioForget(); return; }
@@ -78982,11 +79049,9 @@ function viewCatalogue() {
              stayed on the phone, so a man taken off the team still had the firm's clients,
              challans and dues sitting in his browser. The Payment and Challan apps have
              cleared both since v1.6; the CRM never did. */
-          S.pin = ""; S.data = null; S.warmStart = false;
-          try { localStorage.removeItem(STORE); } catch (e) {}
-          try { bigDel(snapKey()); } catch (e) {}
-          rawForget(S.user);   /* 6.9.669 */
-          renderLogin("Sign in again.");
+          /* 6.9.1071 - one rule for a refused sign-in (authDead): PIN AND token cleared, the sign-in
+             screen held up with the server's words; the book is kept unless he is off the team. */
+          authDead("opening the app", r.error, AUTH_GONE.test(String(r.error || "")) && !/wrong name or pin|token/i.test(String(r.error || "")));
           return null;
         }
         S.user = r.user.name; S.role = r.user.role; S.pinSet = r.user.pinSet;
@@ -79029,7 +79094,7 @@ function viewCatalogue() {
            hiccupped, e.g. right after a heavy PDF reloaded the tab. Signing out here was what
            booted people to the login screen after downloading a statement. */
         if (S.warmStart) { toast("Offline - working from saved data."); loadCatalog(); }
-        else { S.pin = ""; renderLogin(loginWhy(e)); }
+        else { S.pin = ""; S.tok = ""; renderLogin(loginWhy(e)); }   /* 6.9.1071 - the token too, or render() takes him for signed in */
       });
     } else {
       renderLogin();
