@@ -15,6 +15,12 @@ H.eq("...and its incentive is Basic Amt x 4.2%", Math.round(c.rateLines[1].inc),
 H.eq("lines add up to the client", Math.round(c.rateLines[0].inc + c.rateLines[1].inc), Math.round(c.inc));
 H.eq("one rate: the rate itself", d.pct, 5);
 var src = H.read("team").replace(/\/\*[\s\S]*?\*\//g, " ");
-H.ok("a return naming no challan reverses at what that brand earned", /if \(!rCh\) \{ var _ce = clBr\[dkey\(x\.brand\)\]; _rr = _ce && _ce\.eb > 0 \? \(_ce\.inc \/ _ce\.eb \* 100\) : 0; \}/.test(src));
+H.ok("a return naming no challan reverses at what that brand earned", /if \(!rCh\) _rr = incRetRate\(clBr\[dkey\(x\.brand\)\], localDay\(r\.createdAt\)\);/.test(src));
+var R = H.lift("team", ["incRetRate"], {}, []);
+var L = [{ day: "2026-08-01", rate: 4.2 }, { day: "2026-10-10", rate: 5 }, { day: "2026-09-01", rate: 4.2 }];
+H.eq("the last delivery on or before the return", R.incRetRate(L, "2026-09-20"), 4.2);
+H.eq("after the card's delivery: its rate", R.incRetRate(L, "2026-11-01"), 5);
+H.eq("before every delivery: the latest", R.incRetRate(L, "2026-07-01"), 5);
+H.eq("a brand never earned on reverses nothing", R.incRetRate(undefined, "2026-09-01"), 0);
 H.ok("the statement prints a line per rate", /if \(_multi\) g\.rateLines\.forEach/.test(src));
 H.done();
