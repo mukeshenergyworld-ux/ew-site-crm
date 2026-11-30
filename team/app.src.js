@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1073";   /* 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
+  var APP_VERSION = "6.9.1074";   /* 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
   /* before: */   /* 6.9.1069 (28 Nov 2026) - HIS WORDS: "make it a standard rule that at the time of challan finalization, if item included tablet salt, always ask to add service charge" and "in hisab client, master account and sites under it can have different owners ... all sites can also have different owners". Finalise asks, every time a challan carries salt and no service line: add the service charge (filled from the rate card / the client's past charge, Rs 0 when the softener is under warranty or AMC) or say why not - one of the two is required, both are audited. Master accounts: each site's owner is shown and changed on the master's card (the same PIN-checked change, from today or from the start); a new site opened under a master asks whose it is; the HISAB list names each site's owner under its builder. */
   /* before: */   /* 6.9.1068 (27 Nov 2026) - Stock in hand: MRP and value at MRP beside the purchase rate (live: 17 TOTO lines in hand, none with a purchase rate, so the value read Rs 0); names held to two lines. */
   /* before: */   /* 6.9.1067 (27 Nov 2026) - HIS WORDS: "Stock in hand section is very confusing, we have to make it simple, let us say i want to check current TOTO stock in hand its not showing any option, want proper display in table format with product pics". The Stock screen opens on "Stock in hand": a button per brand (TOTO, Huliot, ...) with how many products and their value, search, a category pick, and a table with the picture, product, category, in hand, on challans, free, rate and value - grouped by category with subtotals. The per-box ordering table he had as "All stock" is one tap away as "Ordering sheet", unchanged. */
@@ -4180,6 +4180,25 @@ window.addEventListener("beforeunload", function (ev) {
     try { ppkRefill(t); } catch (e) { }
     try { ppkSuggest(t); } catch (e) { }   /* 6.9.1073 - the matches, under his finger */
   });
+  /* 6.9.1074 - the partner's mobile checked as it is typed */
+  document.addEventListener("input", function (ev) {
+    var t = ev && ev.target;
+    if (!t || t.id !== "m_amobile") return;
+    var b = el("m_amobchk"); if (!b) return;
+    b.innerHTML = asSameHtml(asSameMobile(t.value, t.getAttribute("data-self") || ""));
+  });
+  /* 6.9.1074 - the map search under an Area box */
+  document.addEventListener("input", function (ev) {
+    var t = ev && ev.target;
+    if (!t || !t.classList || !t.classList.contains("amap-q")) return;
+    try { amapSearch(t); } catch (e) { }
+  });
+  document.addEventListener("click", function (ev) {
+    var b = ev && ev.target && ev.target.closest ? ev.target.closest(".amap-i, .amap-gps") : null;
+    if (!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    try { if (b.classList.contains("amap-gps")) amapGps(b); else amapPick(b); } catch (e) { }
+  }, true);
   /* 6.9.1073 - a tap on a match picks him; "+ Add new" opens the partner form the box's own way */
   document.addEventListener("click", function (ev) {
     var b = ev && ev.target && ev.target.closest ? ev.target.closest(".ppk-sug-i, .ppk-sug-new") : null;
@@ -21486,6 +21505,14 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
      partner box shows only the matches, his trade first. The option's value is still the plain name, so nothing that reads
      the box has changed. */
   function ppkLabel(a, n) { var tg = a ? tkHeldTag(a) : ""; return (a && a.code ? a.code + " \u00b7 " : "") + n + (a && (a.location || a.area) ? " \u00b7 " + String(a.location || a.area) : "") + (tg ? " \u00b7 " + tg : ""); }   /* 6.9.1039 - tools */
+  /* 6.9.1074 - his trade: the role on record, else read off his number (PL108 is a plumber) - a partner whose role was
+     never filled in was invisible to every trade's search */
+  function ppkTrade(a) {
+    var r = String((a && a.role) || "").trim().toLowerCase();
+    if (r) return r;
+    var c = String((a && a.code) || "").trim().toUpperCase();
+    return /^PL/.test(c) ? "plumber" : /^AR/.test(c) ? "architect" : /^BL/.test(c) ? "builder" : /^PM/.test(c) ? "pmc" : "";
+  }
   function ppkHit(a, q) {
     if (!q) return true;
     var hay = [a.name, a.code, a.mobile, a.mobile2, a.location, a.area, a.role].map(function (v) { return String(v || "").toLowerCase(); }).join(" | ");
@@ -21512,7 +21539,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     (S.data.associates || []).forEach(function (a) {
       var n = String(a.name || "").trim(); if (!n || seen[n.toLowerCase()]) return; seen[n.toLowerCase()] = 1;
       if (!ppkHit(a, q)) return;
-      (String(a.role || "").trim().toLowerCase() === role ? mine : other).push(a);
+      (ppkTrade(a) === role ? mine : other).push(a);   /* 6.9.1074 */
     });
     var srt = function (x, y) { return alpha(String(x.name || ""), String(y.name || "")); };
     mine.sort(srt); other.sort(srt);
@@ -21550,7 +21577,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       if (q ? !ppkHit(a, q) : (d && ppkLoc(a) !== d)) return;
       /* 6.9.1026 - HIS WORDS: "for architect selection allow only partner with AR prefix, show only architects to select
          not all partners". The slot offers its own trade and nobody else; a plumber cannot land in the architect column. */
-      if (String(a.role || "").trim().toLowerCase() === role) mine.push(n);
+      if (ppkTrade(a) === role) mine.push(n);   /* 6.9.1074 */
     });
     mine.sort(alpha); other.sort(alpha);
     var named = [];
@@ -21811,7 +21838,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
          suggests the names already registered before it lets a second spelling be created. */
       '<div><label>Area / colony *</label>' +
       areaSelectHtml("c_area", String(c.location || "").replace(/^\s+|\s+$/g, ""), c.area) +
-      '<div id="c_area_new"></div></div></div>' +
+      '<div id="c_area_new"></div>' + amapHtml("c_area", "c_loc") + '</div></div>' +
       /* v6.9.186: Type and Segment are two halves of "what kind of customer is this", and
          each was sitting alone on a half-width row with an empty box beside it. On a phone that
          is two wasted lines in a form he is already scrolling. */
@@ -51261,6 +51288,152 @@ function viewCatalogue() {
         return '<button class="btn sm ghost" data-act="area-pick" data-sel="' + esc(selId) + '" data-area="' + esc(s.area) + '">' + esc(s.area) + '</button>';
       }).join("") + '</div>';
   }
+  /* ===== 6.9.1074 - THE AREA COMES FROM THE MAP  (30 Nov 2026) =====
+     HIS WORDS: "while picking any location area, must suggest as per map, so that in future we can search nearby
+     plumbers at a location". The Area box offered only the names somebody had registered - empty for Ganaur - and a
+     name carries no place. Under each Area box there is now a map search: he types a colony, sector or landmark, the
+     matching places IN THAT CITY come from OpenStreetMap (photon.komoot.io - free, no key, asked at most once every
+     0.45 s while he types), and a tap:
+       - puts the place's name in the Area box (registered under the city the first time, as "+ Register new area" does);
+       - keeps the place's map point as an "area:geo" audit row {loc, area, lat, lng, label} - one row per area, the
+         first point wins, nothing overwritten. Every partner and client already filed under that area gets the point
+         with it, which is what a "plumbers near here" search will read (areaGeo).
+     Only the name he typed and the city go to the map service - never a person's name or number. */
+  var AMAP_BBOX = "74.4,27.6,78.2,31.0";   /* Haryana, Delhi, western UP */
+  /* MEASURED 30 Nov on the live map service: asked for "Ganaur" by name it answers a Ganaur in PUNJAB first, and
+     "Sector 7, Ganaur" came back as Sector 7 of Delhi, Gurugram and Chandigarh. So the search is held to a circle
+     round the town's own point, from this list of his towns (centres off the map), nearest first. A town not on
+     the list is looked up once, inside Haryana / Delhi / UP only. */
+  var AMAP_CITY = { panipat: [76.9635, 29.3909], sonipat: [77.0151, 28.9931], ganaur: [77.0176, 29.1333], gannaur: [77.0176, 29.1333],
+    samalkha: [77.0128, 29.2356], karnal: [76.9905, 29.6857], rohtak: [76.6066, 28.8955], hisar: [75.7217, 29.1492], jind: [76.3159, 29.3159],
+    sirsa: [75.0289, 29.5349], kurukshetra: [76.8783, 29.9695], kaithal: [76.3998, 29.8015], gohana: [76.6993, 29.1376], kharkhoda: [76.9149, 28.87],
+    israna: [76.85, 29.2745], madlauda: [76.78, 29.40], shamli: [77.3093, 29.4496], saharanpur: [77.546, 29.964], baghpat: [77.2186, 28.9447],
+    kairana: [77.205, 29.3949], delhi: [77.209, 28.6139], murthal: [77.07, 29.03], rai: [77.07, 28.95], bahalgarh: [77.07, 28.97], yamunanagar: [77.2674, 30.129],
+    ambala: [76.7767, 30.3782], gurugram: [77.0266, 28.4595], faridabad: [77.3178, 28.4089], jhajjar: [76.6553, 28.6063], bhiwani: [76.1322, 28.7975] };
+  var _amapT = null, _amapSeq = 0, _amapCity = {};
+  function amapHtml(selId, locSelId) {
+    return '<input class="amap-q" data-sel="' + esc(selId) + '" data-locsel="' + esc(locSelId) + '" type="search" autocomplete="off" placeholder="Find on the map: colony, sector, landmark" style="margin-top:6px;min-height:44px;font-size:15px;width:100%"/>' +
+      '<button type="button" class="btn sm ghost amap-gps" data-sel="' + esc(selId) + '" data-locsel="' + esc(locSelId) + '" style="margin-top:6px;min-height:44px">Use my location (I am in this area)</button>' +
+      '<div class="amap-list" id="' + esc(selId) + '_map"></div>';
+  }
+  function areaGeoIndex() {
+    var m = {};
+    (S.data.audit || []).forEach(function (r) {
+      if (!r || r.action !== "area:geo") return;
+      var d = {}; try { d = JSON.parse(r.detail || "{}") || {}; } catch (e) { d = {}; }
+      var k = areaNorm(d.loc || "") + "|" + areaNorm(d.area || "");
+      if (!m[k] && Number(d.lat) && Number(d.lng)) m[k] = { lat: Number(d.lat), lng: Number(d.lng), label: d.label || "" };
+    });
+    return m;
+  }
+  /* the map point of an area under a city, or null - for the nearby search */
+  function areaGeo(loc, area) { return areaGeoIndex()[areaNorm(loc || "") + "|" + areaNorm(area || "")] || null; }
+  function amapKm(a, b) {   /* [lng, lat] pairs; flat-earth is plenty inside one district */
+    var dx = (a[0] - b[0]) * 111.32 * Math.cos((a[1] + b[1]) / 2 * Math.PI / 180), dy = (a[1] - b[1]) * 110.57;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  function amapCityPt(loc) {
+    var k = String(loc || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (AMAP_CITY[k]) return Promise.resolve(AMAP_CITY[k]);
+    if (_amapCity[k] !== undefined) return Promise.resolve(_amapCity[k]);
+    var u = "https://photon.komoot.io/api/?q=" + encodeURIComponent(loc) + "&limit=8&lang=en&osm_tag=place&bbox=" + AMAP_BBOX;
+    return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      var f = ((j && j.features) || []).filter(function (x) { return /haryana|delhi|uttar pradesh/i.test(String((x.properties || {}).state || "")); })[0];
+      _amapCity[k] = f ? f.geometry.coordinates : null; return _amapCity[k];
+    }, function () { return null; });
+  }
+  function amapRows(j, loc, cp) {
+    var L = String(loc || "").toLowerCase(), seen = {}, out = [];
+    ((j && j.features) || []).forEach(function (f) {
+      var p = f.properties || {}, c = (f.geometry && f.geometry.coordinates) || [];
+      if (String(p.countrycode || "IN").toUpperCase() !== "IN" || !p.name || !Number(c[0])) return;
+      var town = p.city || p.town || p.village || p.county || p.district || "";
+      var k = String(p.name).toLowerCase() + "|" + String(town).toLowerCase(); if (seen[k]) return; seen[k] = 1;
+      var km = cp ? amapKm(c, cp) : null;
+      if (cp && km > 25) return;   /* another town's Sector 7 is not his */
+      out.push({ name: String(p.name), town: town, kind: p.type || p.osm_value || "", lat: Number(c[1]), lng: Number(c[0]), km: km,
+        here: cp ? km <= 12 : (!!L && String(town).toLowerCase().indexOf(L) >= 0) });
+    });
+    out.sort(function (a, b) { return cp ? a.km - b.km : (b.here ? 1 : 0) - (a.here ? 1 : 0); });
+    return out.slice(0, 7);
+  }
+  function amapListHtml(selId, rows, loc) {
+    if (!rows.length) return '<div class="meta" style="font-size:12px;margin-top:4px">The map has nothing by that name near ' + esc(loc) + ' &mdash; try a nearby landmark, or stand there and tap &ldquo;Use my location&rdquo;, or use &ldquo;+ Register new area&rdquo; above.</div>';
+    return '<div style="border:1px solid #cbd5e1;border-radius:10px;overflow:hidden;margin-top:4px;box-shadow:0 6px 18px rgba(15,23,42,.10)">' +
+      rows.map(function (r) {
+        return '<button type="button" class="amap-i" data-sel="' + esc(selId) + '" data-loc="' + esc(loc) + '" data-name="' + esc(r.name) + '" data-lat="' + r.lat + '" data-lng="' + r.lng + '" data-label="' + esc([r.name, r.town].filter(Boolean).join(", ")) + '"' +
+          ' style="display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;border-bottom:1px solid #e2e8f0;background:#fff;cursor:pointer">' +
+          '<b style="font-size:14px;color:#0f172a">' + esc(r.name) + '</b><div style="font-size:12px;color:#475569">' + esc([r.kind, r.town, r.km != null ? (Math.round(r.km * 10) / 10) + " km from " + loc : ""].filter(Boolean).join(" · ")) + '</div></button>';
+      }).join("") + '<div style="font-size:11px;color:#94a3b8;padding:4px 12px;background:#f8fafc">Map: OpenStreetMap</div></div>';
+  }
+  function amapLoc(inp) {
+    var ls = el(inp.getAttribute("data-locsel")), loc = String((ls && ls.value) || "").trim();
+    return (!loc || /^\+ Add new/.test(loc)) ? "" : loc;
+  }
+  function amapSearch(inp) {
+    var selId = inp.getAttribute("data-sel"), box = el(selId + "_map"), loc = amapLoc(inp), q = String(inp.value || "").trim();
+    if (!box) return;
+    if (q.length < 3) { box.innerHTML = ""; return; }
+    if (!loc) { box.innerHTML = '<div class="meta" style="font-size:12px;margin-top:4px;color:#b45309">Pick the city first &mdash; the map looks inside it.</div>'; return; }
+    clearTimeout(_amapT);
+    var seq = ++_amapSeq;
+    _amapT = setTimeout(function () {
+      box.innerHTML = '<div class="meta" style="font-size:12px;margin-top:4px">Looking on the map&hellip;</div>';
+      var cap = new Promise(function (r) { setTimeout(function () { r("cap"); }, 9000); });
+      Promise.race([amapCityPt(loc).then(function (cp) {
+        var u = "https://photon.komoot.io/api/?q=" + encodeURIComponent(cp ? q : q + ", " + loc) + "&limit=15&lang=en" +
+          (cp ? "&lat=" + cp[1] + "&lon=" + cp[0] + "&zoom=13&location_bias_scale=0.2&bbox=" + [cp[0] - 0.25, cp[1] - 0.22, cp[0] + 0.25, cp[1] + 0.22].join(",") : "&bbox=" + AMAP_BBOX);
+        return fetch(u).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return { j: j, cp: cp }; });
+      }), cap]).then(function (x) {
+        if (seq !== _amapSeq) return;   /* he typed on - an older answer must not land over a newer one */
+        if (!x || x === "cap" || !x.j) { box.innerHTML = '<div class="meta" style="font-size:12px;margin-top:4px">The map did not answer &mdash; pick from the list above, or try again.</div>'; return; }
+        box.innerHTML = amapListHtml(selId, amapRows(x.j, loc, x.cp), loc);
+      }, function () { if (seq === _amapSeq) box.innerHTML = '<div class="meta" style="font-size:12px;margin-top:4px">No signal for the map &mdash; pick from the list above.</div>'; });
+    }, 450);
+  }
+  /* standing in the area: the phone's own point. With an Area already picked it is kept for that area; with none,
+     the map is asked what this place is called and its nearest names are offered to tap. */
+  function amapGps(b) {
+    var selId = b.getAttribute("data-sel"), box = el(selId + "_map"), s = el(selId), loc = amapLoc(b);
+    if (!box || !s) return;
+    if (!loc) { box.innerHTML = '<div class="meta" style="font-size:12px;margin-top:4px;color:#b45309">Pick the city first.</div>'; return; }
+    if (!navigator.geolocation) { toast("This phone cannot give its location."); return; }
+    box.innerHTML = '<div class="meta" style="font-size:12px;margin-top:4px">Asking the phone where it is&hellip;</div>';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var lat = pos.coords.latitude, lng = pos.coords.longitude, acc = Math.round(pos.coords.accuracy || 0);
+      var cur = String(s.value || "").trim();
+      if (cur && cur.indexOf("+ ") !== 0) {
+        var fake = { getAttribute: function (k) { return { "data-sel": selId, "data-loc": loc, "data-name": cur, "data-lat": lat, "data-lng": lng, "data-label": cur + " (phone, ±" + acc + " m)" }[k]; } };
+        amapPick(fake); return;
+      }
+      fetch("https://photon.komoot.io/reverse?lat=" + lat + "&lon=" + lng + "&limit=8&lang=en&radius=2").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        var rows = amapRows(j, loc, [lng, lat]).map(function (r) { r.lat = lat; r.lng = lng; return r; });
+        box.innerHTML = rows.length ? '<div class="meta" style="font-size:12px;margin-top:4px">You are here (&plusmn;' + acc + ' m). Which name is this area?</div>' + amapListHtml(selId, rows, loc)
+          : '<div class="meta" style="font-size:12px;margin-top:4px">The map has no name for this spot &mdash; pick or register the area above, then tap &ldquo;Use my location&rdquo; again.</div>';
+      }, function () { box.innerHTML = '<div class="meta" style="font-size:12px;margin-top:4px">No signal for the map &mdash; pick the area above, then tap &ldquo;Use my location&rdquo; again.</div>'; });
+    }, function (e) {
+      box.innerHTML = '<div class="meta" style="font-size:12px;margin-top:4px;color:#b45309">The phone did not give its location' + (e && e.code === 1 ? " &mdash; location is switched off for this app" : "") + '.</div>';
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  }
+  function amapPick(b) {
+    var selId = b.getAttribute("data-sel"), loc = b.getAttribute("data-loc") || "", nm = b.getAttribute("data-name") || "";
+    var lat = Number(b.getAttribute("data-lat")), lng = Number(b.getAttribute("data-lng"));
+    var s = el(selId); if (!s || !nm) return;
+    var dup = areaSuggest(loc, nm)[0], use = (dup && dup.score >= 96) ? dup.area : nm;
+    var known = areasIn2(loc).some(function (a) { return areaNorm(a) === areaNorm(use); });
+    if (!Array.prototype.some.call(s.options, function (o) { return o.value === use; })) {
+      var o = document.createElement("option"); o.value = use; o.textContent = use;
+      s.insertBefore(o, s.options[s.options.length - 1] || null);
+    }
+    s.value = use;
+    var box = el(selId + "_map"); if (box) box.innerHTML = '<div class="meta" style="font-size:12px;margin-top:4px;color:#0f766e">&#10003; ' + esc(use) + ' &mdash; map point kept.</div>';
+    var q = document.querySelector('.amap-q[data-sel="' + selId + '"]'); if (q) q.value = "";
+    if (!known) { try { save("areas", { id: "", location: loc, area: use }, true); } catch (e) { } }
+    if (Number(lat) && Number(lng) && !areaGeo(loc, use)) {
+      try { save("audit", { action: "area:geo", actor: S.user, recId: loc + "|" + use, createdAt: new Date().toISOString(), detail: JSON.stringify({ loc: loc, area: use, lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6, label: b.getAttribute("data-label") || use, src: "osm" }) }, true); } catch (e) { }
+    }
+    toast(use + (known ? "" : " registered under " + loc) + " \u2014 with its place on the map.");
+  }
   function areaNewPanelHtml(selId, loc, typed) {
     return '<div style="margin-top:6px;padding:8px;border:1px solid #99f6e4;background:#f0fdfa;border-radius:10px">' +
       '<div class="meta" style="font-size:12px;margin-bottom:4px">New area under <b>' + esc(loc) + '</b> &mdash; one colony should carry one name.</div>' +
@@ -52406,6 +52579,25 @@ function viewCatalogue() {
     return out;
   }
 
+  /* ===== 6.9.1074 - ALREADY ON THE BOOK? SAID AS HE TYPES, WITH ONE TAP TO USE HIM  (30 Nov 2026) =====
+     HIS SCREEN: New partner "PL Sunil - Ganuar", Save refused with a toast "already on the book as PL108 Sunil - open
+     that partner instead" and nothing to tap; his words "its showing pl already there ... fix it permanently, and make it
+     simple". The mobile is now checked as it is typed (10 digits), and the card names the man with a button: from a
+     picker it puts him straight into the delivery (the same road as Save + pick); from anywhere else it opens him. */
+  function asSameMobile(m, selfId) {
+    var d = String(m || "").replace(/\D/g, "").slice(-10);
+    if (d.length < 10) return [];
+    return (S.data.associates || []).filter(function (x) { return x.id !== selfId && [x.mobile, x.mobile2].some(function (v) { return String(v || "").replace(/\D/g, "").slice(-10) === d; }); });
+  }
+  function asSameHtml(list) {
+    if (!list.length) return "";
+    return '<div style="margin-top:6px;padding:8px 10px;border:1px solid #fcd34d;background:#fffbeb;border-radius:10px">' +
+      '<div style="font-size:13px;color:#92400e;font-weight:700">Already on the book with this mobile:</div>' +
+      list.slice(0, 3).map(function (x) {
+        return '<button type="button" class="btn sm" data-act="as-use" data-id="' + esc(x.id) + '" style="margin-top:6px;min-height:44px;width:100%;text-align:left">' +
+          (S.asReturn ? 'Use ' : 'Open ') + esc((x.code ? x.code + " " : "") + x.name) + (x.location ? ' \u00b7 ' + esc(x.location) : '') + (ppkTrade(x) ? ' \u00b7 ' + esc(ppkTrade(x)) : '') + '</button>';
+      }).join("") + '</div>';
+  }
   /* 6.9.682 - the sheet that sent him to the partner form, put back as it was, with the new man picked */
   function asComeBack(name, loc) {
     var R2 = S.asReturn; S.asReturn = null; if (!R2) { S.modal = null; render(); return; }
@@ -52435,14 +52627,14 @@ function viewCatalogue() {
       '<label>Name</label><input id="m_aname" data-ta="partner"' + (a.id ? '' : ' data-ta-new="1"') + ' autocomplete="off" value="' + esc(a.name) + '"/>' +   /* 6.9.685 */
       '<div class="grid2">' +
       '<div><label>Role</label><select id="m_arole">' + opts(["Architect", "Plumber", "Builder", "PMC", "Contractor", "Site Engineer", "Dealer", "Other"], a.role || "Plumber")   /* 6.9.876 Site Engineer */ + '</select></div>' +
-      '<div><label>Mobile</label><input id="m_amobile" inputmode="numeric" value="' + esc(a.mobile) + '"/></div>' +
+      '<div><label>Mobile</label><input id="m_amobile" inputmode="numeric" value="' + esc(a.mobile) + '"' + (a.id ? ' data-self="' + esc(a.id) + '"' : '') + '/><div id="m_amobchk">' + (a.id ? '' : asSameHtml(asSameMobile(a.mobile, ""))) + '</div></div>' +
       '</div>' +
       '<div class="grid2">' +
       '<div><label>Alternate mobile</label><input id="m_amobile2" inputmode="numeric" value="' + esc(a.mobile2) + '"/></div>' +
       '<div><label>City *</label><select id="m_aloc" class="loc-sel2"' + (loc ? '' : ' style="border-color:#f59e0b;background:#fffbeb"') + '>' + opts(_locL, loc) + '</select></div>' +
       '</div>' +
       '<div class="grid2">' +
-      '<div><label>Area</label>' + areaSelectHtml("m_aarea", loc, a.area) + '<div id="m_aarea_new"></div></div>' +
+      '<div><label>Area</label>' + areaSelectHtml("m_aarea", loc, a.area) + '<div id="m_aarea_new"></div>' + amapHtml("m_aarea", "m_aloc") + '</div>' +
       '<div><label>Address</label><input id="m_aaddr" value="' + esc(a.address) + '"/></div>' +
       '</div>' +
       '<div class="grid2">' +
@@ -75979,7 +76171,7 @@ function viewCatalogue() {
          mobile is already on a partner is refused, naming the record to open instead. */
       if (!id) {
         var _am10 = am.slice(-10), _same = (S.data.associates || []).filter(function (x) { return [x.mobile, x.mobile2].some(function (m) { return String(m || "").replace(/\D/g, "").slice(-10) === _am10; }); });
-        if (_same.length) { toast("This mobile is already on the book as " + _same.map(function (x) { return (x.code ? x.code + " " : "") + x.name; }).join(", ") + " — open that partner instead of adding him again."); return; }
+        if (_same.length) { var _mc = el("m_amobchk"); if (_mc) _mc.innerHTML = asSameHtml(_same); toast("This mobile is already on the book as " + _same.map(function (x) { return (x.code ? x.code + " " : "") + x.name; }).join(", ") + " \u2014 tap " + (S.asReturn ? "Use" : "Open") + " under the mobile."); return; }   /* 6.9.1074 - with a button to use him */
       }
       /* 6.9.753 - his words: "yes full name, what changed should changed everywhere". A new name for a partner goes
          through the server's partnerRename (V154): clients, deliveries, incentive rates and payouts, sites, visits, tools
@@ -76090,6 +76282,13 @@ function viewCatalogue() {
       return;
     }
     if (act === "as-back") { asComeBack("", ""); return; }
+    if (act === "as-use") {   /* 6.9.1074 - the man already on the book, used instead of a second record */
+      var _ua = (S.data.associates || []).filter(function (x) { return x.id === id; })[0];
+      if (!_ua) return;
+      if (S.asReturn) { asComeBack(_ua.name, _ua.location || ""); toast(((_ua.code ? _ua.code + " " : "") + _ua.name) + " picked."); }
+      else { S.modal = modalAssociate(_ua); render(); }
+      return;
+    }
     /* 6.9.684 - complaints */
     if (act === "cmp-tab") { S.cmpTab = t.getAttribute("data-t") || "pending"; render(); return; }
     if (act === "cmp-new") { S.cmpNew = null; S.modal = modalCmpNew(); render(); return; }
@@ -78506,7 +78705,11 @@ function viewCatalogue() {
         vals: _box ? Array.prototype.map.call(_box.querySelectorAll("input,select,textarea"), function (x) { return x.type === "checkbox" || x.type === "radio" ? x.checked : x.value; }) : null,
         picks: ppkSnap() };
       t.value = "";
-      S.modal = modalAssociate({ role: _pr === "pmc" ? "PMC" : _pr.charAt(0).toUpperCase() + _pr.slice(1), location: (_pd && _pd.value) || "" });
+      /* 6.9.1074 - what he typed in the search box comes with him: a mobile into Mobile, words into Name */
+      var _pq = document.querySelector('.ppk-q[data-for="' + t.id + '"]'), _pqv = String((_pq && _pq.value) || "").trim(), _pqd = _pqv.replace(/\D/g, "");
+      var _pre = { role: _pr === "pmc" ? "PMC" : _pr.charAt(0).toUpperCase() + _pr.slice(1), location: (_pd && _pd.value) || "" };
+      if (_pqd.length >= 10 && _pqd.length === _pqv.replace(/[\s+\-()]/g, "").length) _pre.mobile = _pqd.slice(-10); else if (_pqv && !/\d{4,}/.test(_pqv)) _pre.name = _pqv;
+      S.modal = modalAssociate(_pre);
       render(); return;
     }
     /* 6.9.784 - photos for an installation / handover mark, read and shrunk at once */
