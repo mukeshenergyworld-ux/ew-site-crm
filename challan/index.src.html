@@ -284,7 +284,7 @@ body{background:#F4F6F9}
      an approval is a row added, not a row changed.
      ========================================================================== */
 
-  var APP_VERSION = "1.170.0";   /* 1.170.0 (28 Nov 2026) - a challan that went past Draft without a pass says so on its strip and where it is put right (the CRM's Record the pass); the update bar never offers the version already running. */
+  var APP_VERSION = "1.170.1";   /* 1.170.1 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* before: */ /* 1.169.0 */   /* 1.169.0 (28 Nov 2026) - the challan detail shows each item's name (it read only "- Heliroma": the name is in desc, the detail looked in name / product); the Passed step is done only when a pass is on record, as in the CRM 6.9.1070 (a delivery that skipped the pass no longer reads Passed). */
   /* before: */ /* 1.168.0 */   /* 1.168.0 (28 Nov 2026) - the heartbeat no longer waits untimed behind a long upload: after 20 s it lets go and the next beat asks again (measured: the CRM's book went 12-71 min stale this way, "beatBusy"). */
   /* before: */ /* 1.167.0 */   /* 1.167.0 (26 Nov 2026) - HIS RULE: "drp is always from 32 % to 35% maximum" - a DRP discount above 35% typed when a delivery is added to the hisab is refused, as in the CRM. */
@@ -11770,7 +11770,7 @@ function rnLines(r) {
     if (!pin)  { renderLogin("Enter your PIN."); return; }
     /* v1.51.0 - whoever is signing in now, nothing is held for him yet. */
     passPinClear();
-    S.user = name; S.pin = pin;
+    S.user = name; S.pin = pin; S.tok = "";
     renderLogin("");
     var _sb = el("root") && el("root").querySelector('[data-act="login"]');
     if (_sb) { _sb.disabled = true; _sb.textContent = "Signing in\u2026"; }
@@ -12244,14 +12244,14 @@ function rnLines(r) {
           try { toast("The office did not answer the sign-in check - working from what this phone holds. Try again in a minute."); } catch (e) {}
           return;
         }
-        refused = true; S.pin = ""; forgetBook();
+        refused = true; S.pin = ""; S.tok = ""; forgetBook();
         try { localStorage.removeItem(STORE); } catch (e) {}
         renderLogin("Sign in again."); return;
       }
       S.user = r.user.name; S.role = String(r.user.role || "").toLowerCase(); S.office = String(r.user.office || "");   /* 1.147.0 - his godown */
       beatStart();                        /* v1.30.0 - from here the phone asks on its own */
       if (!roleAny(ALLOWED)) {
-        refused = true; S.pin = ""; forgetBook();
+        refused = true; S.pin = ""; S.tok = ""; forgetBook();
         renderLogin(notForYou(S.user, S.role)); S.role = ""; return;
       }
       try { credPut(STORE, { user: S.user, pin: sess.pin, role: S.role, office: S.office }); } catch (e) {}
