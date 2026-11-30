@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1081";   /* 6.9.1081 (30 Nov 2026) - HIS SCREEN: Vikas's statement "Ar Manish Gupta ... Basic Amt 2,72,882 Rate 4.9% Incentive 13,412"; his words "instead of 4.9% show 5% on basic amt (amt before gst), for all", and his answer "Basic Amt for all". Every incentive is now on the amount before GST - deliveries before the card (05/10) too, which earned on the full bill. The Basic Amt column is the part that earns (a 0% brand on the same challan is left out) and the rate is the brand's own, so 5% x Basic Amt = the incentive. 6.9.1080 (30 Nov 2026) - 6.9.1080 (30 Nov 2026) - HIS WORDS on the Old deliveries list: "its must reduce incentive for material return, its calculating only on dispatch must consider material return also for all". The list now shows each man's figure after his client's received returns, worked by the incentive book itself, with the amount the returns take back. 6.9.1079 (30 Nov 2026) - 6.9.1079 (30 Nov 2026) - HIS SCREEN: Ar Manish Gupta - Karnal - NK Const., plumber Vikas, rates 5/3/1 and "Earned on this client Rs 0"; his words "I have preset plumber incentive from start date and press ok, still its not calculating his incentive, do fix for all partners such issue". Every delivery there is before the incentive card started (05/10); the 5/3/1 is the card's, which pays only from that day, and before it a delivery pays the client's own rate - never typed. The client panel now says so with the amount, and "Old deliveries with no rate" (client panel and Incentives) lists every such line in the book; the ones he ticks are paid at the card's rate. 6.9.1078 (30 Nov 2026) - 6.9.1078 (30 Nov 2026) - HIS SCREEN: quoting for architect AR095 Mehaul Jain, tapped him in Which client? and got a New lead form saying "Not a client's number - it belongs to partner AR095" and "Already registered: site Friend Colony 45"; his words "selecting an architect for new quote saying to register it as new lead, why so?". Every quote and challan is filed on a client card (the HISAB, dues and stage live there), and a partner buying in his own name had none - so 6.9.1077 sent him through the New lead form, whose mobile check is built to stop a partner's number being typed as a client's. Now a partner tapped in Which client? gets his client card made in one confirmed step - his own name, mobile, town and area, marked as his own account, his executive as owner - and the quote goes straight on. 6.9.1077 (30 Nov 2026) - HIS WORDS (screen: "Which client? Type client name..."): "make provision to search client by its phone no, also include partners in search result, sometime challan is to be made by partners name". The box under Which client? now searches name, mobile (any part, with or without +91 / spaces), area and town of every client - across all towns when digits are typed - and every partner too. A tap on a client goes straight on; a tap on a partner uses his client card if he has one (same name or same mobile), else opens New lead with his name, mobile and town filled. 6.9.1076 (30 Nov 2026) - HIS WORDS: "fix all such duplicates, they are screwing me, and wasting lots of time". The 20 shared names were fixed on his book with his approval (2 merged, the rest renamed "Name - Town", audit partners:dedupe). This stops it coming back: a NEW partner, or a rename, whose name another partner already carries is refused, and the form offers "<name> - <city>" in one tap. 6.9.1075 (30 Nov 2026) - ALSO HIS WORDS: "once selected, show partner phone no also to cross check" - under every partner picker the picked man's number, town and mobile now show (a tap rings him); a name two partners carry says so with both. AND HIS SCREEN, on 6.9.1074: Plumber search "7864044000" -> "No plumber matches". MEASURED on his book: two partners are called "Sunil" (PL091 Panipat, PL108 Sonipat - the one with this mobile), and 21 names are carried by more than one partner. Every partner list kept the FIRST of a name and dropped the rest before searching, so PL108 could never be found. The search list now looks at every partner (by record, not by name). A partner whose name another partner also carries cannot be picked by that name - a delivery records the partner by name, so his incentive could land on the other man - so tapping him opens his card with a name of his own already written ("Sunil - Sonipat"); Save renames him everywhere and he is picked. 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
+  var APP_VERSION = "6.9.1082";   /* 6.9.1082 (30 Nov 2026) - HIS SCREEN: Mahabir's statement, Manish Singla 4.1%, Pawan Narang 4.9%, Rajesh Mittal 4.8%; his words "fix for all, its still showing 4.9, do fix that 5% on basic or other all %age on basic for all". Two causes. (1) A client whose brands earn at different rates printed one blended %; now every rate gets its own line under the client - brands, Basic Amt, rate, incentive - so each line is Basic Amt x rate. (2) A return naming no challan reversed at the rate of the return's day (the card's), not at what the goods earned - which is how Manish Singla read 4.1%, below every rate he earned there; it now reverses at the rate that brand earned on that client, as the statement says. 6.9.1081 (30 Nov 2026) - 6.9.1081 (30 Nov 2026) - HIS SCREEN: Vikas's statement "Ar Manish Gupta ... Basic Amt 2,72,882 Rate 4.9% Incentive 13,412"; his words "instead of 4.9% show 5% on basic amt (amt before gst), for all", and his answer "Basic Amt for all". Every incentive is now on the amount before GST - deliveries before the card (05/10) too, which earned on the full bill. The Basic Amt column is the part that earns (a 0% brand on the same challan is left out) and the rate is the brand's own, so 5% x Basic Amt = the incentive. 6.9.1080 (30 Nov 2026) - 6.9.1080 (30 Nov 2026) - HIS WORDS on the Old deliveries list: "its must reduce incentive for material return, its calculating only on dispatch must consider material return also for all". The list now shows each man's figure after his client's received returns, worked by the incentive book itself, with the amount the returns take back. 6.9.1079 (30 Nov 2026) - 6.9.1079 (30 Nov 2026) - HIS SCREEN: Ar Manish Gupta - Karnal - NK Const., plumber Vikas, rates 5/3/1 and "Earned on this client Rs 0"; his words "I have preset plumber incentive from start date and press ok, still its not calculating his incentive, do fix for all partners such issue". Every delivery there is before the incentive card started (05/10); the 5/3/1 is the card's, which pays only from that day, and before it a delivery pays the client's own rate - never typed. The client panel now says so with the amount, and "Old deliveries with no rate" (client panel and Incentives) lists every such line in the book; the ones he ticks are paid at the card's rate. 6.9.1078 (30 Nov 2026) - 6.9.1078 (30 Nov 2026) - HIS SCREEN: quoting for architect AR095 Mehaul Jain, tapped him in Which client? and got a New lead form saying "Not a client's number - it belongs to partner AR095" and "Already registered: site Friend Colony 45"; his words "selecting an architect for new quote saying to register it as new lead, why so?". Every quote and challan is filed on a client card (the HISAB, dues and stage live there), and a partner buying in his own name had none - so 6.9.1077 sent him through the New lead form, whose mobile check is built to stop a partner's number being typed as a client's. Now a partner tapped in Which client? gets his client card made in one confirmed step - his own name, mobile, town and area, marked as his own account, his executive as owner - and the quote goes straight on. 6.9.1077 (30 Nov 2026) - HIS WORDS (screen: "Which client? Type client name..."): "make provision to search client by its phone no, also include partners in search result, sometime challan is to be made by partners name". The box under Which client? now searches name, mobile (any part, with or without +91 / spaces), area and town of every client - across all towns when digits are typed - and every partner too. A tap on a client goes straight on; a tap on a partner uses his client card if he has one (same name or same mobile), else opens New lead with his name, mobile and town filled. 6.9.1076 (30 Nov 2026) - HIS WORDS: "fix all such duplicates, they are screwing me, and wasting lots of time". The 20 shared names were fixed on his book with his approval (2 merged, the rest renamed "Name - Town", audit partners:dedupe). This stops it coming back: a NEW partner, or a rename, whose name another partner already carries is refused, and the form offers "<name> - <city>" in one tap. 6.9.1075 (30 Nov 2026) - ALSO HIS WORDS: "once selected, show partner phone no also to cross check" - under every partner picker the picked man's number, town and mobile now show (a tap rings him); a name two partners carry says so with both. AND HIS SCREEN, on 6.9.1074: Plumber search "7864044000" -> "No plumber matches". MEASURED on his book: two partners are called "Sunil" (PL091 Panipat, PL108 Sonipat - the one with this mobile), and 21 names are carried by more than one partner. Every partner list kept the FIRST of a name and dropped the rest before searching, so PL108 could never be found. The search list now looks at every partner (by record, not by name). A partner whose name another partner also carries cannot be picked by that name - a delivery records the partner by name, so his incentive could land on the other man - so tapping him opens his card with a name of his own already written ("Sunil - Sonipat"); Save renames him everywhere and he is picked. 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
   /* before: */   /* 6.9.1069 (28 Nov 2026) - HIS WORDS: "make it a standard rule that at the time of challan finalization, if item included tablet salt, always ask to add service charge" and "in hisab client, master account and sites under it can have different owners ... all sites can also have different owners". Finalise asks, every time a challan carries salt and no service line: add the service charge (filled from the rate card / the client's past charge, Rs 0 when the softener is under warranty or AMC) or say why not - one of the two is required, both are audited. Master accounts: each site's owner is shown and changed on the master's card (the same PIN-checked change, from today or from the start); a new site opened under a master asks whose it is; the HISAB list names each site's owner under its builder. */
   /* before: */   /* 6.9.1068 (27 Nov 2026) - Stock in hand: MRP and value at MRP beside the purchase rate (live: 17 TOTO lines in hand, none with a purchase rate, so the value read Rs 0); names held to two lines. */
   /* before: */   /* 6.9.1067 (27 Nov 2026) - HIS WORDS: "Stock in hand section is very confusing, we have to make it simple, let us say i want to check current TOTO stock in hand its not showing any option, want proper display in table format with product pics". The Stock screen opens on "Stock in hand": a button per brand (TOTO, Huliot, ...) with how many products and their value, search, a category pick, and a table with the picture, product, category, in hand, on challans, free, rate and value - grouped by category with subtotals. The per-box ordering table he had as "All stock" is one tap away as "Ordering sheet", unchanged. */
@@ -35956,6 +35956,13 @@ function viewCatalogue() {
       'The rates above are the card&rsquo;s, from ' + esc(dmy(st)) + '.</div>' +
       '<div class="acts" style="margin-top:6px"><div class="grow"></div><button class="btn sm" data-act="ogap-open" data-cl="' + esc(cl) + '" style="min-height:44px">Pay these at card rate (' + money(tot) + ')…</button></div></div>';
   }
+  /* 6.9.1082 - the by-rate parts of one book row, scaled by whatever came off the row as a whole (a further discount, the share
+     a discount cleared, the share a return carries, the 6.9.1030 cap), so the parts always add up to the row. */
+  function incPartsScaled(pt, k) {
+    var out = {};
+    Object.keys(pt).forEach(function (rk) { var p = pt[rk]; out[rk] = { rate: p.rate, eb: p.eb * k, inc: p.inc * k, brands: Object.keys(p.brands).filter(Boolean) }; });
+    return out;
+  }
   function incentiveBook(myClients, rateFor, payeeLower, deductFor) {
     var billed = 0, earned = 0, returned = 0, reversed = 0, rows = [], clientNames = {};
     /* v6.9.266 - ONE CLIENT, ONE PASS.
@@ -36006,9 +36013,9 @@ function viewCatalogue() {
         return inFam(c.customerName) &&
                String(c.receiptReceived).toUpperCase() === "Y";
       }));
-      var clBilled = 0, clFreight = 0, clReturned = 0, clIncLeft = 0;   /* 6.9.1030 - what this client's deliveries earned him, still not taken back */
+      var clBilled = 0, clFreight = 0, clReturned = 0, clIncLeft = 0, clBr = {};   /* 6.9.1082 - clBr: what each brand earned on this client, Basic Amt and incentive */   /* 6.9.1030 - what this client's deliveries earned him, still not taken back */
       chs.forEach(function (c) {
-        var base = 0, inc = 0, ebase = 0, _gf = incBasicF(rateDayOf(c));   /* 6.9.799 - Basic Amt from the card's first day */
+        var base = 0, inc = 0, ebase = 0, _eb0 = 0, _pt = {}, _gf = incBasicF(rateDayOf(c));   /* 6.9.799 - Basic Amt from the card's first day */
         var _lines = pricedLines(c, c.customerName);   /* 6.9.694 - the extra discount, put onto a brand */
         var _sh = chOffShare(c, _lines, chFurtherOff(c, _lines.reduce(function (a, x) { return a + x.amt; }, 0)));
         _lines.forEach(function (x) {
@@ -36036,7 +36043,14 @@ function viewCatalogue() {
           var _pd = deductFor ? deductFor(_rcl, x.brand || c.brand || "", c, _d) : 0;
           var _lr = rateFor(_rcl, x.brand || c.brand || "", c, _d);
           inc += x.amt * (1 - _f) * (1 - _pd / 100) * _lr / 100 * _gf;   /* 6.9.693 - the line's own discount picks the slab */
-          if (_lr > 0) ebase += x.amt * (1 - _f) * (1 - _pd / 100) * _gf;   /* 6.9.1081 - the Basic Amt that earns */
+          if (_lr > 0) {
+            var _leb = x.amt * (1 - _f) * (1 - _pd / 100) * _gf, _lin = _leb * _lr / 100, _bn = x.brand || c.brand || "";
+            ebase += _leb; _eb0 += _leb;   /* 6.9.1081 - the Basic Amt that earns */
+            /* 6.9.1082 - by rate: a client whose brands earn at different rates prints one line per rate */
+            var _rk = String(Math.round(_lr * 100) / 100), _p = _pt[_rk] || (_pt[_rk] = { rate: Number(_rk), eb: 0, inc: 0, brands: {} });
+            _p.eb += _leb; _p.inc += _lin; _p.brands[_bn] = 1;
+            var _bk2 = dkey(_bn), _cb = clBr[_bk2] || (clBr[_bk2] = { eb: 0, inc: 0 }); _cb.eb += _leb; _cb.inc += _lin;
+          }
         });
         /* v6.9.609 - REVIEW A9, HIS DECISION 25 Sep 2026: "after further discount". The further
            discount at hisab time and the discount on the whole challan (hisabExtra) come off the
@@ -36058,7 +36072,7 @@ function viewCatalogue() {
         released += inc * _paid;
         rows.push({ no: c.challanNo, client: cl.name, site: c.site, brand: c.brand,   /* 6.9.929 - filed under his main name */
           ymd: String(c.createdAt || "").slice(0, 10),
-          amount: net, base: net * _gf, ebase: ebase, off: off, pct: ebase > 0 ? (inc / ebase * 100) : 0, inc: inc, ret: false,   /* 6.9.799 - base is the Basic Amt; 6.9.1081 - the rate on the part that earns */
+          amount: net, base: net * _gf, ebase: ebase, parts: incPartsScaled(_pt, _eb0 > 0 ? ebase / _eb0 : 1), off: off, pct: ebase > 0 ? (inc / ebase * 100) : 0, inc: inc, ret: false,   /* 6.9.799 - base is the Basic Amt; 6.9.1081 - the rate on the part that earns */
           paidShare: _paid, onAcct: !!_sr, rel: inc * _paid });
       });
       /* A MATERIAL RETURN IS A NEGATIVE CHALLAN. It reverses only once the goods are
@@ -36072,7 +36086,7 @@ function viewCatalogue() {
         return inFam(r.customerName) &&
                String(r.status || "").trim().toLowerCase() === "received";
       }).forEach(function (r) {
-        var rBase = 0, rInc = 0, rEb = 0, rBrands = {};
+        var rBase = 0, rInc = 0, rEb = 0, _rEb0 = 0, _rpt = {}, rBrands = {};
         /* v6.9.325 - a return reverses against THE DELIVERY IT CAME BACK FROM, so it reads that
            delivery's line-up. Read against the client record instead, a partner deliberately
            ticked off a challan would be reversed for an incentive he never earned and would go
@@ -36090,8 +36104,18 @@ function viewCatalogue() {
           var _rrc = recOf(r.customerName);   /* 6.9.929 */
           var _rpd = deductFor ? deductFor(_rrc, x.brand, rCh, _rd) : 0;   /* 6.9.668 - the mirror */
           var _rr = rateFor(_rrc, x.brand, rCh, _rd);
+          /* 6.9.1082 - "material returned ... reverses it at the same rate that earned it" - the statement's own words. A return
+             naming no challan was read at the rate of the RETURN's day (the card's 5%), while the goods had earned the client's
+             own 4.2% before the card: Mahabir's Manish Singla read 4.1%, below every rate he ever earned there. Now it reverses
+             at what that brand actually earned on this client; a brand that earned nothing reverses nothing. */
+          if (!rCh) { var _ce = clBr[dkey(x.brand)]; _rr = _ce && _ce.eb > 0 ? (_ce.inc / _ce.eb * 100) : 0; }
           rInc += x.amt * (1 - _rf) * (1 - _rpd / 100) * _rr / 100 * _rgf;
-          if (_rr > 0) rEb += x.amt * (1 - _rf) * (1 - _rpd / 100) * _rgf;   /* 6.9.1081 */
+          if (_rr > 0) {
+            var _reb = x.amt * (1 - _rf) * (1 - _rpd / 100) * _rgf;
+            rEb += _reb; _rEb0 += _reb;   /* 6.9.1081 */
+            var _rrk = String(Math.round(_rr * 100) / 100), _rp = _rpt[_rrk] || (_rpt[_rrk] = { rate: Number(_rrk), eb: 0, inc: 0, brands: {} });
+            _rp.eb -= _reb; _rp.inc -= _reb * _rr / 100; _rp.brands[x.brand || ""] = 1;
+          }
           if (x.brand) rBrands[x.brand] = 1;
         });
         /* v6.9.609 - A9: a return carries the same share of its delivery's discount as the credit
@@ -36112,7 +36136,7 @@ function viewCatalogue() {
           rows.push({ no: r.returnNo || r.id || "RETURN", client: cl.name,
             site: r.site || "", brand: Object.keys(rBrands).sort().join(", "),
             ymd: String(r.createdAt || "").slice(0, 10),
-            amount: -rBase, base: -rBase * _rgf, ebase: -rEb, pct: rEb > 0 ? (rInc / rEb * 100) : 0,   /* 6.9.799; 6.9.1081 */
+            amount: -rBase, base: -rBase * _rgf, ebase: -rEb, parts: incPartsScaled(_rpt, _rEb0 > 0 ? rEb / _rEb0 : 1), pct: rEb > 0 ? (rInc / rEb * 100) : 0,   /* 6.9.799; 6.9.1081 */
             inc: -rInc, ret: true, paidShare: 1, rel: -rInc });
         }
       });
@@ -37403,6 +37427,11 @@ function viewCatalogue() {
          not incentive base), so Basic Amt x rate = incentive and the rate reads 5%, not an average of 4.9%. */
       g.biz += Number(r.base) || 0;
       g.base += Number(r.ebase != null ? r.ebase : r.base) || 0;
+      g.parts = g.parts || {};
+      Object.keys(r.parts || {}).forEach(function (rk) {   /* 6.9.1082 */
+        var p = r.parts[rk], q = g.parts[rk] || (g.parts[rk] = { rate: p.rate, eb: 0, inc: 0, brands: {} });
+        q.eb += p.eb; q.inc += p.inc; (p.brands || []).forEach(function (b0) { q.brands[String(b0).trim()] = 1; });
+      });
       g.inc += Number(r.inc) || 0;
       g.rel += Number(r.rel) || 0;   /* 6.9.791 - the part of it released by that client's payments */
       g.n++;
@@ -37417,6 +37446,10 @@ function viewCatalogue() {
       var g = by[k];
       g.brandList = Object.keys(g.brands).map(function (k) { return g.brands[k] === 1 ? k : g.brands[k]; }).sort();
       g.pct = g.base > 0 ? (g.inc / g.base * 100) : 0;
+      /* 6.9.1082 - the rates this client earned at, highest first; more than one and the statement prints a line for each */
+      g.rateLines = Object.keys(g.parts || {}).map(function (rk) { var q = g.parts[rk]; return { rate: q.rate, eb: q.eb, inc: q.inc, brands: Object.keys(q.brands).filter(Boolean).sort() }; })
+        .filter(function (q) { return Math.abs(q.eb) >= 0.5 || Math.abs(q.inc) >= 0.5; }).sort(function (a, b) { return b.rate - a.rate; });
+      if (g.rateLines.length === 1) g.pct = g.rateLines[0].rate;
       g.rows.sort(function (x, y) { return String(x.ymd).localeCompare(String(y.ymd)); });
       return g;
     })
@@ -46792,9 +46825,23 @@ function viewCatalogue() {
         var _hasRet = (g.rows || []).some(function (r) { return r.ret; });
         doc.text(String(g.n) + (_hasRet ? " *" : ""), Xn, y, { align: "right" });
         doc.text(R2(g.base), Xb, y, { align: "right" });
-        if (showPct) doc.text((Math.round(g.pct * 10) / 10) + "%", Xr, y, { align: "right" });
+        var _multi = (g.rateLines || []).length > 1;
+        if (showPct && !_multi) doc.text((Math.round(g.pct * 100) / 100) + "%", Xr, y, { align: "right" });
         F("bold"); doc.text(R2(g.inc), Rt - 2, y, { align: "right" });
         y += 8;
+        /* 6.9.1082 - HIS WORDS: "fix for all, its still showing 4.9, do fix that 5% on basic or other all %age on basic for all".
+           A client earning at more than one rate gets one line per rate under it: the brands, their Basic Amt, the rate, the
+           incentive - each line is Basic Amt x rate, and the lines add up to the client's row. */
+        if (_multi) g.rateLines.forEach(function (q) {
+          room(6.5);
+          F("normal"); doc.setFontSize(7.6); doc.setTextColor(90, 100, 110);
+          doc.text(doc.splitTextToSize("   " + (q.brands.join(", ") || "-"), 100)[0], L + 6, y - 1.5);
+          doc.text(R2(q.eb), Xb, y - 1.5, { align: "right" });
+          if (showPct) doc.text((Math.round(q.rate * 100) / 100) + "%", Xr, y - 1.5, { align: "right" });
+          doc.text(R2(q.inc), Rt - 2, y - 1.5, { align: "right" });
+          y += 5.5;
+        });
+        if (_multi) y += 1.5;
       });
 
       y += 4;
