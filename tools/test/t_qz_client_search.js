@@ -28,4 +28,5 @@ H.eq("a partner without one: none (New lead opens with him filled in)", F.qzPart
 H.ok("nothing found says so", /No client or partner matches/.test(F.qzSugHtml("zzzz", "*")));
 var src = H.read("team/app.src.js").replace(/\/\*[\s\S]*?\*\//g, " ");
 H.ok("the Which client? box carries the list (no name-only datalist)", /id="qz_sug"/.test(src) && !/list="clientlist"/.test(src));
+H.ok("6.9.1078 - a partner with no card gets one made in one confirmed step, not the New lead form", /Make his card and go on/.test(src) && /notes: "Partner's own account \(" \+ _lbl \+ "\)"/.test(src) && !/No client card for " \+ a\.name \+ " yet/.test(src));
 H.done();
