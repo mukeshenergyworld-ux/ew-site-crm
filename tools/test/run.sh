@@ -89,6 +89,7 @@ node tools/test/t_chpic.js || fail=1
 node tools/test/t_ppk_suggest.js || fail=1
 node tools/test/t_partner_dup_map.js || fail=1
 node tools/test/t_ppk_twins.js || fail=1
+node tools/test/t_qz_client_search.js || fail=1
 
 echo ""
 if [ "$fail" = "0" ]; then echo "ALL CLEAR — safe to build and upload"; else echo "SOMETHING FAILED — do not upload"; fi
