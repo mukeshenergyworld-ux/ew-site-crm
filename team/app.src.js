@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1074";   /* 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
+  var APP_VERSION = "6.9.1075";   /* 6.9.1075 (30 Nov 2026) - ALSO HIS WORDS: "once selected, show partner phone no also to cross check" - under every partner picker the picked man's number, town and mobile now show (a tap rings him); a name two partners carry says so with both. AND HIS SCREEN, on 6.9.1074: Plumber search "7864044000" -> "No plumber matches". MEASURED on his book: two partners are called "Sunil" (PL091 Panipat, PL108 Sonipat - the one with this mobile), and 21 names are carried by more than one partner. Every partner list kept the FIRST of a name and dropped the rest before searching, so PL108 could never be found. The search list now looks at every partner (by record, not by name). A partner whose name another partner also carries cannot be picked by that name - a delivery records the partner by name, so his incentive could land on the other man - so tapping him opens his card with a name of his own already written ("Sunil - Sonipat"); Save renames him everywhere and he is picked. 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
   /* before: */   /* 6.9.1069 (28 Nov 2026) - HIS WORDS: "make it a standard rule that at the time of challan finalization, if item included tablet salt, always ask to add service charge" and "in hisab client, master account and sites under it can have different owners ... all sites can also have different owners". Finalise asks, every time a challan carries salt and no service line: add the service charge (filled from the rate card / the client's past charge, Rs 0 when the softener is under warranty or AMC) or say why not - one of the two is required, both are audited. Master accounts: each site's owner is shown and changed on the master's card (the same PIN-checked change, from today or from the start); a new site opened under a master asks whose it is; the HISAB list names each site's owner under its builder. */
   /* before: */   /* 6.9.1068 (27 Nov 2026) - Stock in hand: MRP and value at MRP beside the purchase rate (live: 17 TOTO lines in hand, none with a purchase rate, so the value read Rs 0); names held to two lines. */
   /* before: */   /* 6.9.1067 (27 Nov 2026) - HIS WORDS: "Stock in hand section is very confusing, we have to make it simple, let us say i want to check current TOTO stock in hand its not showing any option, want proper display in table format with product pics". The Stock screen opens on "Stock in hand": a button per brand (TOTO, Huliot, ...) with how many products and their value, search, a category pick, and a table with the picture, product, category, in hand, on challans, free, rate and value - grouped by category with subtotals. The per-box ordering table he had as "All stock" is one tap away as "Ordering sheet", unchanged. */
@@ -4180,6 +4180,12 @@ window.addEventListener("beforeunload", function (ev) {
     try { ppkRefill(t); } catch (e) { }
     try { ppkSuggest(t); } catch (e) { }   /* 6.9.1073 - the matches, under his finger */
   });
+  /* 6.9.1075 - the picked partner's number under every picker, as soon as he is picked */
+  document.addEventListener("change", function (ev) {
+    var t = ev && ev.target;
+    if (!t || !t.getAttribute || !t.getAttribute("data-ppk-role") || !t.id) return;
+    var w = document.querySelector('.ppk-who[data-for="' + t.id + '"]'); if (w) w.innerHTML = ppkWhoHtml(t.value);
+  });
   /* 6.9.1074 - the partner's mobile checked as it is typed */
   document.addEventListener("input", function (ev) {
     var t = ev && ev.target;
@@ -4213,6 +4219,11 @@ window.addEventListener("beforeunload", function (ev) {
       return;
     }
     var n = b.getAttribute("data-n") || "";
+    /* 6.9.1075 - a name two partners carry is not a safe pick: the delivery records the name. Give him his own first. */
+    if (b.getAttribute("data-twin") === "1") {
+      var _ta2 = (S.data.associates || []).filter(function (x) { return x.id === b.getAttribute("data-aid"); })[0];
+      if (_ta2) { if (box) box.remove(); ppkTwinRename(t, _ta2); return; }
+    }
     if (!Array.prototype.some.call(t.options, function (o) { return o.value === n; })) { var op = document.createElement("option"); op.value = n; op.textContent = n; t.insertBefore(op, t.options[1] || null); }
     t.value = n;
     if (qb) qb.value = "";
@@ -21535,9 +21546,11 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
   function ppkSugHtml(qb) {
     var id = qb.getAttribute("data-for"), t = el(id); if (!t) return "";
     var q = String(qb.value || "").trim().toLowerCase(); if (!q) return "";
-    var role = String(t.getAttribute("data-ppk-role") || "").toLowerCase(), mine = [], other = [], seen = {};
+    var role = String(t.getAttribute("data-ppk-role") || "").toLowerCase(), mine = [], other = [], seen = {}, nameN = {};
+    (S.data.associates || []).forEach(function (a) { var k = String(a.name || "").trim().toLowerCase(); if (k) nameN[k] = (nameN[k] || 0) + 1; });
     (S.data.associates || []).forEach(function (a) {
-      var n = String(a.name || "").trim(); if (!n || seen[n.toLowerCase()]) return; seen[n.toLowerCase()] = 1;
+      /* 6.9.1075 - by RECORD, not by name: two partners called "Sunil" are two rows here */
+      var n = String(a.name || "").trim(), rk = String(a.id || a.code || n); if (!n || seen[rk]) return; seen[rk] = 1;
       if (!ppkHit(a, q)) return;
       (ppkTrade(a) === role ? mine : other).push(a);   /* 6.9.1074 */
     });
@@ -21546,8 +21559,10 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     var mob = function (a) { var m = String(a.mobile || "").replace(/\D/g, "").slice(-10); return m.length === 10 ? m.slice(0, 5) + " " + m.slice(5) : ""; };
     var row = function (a, ok) {
       var sub = [a.code, a.location || a.area, mob(a)].filter(Boolean).join(" \u00b7 ");
+      var twin = (nameN[String(a.name || "").trim().toLowerCase()] || 0) > 1;
+      if (twin) sub += " \u00b7 another partner has the same name";
       return ok
-        ? '<button type="button" class="ppk-sug-i" data-for="' + esc(id) + '" data-n="' + esc(a.name) + '" style="display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;border-bottom:1px solid #e2e8f0;background:#fff;cursor:pointer"><b style="font-size:14px;color:#0f172a">' + esc(a.name) + '</b><div style="font-size:12px;color:#475569">' + esc(sub) + '</div></button>'
+        ? '<button type="button" class="ppk-sug-i" data-for="' + esc(id) + '" data-n="' + esc(a.name) + '" data-aid="' + esc(a.id || "") + '"' + (twin ? ' data-twin="1"' : '') + ' style="display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;border-bottom:1px solid #e2e8f0;background:#fff;cursor:pointer"><b style="font-size:14px;color:#0f172a">' + esc(a.name) + '</b><div style="font-size:12px;color:#475569">' + esc(sub) + '</div></button>'
         : '<div style="padding:6px 12px;border-bottom:1px solid #e2e8f0;background:#f8fafc;color:#64748b;font-size:13px">' + esc(a.name) + ' <span style="font-size:12px">\u00b7 ' + esc(sub) + ' \u2014 registered as ' + esc(String(a.role || "no trade").toLowerCase()) + ', not ' + esc(role || "this trade") + '</span></div>';
     };
     var word = role === "pmc" ? "PMC" : role ? role : "partner";
@@ -21557,6 +21572,35 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       other.slice(0, 3).map(function (a) { return row(a, false); }).join("") +
       (t.getAttribute("data-ppk-add") === "1" ? '<button type="button" class="ppk-sug-new" data-for="' + esc(id) + '" style="display:block;width:100%;text-align:left;min-height:44px;padding:6px 12px;border:0;background:#f0fdfa;color:#0f766e;font-weight:700;font-size:14px;cursor:pointer">+ Add new ' + esc(word) + '</button>' : "");
     return h;
+  }
+  /* 6.9.1075 - open the partner's card with a name of his own already written, the sheet held; Save renames him
+     everywhere (partnerRename) and brings the sheet back with him picked */
+  function ppkTwinRename(t, a) {
+    var nm = String(a.name || "").trim(), town = String(a.location || a.area || "").trim();
+    var others = (S.data.associates || []).filter(function (x) { return x.id !== a.id && String(x.name || "").trim().toLowerCase() === nm.toLowerCase(); });
+    var sugg = town && nm.toLowerCase().indexOf(town.toLowerCase()) < 0 ? nm + " - " + town : nm + " - " + String(a.code || "2");
+    var _box = document.querySelector(".modal");
+    S.asReturn = { field: t.id, modal: S.modal || null,
+      vals: _box ? Array.prototype.map.call(_box.querySelectorAll("input,select,textarea"), function (x) { return x.type === "checkbox" || x.type === "radio" ? x.checked : x.value; }) : null,
+      picks: ppkSnap() };
+    var a2 = Object.assign({}, a, { name: sugg });
+    a2._why = 'Two partners are called <b>' + esc(nm) + '</b>: ' + esc([a].concat(others).map(function (x) { return (x.code ? x.code + " " : "") + (x.location || "?"); }).join(", ")) +
+      '. A delivery records the partner by name, so his incentive could go to the other one. Give <b>' + esc((a.code ? a.code + " " : "") + nm) + '</b> his own name &mdash; it is written below &mdash; and Save: he is renamed everywhere and picked for this delivery.';
+    S.modal = modalAssociate(a2); render();
+  }
+  /* 6.9.1075 - HIS WORDS: "once selected, show partner phone no also to cross check". The picked man, read back:
+     number, town, mobile (a tap rings him). A name two partners carry shows both, so the wrong one is seen. */
+  function ppkWhoHtml(name) {
+    var n = String(name || "").trim(); if (!n || n === "__new__") return "";
+    var L = (S.data.associates || []).filter(function (x) { return String(x.name || "").trim().toLowerCase() === n.toLowerCase(); });
+    if (!L.length) return '<div style="font-size:13px;color:#64748b;margin-top:2px">' + esc(n) + ' &mdash; not on the partner list (no number on record)</div>';
+    var one = function (x) {
+      var m = String(x.mobile || "").replace(/\D/g, "").slice(-10);
+      return '<b>' + esc((x.code ? x.code + " " : "") + x.name) + '</b>' + (x.location ? ' \u00b7 ' + esc(x.location) : '') +
+        (m.length === 10 ? ' \u00b7 <a href="tel:+91' + m + '" style="font-weight:700;color:#0f766e">' + m.slice(0, 5) + ' ' + m.slice(5) + '</a>' : ' \u00b7 <span style="color:#b45309">no mobile on record</span>');
+    };
+    return '<div style="font-size:13.5px;margin-top:2px;padding:6px 10px;border-radius:8px;' + (L.length > 1 ? 'background:#fffbeb;border:1px solid #fcd34d;color:#92400e' : 'background:#f0fdfa;border:1px solid #99f6e4;color:#0f172a') + '">' +
+      (L.length > 1 ? '<div style="font-weight:700">' + L.length + ' partners are called ' + esc(n) + ' &mdash; check which one:</div>' + L.map(function (x) { return '<div>' + one(x) + '</div>'; }).join("") : one(L[0])) + '</div>';
   }
   function ppkSuggest(qb) {
     var id = qb.getAttribute("data-for"), box = document.querySelector('.ppk-sug[data-for="' + id + '"]');
@@ -21606,7 +21650,8 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       ' style="flex:1 1 170px;min-width:150px' + (o.style ? ';' + o.style : '') + '">' + ppkOptions(o.role, d, o.cur, o.add, o.empty, o.mode) + '</select>';
     /* 6.9.1025 - the search box: name, number, mobile or town, any trade, any district */
     var qbox = '<input class="ppk-q" data-for="' + esc(o.id) + '" type="search" autocomplete="off" placeholder="Search name, number, mobile or town" title="Type any part of the name, the AR / PL / BL number, the mobile or the town" style="flex:1 1 100%;min-width:0;min-height:44px;font-size:15px"/>';
-    return '<div class="ppk" style="display:flex;gap:8px;flex-wrap:wrap;flex:1 1 300px;min-width:0">' + qbox + dsel + psel + '</div>';
+    return '<div class="ppk" style="display:flex;gap:8px;flex-wrap:wrap;flex:1 1 300px;min-width:0">' + qbox + dsel + psel +
+      '<div class="ppk-who" data-for="' + esc(o.id) + '" style="flex:1 1 100%;min-width:0">' + ppkWhoHtml(o.cur) + '</div></div>';   /* 6.9.1075 */
   }
   /* the district box changed, or the search box: the partner box is rebuilt from them */
   function ppkRefill(dsel) {
@@ -21627,6 +21672,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     }
     t.value = name;
     try { hsbPickShow(); } catch (e) { }   /* 6.9.724 */
+    try { var _w = document.querySelector('.ppk-who[data-for="' + id + '"]'); if (_w) _w.innerHTML = ppkWhoHtml(name); } catch (e) { }   /* 6.9.1075 */
   }
   /* what is picked on a sheet, kept across the partner form */
   function ppkSnap() {
@@ -21638,6 +21684,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     (snap || []).forEach(function (x) {
       var d = document.querySelector('.ppk-d[data-for="' + x[0] + '"]'), t = el(x[0]); if (!d || !t) return;
       d.value = x[1]; ppkRefill(d); if (x[2] && x[2] !== "__new__") t.value = x[2];
+      try { var _w2 = document.querySelector('.ppk-who[data-for="' + x[0] + '"]'); if (_w2) _w2.innerHTML = ppkWhoHtml(t.value); } catch (e) { }   /* 6.9.1075 */
     });
   }
   function partnerSelect(id, role, cur, noAdd, district) {
@@ -52622,6 +52669,7 @@ function viewCatalogue() {
       '<p class="sub">Plumbers, architects, builders and PMCs. Incentive % is set per client &amp; brand on the Discounts screen — a partner earns only where you set a rate there.</p>' +
       /* v6.9.586 - who looks after him, asked first, as on the client form */
       ownerBanner("m_aowner", a.ownedBy, !a.id) +
+      (a._why ? '<div style="margin:6px 0 10px;padding:10px 12px;border:1px solid #fcd34d;background:#fffbeb;border-radius:10px;font-size:14px;color:#92400e">' + a._why + '</div>' : '') +   /* 6.9.1075 */
       (S.pevEdit && a.id ? '<div style="margin:-4px 0 6px"><button class="btn sm ghost" style="min-height:44px" data-act="pev-page">His page &rarr;</button></div>' : '') +   /* p754 */
       (a.id ? tkHeldCard(a) : '') +   /* 6.9.1039 */
       '<label>Name</label><input id="m_aname" data-ta="partner"' + (a.id ? '' : ' data-ta-new="1"') + ' autocomplete="off" value="' + esc(a.name) + '"/>' +   /* 6.9.685 */
@@ -76243,7 +76291,9 @@ function viewCatalogue() {
             _was.name = an;   /* this phone, until the pull lands */
             save("associates", _pl, true);   /* and whatever else he changed on the form */
             toast("Renamed to " + an + " \u2014 " + n + " place" + (n === 1 ? "" : "s") + " changed.");
-            refresh();
+            /* 6.9.1075 - renamed from a picker: back to the delivery with him picked. No refresh() here - it repaints the
+               sheet from its HTML and would throw away what was typed on it; the next background pull brings the rest. */
+            if (S.asReturn) asComeBack(an, _pl.location); else refresh();
           });
         });
         return;
