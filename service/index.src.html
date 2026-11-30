@@ -461,7 +461,7 @@ function ewmBuild(n, pre) {
    Nothing here deletes anything, ever. A visit is a row added.
    ========================================================================== */
 
-  var APP_VERSION = "4.5.1";   /* 4.5.1 (28 Nov 2026) - the update bar never offers the version already running. */
+  var APP_VERSION = "4.5.2";   /* 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* before: */ /* 4.5.0 */   /* 4.5.0 (18 Nov 2026) - "Mark your attendance", with the location taken now and shown before it is saved */   /* 4.4.0 (18 Nov 2026) - new app icon */   /* 4.3.0 (17 Nov 2026) - the menu opens the Tool Tracking app */   /* 4.2.0 (17 Nov 2026) - the Present tap asks where the day is and the plan; one mark shows in every app */   /* 4.1.0 (17 Nov 2026) - one tap "Present" in the header for technicians; it writes the office's attendance row */   /* 4.0.4 (4.0.4 (17 Nov 2026) - the version shows at the top beside the name */   /* 4.0.3 (4.0.3 (11 Nov 2026) - the technician's Finish sheet: which machine asked first with a button, three choices not five, the misuse chip must say why it is charging the customer, the note is taps, and a message to the owner that could not go out is held on the phone */   /* 4.0.2 (11 Nov 2026) - Finish said "mark the product with the problem first" with nothing to press: the reason and the button are on the sheet now */   /* 4.0.1 (10 Nov 2026) - the company UPI QR (the same code as on every quote PDF) with the UPI id in words */     /* 4.0.0 (10 Nov 2026) - the engineer's three screens: Jobs, Install, My money. Start / Finish with GPS; UPI to the company QR first, cash only with a photo; the owner told on Telegram at once; a WhatsApp receipt for the customer; cash in hand to hand over */     /* 3.4.0 (31 Oct 2026) - one tap, one entry */
   /* ==EW-THEME== 11 Oct 2026 - DARK OR LIGHT, ON EVERY APP.
      HIS WORDS: "dark mode light mode for every app". Three settings, kept on this phone: Auto (follow the
@@ -6852,7 +6852,7 @@ function ewmBuild(n, pre) {
     var name = val("ln"), pin = val("lp");
     if (!name) { renderLogin("Enter your name."); return; }
     if (!pin)  { renderLogin("Enter your PIN."); return; }
-    S.user = name; S.pin = pin;
+    S.user = name; S.pin = pin; S.tok = "";
     renderLogin("");
     var b = el("root") && el("root").querySelector('[data-act="login"]');
     if (b) { b.disabled = true; b.textContent = "Signing in…"; }
@@ -7061,14 +7061,14 @@ function ewmBuild(n, pre) {
     var refused = false;
     authP.then(function (r) {
       if (!r || !r.ok) {
-        refused = true; S.pin = ""; forgetBook();
+        refused = true; S.pin = ""; S.tok = ""; forgetBook();
         try { localStorage.removeItem(STORE); } catch (e) {}
         renderLogin("Sign in again."); return;
       }
       S.user = r.user.name; S.role = String(r.user.role || "").toLowerCase();
       try { beatStart(); } catch (e) {}
       if (!roleAny(ALLOWED)) {
-        refused = true; S.pin = ""; forgetBook();
+        refused = true; S.pin = ""; S.tok = ""; forgetBook();
         renderLogin(notForYou(S.user, S.role)); S.role = ""; return;
       }
       return dataP.then(function (r2) {
