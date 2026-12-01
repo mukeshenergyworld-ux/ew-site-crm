@@ -9,7 +9,7 @@ var S = { data: { associates: [
   { id: "A3", name: "Raju - Samalkha", code: "PL197", role: "Plumber", mobile: "9000000003", location: "Samalkha" }
 ] } };
 var ctx = { S: S, el: function () { return sel; }, esc: function (s) { return String(s); }, alpha: function (a, b) { return a < b ? -1 : a > b ? 1 : 0; } };
-var F = H.lift("team", ["ppkTrade", "ppkHit", "ppkSugHtml", "ppkWhoHtml"], ctx, []);
+var F = H.lift("team", ["ppkTrade", "ppkHit", "ewNameHit", "ppkSugHtml", "ppkWhoHtml"], ctx, []);
 var qb = function (v) { return { value: v, getAttribute: function () { return "c_plumb"; } }; };
 var h = F.ppkSugHtml(qb("7864044000"));
 H.ok("his screen: the second Sunil (PL108) is found by his mobile", /data-aid="A2"/.test(h) && !/No plumber matches/.test(h));

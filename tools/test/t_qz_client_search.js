@@ -13,7 +13,7 @@ var S = { data: {
   ] } };
 var ctx = { S: S, esc: function (s) { return String(s); }, isCancelled: function () { return false; },
   dkey: function (s) { return String(s || "").trim().toLowerCase().replace(/\s+/g, " "); } };
-var F = H.lift("team", ["qzDig", "qzSugRows", "qzSugHtml", "qzPartnerClient"], ctx, []);
+var F = H.lift("team", ["qzDig", "qzSugRows", "ewNameHit", "qzSugHtml", "qzPartnerClient"], ctx, []);
 var r = F.qzSugRows("9812083516", "Sonipat");
 H.eq("a client found by his whole mobile, saved with a space, even with another town chosen", r.cl.map(function (c) { return c.name; }).join(), "Ramesh Chug - Sec 11");
 H.eq("...by part of it", F.qzSugRows("70537", "Panipat").cl.length, 1);

@@ -8,7 +8,7 @@ var S = { asReturn: { field: "c_plumb" }, data: { associates: [
   { id: "A2", name: "Raj Architects", code: "AR020", role: "Architect", mobile: "9812022222", location: "Sonipat" }
 ] } };
 var ctx = { S: S, el: function () { return sel; }, esc: function (s) { return String(s); }, alpha: function (a, b) { return a < b ? -1 : a > b ? 1 : 0; } };
-var F = H.lift("team", ["ppkTrade", "ppkHit", "ppkSugHtml", "asSameMobile", "asSameHtml", "amapKm", "amapRows"], ctx, []);
+var F = H.lift("team", ["ppkTrade", "ppkHit", "ewNameHit", "ppkSugHtml", "asSameMobile", "asSameHtml", "amapKm", "amapRows"], ctx, []);
 H.eq("a partner with no role is read off his number: PL108 is a plumber", F.ppkTrade(S.data.associates[0]), "plumber");
 var qb = { value: "7864044000", getAttribute: function () { return "c_plumb"; } };
 H.ok("searching his mobile in the Plumber box finds PL108 Sunil (his screen)", /class="ppk-sug-i"[^>]*data-n="Sunil"/.test(F.ppkSugHtml(qb)));

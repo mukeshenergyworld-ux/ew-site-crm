@@ -8,7 +8,7 @@ var assoc = [
 var ctx = { tkHeldTag: function (a) { return a && a.name === "Ramesh Plumber" ? "2 tools with him" : ""; }, S: { data: { associates: assoc, clients: [], sites: [] } }, esc: function (x) { return String(x); }, alpha: function (a, b) { return a < b ? -1 : a > b ? 1 : 0; },
   partnerLabel: function (r) { return r === "architect" ? "Architects" : r === "plumber" ? "Plumbers" : r === "builder" ? "Builders" : "PMCs"; },
   partnerNames: function () { return { named: [], unknown: [] }; }, ppkLoc: function (a) { return String(a.location || ""); } };
-var F = H.lift("team", ["ppkTrade", "ppkLabel", "ppkHit", "ppkOptions", "partnerAnyOptions"], ctx);
+var F = H.lift("team", ["ppkTrade", "ppkLabel", "ppkHit", "ewNameHit", "ppkOptions", "partnerAnyOptions"], ctx);
 var all = F.ppkOptions("architect", "", "", true, "", "client", "");
 H.ok("every option reads number · name · town", /AR001 · Roshan Lal - Radiant · Panipat/.test(all) && /PL002 · Roshan Lal · Sonipat/.test(F.ppkOptions("plumber", "", "", true, "", "client", "")));
 H.ok("the value stays the plain name", /value="Roshan Lal - Radiant"/.test(all));
