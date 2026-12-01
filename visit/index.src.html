@@ -273,7 +273,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       button: function () { return '<button type="button" class="ewthm" onclick="ewTheme.next(this)">' + ewtLabel() + '</button>'; }
     };
   })();
-  var APP_VERSION = "1.28.0";   /* 1.28.0 (27 Nov 2026) - HIS WORDS: "executive can see their daily visit log with site pic and site location, can see area wise site details and visit log, provide to enter site location at the time of visit entry, in future he can see nearby sites for that location, if executive type model town then he can see how many sites he has visited and entered for that area, clicking a site will show how many times that site visited and which brands are quoted, which brands we won at site, which brands still to quote, executive can see at top of app - sale this month, collection this month, total pending - in attractive table format ... type initial name or initial phone no will show drop down to select" and "show executive score to him ... salary X 4 time or something that we have designed for executives, also include that incentive for timely payment collection". My day opens with the month table (sale, collection, pending), his Scorecard, the plan slabs as multiples of salary and the payment-speed slabs. A Visit log by day with photos and the map. An Areas tab. The first visit with GPS fixes a site's location; Near me looks 1 km round and says how far. Plumber / architect boxes drop down by name, code or the first digits of the mobile. */
+  var APP_VERSION = "1.29.0";   /* 1.29.0 (1 Dec 2026) - HIS RULE: one mobile, one person, his sites under him (CRM 6.9.1085). New client: a number that is a client's offers Quote him or "+ New site for <him>" (his name then the site, his district and partners carried over); a partner's or staff number cannot become a client. "Another site - save him" with any name is gone. 1.28.0 - 1.28.0 (27 Nov 2026) - HIS WORDS: "executive can see their daily visit log with site pic and site location, can see area wise site details and visit log, provide to enter site location at the time of visit entry, in future he can see nearby sites for that location, if executive type model town then he can see how many sites he has visited and entered for that area, clicking a site will show how many times that site visited and which brands are quoted, which brands we won at site, which brands still to quote, executive can see at top of app - sale this month, collection this month, total pending - in attractive table format ... type initial name or initial phone no will show drop down to select" and "show executive score to him ... salary X 4 time or something that we have designed for executives, also include that incentive for timely payment collection". My day opens with the month table (sale, collection, pending), his Scorecard, the plan slabs as multiples of salary and the payment-speed slabs. A Visit log by day with photos and the map. An Areas tab. The first visit with GPS fixes a site's location; Near me looks 1 km round and says how far. Plumber / architect boxes drop down by name, code or the first digits of the mobile. */
   /* before: */   /* 1.27.0 (26 Nov 2026) - HIS RULE: "drp is always from 32 % to 35% maximum" - a DRP discount above 35% typed on a quote (the brand box or a line) is brought down to 35 and he is told. */
   /* before: */   /* 1.26.0 (26 Nov 2026) - HIS RULE: "all discounts must be independent never to be interlinked": a brand reads its own rate or none - DRP no longer borrows Heliroma's, HT PRO no longer borrows Ultra Silent's (the shared core). */
   /* before: */   /* 1.25.0 (20 Nov 2026) - HIS WORDS: "rearrange our lead or client entry system that first we have to enter mobile no, if its duplicate it will show its already registered with such name and by this executive ... to avoid duplicate entry". New site and New client now open with the MOBILE alone; the rest of the form appears once it has 10 digits, after it has been checked against the whole book - every site, every client (not only his), every partner and every staff member. A hit names who has it, under what name, entered by whom and when, with the stage, and offers to open that record; a partner's or staff member's number is called out as the wrong number to file a client under. A genuinely different site of the same person can still be saved, and the office is told, as before. */
@@ -4093,13 +4093,22 @@ table.att td.ok,table.att td.no{font-size:16px}
     var same = (S.data.clients || []).filter(function (c) { return dkey(c.name) === dkey(N.name); })[0];
     if (same) { toast("Already on your book: " + same.name + ". Pick him from the list."); return; }
     var dups = dupByMobile(N.mobile);
-    if (dups.length && !N.dupOk) {   /* 1.1.0 */
-      var mineC = dups.filter(function (x) { return x.kind === "client"; })[0];
-      S.sheet = '<h2>Same mobile already on the book</h2>' + dupHtml(dups) +
-        '<div class="meta">If it is the same person for another site, save him &mdash; the office is told.</div>' +
-        '<div class="acts">' + (mineC ? '<button class="btn gry" data-act="qz-for" data-k="' + esc(mineC.what) + '">Quote ' + esc(mineC.what) + ' instead</button>' : '') +
-        '<button class="btn gry" data-act="cn-back">Back</button><button class="btn" data-act="cn-dupok">Another site &mdash; save him</button></div>';
-      render(); return;
+    /* 1.29.0 - HIS RULE (1 Dec): ONE MOBILE, ONE PERSON - his sites under him. A number that is a client's can only become
+       "+ New site for <him>" (his name, then the site); a partner's or staff member's number cannot become a client at all.
+       The old "Another site - save him" with any name is gone. */
+    var mineC = dups.filter(function (x) { return x.kind === "client"; })[0], notCl = dups.filter(function (x) { return x.kind === "partner" || x.kind === "staff"; })[0];
+    if (notCl && !mineC) { S.sheet = '<h2>Not a client&rsquo;s number</h2>' + dupHtml(dups) + '<div class="meta">Ask for the owner&rsquo;s own mobile.</div><div class="acts"><button class="btn gry" data-act="cn-back">Back</button></div>'; render(); return; }
+    if (mineC) {
+      var _base = String(mineC.what || "").split(" - ")[0].trim(), _nm = String(N.name || "").trim();
+      var _okSite = N.newSiteOf && dkey(_nm).indexOf(dkey(_base) + " - ") === 0 && _nm.length > _base.length + 3;
+      if (!_okSite) {
+        S.sheet = '<h2>Same mobile already on the book</h2>' + dupHtml(dups) +
+          '<div class="meta">The same person cannot be entered twice. Quote him, or add a new site of his.</div>' +
+          '<div class="acts"><button class="btn gry" data-act="qz-for" data-k="' + esc(mineC.what) + '">Quote ' + esc(mineC.what) + '</button>' +
+          '<button class="btn" data-act="cn-newsite" data-k="' + esc(mineC.what) + '">+ New site for ' + esc(_base) + '</button>' +
+          '<button class="btn gry" data-act="cn-back">Back</button></div>';
+        render(); return;
+      }
     }
     if (dups.length) dupLog(N.mobile, "client", N.name + (N.addr ? " (" + N.addr + ")" : ""), dups);
     var row = { id: "", createdBy: S.user, ownedBy: S.user, name: N.name, shortName: "", location: N.dist, area: N.area, mobile: N.mobile, mobile2: "", address: N.addr || "", type: "", segment: "", architect: N.architect, plumber: N.plumber, builder: "", pmc: "", notes: "added from the Visit & Quote app", leadType: "", stage: "" };
@@ -4825,6 +4834,14 @@ table.att td.ok,table.att td.no{font-size:16px}
     if (act === "sn-dupok") { if (S.sn) S.sn.dupOk = true; S.sheet = siteNewSheet(); render(); snSave(null); return; }   /* 1.1.0 */
     if (act === "cn-back") { S.sheet = clNewSheet(); render(); return; }
     if (act === "cn-dupok") { if (S.cn) S.cn.dupOk = true; S.sheet = clNewSheet(); render(); cnSave(); return; }
+    if (act === "cn-newsite") {   /* 1.29.0 - his name, then the site; his district, area and partners carried over */
+      var _of = clientByName(k) || {}, _cn = S.cn || (S.cn = {});
+      _cn.newSiteOf = _of.name || k; _cn.name = String(_of.name || k).split(" - ")[0].trim() + " - ";
+      if (!_cn.dist) _cn.dist = _of.location || ""; if (!_cn.plumber) _cn.plumber = _of.plumber || ""; if (!_cn.architect) _cn.architect = _of.architect || "";
+      S.sheet = clNewSheet(); render();
+      var _ni = el("cn_name"); if (_ni) { try { _ni.focus(); _ni.setSelectionRange(_ni.value.length, _ni.value.length); } catch (e) { } }
+      toast("Type the site after his name, then Save."); return;
+    }
     if (act === "qz-use") { qzKeep(); S.qz.brandDiscs[k] = Number(t.getAttribute("data-p")) || 0; render(); return; }
     if (act === "pv-sites") { S.pvSitesOpen = !S.pvSitesOpen; pvInfoPaint(); return; }
     /* 1.4.11 - a missing plumber / architect, from the quote table */
@@ -4945,7 +4962,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       if (_cm.length === 10) {
         var N1 = cnKeep(), _dc = dupByMobile(_cm);
         N1.dupNote = _dc.length ? dupHtml(_dc) + (function () { var c0 = _dc.filter(function (x) { return x.kind === "client"; })[0];
-          return c0 ? '<div class="acts" style="margin-top:6px"><button class="btn" data-act="qz-for" data-k="' + esc(c0.what) + '">Quote ' + esc(c0.what) + ' instead</button></div>' : ''; })()
+          return c0 ? '<div class="acts" style="margin-top:6px"><button class="btn" data-act="qz-for" data-k="' + esc(c0.what) + '">Quote ' + esc(c0.what) + ' instead</button><button class="btn gry" data-act="cn-newsite" data-k="' + esc(c0.what) + '">+ New site for ' + esc(String(c0.what || "").split(" - ")[0].trim()) + '</button></div>' : ''; })()
           : '<div class="meta">New mobile - not on the book yet.</div>';
         var _sr1 = _dc.filter(function (x) { return x.kind === "site"; })[0];
         if (_sr1 && !N1.name) N1.name = _sr1.client || "";
