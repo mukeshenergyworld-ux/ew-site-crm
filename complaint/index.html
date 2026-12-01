@@ -302,16 +302,16 @@ html[data-ewdark="1"] .topbar{filter:invert(1) hue-rotate(180deg)}
     </div>
 
     <form class="card" id="cForm" novalidate>
+      <div class="field" id="f-phone">
+        <label for="phone">Your mobile number <span class="req">*</span></label>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autofocus autocomplete="tel">
+        <div class="errmsg">Enter a valid 10-digit mobile number.</div>
+      </div>
+
       <div class="field" id="f-name">
         <label for="name">Your name <span class="req">*</span></label>
         <input id="name" name="name" type="text" placeholder="e.g. Rajiv Sharma" autocomplete="name">
         <div class="errmsg">Please enter your name.</div>
-      </div>
-
-      <div class="field" id="f-phone">
-        <label for="phone">Mobile number <span class="req">*</span></label>
-        <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autocomplete="tel">
-        <div class="errmsg">Enter a valid 10-digit mobile number.</div>
       </div>
 
       <div class="field" id="f-city">
@@ -435,7 +435,7 @@ var GAS_URL = "https://script.google.com/macros/s/AKfycbzVkPHWyPq-w8RFD_HdG0vCjm
    answered and this one said "no version in the file". Without it nobody can tell whether a
    customer is looking at today's form or one from three weeks ago - and this is the one app
    whose users are customers, who will not be asked to refresh. */
-var BUILD = "2026.11.16-2";   /* 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
+var BUILD = "2026.12.01-1";   /* 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
 
 /* 2026.11.16-1 - every delivery challan now carries a QR that opens this form with ?ch=<challan no>. */
 try {
