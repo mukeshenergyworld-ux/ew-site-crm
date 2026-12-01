@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1089";   /* 6.9.1089 (1 Dec 2026) - HIS WORDS: "show which brand included in target and at what %age max discount, a more detailed view". The executive statement now lists the brands in his target with the discount up to which each counts in full, the half-value grace above it, and that anything higher counts only with the owner's approval; the brands paid separately with their %; and the brands with no incentive - read from the Target brands settings in force that month. 6.9.1088 (1 Dec 2026) - HIS WORDS: "put brand executives section under Admin tab, show all leads and clients there under brand executives ... brand executives will call and pitch their brand to client and can also upload their quote, do followup with client and that I can see centralized"; his choice: matching brand + stage. Brand executives moved to Admin. Each one now gets by himself every live lead/client where his brand is quoted, in play or won, and every one at the stage his product is bought (TOTO/FIMA/Oyster/Geberit at plastering-to-sanitary, pipes at design-to-concealed plumbing, water systems at concealed plumbing-to-handover, solar at painting-to-completed), plus hand-picked ones; one taken away stays away. The client's mobile now goes with each site so he can call. New "All leads & clients" table: one row a client, one column a brand executive, his tick (by hand / his brand / stage), last follow-up, next date and quote link. 6.9.1087 (1 Dec 2026) - HIS WORDS on an executive's statement: "show more detailed document". The monthly incentive statement now also shows: where he stands (amount and per-day to the next slab, incentive there, the monthly cap), the quarter month by month with what is left to the quarter target, every challan of the month (sales, counted, how much the client has paid), client by client, brand by brand (counted, not counted, separate %), the returns booked, and payment speed band by band. "Q1 at / Q2 at" now reads "quarter targets". 6.9.1086 (1 Dec 2026) - HIS WORDS: "show in pdf for all employees also include in crm as pdf and excel to download any time, any changes made will reflect in that". The Executive incentive plan card has "The plan (PDF)" and "The plan (Excel)": periods and ladders, each executive's targets in rupees for each period, the brand limits, the separate-rate brands, the payment-speed slabs and the rules - all read from the CRM when the button is pressed, so a changed salary, brand limit or slab shows in the next copy. 6.9.1085 - 6.9.1085 (1 Dec 2026) - HIS QUESTION "how can we make it strict if a builder having more than one ongoing sites?", then "ok build it". New lead: a mobile already on the book can no longer be saved again with a second Save. The card shows his cards (Open) and "+ New site for <him>", which fills his name, mobile, executive, partners, district and type and asks only the site ("Ashish Bhuker - Panipat - Sector 15"); each site stays its own card. The only way past is an admin with a typed reason (family member / new owner), written as dup:mobile with the reason. 6.9.1084 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first to check duplicate entry strictly; can it be possible to take access of device contacts; ... if typing name initials will suggest names". New partner now asks the mobile FIRST (checked as typed, as 6.9.1074), like New lead (6.9.1050). A Contacts button beside the mobile on New lead, New partner and Which client? picks the number from the phone (Android Chrome - iPhone and computers do not allow a web page this, so there the button is not drawn). Which client? and every partner search also find a name by its initials ("r k" or "rk" finds Rajesh Kumar). 6.9.1083 - 6.9.1083 (30 Nov 2026) - measured on 6.9.1082 live: a return naming no challan read the AVERAGE its brand earned, so Manish Singla printed lines at 4.28%, 4.24%, 4.21%. It now reverses at the rate of that brand's last delivery to the client on or before the return - a real rate (5% or 4.2%), which joins that rate's line. 6.9.1082 (30 Nov 2026) - 6.9.1082 (30 Nov 2026) - HIS SCREEN: Mahabir's statement, Manish Singla 4.1%, Pawan Narang 4.9%, Rajesh Mittal 4.8%; his words "fix for all, its still showing 4.9, do fix that 5% on basic or other all %age on basic for all". Two causes. (1) A client whose brands earn at different rates printed one blended %; now every rate gets its own line under the client - brands, Basic Amt, rate, incentive - so each line is Basic Amt x rate. (2) A return naming no challan reversed at the rate of the return's day (the card's), not at what the goods earned - which is how Manish Singla read 4.1%, below every rate he earned there; it now reverses at the rate that brand earned on that client, as the statement says. 6.9.1081 (30 Nov 2026) - 6.9.1081 (30 Nov 2026) - HIS SCREEN: Vikas's statement "Ar Manish Gupta ... Basic Amt 2,72,882 Rate 4.9% Incentive 13,412"; his words "instead of 4.9% show 5% on basic amt (amt before gst), for all", and his answer "Basic Amt for all". Every incentive is now on the amount before GST - deliveries before the card (05/10) too, which earned on the full bill. The Basic Amt column is the part that earns (a 0% brand on the same challan is left out) and the rate is the brand's own, so 5% x Basic Amt = the incentive. 6.9.1080 (30 Nov 2026) - 6.9.1080 (30 Nov 2026) - HIS WORDS on the Old deliveries list: "its must reduce incentive for material return, its calculating only on dispatch must consider material return also for all". The list now shows each man's figure after his client's received returns, worked by the incentive book itself, with the amount the returns take back. 6.9.1079 (30 Nov 2026) - 6.9.1079 (30 Nov 2026) - HIS SCREEN: Ar Manish Gupta - Karnal - NK Const., plumber Vikas, rates 5/3/1 and "Earned on this client Rs 0"; his words "I have preset plumber incentive from start date and press ok, still its not calculating his incentive, do fix for all partners such issue". Every delivery there is before the incentive card started (05/10); the 5/3/1 is the card's, which pays only from that day, and before it a delivery pays the client's own rate - never typed. The client panel now says so with the amount, and "Old deliveries with no rate" (client panel and Incentives) lists every such line in the book; the ones he ticks are paid at the card's rate. 6.9.1078 (30 Nov 2026) - 6.9.1078 (30 Nov 2026) - HIS SCREEN: quoting for architect AR095 Mehaul Jain, tapped him in Which client? and got a New lead form saying "Not a client's number - it belongs to partner AR095" and "Already registered: site Friend Colony 45"; his words "selecting an architect for new quote saying to register it as new lead, why so?". Every quote and challan is filed on a client card (the HISAB, dues and stage live there), and a partner buying in his own name had none - so 6.9.1077 sent him through the New lead form, whose mobile check is built to stop a partner's number being typed as a client's. Now a partner tapped in Which client? gets his client card made in one confirmed step - his own name, mobile, town and area, marked as his own account, his executive as owner - and the quote goes straight on. 6.9.1077 (30 Nov 2026) - HIS WORDS (screen: "Which client? Type client name..."): "make provision to search client by its phone no, also include partners in search result, sometime challan is to be made by partners name". The box under Which client? now searches name, mobile (any part, with or without +91 / spaces), area and town of every client - across all towns when digits are typed - and every partner too. A tap on a client goes straight on; a tap on a partner uses his client card if he has one (same name or same mobile), else opens New lead with his name, mobile and town filled. 6.9.1076 (30 Nov 2026) - HIS WORDS: "fix all such duplicates, they are screwing me, and wasting lots of time". The 20 shared names were fixed on his book with his approval (2 merged, the rest renamed "Name - Town", audit partners:dedupe). This stops it coming back: a NEW partner, or a rename, whose name another partner already carries is refused, and the form offers "<name> - <city>" in one tap. 6.9.1075 (30 Nov 2026) - ALSO HIS WORDS: "once selected, show partner phone no also to cross check" - under every partner picker the picked man's number, town and mobile now show (a tap rings him); a name two partners carry says so with both. AND HIS SCREEN, on 6.9.1074: Plumber search "7864044000" -> "No plumber matches". MEASURED on his book: two partners are called "Sunil" (PL091 Panipat, PL108 Sonipat - the one with this mobile), and 21 names are carried by more than one partner. Every partner list kept the FIRST of a name and dropped the rest before searching, so PL108 could never be found. The search list now looks at every partner (by record, not by name). A partner whose name another partner also carries cannot be picked by that name - a delivery records the partner by name, so his incentive could land on the other man - so tapping him opens his card with a name of his own already written ("Sunil - Sonipat"); Save renames him everywhere and he is picked. 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
+  var APP_VERSION = "6.9.1090";   /* 6.9.1090 (1 Dec 2026) - HIS WORDS: "crm will set stage as per product supplied in challan, also minimise stages ... max 4 to 5" and his eight: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Every old stage name folds into one of them; a dispatched challan moves the client forward by itself (pipes -> Concealed Plumbing, sanitary / CP -> Sanitary & CP, heat pumps / softeners / pumps / solar / ventilation -> Fit-out), never back. The 14 pitch rules are read on the eight. 6.9.1089 - 6.9.1089 (1 Dec 2026) - HIS WORDS: "show which brand included in target and at what %age max discount, a more detailed view". The executive statement now lists the brands in his target with the discount up to which each counts in full, the half-value grace above it, and that anything higher counts only with the owner's approval; the brands paid separately with their %; and the brands with no incentive - read from the Target brands settings in force that month. 6.9.1088 (1 Dec 2026) - HIS WORDS: "put brand executives section under Admin tab, show all leads and clients there under brand executives ... brand executives will call and pitch their brand to client and can also upload their quote, do followup with client and that I can see centralized"; his choice: matching brand + stage. Brand executives moved to Admin. Each one now gets by himself every live lead/client where his brand is quoted, in play or won, and every one at the stage his product is bought (TOTO/FIMA/Oyster/Geberit at plastering-to-sanitary, pipes at design-to-concealed plumbing, water systems at concealed plumbing-to-handover, solar at painting-to-completed), plus hand-picked ones; one taken away stays away. The client's mobile now goes with each site so he can call. New "All leads & clients" table: one row a client, one column a brand executive, his tick (by hand / his brand / stage), last follow-up, next date and quote link. 6.9.1087 (1 Dec 2026) - HIS WORDS on an executive's statement: "show more detailed document". The monthly incentive statement now also shows: where he stands (amount and per-day to the next slab, incentive there, the monthly cap), the quarter month by month with what is left to the quarter target, every challan of the month (sales, counted, how much the client has paid), client by client, brand by brand (counted, not counted, separate %), the returns booked, and payment speed band by band. "Q1 at / Q2 at" now reads "quarter targets". 6.9.1086 (1 Dec 2026) - HIS WORDS: "show in pdf for all employees also include in crm as pdf and excel to download any time, any changes made will reflect in that". The Executive incentive plan card has "The plan (PDF)" and "The plan (Excel)": periods and ladders, each executive's targets in rupees for each period, the brand limits, the separate-rate brands, the payment-speed slabs and the rules - all read from the CRM when the button is pressed, so a changed salary, brand limit or slab shows in the next copy. 6.9.1085 - 6.9.1085 (1 Dec 2026) - HIS QUESTION "how can we make it strict if a builder having more than one ongoing sites?", then "ok build it". New lead: a mobile already on the book can no longer be saved again with a second Save. The card shows his cards (Open) and "+ New site for <him>", which fills his name, mobile, executive, partners, district and type and asks only the site ("Ashish Bhuker - Panipat - Sector 15"); each site stays its own card. The only way past is an admin with a typed reason (family member / new owner), written as dup:mobile with the reason. 6.9.1084 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first to check duplicate entry strictly; can it be possible to take access of device contacts; ... if typing name initials will suggest names". New partner now asks the mobile FIRST (checked as typed, as 6.9.1074), like New lead (6.9.1050). A Contacts button beside the mobile on New lead, New partner and Which client? picks the number from the phone (Android Chrome - iPhone and computers do not allow a web page this, so there the button is not drawn). Which client? and every partner search also find a name by its initials ("r k" or "rk" finds Rajesh Kumar). 6.9.1083 - 6.9.1083 (30 Nov 2026) - measured on 6.9.1082 live: a return naming no challan read the AVERAGE its brand earned, so Manish Singla printed lines at 4.28%, 4.24%, 4.21%. It now reverses at the rate of that brand's last delivery to the client on or before the return - a real rate (5% or 4.2%), which joins that rate's line. 6.9.1082 (30 Nov 2026) - 6.9.1082 (30 Nov 2026) - HIS SCREEN: Mahabir's statement, Manish Singla 4.1%, Pawan Narang 4.9%, Rajesh Mittal 4.8%; his words "fix for all, its still showing 4.9, do fix that 5% on basic or other all %age on basic for all". Two causes. (1) A client whose brands earn at different rates printed one blended %; now every rate gets its own line under the client - brands, Basic Amt, rate, incentive - so each line is Basic Amt x rate. (2) A return naming no challan reversed at the rate of the return's day (the card's), not at what the goods earned - which is how Manish Singla read 4.1%, below every rate he earned there; it now reverses at the rate that brand earned on that client, as the statement says. 6.9.1081 (30 Nov 2026) - 6.9.1081 (30 Nov 2026) - HIS SCREEN: Vikas's statement "Ar Manish Gupta ... Basic Amt 2,72,882 Rate 4.9% Incentive 13,412"; his words "instead of 4.9% show 5% on basic amt (amt before gst), for all", and his answer "Basic Amt for all". Every incentive is now on the amount before GST - deliveries before the card (05/10) too, which earned on the full bill. The Basic Amt column is the part that earns (a 0% brand on the same challan is left out) and the rate is the brand's own, so 5% x Basic Amt = the incentive. 6.9.1080 (30 Nov 2026) - 6.9.1080 (30 Nov 2026) - HIS WORDS on the Old deliveries list: "its must reduce incentive for material return, its calculating only on dispatch must consider material return also for all". The list now shows each man's figure after his client's received returns, worked by the incentive book itself, with the amount the returns take back. 6.9.1079 (30 Nov 2026) - 6.9.1079 (30 Nov 2026) - HIS SCREEN: Ar Manish Gupta - Karnal - NK Const., plumber Vikas, rates 5/3/1 and "Earned on this client Rs 0"; his words "I have preset plumber incentive from start date and press ok, still its not calculating his incentive, do fix for all partners such issue". Every delivery there is before the incentive card started (05/10); the 5/3/1 is the card's, which pays only from that day, and before it a delivery pays the client's own rate - never typed. The client panel now says so with the amount, and "Old deliveries with no rate" (client panel and Incentives) lists every such line in the book; the ones he ticks are paid at the card's rate. 6.9.1078 (30 Nov 2026) - 6.9.1078 (30 Nov 2026) - HIS SCREEN: quoting for architect AR095 Mehaul Jain, tapped him in Which client? and got a New lead form saying "Not a client's number - it belongs to partner AR095" and "Already registered: site Friend Colony 45"; his words "selecting an architect for new quote saying to register it as new lead, why so?". Every quote and challan is filed on a client card (the HISAB, dues and stage live there), and a partner buying in his own name had none - so 6.9.1077 sent him through the New lead form, whose mobile check is built to stop a partner's number being typed as a client's. Now a partner tapped in Which client? gets his client card made in one confirmed step - his own name, mobile, town and area, marked as his own account, his executive as owner - and the quote goes straight on. 6.9.1077 (30 Nov 2026) - HIS WORDS (screen: "Which client? Type client name..."): "make provision to search client by its phone no, also include partners in search result, sometime challan is to be made by partners name". The box under Which client? now searches name, mobile (any part, with or without +91 / spaces), area and town of every client - across all towns when digits are typed - and every partner too. A tap on a client goes straight on; a tap on a partner uses his client card if he has one (same name or same mobile), else opens New lead with his name, mobile and town filled. 6.9.1076 (30 Nov 2026) - HIS WORDS: "fix all such duplicates, they are screwing me, and wasting lots of time". The 20 shared names were fixed on his book with his approval (2 merged, the rest renamed "Name - Town", audit partners:dedupe). This stops it coming back: a NEW partner, or a rename, whose name another partner already carries is refused, and the form offers "<name> - <city>" in one tap. 6.9.1075 (30 Nov 2026) - ALSO HIS WORDS: "once selected, show partner phone no also to cross check" - under every partner picker the picked man's number, town and mobile now show (a tap rings him); a name two partners carry says so with both. AND HIS SCREEN, on 6.9.1074: Plumber search "7864044000" -> "No plumber matches". MEASURED on his book: two partners are called "Sunil" (PL091 Panipat, PL108 Sonipat - the one with this mobile), and 21 names are carried by more than one partner. Every partner list kept the FIRST of a name and dropped the rest before searching, so PL108 could never be found. The search list now looks at every partner (by record, not by name). A partner whose name another partner also carries cannot be picked by that name - a delivery records the partner by name, so his incentive could land on the other man - so tapping him opens his card with a name of his own already written ("Sunil - Sonipat"); Save renames him everywhere and he is picked. 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
   /* before: */   /* 6.9.1069 (28 Nov 2026) - HIS WORDS: "make it a standard rule that at the time of challan finalization, if item included tablet salt, always ask to add service charge" and "in hisab client, master account and sites under it can have different owners ... all sites can also have different owners". Finalise asks, every time a challan carries salt and no service line: add the service charge (filled from the rate card / the client's past charge, Rs 0 when the softener is under warranty or AMC) or say why not - one of the two is required, both are audited. Master accounts: each site's owner is shown and changed on the master's card (the same PIN-checked change, from today or from the start); a new site opened under a master asks whose it is; the HISAB list names each site's owner under its builder. */
   /* before: */   /* 6.9.1068 (27 Nov 2026) - Stock in hand: MRP and value at MRP beside the purchase rate (live: 17 TOTO lines in hand, none with a purchase rate, so the value read Rs 0); names held to two lines. */
   /* before: */   /* 6.9.1067 (27 Nov 2026) - HIS WORDS: "Stock in hand section is very confusing, we have to make it simple, let us say i want to check current TOTO stock in hand its not showing any option, want proper display in table format with product pics". The Stock screen opens on "Stock in hand": a button per brand (TOTO, Huliot, ...) with how many products and their value, search, a category pick, and a table with the picture, product, category, in hand, on challans, free, rate and value - grouped by category with subtotals. The per-box ordering table he had as "All stock" is one tap away as "Ordering sheet", unchanged. */
@@ -583,49 +583,133 @@
      a product list that is missing a field the screen now wants to show. */
   var CAT_V = 2;
 
-  var STAGES = ["Enquiry / Not started", "Foundation", "Structure / Slab", "Brickwork",
-    "Concealed Plumbing", "Concealed Electrical", "Plastering", "Flooring / Tiling",
-    "Sanitary & CP Fitting", "Painting", "Final Fitout / Handover", "Completed"];
+  var STAGES = ["Foundation - DPC", "All Slab Done", "Brickwork Complete", "Concealed Plumbing", "Plaster", "Sanitary & CP", "Fit-out", "Completed"];   /* 6.9.1090 - his eight */
 
   var PITCH = {
-    "Enquiry / Not started": ["Introduce the range", "Share the catalogue", "Book a site visit"],
-    "Foundation": ["SWR / drainage pipes", "Underground tank fittings", "Sump pump"],
-    "Structure / Slab": ["Conduit pipes", "Earthing accessories"],
-    "Brickwork": ["Plan the plumbing layout", "Quote concealed pipe requirement"],
-    "Concealed Plumbing": ["CPVC / UPVC pipes and fittings", "Concealed valves", "Water tank"],
-    "Concealed Electrical": ["Wires and cables", "MCB / distribution board", "Conduits"],
-    "Plastering": ["Follow up - keep the quote warm"],
-    "Flooring / Tiling": ["Floor drains and gratings", "Bathroom waste fittings"],
-    "Sanitary & CP Fitting": ["CP fittings and faucets", "Sanitaryware", "Shower systems"],
-    "Painting": ["Water heater / geyser", "Pumps"],
-    "Final Fitout / Handover": ["Water heater / geyser", "RO / water purifier", "Solar water heater", "Pressure pump", "Lights and fans"],
+    "Foundation - DPC": ["Share the catalogue", "SWR / underground drainage pipes", "Underground tank fittings, sump pump", "Book a site visit"],
+    "All Slab Done": ["Sleeves and floor-drain positions", "Lock the concealed pipe requirement"],
+    "Brickwork Complete": ["Quote concealed pipes and fittings", "Concealed cisterns before plaster"],
+    "Concealed Plumbing": ["CPVC / PPR / UPVC pipes and fittings", "Concealed valves and diverters", "Water tank"],
+    "Plaster": ["Follow up - keep the quote warm", "Waterproofing, floor drains and channels"],
+    "Sanitary & CP": ["CP fittings and faucets", "Sanitaryware", "Shower systems"],
+    "Fit-out": ["Water heater / heat pump", "RO / softener", "Solar water heater", "Pressure pump", "Ventilation"],
     "Completed": ["AMC offer", "Solar / inverter upgrade", "Ask for a referral"]
   };
 
-  var STAGES2 = ["Design / Drawing","Excavation / Foundation","Structure / Slab","Brickwork / Masonry",
-    "Concealed Plumbing (rough-in)","Concealed Electrical","Plastering","Waterproofing",
-    "Flooring / Tiling","Sanitary & CP Fitting","False Ceiling / Painting","Final Fitout / Handover","Post-Handover / AMC"];
+  var STAGES2 = STAGES;   /* 6.9.1090 - one list of eight; the 13-stage scale is gone (old names fold in through stgNorm) */
   var PSTATUS = ["Not pitched","Pitched","Quoted","Negotiating","Won","Lost","Not applicable"];
 
   /* What to pitch at each construction stage (keyed to STAGES2, the 13-stage site scale).
      This is the always-on playbook: it needs NO per-brand rule set up — set a site's stage and
      the Pitch board instantly shows what fits. `win:true` marks a fast-closing window (concealed
      work that gets sealed inside the wall — miss it and the sale is gone for this project). */
-  var PITCH2 = {
-    "Design / Drawing":            { lines:["Share the catalogue & brand range","Get pipes / CP / water systems specified in the drawing","Book a site visit"], win:false },
-    "Excavation / Foundation":     { lines:["SWR / underground drainage pipes","Underground water tank & fittings","Sump / dewatering pump"], win:false },
-    "Structure / Slab":            { lines:["Conduit pipes for the slab","Earthing accessories","Confirm sleeves / inserts for plumbing"], win:false },
-    "Brickwork / Masonry":         { lines:["Lock the concealed pipe requirement","Quote CPVC / UPVC rough-in","Fix bathroom & kitchen point count"], win:true },
-    "Concealed Plumbing (rough-in)":{ lines:["CPVC / UPVC pipes & fittings","Concealed valves & diverters","Overhead / underground tanks"], win:true },
-    "Concealed Electrical":        { lines:["Wires & cables","MCB / distribution board","Conduits & switch boxes"], win:true },
-    "Plastering":                  { lines:["Keep the quote warm — follow up","Confirm CP & sanitary selections","Quote waterproofing chemicals"], win:false },
-    "Waterproofing":               { lines:["Waterproofing membranes & chemicals","Bathroom & terrace treatment"], win:true },
-    "Flooring / Tiling":           { lines:["Floor drains, gratings & traps","Bathroom waste fittings","Balcony / terrace outlets"], win:true },
-    "Sanitary & CP Fitting":       { lines:["CP fittings & faucets","Sanitaryware — WC, basins","Shower systems & health faucets"], win:true },
-    "False Ceiling / Painting":    { lines:["Water heater / geyser","Exhaust & ventilation","Confirm pressure-pump points"], win:false },
-    "Final Fitout / Handover":     { lines:["Water heater / geyser","RO / water purifier","Water softener","Pressure pump","Solar water heater"], win:true },
-    "Post-Handover / AMC":         { lines:["AMC / extended warranty","Salt & filter refills","Solar / inverter upgrade","Ask for a referral"], win:false }
+  var PITCH2 = {   /* 6.9.1090 - his eight stages; the folded stages' lines are kept under the stage they fold into */
+    "Foundation - DPC":   { lines:["Share the catalogue & brand range","Get pipes / CP / water systems specified in the drawing","SWR / underground drainage pipes","Underground water tank & sump pump"], win:false },
+    "All Slab Done":      { lines:["Sleeves / inserts for plumbing through the slab","Floor-drain positions","Fix bathroom & kitchen point count"], win:false },
+    "Brickwork Complete": { lines:["Lock the concealed pipe requirement","Quote CPVC / PPR rough-in","Concealed cisterns before plaster"], win:true },
+    "Concealed Plumbing": { lines:["CPVC / PPR / UPVC pipes & fittings","Concealed valves & diverters","Overhead / underground tanks","Points for heat pump, pumps, softener"], win:true },
+    "Plaster":            { lines:["Keep the quote warm - follow up","Confirm CP & sanitary selections","Waterproofing, floor drains, gratings & channels"], win:true },
+    "Sanitary & CP":      { lines:["CP fittings & faucets","Sanitaryware - WC, basins","Shower systems & health faucets"], win:true },
+    "Fit-out":            { lines:["Water heater / heat pump","RO / water purifier","Water softener","Pressure pump","Solar water heater","Exhaust & ventilation"], win:true },
+    "Completed":          { lines:["AMC / extended warranty","Salt & filter refills","Solar / inverter upgrade","Ask for a referral"], win:false }
   };
+
+  /* ===== EIGHT STAGES, AND THE CHALLAN MOVES THEM  (CRM 6.9.1090 / Visit 1.30.0, 1 Dec 2026) =====
+     HIS WORDS: "make this also standard rule that crm will set stage as per product supplied in challan, also minimise stages
+     there are too many stages" and his list: "Foundation - DPC, All Slab Done, Brickwork Complete, Concealed plumbing, Plaster,
+     Sanitary & CP, Fit-out, Completed", the CRM moving a client forward by itself from what his challan supplied, never back.
+     MEASURED 1 Dec: 254 sites on 18 different stage names (the 13-stage and the old 12-stage lists both in use), 547 challans.
+     Every old name folds into one of the eight (stgNorm) - in memory, nothing on the sheet is rewritten. A dispatched or received
+     challan sets the floor: the furthest brand on it says where the site has got to (STG_BRAND), and a recorded stage below
+     that floor reads as the floor. A stage recorded AHEAD of the challans stays where it is. Never Completed from a challan.
+     Sanitaar (SS press pipes), drain chambers, Geberit concealed cisterns and Stellar tanks are rough-in goods, so they move a
+     site to Concealed Plumbing, not Sanitary & CP; MEA channels go in with the floor, so Plaster. */
+  var STG8 = ["Foundation - DPC", "All Slab Done", "Brickwork Complete", "Concealed Plumbing", "Plaster", "Sanitary & CP", "Fit-out", "Completed"];
+  function stgNorm(v) {
+    var s = String(v == null ? "" : v).trim(); if (!s) return "";
+    if (STG8.indexOf(s) > -1) return s;
+    var l = s.toLowerCase();
+    if (/post.?handover|\bamc\b|complet|closed/.test(l)) return STG8[7];
+    if (/fit.?out|handover|paint|ceiling/.test(l)) return STG8[6];
+    if (/sanitary|\bcp\b/.test(l)) return STG8[5];
+    if (/plaster|waterproof|floor|tiling|\btile/.test(l)) return STG8[4];
+    if (/plumb|rough|electric/.test(l)) return STG8[3];
+    if (/brick|masonry/.test(l)) return STG8[2];
+    if (/slab|structure/.test(l)) return STG8[1];
+    if (/found|excavat|dpc|design|drawing|enquiry|not started/.test(l)) return STG8[0];
+    return s;
+  }
+  function stgIdx(v) { return STG8.indexOf(stgNorm(v)) + 1; }   /* 0 = no stage */
+  var STG_BRAND = [
+    [/^(HULIOT|HELIROMA|DRP|CPVC|DWC|SANITAAR|DRAIN|GEBERIT|STELLAR|NEXGEN)/, 4],
+    [/^MEA\b/, 5],
+    [/^(TOTO|FIMA|OYSTER)/, 6],
+    [/^(GREEN HEAT|GHP|PENTAIR|LEO\b|GRUNDFOS|ADANI|INAIR|LUNOS|EUREKA)/, 7]
+  ];
+  function stgOfBrand(b) {
+    var u = String(b || "").toUpperCase().trim(); if (!u) return 0;
+    for (var i = 0; i < STG_BRAND.length; i++) if (STG_BRAND[i][0].test(u)) return STG_BRAND[i][1];
+    return 0;
+  }
+  function stgChallanMap(chs) {   /* lower-cased client name -> { n: stage no from his challans, no: challan no } */
+    var m = {};
+    (chs || []).forEach(function (c) {
+      if (!c || !/dispatch|receiv|deliver/i.test(String(c.status || ""))) return;
+      try { if (isCancelled("challans", c.id)) return; } catch (eC) { }
+      var k = String(c.customerName || "").trim().toLowerCase(); if (!k) return;
+      var its = []; try { its = JSON.parse(c.itemsJson || "[]") || []; } catch (e) { its = []; }
+      var best = stgOfBrand(c.brand);
+      its.forEach(function (x) { var n = stgOfBrand((x && x.brand) || ""); if (n > best) best = n; });
+      if (best && (!m[k] || best > m[k].n)) m[k] = { n: best, no: c.challanNo || "" };
+    });
+    return m;
+  }
+  function stgForward(rec, chN) { var r = stgIdx(rec); return (chN || 0) > r ? STG8[chN - 1] : stgNorm(rec); }
+  var _stgKey = "";
+  function stgApply(force) {   /* every stage on the book read as one of the eight, moved forward by his challans */
+    if (!S.data) return;
+    var si = S.data.sites || [], ch = S.data.challans || [];
+    var key = si.length + "|" + ch.length + "|" + (S.data.clients || []).length + "|" + si.reduce(function (a, x) { var u = String((x && (x.updatedAt || x.createdAt)) || ""); return u > a ? u : a; }, "") + "|" + ch.reduce(function (a, x) { var u = String((x && (x.updatedAt || x.dispatchedAt || x.createdAt)) || ""); return u > a ? u : a; }, "");
+    if (!force && key === _stgKey) return;
+    _stgKey = key;
+    var chm = stgChallanMap(ch);
+    ["sites", "customers", "clients"].forEach(function (t) {
+      (S.data[t] || []).forEach(function (r) {
+        if (!r) return;
+        var k = String((t === "sites" ? (r.client || r.name) : r.name) || "").trim().toLowerCase(), c = chm[k];
+        if (!r.stage && !c) return;
+        var nv = stgForward(r.stage, c ? c.n : 0);
+        if (nv !== r.stage) {
+          try { Object.defineProperty(r, "_stgWas", { value: String(r.stage || ""), enumerable: false, configurable: true, writable: true }); } catch (e) { }
+          r.stage = nv;
+        }
+      });
+    });
+  }
+
+  /* the 14 pitch rules were numbered on the 13-stage scale; until the "rules:stage8" audit row says they were rewritten, they are
+     read here on the eight (old 1,2 -> 1; 3 -> 2; 4 -> 3; 5,6 -> 4; 7,8,9 -> 5; 10 -> 6; 11,12 -> 7; 13 -> 8) */
+  var STG_OLD13 = [0, 1, 1, 2, 3, 4, 4, 5, 5, 5, 6, 7, 7, 8];
+  function stgRulesDone() { return (S.data.audit || []).some(function (a) { return a && String(a.action || "") === "rules:stage8"; }); }
+  function stgRulesFix() {
+    if (!S.data || stgRulesDone()) return;
+    (S.data.rules || []).forEach(function (r) {
+      if (!r || r._s8) return;
+      ["pitchBy", "supplyAt"].forEach(function (f) { var n = Number(r[f]) || 0; if (n > 0 && n <= 13) r[f] = STG_OLD13[n]; });
+      try { Object.defineProperty(r, "_s8", { value: 1, enumerable: false, configurable: true }); } catch (e) { }
+    });
+  }
+  function stgRulesMigrate() {   /* run once, by the owner's yes of 1 Dec 2026: writes the 14 rules on the eight, then the marker */
+    if (stgRulesDone()) return Promise.resolve("already");
+    stgRulesFix();
+    var rs = (S.data.rules || []).slice();
+    return rs.reduce(function (pr, r) { return pr.then(function () { return save("rules", Object.assign({}, r), true); }); }, Promise.resolve())
+      .then(function () {
+        var now = new Date().toISOString();
+        return save("audit", { id: "S8-" + Date.now(), createdAt: now, actor: S.user || "", action: "rules:stage8", target: "rules",
+          detail: JSON.stringify({ n: rs.length, map: "13->8", rules: rs.map(function (r) { return [r.id, r.brand, r.pitchBy, r.supplyAt].join("|"); }) }), ip: "" }, true);
+      }).then(function () { return "done " + rs.length; });
+  }
 
   var LOCATIONS = ["Panipat", "Sonipat", "Karnal", "Rohtak"];   /* 6.9.782 - Rohtak (his answer, 13 Oct 2026: "Yes, add Rohtak now") */
   var CLIENT_TYPES = ["Builder", "Architect", "Plumber", "Contractor", "Home owner", "Dealer", "PMC"];
@@ -5231,7 +5315,7 @@ window.addEventListener("beforeunload", function (ev) {
   }
 
   /* ---------------- pitch matrix ---------------- */
-  function stageNo(site) { var i = STAGES2.indexOf((site || {}).stage); return i < 0 ? 0 : i + 1; }
+  function stageNo(site) { return stgIdx((site || {}).stage); }   /* 6.9.1090 - any old name reads as one of the eight */
   function siteById(id) { return S.data.sites.filter(function (x) { return x.id === id; })[0] || null; }
   /* v6.9.216 - a pitch row reached BOTH ways. Until this version pitchRow() matched on siteId
      alone while the client brand board wrote every one of its rows with siteId:"", so the two
@@ -8395,6 +8479,7 @@ window.addEventListener("beforeunload", function (ev) {
     /* v6.9.218 - quotes and pitch rows can now move in and out of the live list, and both feed
        per-paint indexes. Busting them here means no caller has to remember to. */
     _pitchIdx = null; _cbgCache = null; _clStageCache = null; _lsnCache = null;
+    try { stgRulesFix(); stgApply(true); } catch (eStg) { }   /* 6.9.1090 - eight stages, forward from his challans */
     /* v6.9.373 - and the money ones. This function MOVES CHALLANS out of S.data, so a ledger
        memoised before it ran counts goods that have just been cancelled. */
     _ledCache = null; _cqCache = null; _cwbCache = null;
@@ -9303,7 +9388,7 @@ window.addEventListener("beforeunload", function (ev) {
          for is a building with no owner, and that is exactly how PreetPal Singh vanished. */
       strictClientField("s_client", x.client) +
       '<label>Mobile</label><input id="s_mobile" inputmode="numeric" value="' + esc(x.mobile) + '"/>' +
-      '<label>Current construction stage</label><select id="s_stage">' + opts(STAGES2, x.stage || STAGES2[0]) + '</select>' +
+      '<label>Current construction stage</label><select id="s_stage">' + opts(STAGES2, stgNorm(x.stage) || STAGES2[0]) + '</select>' +
       '<div class="grid2"><div><label>City</label><input id="s_city" value="' + esc(x.city) + '"/></div>' +
       '<div><label>Type</label><select id="s_type">' + opts(["Bungalow","Apartment","Villa Project","Commercial","Hotel","Hospital","Other"], x.type || "Bungalow") + '</select></div></div>' +
       '<div class="grid2"><div><label>Architect</label>' + partnerSelect("s_arch", "architect", x.architect, true) + '</div>' +
@@ -15675,13 +15760,14 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
        (2) every live lead or client at the construction stage where his product is bought (BX_STAGE below),
      plus anyone the owner ticks by hand; a site the owner unticks stays off even when the rule would give it.
      Now that they call and pitch, the client's mobile goes with each site (it did not before). */
-  var BX_STAGE = [
-    [/^(TOTO|FIMA|OYSTER|GEBERIT|SANITAAR)$/, /plaster|waterproof|floor|tiling|sanitary|cp fitting/i],
-    [/^(MEA|DRAIN)/, /waterproof|floor|tiling|plaster/i],
-    [/^(HULIOT|HELIROMA|DRP|CPVC|DWC)/, /design|drawing|enquiry|not started|foundation|excavation|structure|slab|brick|masonry|concealed plumbing/i],
-    [/^(GREEN HEAT|PENTAIR|LEO|GRUNDFOS)/, /concealed plumbing|plaster|painting|ceiling|final|fitout|handover/i],
-    [/^(ADANI|STELLAR)/, /painting|ceiling|final|fitout|handover|completed|post-handover/i],
-    [/^(INAIR|LUNOS)/, /concealed electrical|plaster|ceiling|final|fitout/i]
+  var BX_STAGE = [   /* 6.9.1090 - on his eight stages */
+    [/^(TOTO|FIMA|OYSTER)/, /plaster|sanitary/i],
+    [/^(GEBERIT|SANITAAR)/, /brick|concealed plumbing|plaster/i],
+    [/^(MEA|DRAIN)/, /concealed plumbing|plaster/i],
+    [/^(HULIOT|HELIROMA|DRP|CPVC|DWC)/, /foundation|slab|brick|concealed plumbing/i],
+    [/^(GREEN HEAT|PENTAIR|LEO|GRUNDFOS)/, /concealed plumbing|plaster|sanitary|fit.?out/i],
+    [/^(ADANI|STELLAR)/, /plaster|sanitary|fit.?out|completed/i],
+    [/^(INAIR|LUNOS)/, /concealed plumbing|plaster|fit.?out/i]
   ];
   function bxStageFits(brand, stage) {
     var b = String(brand || "").toUpperCase(), st = String(stage || "");
@@ -16669,6 +16755,10 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     (S.data.customers || []).forEach(function (c) { if (c && c.stage) put(c.name, c.stage); });
     /* and the client row itself, for the day the sheet grows a stage column */
     (S.data.clients || []).forEach(function (c) { if (c && c.stage) put(c.name, c.stage); });
+    /* 6.9.1090 - every answer read as one of the eight, and never behind what his challans have supplied */
+    var _chm = {}; try { _chm = stgChallanMap(S.data.challans); } catch (eCh) { _chm = {}; }
+    Object.keys(m).forEach(function (k) { m[k] = stgForward(m[k], _chm[k] ? _chm[k].n : 0); });
+    Object.keys(_chm).forEach(function (k) { if (!m[k]) m[k] = STG8[_chm[k].n - 1]; });
     _clStageCache = m;
     return m;
   }
@@ -26760,20 +26850,15 @@ function viewCatalogue() {
      page that plans the site stage by stage from the stage we have on file for the client. */
   /* what a customer is told about each stage - his own playbook (PITCH2) is for the salesman
      and says things like "keep the quote warm"; this says what the SITE needs */
-  var CUST_STAGE = {
-    "Design / Drawing": ["Choose the brands for pipes, fittings and bathrooms", "Mark every bathroom and kitchen point on the drawing", "Plan water storage, pumps and hot water"],
-    "Excavation / Foundation": ["Underground drainage (SWR) pipes", "Underground water tank and its fittings", "Sump / dewatering pump"],
-    "Structure / Slab": ["Sleeves and inserts for plumbing through the slab", "Conduit pipes in the slab", "Earthing"],
-    "Brickwork / Masonry": ["Final count of bathroom and kitchen points", "Concealed pipe layout (CPVC / UPVC)", "Concealed bodies for mixers and diverters"],
-    "Concealed Plumbing (rough-in)": ["CPVC / UPVC pipes and fittings", "Concealed valves, diverters and mixer bodies", "Overhead and underground tanks"],
-    "Concealed Electrical": ["Points for geyser, pumps and water heater", "Lines for heat pump or solar, if planned"],
-    "Plastering": ["Confirm faucet and sanitaryware selections", "Waterproofing plan for bathrooms and terrace"],
-    "Waterproofing": ["Waterproofing for bathrooms, kitchen and terrace"],
-    "Flooring / Tiling": ["Floor drains, gratings and traps", "Bathroom waste fittings", "Balcony and terrace outlets"],
-    "Sanitary & CP Fitting": ["Faucets, showers and health faucets", "Toilets, basins and bathroom accessories", "Shower systems"],
-    "False Ceiling / Painting": ["Water heater / geyser", "Exhaust and ventilation", "Pressure pump"],
-    "Final Fitout / Handover": ["Water softener and RO purifier", "Pressure pump", "Solar water heater / heat pump"],
-    "Post-Handover / AMC": ["Annual maintenance for softener, RO and pumps", "Salt and filter refills"]
+  var CUST_STAGE = {   /* 6.9.1090 - his eight stages */
+    "Foundation - DPC": ["Choose the brands for pipes, fittings and bathrooms", "Underground drainage (SWR) pipes", "Underground water tank, sump / dewatering pump"],
+    "All Slab Done": ["Sleeves and inserts for plumbing through the slab", "Floor-drain positions", "Final count of bathroom and kitchen points"],
+    "Brickwork Complete": ["Concealed pipe layout (CPVC / PPR)", "Concealed bodies for mixers and diverters", "Concealed cisterns"],
+    "Concealed Plumbing": ["Pipes and fittings", "Concealed valves, diverters and mixer bodies", "Overhead and underground tanks", "Points for geyser, pumps and heat pump"],
+    "Plaster": ["Waterproofing for bathrooms, kitchen and terrace", "Floor drains, gratings and channels", "Confirm faucet and sanitaryware selections"],
+    "Sanitary & CP": ["Faucets, showers and health faucets", "Toilets, basins and bathroom accessories", "Shower systems"],
+    "Fit-out": ["Water softener and RO purifier", "Pressure pump", "Solar water heater / heat pump", "Exhaust and ventilation"],
+    "Completed": ["Annual maintenance for softener, RO and pumps", "Salt and filter refills"]
   };
   /* the current catalogue(s) filed for a brand - exact name first, then the brand's group */
   function cbkForBrand(brand) {
@@ -27566,7 +27651,7 @@ function viewCatalogue() {
          and it cannot be added later. With no stage on file the plan starts at the drawing. */
       (function () {
         var stNow = "";
-        try { stNow = String(clientStage(q.client) || ""); } catch (e) { stNow = ""; }
+        try { stNow = stgNorm(clientStage(q.client) || ""); } catch (e) { stNow = ""; }   /* 6.9.1090 */
         var si = STAGES2.indexOf(stNow);
         var y = newPage("Planning ahead", "Your site, stage by stage");
         col(GREY); F("normal"); doc.setFontSize(8);
@@ -28426,17 +28511,17 @@ function viewCatalogue() {
   /* ===== STAGE -> WHAT TO PITCH, IN OUR BRANDS (CRM 6.9.787 / Visit 1.4.21) ===== */
   var EW_PITCH = {
     design:  { t: "Design / enquiry", win: false, lines: ["Get our brands written into the drawing: Huliot drainage, Heliroma PPR, Geberit concealed cisterns, TOTO / FIMA", "Book a showroom visit with the architect"] },
-    found:   { t: "Foundation", win: false, lines: ["Huliot HT PRO underground drainage", "Grundfos sump / dewatering pump", "Plan the Stellar water tank"] },
-    slab:    { t: "Structure / slab", win: true, lines: ["Huliot sleeves and floor-drain positions in the slab", "Lunos / INAIR wall sleeves for ventilation"] },
-    brick:   { t: "Brickwork", win: true, lines: ["Geberit / TECE concealed cisterns - before plaster", "Huliot Ultra Silent soil and waste lines", "Heliroma PPR rough-in"] },
+    found:   { t: "Foundation - DPC", win: false, lines: ["Huliot HT PRO underground drainage", "Grundfos sump / dewatering pump", "Plan the Stellar water tank"] },
+    slab:    { t: "All slab done", win: true, lines: ["Huliot sleeves and floor-drain positions in the slab", "Lunos / INAIR wall sleeves for ventilation"] },
+    brick:   { t: "Brickwork complete", win: true, lines: ["Geberit / TECE concealed cisterns - before plaster", "Huliot Ultra Silent soil and waste lines", "Heliroma PPR rough-in"] },
     plumb:   { t: "Concealed plumbing", win: true, lines: ["Heliroma PPR or Sanitaar SS press pipes", "FIMA concealed bodies and diverters", "Geberit concealed cisterns", "Huliot Ultra Silent drainage"] },
     elec:    { t: "Concealed electrical", win: true, lines: ["Power points for Green Heat heat pump, Grundfos pressure pump, Pentair softener", "INAIR / Lunos fresh-air points"] },
-    plaster: { t: "Plastering", win: false, lines: ["Keep the quote warm - follow up", "Bring them to the showroom to finalise TOTO / FIMA"] },
+    plaster: { t: "Plaster", win: true, lines: ["Keep the quote warm - follow up", "Bring them to the showroom to finalise TOTO / FIMA", "TECE shower drains, MEA channels for terrace and balcony", "Huliot floor traps"] },   /* 6.9.1090 - waterproofing and flooring fold in here */
     water:   { t: "Waterproofing", win: true, lines: ["TECE shower drains", "MEA channels for terrace and balcony"] },
     floor:   { t: "Flooring / tiling", win: true, lines: ["TECE Showerline drains", "MEA drainage channels", "Huliot floor traps"] },
-    cp:      { t: "Sanitary & CP fitting", win: true, lines: ["TOTO sanitaryware and Washlets", "FIMA faucets and showers", "Oyster shower systems", "Geberit flush plates"] },
+    cp:      { t: "Sanitary & CP", win: true, lines: ["TOTO sanitaryware and Washlets", "FIMA faucets and showers", "Oyster shower systems", "Geberit flush plates"] },
     paint:   { t: "Painting / false ceiling", win: false, lines: ["Lunos / INAIR ventilation", "Green Heat heat pump", "Grundfos pressure pump"] },
-    fitout:  { t: "Final fit-out / handover", win: true, lines: ["Pentair softener and filters", "Grundfos pressure pump", "Green Heat heat pump", "Stellar tank, Eureka Forbes RO, Adani solar"] },
+    fitout:  { t: "Fit-out", win: true, lines: ["Pentair softener and filters", "Grundfos pressure pump", "Green Heat heat pump", "Lunos / INAIR ventilation", "Stellar tank, Eureka Forbes RO, Adani solar"] },   /* 6.9.1090 - painting / ceiling folds in here */
     done:    { t: "Completed", win: false, lines: ["AMC for Pentair / Grundfos / Green Heat", "Ask for a referral"] }
   };
   function ewStageKey(st) {
@@ -59788,7 +59873,7 @@ function viewCatalogue() {
             by: Number(r.pitchBy) || 0, line: r.line || r.brand }));
       });
 
-      var post = String(stage).toLowerCase().indexOf("post-handover") >= 0;
+      var post = stgNorm(stage) === "Completed";   /* 6.9.1090 */
       var qs = clientQuotes(st.client);
       var fresh = qs.filter(function (q) { return -daysTo(q.updatedAt || q.createdAt || "") <= 30; });
 
@@ -61415,7 +61500,7 @@ function viewCatalogue() {
       '<div><label>Type</label><select id="m_type">' + opts([""].concat(TYPES), c.type) + '</select></div>' +
       '<div><label>Status</label><select id="m_status">' + opts(STATUSES, c.status || "Warm") + '</select></div>' +
       '</div>' +
-      '<label>Construction stage</label><select id="m_stage">' + opts(STAGES, c.stage || STAGES[0]) + '</select>' +
+      '<label>Construction stage</label><select id="m_stage">' + opts(STAGES, stgNorm(c.stage) || STAGES[0]) + '</select>' +
       /* v6.9.212 - grouped by trade, not one flat run of every partner on the book. */
       '<label>Referred by (partner)</label><select id="m_assoc">' + partnerAnyOptions(c.associate) + '</select>' +
       '<label>Notes</label><textarea id="m_notes">' + esc(c.notes) + '</textarea>' +
