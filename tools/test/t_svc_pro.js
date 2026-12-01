@@ -29,4 +29,15 @@ H.ok("UPI screenshot: picked, kept and uploaded", /id="sv2_upipic"/.test(src) &&
 H.ok("the place is kept on the complaint and offered later", /if \(d\.gps && d\.gps\.lat\) \{ t\.gps = d\.gps;/.test(src) && /Navigate there/.test(src));
 H.ok("his complaints as a table on New complaint", /h \+= svLastPlace\(c\.name\) \+ svLogTable\(c\.name\);/.test(src));
 H.ok("an old machine: month and year", /_d" type="month"/.test(src) && /f\.od = f\.od \+ "-01"/.test(src));
+/* 4.7.1 - his report: a CRM client's number on the public form was not recognised */
+var CW = H.lift("service", ["cxMob", "cxInstall", "cxClient", "cxWho"], {
+  installs: function () { return [{ client: "Machine Man", mobile: "9000000001" }]; },
+  clients: function () { return [{ name: "Ramesh Chug - Sec 11", mobile: "+91 98120 83516", area: "Sector 11-12" }]; } }, []);
+H.eq("CRM client with no machine: named from the CRM", CW.cxWho({ Mobile: "9812083516", Name: "(name on file)" }), "Ramesh Chug - Sec 11");
+H.eq("CRM client: the book's name beats what was typed", CW.cxWho({ Mobile: "9812083516", Name: "Ramesh" }), "Ramesh Chug - Sec 11");
+H.eq("machine on file still first", CW.cxWho({ Mobile: "9000000001", Name: "x" }), "Machine Man");
+H.eq("stranger: what he typed", CW.cxWho({ Mobile: "9111111111", Name: "Ajay" }), "Ajay");
+H.eq("stranger with no name", CW.cxWho({ Mobile: "9111111111", Name: "(name on file)" }), "(no name)");
+var cxs = require("fs").readFileSync(__dirname + "/../../complaint/index.html", "utf8");
+H.ok("public form: name optional, sent as (name on file)", !/if\(!name\)\{ document\.getElementById\('f-name'\)/.test(cxs) && /\|\| '\(name on file\)'/.test(cxs));
 H.done();
