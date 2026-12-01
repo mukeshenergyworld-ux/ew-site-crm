@@ -357,8 +357,8 @@ function ewmHtml(n, pre, act, brands, products, chip) {
     sug.concat(rest).concat(f.prods.filter(function (p) { return sug.indexOf(p) < 0 && rest.indexOf(p) < 0; })).map(function (p) { return ch(f.prods.indexOf(p) >= 0, "mp", p, p); }).join("") + '</div>' +
     '<div class="grid2"><div><input id="' + pre + '_pn" placeholder="Not in the list? Type the product" value="' + ewmEsc(f.prodNew || "") + '"/></div><div><button type="button" class="btn sm" data-act="' + act + '-mpn" style="min-height:44px">+ Add this product</button></div></div>';
   h += f.prods.map(function (p, i) { return '<label>Model / capacity &mdash; ' + ewmEsc(p) + '</label><input id="' + pre + '_m' + i + '" placeholder="e.g. 1054, 5 kW, 1 HP" value="' + ewmEsc(f.models[p] || "") + '"/>'; }).join("");
-  h += '<div class="grid2"><div><label>Installed on</label><input id="' + pre + '_d" type="date" max="' + ewmToday() + '" value="' + ewmEsc(f.od || "") + '"/></div>' +
-    '<div><label>Commissioned on (if different)</label><input id="' + pre + '_c" type="date" max="' + ewmToday() + '" value="' + ewmEsc(f.oc || "") + '"/></div></div>' +
+  h += '<div class="grid2"><div><label>Installed (month &amp; year)</label><input id="' + pre + '_d" type="month" max="' + ewmToday().slice(0, 7) + '" value="' + ewmEsc(String(f.od || "").slice(0, 7)) + '"/></div>' +
+    '<div><label>Commissioned (month &amp; year, if different)</label><input id="' + pre + '_c" type="month" max="' + ewmToday().slice(0, 7) + '" value="' + ewmEsc(String(f.oc || "").slice(0, 7)) + '"/></div></div>' +
     '<div class="grid2"><div><label>Warranty</label><select id="' + pre + '_w">' + [["auto", "As per the brand (worked out)"], ["out", "Out of warranty"], ["amc", "Under AMC"]].map(function (o) { return '<option value="' + o[0] + '"' + ((f.ow || "auto") === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join("") + '</select></div>' +
     '<div><label>AMC till (if AMC)</label><input id="' + pre + '_a" type="date" value="' + ewmEsc(f.oa || "") + '"/></div></div>';
   return h;
@@ -376,7 +376,10 @@ function ewmBuild(n, pre) {
   var f = ewmKeep(n, pre), brand = f.brand === "__new__" ? String(f.brandNew || "").trim() : f.brand;
   if (!brand) return f.brand === "__new__" ? "Type the brand name." : "Tap the brand.";
   if (!f.prods.length) return "Tap the product(s) installed.";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.od || "")) return "Put the date it was installed.";
+  /* 1 Dec 2026 - HIS WORDS: "if old then register a new item with its commissioning month and year only" - the 1st of that month */
+  if (/^\d{4}-\d{2}$/.test(f.od || "")) f.od = f.od + "-01";
+  if (/^\d{4}-\d{2}$/.test(f.oc || "")) f.oc = f.oc + "-01";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.od || "")) return "Put the month and year it was installed.";
   if (f.oc && f.oc < f.od) return "Commissioned before it was installed? Check the dates.";
   var w = f.ow || "auto";
   if (w === "amc" && !/^\d{4}-\d{2}-\d{2}$/.test(f.oa || "")) return "Put the date his AMC runs till.";
@@ -461,7 +464,7 @@ function ewmBuild(n, pre) {
    Nothing here deletes anything, ever. A visit is a row added.
    ========================================================================== */
 
-  var APP_VERSION = "4.6.0";   /* 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "4.7.0";   /* 4.7.0 (1 Dec 2026) - HIS WORDS: a professional service management system. A client picked on New complaint now shows: a red "Service account blocked" when anything he owes is over 6 months old (only admin / accounts can register then), an amber warning over 3 months, his complaints as a table (date, ref, what, status, engineer, charge, map), and "Navigate there" to the place his last job was finished. The engineer sees the same warning on his Finish sheet. Service charge never under Rs 600. UPI payment screenshot upload. An old machine is entered by month and year only. The location taken at completion is kept on the complaint. 4.6.0 - 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* before: */ /* 4.5.0 */   /* 4.5.0 (18 Nov 2026) - "Mark your attendance", with the location taken now and shown before it is saved */   /* 4.4.0 (18 Nov 2026) - new app icon */   /* 4.3.0 (17 Nov 2026) - the menu opens the Tool Tracking app */   /* 4.2.0 (17 Nov 2026) - the Present tap asks where the day is and the plan; one mark shows in every app */   /* 4.1.0 (17 Nov 2026) - one tap "Present" in the header for technicians; it writes the office's attendance row */   /* 4.0.4 (4.0.4 (17 Nov 2026) - the version shows at the top beside the name */   /* 4.0.3 (4.0.3 (11 Nov 2026) - the technician's Finish sheet: which machine asked first with a button, three choices not five, the misuse chip must say why it is charging the customer, the note is taps, and a message to the owner that could not go out is held on the phone */   /* 4.0.2 (11 Nov 2026) - Finish said "mark the product with the problem first" with nothing to press: the reason and the button are on the sheet now */   /* 4.0.1 (10 Nov 2026) - the company UPI QR (the same code as on every quote PDF) with the UPI id in words */     /* 4.0.0 (10 Nov 2026) - the engineer's three screens: Jobs, Install, My money. Start / Finish with GPS; UPI to the company QR first, cash only with a photo; the owner told on Telegram at once; a WhatsApp receipt for the customer; cash in hand to hand over */     /* 3.4.0 (31 Oct 2026) - one tap, one entry */
   /* ==EW-THEME== 11 Oct 2026 - DARK OR LIGHT, ON EVERY APP.
      HIS WORDS: "dark mode light mode for every app". Three settings, kept on this phone: Auto (follow the
@@ -924,6 +927,72 @@ function ewmBuild(n, pre) {
         '</div>';
     }
     return h;
+  }
+
+  /* ===== 4.7.0 - A PROFESSIONAL SERVICE DESK  (1 Dec 2026) =====
+     HIS WORDS: "once a mobile no found in crm data, it will fetch all details automatically, will show complaint log in table format,
+     will show pending payment also; if any client payment pending from more than 3 months old it will put warning to service engg;
+     if it is 6 month old it will show service account blocked ... service charge to be taken minimum Rs 600 ... payment screenshot
+     upload option, location fetch option at the time of complaint completion, so in future other service engg can easily reach".
+     THE AGE OF WHAT HE OWES. This app has his account figure (dueOnAccount, the office ledger) but not the payments, so the age
+     is read the way the ledger itself settles it - payments clear the OLDEST bills first - so what is still owed is his NEWEST
+     deliveries: walk them newest first until they add up to the figure; the last one reached is the oldest bill not paid. More owed
+     than all his deliveries means an opening balance from before the CRM, dated by its as-on date. Service money still due is aged
+     by its own visit dates. Over 3 months: a warning. Over 6 months: the service account is blocked - a new complaint needs the
+     owner (admin or accounts) to go ahead, and the engineer is told at the door before he starts. */
+  var SV_MIN_CHARGE = 600, SV_WARN_DAYS = 90, SV_BLOCK_DAYS = 180;
+  function svDaysSince(d) { var x = Date.parse(String(d || "").slice(0, 10)), n = Date.parse(today()); return isFinite(x) && isFinite(n) ? Math.max(0, Math.round((n - x) / 86400000)) : 0; }
+  function svDueAge(name) {
+    var k = lower(name), out = { acct: 0, acctDays: 0, acctFrom: "", svc: 0, svcDays: 0, days: 0, level: "" };
+    var a = dueOnAcct(name);
+    if (a !== null && a > 0.5) {
+      out.acct = a;
+      var chs = sv2Challans().filter(function (c) { return lower(c.customerName) === k && (c.dispatchedAt || String(c.receiptReceived).toUpperCase() === "Y"); })
+        .map(function (c) { return { d: String(c.dispatchedAt || c.createdAt || "").slice(0, 10), amt: Number(c.amount) || 0 }; })
+        .sort(function (x, y) { return x.d < y.d ? 1 : x.d > y.d ? -1 : 0; });
+      var acc = 0, day = "";
+      for (var i = 0; i < chs.length && acc < a - 0.5; i++) { acc += chs[i].amt; day = chs[i].d; }
+      if (acc >= a - 0.5 && day) { out.acctFrom = day; out.acctDays = svDaysSince(day); }
+      else { var cr = clientByName(name) || {}; out.acctFrom = String(cr.openingAsOn || "").slice(0, 10); out.acctDays = out.acctFrom ? svDaysSince(out.acctFrom) : SV_BLOCK_DAYS + 1; }
+    }
+    allVisits().forEach(function (v) {
+      if (lower(v.client) !== k) return;
+      var p = visitPending(v, v.installId ? installById(v.installId) : null);
+      if (p > 0.5) { out.svc += p; out.svcDays = Math.max(out.svcDays, svDaysSince(v.date || v.createdAt)); }
+    });
+    out.days = Math.max(out.acct > 0.5 ? out.acctDays : 0, out.svc > 0.5 ? out.svcDays : 0);
+    out.level = out.days > SV_BLOCK_DAYS ? "block" : out.days > SV_WARN_DAYS ? "warn" : "";
+    return out;
+  }
+  function svDueBanner(name) {
+    var g = svDueAge(name); if (!g.level) return "";
+    var what = [g.acct > 0.5 ? money9(g.acct) + " on account" + (g.acctFrom ? " (oldest unpaid bill " + dstr(g.acctFrom) + ")" : "") : "", g.svc > 0.5 ? money9(g.svc) + " on service" : ""].filter(Boolean).join(" and ");
+    if (g.level === "block") return '<div class="card" style="margin:8px 0;border:2px solid #dc2626;background:#fef2f2"><b style="color:#b91c1c;font-size:15px">&#9940; Service account blocked &mdash; payment due ' + g.days + ' days</b>' +
+      '<div class="meta" style="color:#7f1d1d">' + esc(what) + '. No new service until it is paid, unless the owner says go ahead. Ask for the payment politely before any work.</div></div>';
+    return '<div class="card" style="margin:8px 0;border:2px solid #f59e0b;background:#fffbeb"><b style="color:#92400e">&#9888; Payment due more than 3 months (' + g.days + ' days)</b>' +
+      '<div class="meta" style="color:#78350f">' + esc(what) + '. Remind the customer politely; the office follows up.</div></div>';
+  }
+  /* his complaints, newest first, as a table */
+  function svLogTable(name) {
+    var k = lower(name), L = sv2Tickets().filter(function (t) { return lower(t.client || t.name) === k; }).slice().sort(function (a, b) { return String(b.at || "").localeCompare(String(a.at || "")); });
+    if (!L.length) return '<div class="meta" style="margin:6px 0">No earlier complaint from him.</div>';
+    var th = function (x, r) { return '<th style="padding:5px 6px;text-align:' + (r ? 'right' : 'left') + ';font-size:12px;background:#0b3b36;color:#fff;white-space:nowrap">' + x + '</th>'; };
+    var td = function (x, r) { return '<td style="padding:5px 6px;border-top:1px solid #e2e8f0;font-size:12.5px;text-align:' + (r ? 'right' : 'left') + ';vertical-align:top">' + x + '</td>'; };
+    return '<h3 class="sec">His complaints (' + L.length + ')</h3><div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table style="border-collapse:collapse;width:100%;min-width:520px"><tr>' +
+      th("Date") + th("Ref") + th("About") + th("Status") + th("Engineer") + th("Charge", 1) + th("Place") + '</tr>' +
+      L.slice(0, 12).map(function (t) {
+        return '<tr>' + td(esc(dstr(String(t.at || "").slice(0, 10)))) + td(esc(t.ref || "")) + td(esc([t.cat, t.outcome].filter(Boolean).join(" · ") || "-")) + td(esc(t.status || "")) + td(esc(t.eng || "-")) +
+          td(t.charge ? esc(money9(t.charge)) + (t.got ? '<div class="meta">' + esc(money9(t.got)) + ' paid</div>' : '') : '-', 1) +
+          td(t.gps ? '<a href="' + esc(svMapLink(t.gps)) + '" target="_blank" rel="noopener">Map</a>' : '') + '</tr>';
+      }).join("") + '</table></div>' + (L.length > 12 ? '<div class="meta">and ' + (L.length - 12) + ' older</div>' : '');
+  }
+  /* where his work was last done - the location taken when a complaint was finished */
+  function svLastPlace(name) {
+    var k = lower(name), best = null;
+    sv2Tickets().forEach(function (t) { if (t.gps && lower(t.client || t.name) === k && (!best || String(t.gpsAt) > String(best.gpsAt))) best = t; });
+    if (!best) return "";
+    return '<div class="card" style="margin:6px 0;padding:8px 10px"><b>&#128205; His place</b> <span class="meta">from ' + esc(best.ref || "a visit") + ' on ' + esc(dstr(String(best.gpsAt || "").slice(0, 10))) + '</span>' +
+      '<div class="acts" style="margin-top:6px"><a class="btn sm" href="' + esc(svMapLink(best.gps)) + '" target="_blank" rel="noopener" style="min-height:44px">Navigate there</a></div></div>';
   }
 
   /* kept: the GROSS value of the work, contract or no contract. The history shows it beside
@@ -3574,6 +3643,7 @@ function ewmBuild(n, pre) {
         if (d.to) t.status = d.to;
         if (d.eng) t.eng = String(d.eng);
         svTkProducts(t, d);   /* 2.4.0 */
+        if (d.gps && d.gps.lat) { t.gps = d.gps; t.gpsAt = a.createdAt; }   /* 4.7.0 - where the work was done */
         if (d.to === "Resolved") { t.charge = Number(d.charge) || 0; t.outcome = String(d.outcome || ""); t.visitId = String(d.visitId || ""); t.doneAt = a.createdAt; }
         if (Number(d.collected) > 0) { t.got += Number(d.collected); t.mode = String(d.mode || ""); }
         t.steps.push({ at: a.createdAt, by: a.actor || "", to: d.to || "", note: String(d.note || ""), eng: d.eng || "", charge: d.charge, got: d.collected, outcome: d.outcome || "" });
@@ -4109,6 +4179,9 @@ function ewmBuild(n, pre) {
       '<button class="chip bchip' + (F.got === "no" ? ' on' : '') + '" data-act="sv2-fg" data-k="no" style="min-height:52px">Not paid</button></div>';
     if (F.got === "upi") h += '<div class="card" style="text-align:center;padding:10px"><div class="meta">Show this QR to the customer. The money goes to Energy World.</div><div style="font-weight:800;margin:4px 0">UPI: Pos.11363629@indus</div>' +
       '<img src="../assets/upi_qr.png?v=1" alt="Energy World UPI QR" style="max-width:240px;width:100%;margin:6px auto;display:block" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'block\'"/><div class="note warn-t" style="display:none">The company QR is not on the app yet. Use the Energy World UPI from the office.</div></div>';
+    if (F.got === "upi") h += '<div class="card" style="padding:10px"><div style="font-weight:700">Screenshot of the payment <span class="pill">recommended</span></div>' +   /* 4.7.0 */
+      '<div class="meta" style="margin:2px 0 6px">The customer\u2019s UPI success screen, or a photo of it - the office matches it to the bank.</div>' +
+      '<input type="file" accept="image/*" id="sv2_upipic"/>' + (F.upiPic ? '<div class="pill grn" style="margin-top:6px">&#10003; screenshot added</div>' : '') + '</div>';
     if (F.got === "cash") h += '<div class="card" style="padding:10px"><div style="font-weight:700">Photo of the cash or the signed receipt <span class="pill red">required</span></div>' +
       '<div class="meta" style="margin:2px 0 6px">Cash is only recorded with a photo. The owner gets the photo at once.</div>' +
       '<input type="file" accept="image/*" capture="environment" id="sv2_cashpic"/>' + (F.cashPic ? '<div class="pill grn" style="margin-top:6px">&#10003; photo taken</div>' : '') + '</div>';
@@ -4180,7 +4253,7 @@ function ewmBuild(n, pre) {
   function sv2FinSheet() {
     var F = S.fin || {}, t = sv2Find(F.id); if (!t) return '<h2>Not found</h2><div class="acts"><button class="btn gry" data-act="close">Close</button></div>';
     var cv = tkCover(t);
-    if (svEng()) return svFinSheetEng(F, t, cv);   /* 4.0.0 */
+    if (svEng()) return svDueBanner(t.client || t.name) + svFinSheetEng(F, t, cv);   /* 4.0.0; 4.7.0 - the dues, at the door */
     /* ======= 4.0.2 - A BLOCK WITH NO WAY PAST IT =======
        REPORTED 11 Nov 2026, on EWC-111026-003: he filled the whole Finish form - Repaired,
        1300, received by UPI, "heating element" - pressed Finish, and got "Mark the product
@@ -4228,7 +4301,7 @@ function ewmBuild(n, pre) {
     if (!(t.products || []).length && !t.noProd) { toast("Tap the button at the top and put his machines in first."); return; }
     if (svNeedsMark(t)) { toast("Tap the button at the top and say which machine went wrong."); return; }
     if (!F.out) { toast("Say what you did."); return; }
-    var cv = tkCover(t), ins = tkInstall(t), rate = num(tkRateFor(ins ? "Repair" : "Labour job"));
+    var cv = tkCover(t), ins = tkInstall(t), rate = Math.max(SV_MIN_CHARGE, num(tkRateFor(ins ? "Repair" : "Labour job")));   /* 4.7.0 - never under Rs 600 */
     /* 4.0.3 - the chip that moves money gives its reason */
     if (F.out === "Not a fault / misuse" && cv.ok && String(F.why2 || "").trim().length < 4) {
       toast("Say why it is not a warranty fault - the customer is being charged " + money(rate) + ".");
@@ -4260,7 +4333,7 @@ function ewmBuild(n, pre) {
       var finish = function () {
         if (got > 0) tkMove(tk, got + 0.5 >= chg ? { to: "Paid", collected: got, mode: mode, pic: picUrl || undefined, gps: g.lat ? g : undefined } : { to: "", collected: got, mode: mode, pic: picUrl || undefined, gps: g.lat ? g : undefined, note: "part received" });
         var who = String(t.client || t.name || ""), line = "SERVICE - " + S.user + " finished " + (t.ref || "a job") + " at " + who + (t.area ? " (" + t.area + ")" : "") + "\n" + F.out +
-          (chg > 0 ? "\nCharge " + money(chg) + " - " + (got > 0 ? "received " + money(got) + " by " + mode + (mode === "Cash" ? (picUrl ? " (photo: " + picUrl + ")" : " (NO PHOTO)") : "") : "NOT PAID: " + F.why) : "\nFree - " + cv.txt) +
+          (chg > 0 ? "\nCharge " + money(chg) + " - " + (got > 0 ? "received " + money(got) + " by " + mode + (mode === "Cash" ? (picUrl ? " (photo: " + picUrl + ")" : " (NO PHOTO)") : (picUrl ? " (screenshot: " + picUrl + ")" : "")) : "NOT PAID: " + F.why) : "\nFree - " + cv.txt) +
           (g.lat ? "\nGPS " + svMapLink(g) + " (\u00b1" + g.acc + " m)" : "\nGPS not available");
         svTellOwner(line);
         var mob = cxMob(t.mobile);
@@ -4268,8 +4341,9 @@ function ewmBuild(n, pre) {
         S.cxTell = { ref: t.ref, name: who, mobile: mob.length === 10 ? mob : "", text: svReceiptText(t, chg, got, mode, F.out, cv) };
         S.sheet = sheetCxTell(); render();
       };
-      if (F.cashPic && mode === "Cash") {
-        api("pdfHost", { pdfBase64: F.cashPic.b64, filename: ("cash-" + (t.ref || t.id) + "-" + Date.now() + ".jpg").replace(/[^\w.-]+/g, "_"), mime: "image/jpeg" }, 240000)
+      var _pic = mode === "Cash" ? F.cashPic : mode === "UPI" ? F.upiPic : null;   /* 4.7.0 - the UPI screenshot goes up the same way */
+      if (_pic) {
+        api("pdfHost", { pdfBase64: _pic.b64, filename: ((mode === "Cash" ? "cash-" : "upi-") + (t.ref || t.id) + "-" + Date.now() + ".jpg").replace(/[^\w.-]+/g, "_"), mime: "image/jpeg" }, 240000)
           .then(function (r) { picUrl = String((r && (r.url || r.link)) || ""); }).catch(function () { }).then(finish);
       } else finish();
     });
@@ -4287,6 +4361,7 @@ function ewmBuild(n, pre) {
     if (!F.got) { toast("Was the service charge received? Pick Yes, No or No charge."); return; }
     var chg = F.got === "free" ? 0 : num(F.chg);
     if (F.got !== "free" && !(chg > 0)) { toast("Put the service charge, or pick No charge."); return; }
+    if (F.got !== "free" && chg < SV_MIN_CHARGE && !roleIs("admin")) { toast("The service charge is " + money(SV_MIN_CHARGE) + " at least."); return; }   /* 4.7.0 */
     var cv = tkCover(t);
     if (cv.ok && chg > 0 && !roleIs("admin") && F.out !== "Not a fault / misuse") { toast(cv.txt + " — no charge. Pick Not a fault / misuse if it was."); return; }
     var got = F.got === "yes" ? num(F.amt) : 0;
@@ -4384,7 +4459,9 @@ function ewmBuild(n, pre) {
       h += '<div class="card" style="margin:8px 0"><div class="row"><div class="grow"><b>' + esc(c.name) + '</b><div class="meta">' + esc([c.location, c.mobile].filter(Boolean).join(" · ")) + '</div></div>' +
         '<button class="btn gry sm" data-act="sv2-nc-clear">Change</button></div></div>';
       var ps = sv2Products(c.name), mach = ps.filter(function (p) { return p.kind !== "item"; }), items = ps.filter(function (p) { return p.kind === "item"; });
+      h += svDueBanner(c.name);   /* 4.7.0 */
       h += '<div class="card" style="margin:6px 0">' + (moneyStrip(c.name) || '<div class="meta">Nothing pending.</div>') + '</div>';   /* 2.5.0 - the money, in one line */
+      h += svLastPlace(c.name) + svLogTable(c.name);   /* 4.7.0 */
       if (mach.length) h += svFaultList(N, mach, 'Tap the product with the problem');
       if (items.length) h += (N.showItems ? svFaultList(N, items, 'Other things delivered to him') : '<button class="btn gry sm" data-act="sv-items">Other things delivered to him (' + items.length + ')</button>');
       if (!mach.length) h += svMachinesAsk(N, false);   /* 2.3.0 - nothing of his on file: ask */
@@ -4510,6 +4587,7 @@ function ewmBuild(n, pre) {
       if (_own) { S.nc.newCaller = false; S.nc.mobLock = false; S.nc.client = _own.name; S.nc.picks = {}; S.sheet = sv2NewSheet(); render(); toast(mob + " is " + _own.name + "’s number — the complaint goes on his card. Check and register again."); return; }
     }
     if (!N.cat) { toast("Pick what it is about."); return; }
+    if (c && svDueAge(c.name).level === "block" && !roleAny(["admin", "accounts"])) { toast("Service account blocked - payment due over 6 months. Ask the owner or accounts to register it."); return; }   /* 4.7.0 */
     /* 2.3.0 - the machines question is answered before anything is written */
     var _area = !c ? (N.narea === "__new__" ? String(N.area || "").trim() : String(N.narea || "")) : "";
     if (!c && !N.ndist) { toast("Pick his district."); return; }
@@ -6463,6 +6541,13 @@ function ewmBuild(n, pre) {
     if (ewq) ewq.addEventListener("input", function () {
       S.ewiQ = ewq.value; S.ewiLim = 40; render();
       var q2 = el("ewi_q"); if (q2) { try { q2.focus({ preventScroll: true }); q2.setSelectionRange(q2.value.length, q2.value.length); } catch (e) { } }
+    });
+    var upc = el("sv2_upipic");   /* 4.7.0 */
+    if (upc) upc.addEventListener("change", function () {
+      sv2FinKeep();
+      var f = (upc.files || [])[0]; if (!f || !S.fin) return;
+      picRead(f, "upi").then(function (p) { if (!S.fin) return; S.fin.upiPic = p; S.sheet = S.fin.view === "pay" ? sv2PaySheet() : sv2FinSheet(); render(); toast("Screenshot added."); })
+        .catch(function () { toast("Could not read that picture. Try again."); });
     });
     var cpc = el("sv2_cashpic");   /* 4.0.0 */
     if (cpc) cpc.addEventListener("change", function () {
