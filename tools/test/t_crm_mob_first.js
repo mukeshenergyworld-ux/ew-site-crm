@@ -5,8 +5,8 @@ var ctx = { S: { data: {
     sites: [{ id: "s1", name: "Sector 13 house", client: "Ashish Bhuker", mobile: "8168306759", createdBy: "Imran", createdAt: "2026-10-05" }],
     associates: [{ id: "a1", code: "PL07", name: "Ramesh", role: "Plumber", mobile: "9813562642" }],
     team: [{ name: "Sonu", role: "sales", mobile: "9999900000" }] } },
-  isCancelled: function () { return false; }, esc: function (s) { return String(s == null ? "" : s); }, dmy: function (s) { return s; } };
-var F = H.lift("team", ["mobHits", "mobChkHtml"], ctx);
+  isCancelled: function () { return false; }, esc: function (s) { return String(s == null ? "" : s); }, dmy: function (s) { return s; }, roleIs: function (r) { return ctx.admin && r === "admin"; } };
+var F = H.lift("team", ["mobHits", "mobChkHtml", "mobNewSiteHtml", "mobAdminBtn", "mobPersonOf"], ctx);
 var L = F.mobHits("8168306759", "");
 H.eq("client and site both found (a +91 number matches)", L.map(function (x) { return x.kind; }).join(","), "client,site");
 var h = F.mobChkHtml("8168306759", "");
@@ -15,4 +15,17 @@ H.ok("a partner's number is called out", /Not a client/.test(F.mobChkHtml("98135
 H.ok("a staff number is called out", /our staff member/.test(F.mobChkHtml("9999900000", "")));
 H.ok("a new number says so", /New mobile/.test(F.mobChkHtml("7000000000", "")));
 H.ok("short number counts digits", /7 of 10/.test(F.mobChkHtml("8168306", "")));
+/* 6.9.1085 - strict: his sites under him, no second Save */
+H.ok("offers Open his card and + New site for him", /data-act="dg-open" data-who="Ashish Bhuker"/.test(h) && /data-act="cl-newsite" data-n="Ashish Bhuker"[^>]*>\+ New site for Ashish Bhuker/.test(h));
+H.ok("no 'press Save again' any more", !/Saving is allowed/.test(h));
+H.ok("no admin way past for a sales user", !/cl-mob-admin/.test(h));
+ctx.admin = true;
+H.ok("an admin gets the reasoned exception", /cl-mob-admin/.test(F.mobChkHtml("8168306759", "")));
+H.eq("the person is the part before the first dash", F.mobPersonOf("Ashish Bhuker - Panipat - Sector 15"), "Ashish Bhuker");
+var src = H.read("team").replace(/\/\*[\s\S]*?\*\//g, " ");
+H.ok("save refuses a number on the book without New site or an admin reason", /if \(_mh\.length && !_ns && !_ao\)/.test(src) && !/Press Save again if it is a different site/.test(src));
+H.ok("a new site must name the site", /Add the site after his name/.test(src));
+var vs = H.read("visit").replace(/\/\*[\s\S]*?\*\//g, " ");
+H.ok("Visit: a client's number offers + New site for him, not a second person", /data-act="cn-newsite"/.test(vs) && !/Another site &mdash; save him/.test(vs));
+H.ok("Visit: a partner's or staff number cannot become a client", /if \(notCl && !mineC\)/.test(vs));
 H.done();
