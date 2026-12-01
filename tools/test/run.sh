@@ -90,6 +90,12 @@ node tools/test/t_ppk_suggest.js || fail=1
 node tools/test/t_partner_dup_map.js || fail=1
 node tools/test/t_ppk_twins.js || fail=1
 node tools/test/t_qz_client_search.js || fail=1
+node tools/test/t_old_gap.js || fail=1
+node tools/test/t_basic_all.js || fail=1
+node tools/test/t_rate_lines.js || fail=1
+node tools/test/t_ewfind.js || fail=1
+node tools/test/t_xp_plan_doc.js || fail=1
+node tools/test/t_svc_pro.js || fail=1
 
 echo ""
 if [ "$fail" = "0" ]; then echo "ALL CLEAR — safe to build and upload"; else echo "SOMETHING FAILED — do not upload"; fi

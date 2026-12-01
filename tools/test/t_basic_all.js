@@ -13,6 +13,6 @@ H.eq("Basic Amt column is the part that earns", Math.round(g.base), 80000);
 H.eq("rate reads the brand's own 5%, not an average", Math.round(g.pct * 10) / 10, 5);
 H.eq("the business is still kept", Math.round(g.biz), 138369);
 var src = H.read("team").replace(/\/\*[\s\S]*?\*\//g, " ");
-H.ok("a delivery line adds to the earning base only when it earns", /if \(_lr > 0\) ebase \+= x\.amt/.test(src));
-H.ok("a return takes its earning base off too", /if \(_rr > 0\) rEb \+= x\.amt/.test(src) && /ebase: -rEb/.test(src));
+H.ok("a delivery line adds to the earning base only when it earns", /if \(_lr > 0\) \{\s*var _leb = x\.amt[\s\S]{0,120}?ebase \+= _leb/.test(src));
+H.ok("a return takes its earning base off too", /if \(_rr > 0\) \{\s*var _reb = x\.amt[^;]*;\s*rEb \+= _reb/.test(src) && /ebase: -rEb/.test(src));
 H.done();
