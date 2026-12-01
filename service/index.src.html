@@ -464,7 +464,7 @@ function ewmBuild(n, pre) {
    Nothing here deletes anything, ever. A visit is a row added.
    ========================================================================== */
 
-  var APP_VERSION = "4.7.0";   /* 4.7.0 (1 Dec 2026) - HIS WORDS: a professional service management system. A client picked on New complaint now shows: a red "Service account blocked" when anything he owes is over 6 months old (only admin / accounts can register then), an amber warning over 3 months, his complaints as a table (date, ref, what, status, engineer, charge, map), and "Navigate there" to the place his last job was finished. The engineer sees the same warning on his Finish sheet. Service charge never under Rs 600. UPI payment screenshot upload. An old machine is entered by month and year only. The location taken at completion is kept on the complaint. 4.6.0 - 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "4.7.1";   /* 4.7.1 (1 Dec 2026) - a complaint from a number that is a CRM client now carries that client\u2019s name and area, even when he has no machine on file (9812083516 = Ramesh Chug - Sec 11 came in under the typed name). 4.7.0 - 4.7.0 (1 Dec 2026) - HIS WORDS: a professional service management system. A client picked on New complaint now shows: a red "Service account blocked" when anything he owes is over 6 months old (only admin / accounts can register then), an amber warning over 3 months, his complaints as a table (date, ref, what, status, engineer, charge, map), and "Navigate there" to the place his last job was finished. The engineer sees the same warning on his Finish sheet. Service charge never under Rs 600. UPI payment screenshot upload. An old machine is entered by month and year only. The location taken at completion is kept on the complaint. 4.6.0 - 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* before: */ /* 4.5.0 */   /* 4.5.0 (18 Nov 2026) - "Mark your attendance", with the location taken now and shown before it is saved */   /* 4.4.0 (18 Nov 2026) - new app icon */   /* 4.3.0 (17 Nov 2026) - the menu opens the Tool Tracking app */   /* 4.2.0 (17 Nov 2026) - the Present tap asks where the day is and the plan; one mark shows in every app */   /* 4.1.0 (17 Nov 2026) - one tap "Present" in the header for technicians; it writes the office's attendance row */   /* 4.0.4 (4.0.4 (17 Nov 2026) - the version shows at the top beside the name */   /* 4.0.3 (4.0.3 (11 Nov 2026) - the technician's Finish sheet: which machine asked first with a button, three choices not five, the misuse chip must say why it is charging the customer, the note is taps, and a message to the owner that could not go out is held on the phone */   /* 4.0.2 (11 Nov 2026) - Finish said "mark the product with the problem first" with nothing to press: the reason and the button are on the sheet now */   /* 4.0.1 (10 Nov 2026) - the company UPI QR (the same code as on every quote PDF) with the UPI id in words */     /* 4.0.0 (10 Nov 2026) - the engineer's three screens: Jobs, Install, My money. Start / Finish with GPS; UPI to the company QR first, cash only with a photo; the owner told on Telegram at once; a WhatsApp receipt for the customer; cash in hand to hand over */     /* 3.4.0 (31 Oct 2026) - one tap, one entry */
   /* ==EW-THEME== 11 Oct 2026 - DARK OR LIGHT, ON EVERY APP.
      HIS WORDS: "dark mode light mode for every app". Three settings, kept on this phone: Auto (follow the
@@ -2994,9 +2994,21 @@ function ewmBuild(n, pre) {
     if (!m) return null;
     return installs().filter(function (i) { return cxMob(i.mobile) === m; })[0] || null;
   }
+  /* 4.7.1 (1 Dec 2026) - HIS REPORT: 9812083516 is Ramesh Chug - Sec 11 on the CRM, yet a complaint
+     from that number came in under whatever the caller typed. cxWho only looked at machines on file
+     (installs); a client registered in the CRM with no machine entry was never found. Now: machine on
+     file, then the CRM client with that mobile, then the name typed on the form. The public form may
+     now be sent with no name at all, so this is the name the office sees. */
+  function cxClient(c) {
+    var m = cxMob(c && c.Mobile);
+    if (!m) return null;
+    return clients().filter(function (k) { return cxMob(k.mobile) === m || cxMob(k.mobile2) === m; })[0] || null;
+  }
   function cxWho(c) {
-    var ins = cxInstall(c);
-    return (ins && ins.client) || String((c && c.Name) || "").trim() || "(no name)";
+    var ins = cxInstall(c), cl = ins ? null : cxClient(c);
+    var typed = String((c && c.Name) || "").trim();
+    if (/^\(name on file\)$/i.test(typed)) typed = "";
+    return (ins && ins.client) || (cl && cl.name) || typed || "(no name)";
   }
 
   /* ---- WARRANTY, lifted from the CRM so the two cannot disagree ---- */
@@ -3271,7 +3283,8 @@ function ewmBuild(n, pre) {
        confirmations, follow-ups. Translating this one alone would have made Service the odd one
        out, and translating all twelve is a decision about how he greets his customers, not a
        translation job. It is his to make, and he is asked rather than presented with it. */
-    return "Namaste " + (String(c.Name || "").trim() || "ji") + ", " +
+    var _nm = cxWho(c); if (_nm === "(no name)") _nm = "";   /* 4.7.1 - the name on the book, not "(name on file)" */
+    return "Namaste " + (_nm || "ji") + ", " +
       "your complaint (" + String(ref || "") + ") has been completed. " +
       "If anything is still not right, tell us on this number. — Energy World";
   }
@@ -6856,7 +6869,7 @@ function ewmBuild(n, pre) {
             complaintRef: cRow.Ref, visitCharge: defaultCharge(cIns, "Repair", today()), wCover: (cIns && !amcCover(cIns, "Repair", today()).visit) ? svWarrCover(cIns, today(), "Repair") : null, wNote: cIns ? svWarrNote(cIns, "Repair", today()) : null }   /* 2.1.0; 2.2.0 */
         : { installId: "", type: "Labour job", date: today(), parts: [], collected: "",
             complaintRef: cRow.Ref,
-            client: String(cRow.Name || ""), area: String(cRow.City || "") };
+            client: cxWho(cRow), area: String(((cxClient(cRow) || {}).area) || cRow.City || "") };   /* 4.7.1 */
       S.vis.notes = "Complaint " + String(cRow.Ref || "") + ": " + String(cRow.Description || "").slice(0, 160);
       S.sheet = sheetVisit(S.vis); render(); return;
     }
