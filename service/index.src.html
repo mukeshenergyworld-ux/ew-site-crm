@@ -461,7 +461,7 @@ function ewmBuild(n, pre) {
    Nothing here deletes anything, ever. A visit is a row added.
    ========================================================================== */
 
-  var APP_VERSION = "4.5.2";   /* 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "4.6.0";   /* 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* before: */ /* 4.5.0 */   /* 4.5.0 (18 Nov 2026) - "Mark your attendance", with the location taken now and shown before it is saved */   /* 4.4.0 (18 Nov 2026) - new app icon */   /* 4.3.0 (17 Nov 2026) - the menu opens the Tool Tracking app */   /* 4.2.0 (17 Nov 2026) - the Present tap asks where the day is and the plan; one mark shows in every app */   /* 4.1.0 (17 Nov 2026) - one tap "Present" in the header for technicians; it writes the office's attendance row */   /* 4.0.4 (4.0.4 (17 Nov 2026) - the version shows at the top beside the name */   /* 4.0.3 (4.0.3 (11 Nov 2026) - the technician's Finish sheet: which machine asked first with a button, three choices not five, the misuse chip must say why it is charging the customer, the note is taps, and a message to the owner that could not go out is held on the phone */   /* 4.0.2 (11 Nov 2026) - Finish said "mark the product with the problem first" with nothing to press: the reason and the button are on the sheet now */   /* 4.0.1 (10 Nov 2026) - the company UPI QR (the same code as on every quote PDF) with the UPI id in words */     /* 4.0.0 (10 Nov 2026) - the engineer's three screens: Jobs, Install, My money. Start / Finish with GPS; UPI to the company QR first, cash only with a photo; the owner told on Telegram at once; a WhatsApp receipt for the customer; cash in hand to hand over */     /* 3.4.0 (31 Oct 2026) - one tap, one entry */
   /* ==EW-THEME== 11 Oct 2026 - DARK OR LIGHT, ON EVERY APP.
      HIS WORDS: "dark mode light mode for every app". Three settings, kept on this phone: Auto (follow the
@@ -2212,6 +2212,119 @@ function ewmBuild(n, pre) {
 
   function beatStart() { if (!_beatOn) _beatOn = setInterval(beat, BEAT_EVERY); }
 
+  /* ===== MOBILE FIRST, ONE SEARCH  (CRM 6.9.1084 / Service 4.6.0 / Challan 1.172.0 / Collect 1.81.0, 1 Dec 2026) =====
+     HIS WORDS: "make a standard rule that while registering anything or selecting anything it must be mobile no first to
+     check duplicate entry strictly; can it be possible to take access of device contacts to select mobile no from them;
+     while registering service first enter mobile no; moreover that search will be master one, if typing name initials will
+     suggest names; it will show suggestion while typing".
+     THESE FOUR FUNCTIONS ARE THE SAME, LETTER FOR LETTER, IN EVERY APP THAT HAS THEM (t_ewfind.js checks it).
+     ewDigits - a mobile as its last ten digits, whatever was typed or saved ("+91 78640 44000", "078640-44000").
+     ewNameHit - how well a name matches what is typed: 3 starts with it, 2 the typed pieces start its words in order or
+       are its initials ("r k" or "rk" finds Rajesh Kumar), 1 anywhere in it, 0 not at all.
+     ewCanContacts / ewPickContact - the phone's own contact list. Only Android Chrome lets a web page ask for it (the
+       Contact Picker); iPhone Safari and computers do not, so there the button simply is not drawn. The page never sees
+       the address book - the phone shows its own list and hands back only the one contact tapped. */
+  function ewDigits(s) {
+    var d = String(s == null ? "" : s).replace(/\D/g, "");
+    return d.length > 10 ? d.slice(-10) : d;
+  }
+  function ewNameHit(name, q) {
+    var n = String(name == null ? "" : name).toLowerCase(), t = String(q == null ? "" : q).toLowerCase().trim();
+    if (!t || !n) return 0;
+    if (n.indexOf(t) === 0) return 3;
+    var words = n.split(/[^a-z0-9]+/).filter(Boolean), toks = t.split(/[^a-z0-9]+/).filter(Boolean);
+    if (!toks.length) return 0;
+    var i = 0, inOrder = toks.every(function (k) {
+      while (i < words.length && words[i].indexOf(k) !== 0) i++;
+      if (i >= words.length) return false;
+      i++; return true;
+    });
+    if (inOrder) return 2;
+    if (toks.length === 1 && toks[0].length >= 2 && words.map(function (w) { return w.charAt(0); }).join("").indexOf(toks[0]) === 0) return 2;
+    return n.indexOf(t) >= 0 ? 1 : 0;
+  }
+  function ewCanContacts() {
+    try { return !!(window.isSecureContext && navigator.contacts && typeof navigator.contacts.select === "function"); } catch (e) { return false; }
+  }
+  function ewPickContact() {
+    if (!ewCanContacts()) return Promise.resolve(null);
+    return navigator.contacts.select(["name", "tel"], { multiple: false }).then(function (a) {
+      var c = a && a[0]; if (!c) return null;
+      var tels = (c.tel || []).map(ewDigits).filter(function (d) { return d.length === 10; });
+      return { name: String((c.name || [])[0] || "").trim(), mobile: tels[0] || "", all: tels };
+    }).catch(function () { return null; });
+  }
+  /* The button beside a mobile box. data-ewc is the box it fills; data-ewn, if given, a name box it fills when empty.
+     One listener for the whole page, on the capture side, so no app's own tap handler has to know about it. */
+  function ewContactBtn(forId, nameId) {
+    if (!ewCanContacts()) return "";
+    return '<button type="button" class="btn ghost sm" data-ewc="' + forId + '" data-ewn="' + (nameId || "") + '" style="min-height:44px;white-space:nowrap">&#128211; Contacts</button>';
+  }
+  var ewLastContact = null;
+  try {
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-ewc]") : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      ewPickContact().then(function (c) {
+        if (!c) return;
+        ewLastContact = c;
+        var inp = document.getElementById(b.getAttribute("data-ewc"));
+        if (inp) { inp.value = c.mobile || c.name; inp.dispatchEvent(new Event("input", { bubbles: true })); try { inp.focus(); } catch (e2) { } }
+        var nn = b.getAttribute("data-ewn"), ni = nn ? document.getElementById(nn) : null;
+        if (ni && !ni.value && c.name) { ni.value = c.name; ni.dispatchEvent(new Event("input", { bubbles: true })); }
+      });
+    }, true);
+  } catch (e) { }
+
+  /* 4.6.0 - THE ONE SEARCH ON A NEW COMPLAINT. Every person this app knows, found by any part of the mobile or by the name
+     (initials too): clients of the book, men with a machine of ours on file who are not clients, callers of earlier
+     complaints, partners and staff. Each hit says what it is. */
+  function svFind(q) {
+    var raw = String(q == null ? "" : q).trim(), dg = ewDigits(raw), isNum = /^[\d\s+()-]+$/.test(raw) && dg.length >= 3;
+    if (!isNum && raw.replace(/\s/g, "").length < 2) return [];
+    var out = [], seen = {};
+    var add = function (kind, name, mob, area, rec, sc) {
+      var k = kind + "|" + lower(name) + "|" + ewDigits(mob);
+      if (seen[k]) return; seen[k] = 1;
+      out.push({ kind: kind, name: String(name || ""), mobile: ewDigits(mob), area: String(area || ""), rec: rec, sc: sc });
+    };
+    var mobHit = function (list) { return isNum && list.some(function (m) { var d = ewDigits(m); return d && d.indexOf(dg) >= 0; }); };
+    var score = function (name, mobs, hay) {
+      if (isNum) return mobHit(mobs) ? (mobs.some(function (m) { return ewDigits(m) === dg; }) ? 5 : 4) : 0;
+      var h = ewNameHit(name, raw); if (h) return h;
+      return hay && lower(hay).indexOf(lower(raw)) >= 0 ? 1 : 0;
+    };
+    clients().forEach(function (c) { var sc = score(c.name, [c.mobile, c.mobile2], [c.shortName, c.area, c.location].join(" ")); if (sc) add("client", c.name, c.mobile || c.mobile2, [c.area, c.location].filter(Boolean).join(", "), c, sc + 0.3); });
+    var isCl = {}; clients().forEach(function (c) { isCl[lower(c.name)] = 1; });
+    installs().forEach(function (x) { if (isCl[lower(x.client)]) return; var sc = score(x.client, [x.mobile], x.area); if (sc) add("machine", x.client, x.mobile, x.area, x, sc + 0.2); });
+    var _tk = []; try { _tk = complaints().concat(tkAll()); } catch (eT) { _tk = []; }
+    _tk.forEach(function (t) { var nm = t.client || t.name; if (!nm || isCl[lower(nm)]) return; var sc = score(nm, [t.mobile], t.area); if (sc) add("caller", nm, t.mobile, t.area, t, sc + 0.1); });
+    ((S.data && S.data.associates) || []).forEach(function (a) { var sc = score(a.name, [a.mobile, a.mobile2], a.location); if (sc) add("partner", a.name, a.mobile || a.mobile2, a.location, a, sc); });
+    ((S.data && S.data.team) || []).forEach(function (u) { var sc = score(u.name, [u.mobile], ""); if (sc) add("staff", u.name, u.mobile, "", u, sc); });
+    out.sort(function (a, b) { return b.sc - a.sc || a.name.localeCompare(b.name); });
+    return out.slice(0, 12);
+  }
+  var SV_KIND = { client: ["Client", "#0f766e"], machine: ["Machine on file", "#1d4ed8"], caller: ["Called before", "#7c3aed"], partner: ["Partner", "#b45309"], staff: ["Staff", "#475569"] };
+  function svFindHtml(q) {
+    var raw = String(q == null ? "" : q).trim(), dg = ewDigits(raw), full = /^[\d\s+()-]+$/.test(raw) && dg.length === 10;
+    var hits = svFind(raw), h = "";
+    if (!raw) return '<div class="meta">Type the caller&rsquo;s mobile number (or his name). Every client, machine on file, earlier caller, partner and staff member is searched.</div>';
+    if (full) {
+      var exact = hits.filter(function (x) { return x.mobile === dg; });
+      h += exact.length
+        ? '<div class="card" style="margin:6px 0;border-color:#f59e0b;background:#fffbeb"><b>Already on the book</b><div class="meta">This number is ' + exact.map(function (x) { return '<b>' + esc(x.name) + '</b> (' + esc(SV_KIND[x.kind][0].toLowerCase()) + ')'; }).join(", ") + '. Tap him below &mdash; no second entry.</div></div>'
+        : '<div class="card" style="margin:6px 0;border-color:#5eead4;background:#f0fdfa"><b>New mobile &#10003;</b><div class="meta">Nobody on the book has ' + esc(dg) + '.</div>' +
+          '<div class="acts"><button class="btn" data-act="sv2-nc-newcaller" data-m="' + esc(dg) + '" style="min-height:48px">Register a new caller with ' + esc(dg) + '</button></div></div>';
+    }
+    h += hits.map(function (x) {
+      var kd = SV_KIND[x.kind];
+      return '<button class="tile" data-act="sv2-nc-hit" data-kind="' + x.kind + '" data-k="' + esc(x.name) + '" data-m="' + esc(x.mobile) + '" data-a="' + esc(x.area) + '" style="min-height:52px"><span class="grow">' + esc(x.name) +
+        ' <span style="font-size:12px;font-weight:700;color:' + kd[1] + '">' + esc(kd[0]) + '</span><span class="sub">' + esc([x.mobile, x.area].filter(Boolean).join(" · ")) + '</span></span></button>';
+    }).join("");
+    if (!hits.length && !full) h += '<div class="meta">' + (/^[\d\s+()-]+$/.test(raw) ? 'No number on the book has these digits yet &mdash; type all 10.' : 'No name matches. Type his mobile number to register him.') + '</div>';
+    return h;
+  }
   function clientHay(c) {
       if (!c) return "";
       if (c.__hay !== undefined) return c.__hay;
@@ -4251,6 +4364,11 @@ function ewmBuild(n, pre) {
     var c = N.client ? clientByName(N.client) : null;
     var h = '<h2>New complaint</h2><div class="muted">The same clients as the CRM. It goes on the CRM board at once.</div>';
     if (!c && !N.newCaller) {
+      /* 4.6.0 - MOBILE FIRST. One box at the top: his number (or his name, initials too), the whole book searched as he types,
+         and a 10-digit number nobody has is the only way to a new caller - so the same man cannot be entered twice.
+         The district / area / client lists of 2.2.0 stay, folded under it. */
+      h += '<label style="font-size:15px">Caller&rsquo;s mobile number</label><div class="row" style="gap:6px;align-items:center"><input id="sv2_cq" class="grow" value="' + esc(N.cq || "") + '" placeholder="Mobile number, or name" inputmode="tel" autocomplete="off" style="font-size:17px;min-height:48px"/>' + ewContactBtn("sv2_cq") + '</div>' +
+        '<div id="sv2_hits">' + svFindHtml(N.cq || "") + '</div>';
       /* 2.2.0 - HIS WORDS: "pick a client from pre set, District, area then client name" */
       var _all = clients(), _ds = [], _as = [], _cs;
       _all.forEach(function (x) { var l = String(x.location || "").trim(); if (l && _ds.indexOf(l) < 0) _ds.push(l); });
@@ -4258,12 +4376,10 @@ function ewmBuild(n, pre) {
       _ds.sort(alpha); _as.sort(alpha);
       _cs = _all.filter(function (x) { return (!N.dist || String(x.location || "").trim() === N.dist) && (!N.ar || String(x.area || "").trim() === N.ar); }).map(function (x) { return x.name; }).filter(Boolean).sort(alpha);
       var _o = function (v, cur, l) { return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(l == null ? v : l) + '</option>'; };
-      h += '<div class="grid2"><div><label>District</label><select id="sv2_nd">' + _o("", N.dist || "", "All districts") + _ds.map(function (x) { return _o(x, N.dist || ""); }).join("") + '</select></div>' +
+      h += '<details style="margin-top:10px"' + (N.dist || N.ar ? ' open' : '') + '><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Or browse by district and area</summary><div class="grid2"><div><label>District</label><select id="sv2_nd">' + _o("", N.dist || "", "All districts") + _ds.map(function (x) { return _o(x, N.dist || ""); }).join("") + '</select></div>' +
         '<div><label>Area</label><select id="sv2_na">' + _o("", N.ar || "", "All areas") + _as.map(function (x) { return _o(x, N.ar || ""); }).join("") + '</select></div></div>' +
-        '<label>Client</label><select id="sv2_nc">' + _o("", "", "— pick the client (" + _cs.length + ") —") + _cs.map(function (x) { return _o(x, ""); }).join("") + '</select>';
-      var q = lower(N.cq || ""), hits = q.length >= 2 ? clients().filter(function (x) { return clientHay(x).indexOf(q) >= 0; }).slice(0, 8) : [];
-      h += '<label>Or type a name, mobile or area</label><input id="sv2_cq" value="' + esc(N.cq || "") + '" placeholder="Type a name, mobile or area" autocomplete="off"/>' +
-        '<div id="sv2_hits">' + sv2Hits(hits, q) + '</div>';
+        '<label>Client</label><select id="sv2_nc">' + _o("", "", "— pick the client (" + _cs.length + ") —") + _cs.map(function (x) { return _o(x, ""); }).join("") + '</select></details>';
+
     } else if (c) {
       h += '<div class="card" style="margin:8px 0"><div class="row"><div class="grow"><b>' + esc(c.name) + '</b><div class="meta">' + esc([c.location, c.mobile].filter(Boolean).join(" · ")) + '</div></div>' +
         '<button class="btn gry sm" data-act="sv2-nc-clear">Change</button></div></div>';
@@ -4284,8 +4400,8 @@ function ewmBuild(n, pre) {
       clients().forEach(function (x) { var a = String(x.area || "").trim(); if (a && (!N.ndist || String(x.location || "").trim() === N.ndist) && _as2.indexOf(a) < 0) _as2.push(a); });
       _ds2.sort(alpha); _as2.sort(alpha);
       var _o2 = function (v, cur, l) { return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(l == null ? v : l) + '</option>'; };
-      h += '<div class="grid2"><div><label>Caller&rsquo;s name</label><input id="sv2_nm" value="' + esc(N.name || "") + '"/></div>' +
-        '<div><label>Mobile</label><input id="sv2_mob" inputmode="numeric" value="' + esc(N.mobile || "") + '"/></div></div>' +
+      h += '<div class="grid2"><div><label>Mobile</label><input id="sv2_mob" inputmode="numeric" value="' + esc(N.mobile || "") + '"' + (N.mobLock ? ' readonly style="background:#f1f5f9;font-weight:700"' : '') + '/></div>' +   /* 4.6.0 - the number first, checked */
+        '<div><label>Caller&rsquo;s name</label><input id="sv2_nm" value="' + esc(N.name || "") + '"/></div></div>' +
         '<div class="grid2"><div><label>District</label><select id="sv2_ndist">' + _o2("", N.ndist || "", "— pick —") + _ds2.map(function (x) { return _o2(x, N.ndist || ""); }).join("") + '</select></div>' +
         '<div><label>Area</label><select id="sv2_narea">' + _o2("", N.narea || "", "— pick —") + _as2.map(function (x) { return _o2(x, N.narea || ""); }).join("") + _o2("__new__", N.narea || "", "+ An area not on the list") + '</select></div></div>' +
         (N.narea === "__new__" ? '<label>The area</label><input id="sv2_area" value="' + esc(N.area || "") + '" placeholder="Colony / sector"/>' : '') +
@@ -4388,6 +4504,11 @@ function ewmBuild(n, pre) {
     var nm = c ? c.name : String(N.name || "").trim(), mob = cxMob(c ? (c.mobile || c.mobile2) : N.mobile);
     if (!nm) { toast("Pick the client, or type the caller’s name."); return; }
     if (!c && mob.length !== 10) { toast("A new caller needs his 10-digit mobile number."); return; }
+    /* 4.6.0 - STRICT: a new caller whose number is a client's is that client. The complaint goes on his card, never a second one. */
+    if (!c) {
+      var _own = clients().filter(function (x) { return ewDigits(x.mobile) === mob || ewDigits(x.mobile2) === mob; })[0];
+      if (_own) { S.nc.newCaller = false; S.nc.mobLock = false; S.nc.client = _own.name; S.nc.picks = {}; S.sheet = sv2NewSheet(); render(); toast(mob + " is " + _own.name + "’s number — the complaint goes on his card. Check and register again."); return; }
+    }
     if (!N.cat) { toast("Pick what it is about."); return; }
     /* 2.3.0 - the machines question is answered before anything is written */
     var _area = !c ? (N.narea === "__new__" ? String(N.area || "").trim() : String(N.narea || "")) : "";
@@ -6294,7 +6415,7 @@ function ewmBuild(n, pre) {
       cq.addEventListener("input", function () {
         if (!S.nc) return; S.nc.cq = cq.value;
         var q2 = lower(cq.value), box = el("sv2_hits");
-        if (box) box.innerHTML = sv2Hits(q2.length >= 2 ? clients().filter(function (x) { return clientHay(x).indexOf(q2) >= 0; }).slice(0, 8) : [], q2);
+        if (box) box.innerHTML = svFindHtml(cq.value);   /* 4.6.0 */
       });
       try { cq.focus({ preventScroll: true }); cq.setSelectionRange(cq.value.length, cq.value.length); } catch (e) { }
     }
@@ -6565,8 +6686,25 @@ function ewmBuild(n, pre) {
     if (act === "sv2-psave") { sv2PaySave(); return; }
     if (act === "sv2-new") { S.tmOn = false; S.nc = { src: roleIs("service") ? "Engineer" : "Phone call", pri: "Normal", picks: {} }; S.sheet = sv2NewSheet(); render(); return; }
     if (act === "sv2-nc-pick") { sv2NewKeep(); S.nc.client = t.getAttribute("data-k"); S.nc.picks = {}; S.sheet = sv2NewSheet(); render(); return; }
-    if (act === "sv2-nc-clear") { sv2NewKeep(); S.nc.client = ""; S.nc.newCaller = false; S.nc.picks = {}; S.sheet = sv2NewSheet(); render(); return; }
-    if (act === "sv2-nc-newcaller") { sv2NewKeep(); S.nc.newCaller = true; S.nc.client = ""; S.sheet = sv2NewSheet(); render(); return; }
+    if (act === "sv2-nc-clear") { sv2NewKeep(); S.nc.client = ""; S.nc.newCaller = false; S.nc.mobLock = false; S.nc.picks = {}; S.sheet = sv2NewSheet(); render(); return; }
+    if (act === "sv2-nc-newcaller") {
+      sv2NewKeep();
+      var _nm0 = t.getAttribute("data-m") || "";
+      S.nc.newCaller = true; S.nc.client = "";
+      if (_nm0) { S.nc.mobile = _nm0; S.nc.mobLock = true; if (ewLastContact && ewLastContact.mobile === _nm0 && !S.nc.name) S.nc.name = ewLastContact.name; }
+      S.sheet = sv2NewSheet(); render(); return;
+    }
+    if (act === "sv2-nc-hit") {   /* 4.6.0 - a client is picked; anyone else starts a new caller with what is known of him */
+      sv2NewKeep();
+      var _hk = t.getAttribute("data-kind"), _hn = t.getAttribute("data-k") || "", _hm = t.getAttribute("data-m") || "", _ha = t.getAttribute("data-a") || "";
+      if (_hk === "client") { S.nc.client = _hn; S.nc.picks = {}; }
+      else {
+        S.nc.newCaller = true; S.nc.client = ""; S.nc.name = _hn; S.nc.mobile = _hm; S.nc.mobLock = _hm.length === 10;
+        if (_hk === "machine" || _hk === "caller") { var _ar = String(_ha).split(",")[0].trim(); if (_ar) { S.nc.narea = "__new__"; S.nc.area = _ar; } }
+        if (_hk === "partner" || _hk === "staff") toast(_hn + " is a " + (_hk === "partner" ? "partner" : "staff member") + " — registered as the caller for this complaint.");
+      }
+      S.sheet = sv2NewSheet(); render(); return;
+    }
     if (act === "sv2-nc-cat" || act === "sv2-nc-pri" || act === "sv2-nc-src") {
       sv2NewKeep(); S.nc[act === "sv2-nc-cat" ? "cat" : act === "sv2-nc-pri" ? "pri" : "src"] = t.getAttribute("data-k");
       S.sheet = sv2NewSheet(); render(); return;
