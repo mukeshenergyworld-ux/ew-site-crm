@@ -87,7 +87,7 @@ body.away::after{content:"Hidden while you are away";position:fixed;inset:0;disp
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "1.5.1";   /* 1.5.1 (1 Dec 2026) - a site added here picks one of the eight stages the CRM now uses. 1.5.0 - 1.5.0 (1 Dec 2026) - the client's mobile and a Call button on every site (the owner's decision: brand executives call and pitch; every follow-up and quote comes back to his CRM). Sites now come by themselves: his brand quoted / in play / won, or the stage his product is bought (CRM 6.9.1088). 1.4.0 (27 Nov 2026) - THE OWNER'S WORDS: "plumber and architect name also to avoid duplicate entry, type initial name or initial phone no will show drop down to select ... add new if not there, option to attach quotation by brand executive, if any site won he can mark won and type model no which won or can mark any quote won, can also enter payment details, finalized at what amount, GST extra or included, payment received details advance received, part payment received, cash, upi or cheque". Architect and plumber are picked from Energy World's own list (name, code or the first digits of his mobile; the number itself never comes to this phone) or added new with his mobile. Won carries the models, the quote that won, the final amount, GST extra / included and every payment; the site shows the deal: amount, received, balance. "Attach a quotation" is one tap on the site. */
+  var APP_VERSION = "1.6.0";   /* 1.6.0 (1 Dec 2026) - THE OWNER'S WORDS: "for brand executives, make provision to make quote on behalf of Energy World, will show their name also in quote as brand executive, will show only related brand items". Make a quote for Energy World on any of his sites: only his brand's items (code, name or first letters), quantity, one discount with a per-line override, totals with GST. Up to the brand's max it is ready at once; above it waits for the owner. PDF / Send: Energy World's quotation with "Prepared by <him>, Brand Executive - <brand>, on behalf of Energy World", filed with Energy World as a follow-up, then shared or downloaded. Needs Companion BX7. 1.5.1 - 1.5.1 (1 Dec 2026) - a site added here picks one of the eight stages the CRM now uses. 1.5.0 - 1.5.0 (1 Dec 2026) - the client's mobile and a Call button on every site (the owner's decision: brand executives call and pitch; every follow-up and quote comes back to his CRM). Sites now come by themselves: his brand quoted / in play / won, or the stage his product is bought (CRM 6.9.1088). 1.4.0 (27 Nov 2026) - THE OWNER'S WORDS: "plumber and architect name also to avoid duplicate entry, type initial name or initial phone no will show drop down to select ... add new if not there, option to attach quotation by brand executive, if any site won he can mark won and type model no which won or can mark any quote won, can also enter payment details, finalized at what amount, GST extra or included, payment received details advance received, part payment received, cash, upi or cheque". Architect and plumber are picked from Energy World's own list (name, code or the first digits of his mobile; the number itself never comes to this phone) or added new with his mobile. Won carries the models, the quote that won, the final amount, GST extra / included and every payment; the site shows the deal: amount, received, balance. "Attach a quotation" is one tap on the site. */
   /* before: */   /* 1.3.0 (26 Nov 2026) - THE OWNER'S WORDS: "executive can enter new site which is in their followup not in ours list, to avoid duplicate make provision to check by entering phone no initially ... if brand executive search client by entering phone no and found its there in our record, show him he is our client for which brand and quoted for which brand, do not show any quote or any download option... he can only view site assigned to him or sites added by him". Adding a site starts with the mobile alone. Already Energy World's: he sees the name, the brands bought and the brands quoted (names only - no quote, no value, no file) and one tap puts it on his list. New: the form, and it is on his list at once (Energy World's CRM adds it by itself). Measured first: with no site given yet the screen stopped at "No site has been given to you yet" and the Add button never showed (Naveen Kumar, Oyster, 26 Nov). */
   /* before: */   /* 18 Nov 2026 - new app icon */   /* 1.2.0 (17 Nov 2026) - he adds a site himself: checked at once against Energy World's book and his own list, a duplicate said in plain words; his added sites show what Energy World decided */
   var APP_VERSION_PREV = "1.1.0";   /* 1.1.0 (17 Nov 2026) - Energy World admin sign-in: every brand executive, his sites, every follow-up and quote, a download; none of the guards */   /* 1.0.0 (17 Nov 2026) - first release */
@@ -271,7 +271,7 @@ body.away::after{content:"Hidden while you are away";position:fixed;inset:0;disp
     return call("bxBook").then(function (r) {
       S.busy = false;
       if (!r || !r.ok) { toast((r && r.err) || "Could not load your sites."); render(); return; }
-      S.me = r.me; S.sites = r.sites || []; S.fus = r.fus || []; S.adds = r.adds || []; wmPaint(); render();
+      S.me = r.me; S.sites = r.sites || []; S.fus = r.fus || []; S.adds = r.adds || []; S.quotes = r.quotes || []; wmPaint(); render();   /* 1.6.0 - his quotes */
     }, function (e) { S.busy = false; if (e.message !== "signed out") toast("No signal — pull down or tap Refresh."); render(); });
   }
 
@@ -506,7 +506,8 @@ body.away::after{content:"Hidden while you are away";position:fixed;inset:0;disp
       '<dt>EW executive</dt><dd>' + esc(ex.name || "") + (ex.mobile ? ' <a class="btn ghost" style="min-height:40px;padding:0 12px;margin-left:6px;text-decoration:none" href="tel:' + esc(ex.mobile) + '">Call</a>' : '') + '</dd></dl>' +
       '<div class="meta" style="margin-top:8px">Talk to the architect and plumber through the Energy World executive.</div></div>' +
       dealHtml(dealOf(s.client)) +   /* 1.4.0 - the deal, once won */
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn ghost" style="flex:1 1 200px" data-act="qf-pick">&#128206; Attach a quotation</button>' +
+      myQuotesHtml(s.client) +   /* 1.6.0 */
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button class="btn" style="flex:1 1 200px" data-act="qz-new">&#128221; Make a quote for Energy World</button><button class="btn ghost" style="flex:1 1 200px" data-act="qf-pick">&#128206; Attach a quotation</button>' +
         (dealOf(s.client) ? '<button class="btn ghost" style="flex:1 1 200px" data-act="pay-add">+ Payment received</button>' : '') + '</div>' +
       '<div class="card" id="fuform"><b>' + (F.payOnly ? 'Payment received' : 'New follow-up') + '</b>' + (F.payOnly ? '' : '<label>Where does it stand?</label><div class="st4">' + ST.map(function (k) { return '<button data-act="st" data-k="' + esc(k) + '" class="' + (F.status === k ? 'on' : '') + '">' + esc(k) + '</button>'; }).join("") + '</div>') +
       (F.status === "Won" ? wonForm(F, s) : '') +
@@ -576,6 +577,186 @@ body.away::after{content:"Hidden while you are away";position:fixed;inset:0;disp
   }
 
   /* ---------------- paint ---------------- */
+
+  /* ===================== 1.6.0 - A QUOTE ON BEHALF OF ENERGY WORLD =====================
+     THE OWNER'S WORDS (1 Dec 2026): "for brand executives, make provision to make quote on behalf of Energy World, will show
+     their name also in quote as brand executive, will show only related brand items to brand executives". His choices: any
+     discount up to the brand's max goes out at once; above it the quote waits for his approval; the brand executive sends the
+     PDF to the client himself. Only his brand's price list comes to this phone (Companion BX7); the server prices every line
+     again from it, so what is typed here can never change a rate. The PDF is filed with Energy World as a follow-up. */
+  var CAT_LS = "ew_bx_cat";
+  function catGet(force) {
+    if (!force && S.cat && S.cat.items) return Promise.resolve(S.cat);
+    if (!force) { try { var c0 = JSON.parse(load(CAT_LS) || "null"); if (c0 && c0.items && c0.mob === (S.me && S.me.mobile) && Date.now() - c0.t < 6 * 3600000) { S.cat = c0; return Promise.resolve(c0); } } catch (e) { } }
+    return call("bxQuote", { op: "cat" }).then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.err) || "Price list not available.");
+      S.cat = { brand: r.brand, max: Number(r.max) || 0, items: r.items || [], t: Date.now(), mob: S.me && S.me.mobile };
+      store(CAT_LS, JSON.stringify(S.cat)); return S.cat;
+    });
+  }
+  function rs(v) { v = Math.round(Number(v) || 0); var s0 = String(Math.abs(v)), l3 = s0.slice(-3), r0 = s0.slice(0, -3); return (v < 0 ? "-" : "") + (r0 ? r0.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," : "") + l3; }
+  function qzHit(it, q) {   /* code, name, or the first letters of the words (initials) */
+    var Q = low(q).trim(); if (!Q) return 0;
+    var c = low(it.c), d = low(it.d);
+    if (c.indexOf(Q.replace(/\s+/g, "")) === 0) return 4;
+    if (d.indexOf(Q) === 0) return 3;
+    var ws = d.split(/[^a-z0-9]+/).filter(Boolean), ini = ws.map(function (w) { return w[0]; }).join("");
+    if (Q.length >= 2 && ini.indexOf(Q.replace(/\s+/g, "")) === 0) return 2;
+    if (Q.split(/\s+/).every(function (t) { return d.indexOf(t) >= 0 || c.indexOf(t) >= 0; })) return 1;
+    return 0;
+  }
+  function qzLineDisc(l) { var z = S.qz; return l.ds !== "" && l.ds != null ? Number(l.ds) || 0 : Number(z.disc) || 0; }
+  function qzCalc() {
+    var z = S.qz, gross = 0, net = 0, over = false, max = (S.cat && S.cat.max) || 0;
+    z.lines.forEach(function (l) { var d = qzLineDisc(l), r = Math.round(l.p * (1 - d / 100)); l._r = r; l._a = Math.round(r * (Number(l.q) || 0)); gross += Math.round(l.p * (Number(l.q) || 0)); net += l._a; if (d > max + 1e-9) over = true; });
+    return { gross: gross, net: net, gst: Math.round(net * 0.18), total: net + Math.round(net * 0.18), over: over, max: max };
+  }
+  function qzKeepBrand() {
+    var z = S.qz; if (!z) return;
+    var dv = el("qz_disc"); if (dv) z.disc = String(dv.value).replace(/[^0-9.]/g, "");
+    var rm = el("qz_rm"); if (rm) z.remark = rm.value;
+    Array.prototype.forEach.call(document.querySelectorAll(".qz-q"), function (e) { var l = z.lines[Number(e.getAttribute("data-i"))]; if (l) l.q = String(e.value).replace(/[^0-9.]/g, ""); });
+    Array.prototype.forEach.call(document.querySelectorAll(".qz-d"), function (e) { var l = z.lines[Number(e.getAttribute("data-i"))]; if (l) l.ds = String(e.value).replace(/[^0-9.]/g, ""); });
+  }
+  function viewQz() {
+    var z = S.qz, s = siteOf(z.client) || { client: z.client }, C = S.cat;
+    var h = '<div class="sheet" data-act="bg-qz"><div class="in" data-stop="1">' +
+      '<div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1;min-width:0"><div class="meta" style="font-weight:700;letter-spacing:.04em;text-transform:uppercase">Quote on behalf of Energy World</div><h2 style="margin:2px 0">' + esc(s.client) + '</h2>' +
+      '<div class="meta">Prepared by <b>' + esc(S.me.name) + '</b>, Brand Executive &ndash; ' + esc(S.me.brand) + (S.me.company ? ' (' + esc(S.me.company) + ')' : '') + '</div></div>' +
+      '<button class="btn ghost" data-act="qz-close" style="min-height:44px;padding:0 14px">Close</button></div>';
+    if (!C) return h + '<div class="card">' + (z.err ? '<b style="color:#b91c1c">' + esc(z.err) + '</b><div style="margin-top:8px"><button class="btn ghost" data-act="qz-new">Try again</button></div>' : 'Loading your price list&hellip;') + '</div></div></div>';
+    var T = qzCalc();
+    h += '<div class="card"><label for="qz_disc">Discount on this quote (%)</label><input id="qz_disc" inputmode="decimal" value="' + esc(z.disc || "") + '" placeholder="0" style="max-width:160px">' +
+      '<div class="meta" style="margin-top:4px">Up to <b>' + esc(C.max) + '%</b> goes to the client at once. Above that, the quote waits for Energy World&rsquo;s approval. A line can have its own discount below.</div></div>';
+    h += '<div class="card"><label for="qz_find">Add ' + esc(C.brand || S.me.brand) + ' items &mdash; type the code, name or its first letters</label><input id="qz_find" autocomplete="off" value="' + esc(z.find || "") + '" placeholder="e.g. CW552 or wall hung">' +
+      '<div id="qz_hits">' + qzHitsHtml(z.find) + '</div></div>';
+    if (z.lines.length) {   /* one card a line - a phone is the screen this is made for */
+      h += z.lines.map(function (l, i) {
+        var d = qzLineDisc(l), hi = d > T.max + 1e-9;
+        return '<div class="card" style="padding:10px 12px"><div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1;min-width:0"><b>' + esc(l.d) + '</b><div class="meta">' + esc(l.c) + (l.u ? ' &middot; ' + esc(l.u) : '') + ' &middot; Rate Rs. ' + rs(l.p) + '</div></div>' +
+          '<button class="btn ghost" data-act="qz-rm" data-k="' + i + '" aria-label="Remove" style="min-height:44px;padding:0 14px">&times;</button></div>' +
+          '<div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:6px">' +
+          '<label style="margin:0;font-size:12px">Qty<input class="qz-q" data-i="' + i + '" inputmode="decimal" value="' + esc(l.q) + '" style="width:76px;min-height:44px;text-align:center;display:block"></label>' +
+          '<label style="margin:0;font-size:12px">Disc %<input class="qz-d" data-i="' + i + '" inputmode="decimal" value="' + esc(l.ds || "") + '" placeholder="' + esc(Number(z.disc) || 0) + '" style="width:76px;min-height:44px;text-align:center;display:block' + (hi ? ';border-color:#b91c1c;color:#b91c1c' : '') + '"></label>' +
+          '<div style="flex:1;text-align:right;min-width:120px"><div class="meta">Net rate Rs. ' + rs(l._r) + '</div><b style="font-size:16px">Rs. ' + rs(l._a) + '</b></div></div></div>';
+      }).join("") +
+        '<div class="card" style="font-variant-numeric:tabular-nums"><div style="display:flex;justify-content:space-between"><span>Total before GST</span><b>Rs. ' + rs(T.net) + '</b></div>' +
+        '<div style="display:flex;justify-content:space-between" class="meta"><span>GST 18%</span><span>Rs. ' + rs(T.gst) + '</span></div>' +
+        '<div style="display:flex;justify-content:space-between;font-size:17px;margin-top:4px"><b>Total incl. GST</b><b>Rs. ' + rs(T.total) + '</b></div>' +
+        '<button class="btn ghost full" data-act="qz-calc" style="margin-top:8px">Work it out again</button><div class="meta" style="margin-top:4px">After changing a quantity or a discount.</div></div>';
+      h += (T.over ? '<div class="card" style="background:#fef3c7;border-color:#fcd34d"><b>Above ' + esc(T.max) + '%</b> &mdash; this quote will wait for Energy World&rsquo;s approval before you can send it.</div>' : '') +
+        '<label for="qz_rm">Note for Energy World (optional)</label><textarea id="qz_rm" maxlength="300">' + esc(z.remark || "") + '</textarea>' +
+        '<button class="btn full" style="margin-top:12px" data-act="qz-save">' + (T.over ? 'Save and ask for approval' : 'Save quote') + '</button>';
+    } else h += '<div class="meta" style="margin:8px 4px">No items yet. Search above and tap to add.</div>';
+    return h + '</div></div>';
+  }
+  function qzHitsHtml(q) {
+    if (!S.cat || !String(q || "").trim()) return '';
+    var have = {}; S.qz.lines.forEach(function (l) { have[l.c] = 1; });
+    var L = S.cat.items.map(function (it) { return { it: it, s: qzHit(it, q) }; }).filter(function (x) { return x.s; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 25);
+    if (!L.length) return '<div class="meta" style="margin-top:6px">Nothing in your ' + esc(S.cat.brand) + ' list matches.</div>';
+    return L.map(function (x) { var it = x.it; return '<button class="hit" data-act="qz-add" data-k="' + esc(it.c) + '" style="display:flex;width:100%;text-align:left;gap:8px;align-items:center;min-height:48px;padding:6px 8px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit">' +
+      '<span style="flex:1;min-width:0"><b>' + esc(it.d) + '</b><span class="meta" style="display:block">' + esc(it.c) + (it.u ? ' &middot; ' + esc(it.u) : '') + '</span></span><span style="white-space:nowrap">Rs. ' + rs(it.p) + (have[it.c] ? ' &#10003;' : ' +') + '</span></button>'; }).join("");
+  }
+  function qzSave(b) {
+    qzKeepBrand(); var z = S.qz, T = qzCalc();
+    if (!z.lines.length) { toast("Add at least one item."); return; }
+    for (var i = 0; i < z.lines.length; i++) if (!(Number(z.lines[i].q) > 0)) { toast("Quantity for " + z.lines[i].d + "?"); return; }
+    b.disabled = true; b.textContent = "Saving…";
+    call("bxQuote", { op: "save", client: z.client, remark: String(z.remark || "").trim(), lines: z.lines.map(function (l) { return { c: l.c, q: Number(l.q), d: qzLineDisc(l) }; }) }).then(function (r) {
+      if (!r || !r.ok) { b.disabled = false; b.textContent = "Save quote"; toast((r && r.err) || "Not saved."); return; }
+      S.quotes = [r.quote].concat(S.quotes || []); S.open = z.client; S.qz = null; render();
+      toast(r.quote.status === "waiting" ? r.quote.qno + " saved — waiting for Energy World's approval." : r.quote.qno + " saved. Tap PDF to send it.");
+    }, function (e) { b.disabled = false; b.textContent = "Save quote"; if (e.message !== "signed out") toast(e.message || "Not saved — try again."); });
+  }
+  function myQuotesHtml(client) {
+    var L = (S.quotes || []).filter(function (q) { return low(q.client) === low(client); });
+    if (!L.length) return '';
+    return '<div class="card"><b>Your quotes for Energy World</b>' + L.map(function (q) {
+      var st = q.status === "waiting" ? '<span class="pill p-Lost" style="background:#fef3c7;color:#92400e">Waiting for approval</span>' : q.status === "declined" ? '<span class="pill p-Lost">Declined</span>' : '<span class="pill p-Won">' + (q.status === "approved" ? 'Approved' : 'Ready') + '</span>';
+      var can = q.status === "ready" || q.status === "approved";
+      return '<div style="border-top:1px solid var(--line);padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div style="flex:1 1 200px"><b>' + esc(q.qno) + '</b> ' + st +
+        '<div class="meta">' + esc(dm(q.at)) + ' &middot; ' + (q.lines || []).length + ' item' + ((q.lines || []).length === 1 ? '' : 's') + ' &middot; Rs. ' + rs(q.net) + ' + GST' + (q.note ? ' &middot; ' + esc(q.note) : '') + '</div></div>' +
+        (can ? '<button class="btn" data-act="qz-pdf" data-k="' + esc(q.qid) + '" style="min-height:44px">PDF / Send</button>' : '') + '</div>';
+    }).join("") + '</div>';
+  }
+  /* ---- the PDF: Energy World's quote, his name on it as the brand executive ---- */
+  function jsPdfReady() {
+    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+    return new Promise(function (res, rej) {
+      var sc = document.createElement("script"); sc.src = "../assets/jspdf/jspdf.umd.min.js";
+      sc.onload = function () { window.jspdf && window.jspdf.jsPDF ? res(window.jspdf.jsPDF) : rej(new Error("PDF maker did not load.")); };
+      sc.onerror = function () { rej(new Error("PDF maker did not load — check the signal.")); };
+      document.head.appendChild(sc);
+    });
+  }
+  var EW_MAIN = "94666 00611";
+  function qzPdf(q, JsPDF) {
+    var doc = new JsPDF({ unit: "mm", format: "a4" }), L = 12, R = 198, y = 0;
+    var me = q.me || S.me || {}, site = siteOf(q.client) || {};
+    doc.setFillColor(13, 35, 64); doc.rect(0, 0, 210, 30, "F");
+    doc.setFillColor(20, 184, 166); doc.rect(0, 30, 210, 1.2, "F");
+    doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(20); doc.text("ENERGY WORLD", L, 14);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.text("Modern Plumbing Solution  |  Sonipat  |  Panipat  |  Karnal  |  Rohtak", L, 21);
+    doc.setFontSize(14); doc.setFont("helvetica", "bold"); doc.text("QUOTATION", R, 13, { align: "right" });
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.text(String(q.qno), R, 19, { align: "right" }); doc.text("Date " + dm(q.at) + "  |  Valid 30 days", R, 24, { align: "right" });
+    y = 40; doc.setTextColor(15, 23, 42);
+    doc.setFontSize(8); doc.setTextColor(100, 116, 139); doc.text("QUOTE FOR", L, y); doc.text("PREPARED BY", 110, y);
+    doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.text(doc.splitTextToSize(String(q.client), 92), L, y + 5);
+    doc.text(String(me.name || ""), 110, y + 5);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+    doc.text([site.area, site.city].filter(Boolean).join(", "), L, y + 10);
+    doc.text("Brand Executive - " + String(me.brand || q.brand || "") + (me.company ? " (" + me.company + ")" : ""), 110, y + 10);
+    doc.text((me.mobile ? "Mobile " + me.mobile + "  |  " : "") + "on behalf of Energy World", 110, y + 15);
+    y += 24;
+    var X = { n: L + 1, d: L + 8, q: 120, u: 123, r: 152, ds: 164, nr: 181, a: R - 1 };
+    var head = function () { doc.setFillColor(13, 35, 64); doc.rect(L, y - 5, R - L, 7.5, "F"); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(8);
+      doc.text("#", X.n, y); doc.text("PRODUCT", X.d, y); doc.text("QTY", X.q, y, { align: "right" }); doc.text("UNIT", X.u, y); doc.text("RATE", X.r, y, { align: "right" }); doc.text("DISC%", X.ds, y, { align: "right" }); doc.text("NET RATE", X.nr, y, { align: "right" }); doc.text("AMOUNT", X.a, y, { align: "right" }); y += 7; };
+    head();
+    doc.setTextColor(15, 23, 42);
+    (q.lines || []).forEach(function (l, i) {
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+      var dl = doc.splitTextToSize(String(l.d || ""), 92), hgt = Math.max(7, 3 + dl.length * 4 + 3.5);
+      if (y + hgt > 270) { doc.addPage(); y = 18; head(); doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "normal"); doc.setFontSize(9); }
+      doc.text(String(i + 1), X.n, y); doc.text(dl, X.d, y);
+      doc.setFontSize(7.5); doc.setTextColor(100, 116, 139); doc.text(String(l.c || ""), X.d, y + dl.length * 4); doc.setTextColor(15, 23, 42); doc.setFontSize(9);
+      doc.text(String(l.q), X.q, y, { align: "right" }); doc.text(String(l.u || "").slice(0, 8), X.u, y);
+      doc.text(rs(l.mrp), X.r, y, { align: "right" }); doc.text(String(l.disc), X.ds, y, { align: "right" }); doc.text(rs(l.rate), X.nr, y, { align: "right" });
+      doc.setFont("helvetica", "bold"); doc.text(rs(l.amt), X.a, y, { align: "right" });
+      y += hgt; doc.setDrawColor(226, 232, 240); doc.line(L, y - 4.5, R, y - 4.5);
+    });
+    if (y + 34 > 280) { doc.addPage(); y = 20; }
+    y += 2;
+    var tot = function (lab, v, b) { doc.setFont("helvetica", b ? "bold" : "normal"); doc.setFontSize(b ? 11 : 9.5); doc.text(lab, 168, y, { align: "right" }); doc.text(v, X.a, y, { align: "right" }); y += b ? 7 : 5.5; };
+    tot("Total before GST (Rs.)", rs(q.net)); tot("GST @ 18% (Rs.)", rs(q.gst)); tot("Total incl. GST (Rs.)", rs(q.total), 1);
+    y += 4; doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(71, 85, 105);
+    doc.text(doc.splitTextToSize("Prices in Indian Rupees. GST at 18% as shown. Valid for 30 days from the date above. Supply, billing and payment are with Energy World, the authorised distributor. This quote was prepared by " + (me.name || "") + ", Brand Executive of " + (me.brand || q.brand || "") + ", on behalf of Energy World.", R - L), L, y);
+    doc.setDrawColor(203, 213, 225); doc.line(L, 284, R, 284); doc.setFontSize(8.5); doc.setTextColor(13, 35, 64);
+    doc.text("Energy World  |  " + EW_MAIN + "  |  Sonipat  |  Panipat  |  Karnal  |  Rohtak", L, 289);
+    var pages = doc.getNumberOfPages(); for (var pg = 1; pg <= pages; pg++) { doc.setPage(pg); doc.setFontSize(8); doc.setTextColor(148, 163, 184); doc.text(pg + " / " + pages, R, 289, { align: "right" }); }
+    return doc;
+  }
+  function qzPdfGo(b, qid) {
+    var q = (S.quotes || []).filter(function (x) { return x.qid === qid; })[0]; if (!q) return;
+    b.disabled = true; var t0 = b.textContent; b.textContent = "Making the PDF…";
+    var blob = null, fname = String(q.qno).replace(/[^A-Za-z0-9]+/g, "_") + "_" + String(q.client).replace(/[^A-Za-z0-9]+/g, "_").slice(0, 30) + ".pdf";
+    jsPdfReady().then(function (J) {
+      var doc = qzPdf(q, J); blob = doc.output("blob");
+      var b64 = doc.output("datauristring").split(",")[1];
+      return q.fid ? { ok: true } : call("bxQuote", { op: "pdf", qid: q.qid, b64: b64 });
+    }).then(function (r) {
+      b.disabled = false; b.textContent = t0;
+      if (!r || !r.ok) { toast((r && r.err) || "Not filed — try again."); return; }
+      if (r.fid) { q.fid = r.fid; if (r.fu && !r.already) S.fus.unshift(r.fu); }
+      var file = null; try { file = new File([blob], fname, { type: "application/pdf" }); } catch (e) { file = null; }
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: q.qno, text: "Energy World quotation " + q.qno + " for " + q.client }).catch(function () { });
+      } else {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+      }
+      render(); toast("Filed with Energy World. Send it to the client.");
+    }, function (e) { b.disabled = false; b.textContent = t0; if (e.message !== "signed out") toast(e.message || "Could not make the PDF."); });
+  }
   function render() {
     var app = el("app"), ae = document.activeElement, aid = ae && ae.id;
     if (S.adm && S.all) {
@@ -590,7 +771,7 @@ body.away::after{content:"Hidden while you are away";position:fixed;inset:0;disp
     var m = S.me;
     app.innerHTML = '<header><div class="row"><div class="t"><b>' + esc(m.name) + '</b><small>' + esc([m.company, m.brand].filter(Boolean).join(" · ")) + ' · Brand Followup v' + APP_VERSION + '</small></div>' +
       '<button class="hb" data-act="refresh" aria-label="Refresh">&#8635;</button><button class="hb" data-act="out">Sign out</button></div></header>' +
-      '<div class="wrap">' + viewHome() + '</div>' + (S.open ? viewSite() : '') + (S.add !== null && S.add !== undefined && !S.open ? viewAdd() : '');
+      '<div class="wrap">' + viewHome() + '</div>' + (S.qz ? viewQz() : S.open ? viewSite() : '') + (S.add !== null && S.add !== undefined && !S.open ? viewAdd() : '');   /* 1.6.0 - the quote sheet */
     if (aid && el(aid) && aid !== "qf") { try { el(aid).focus(); } catch (e) { } }
   }
   document.addEventListener("click", function (ev) {
@@ -617,6 +798,14 @@ body.away::after{content:"Hidden while you are away";position:fixed;inset:0;disp
     if (act === "wm-pay-add") { keepForm(); (S.form.pays = S.form.pays || []).push({ date: today() }); render(); return; }
     if (act === "wm-pay-rm") { keepForm(); (S.form.pays || []).splice(Number(k), 1); render(); return; }
     if (act === "pay-add") { var d1 = dealOf(S.open) || {}; S.form = { status: "Won", payOnly: 1, _wonSeed: 1, pays: [{ date: today() }] }; render(); setTimeout(function () { var e = el("fuform"); if (e) e.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60); return; }
+    if (act === "qz-new") { var _cl = S.open || (S.qz && S.qz.client); if (!_cl) return; S.qz = S.qz && S.qz.client === _cl ? S.qz : { client: _cl, lines: [], disc: "", find: "", remark: "" }; S.qz.err = ""; render();
+      catGet(act === "qz-new" && !!S.qz.err).then(function () { render(); setTimeout(function () { var f = el("qz_find"); if (f) f.focus(); }, 60); }, function (e) { S.cat = null; if (S.qz) S.qz.err = e.message; render(); }); return; }   /* 1.6.0 */
+    if (act === "qz-close" || act === "bg-qz") { if (act === "bg-qz" && ev.target.closest("[data-stop]")) return; qzKeepBrand(); S.qz = null; render(); return; }
+    if (act === "qz-add") { qzKeepBrand(); var it = (S.cat.items || []).filter(function (x) { return x.c === k; })[0]; if (it && !S.qz.lines.some(function (l) { return l.c === k; })) S.qz.lines.push({ c: it.c, d: it.d, p: it.p, u: it.u, q: "1", ds: "" }); render(); return; }
+    if (act === "qz-rm") { qzKeepBrand(); S.qz.lines.splice(Number(k), 1); render(); return; }
+    if (act === "qz-calc") { qzKeepBrand(); render(); return; }
+    if (act === "qz-save") { qzSave(t); return; }
+    if (act === "qz-pdf") { qzPdfGo(t, k); return; }
     if (act === "qf-pick") { var qfi = el("qf"); if (qfi) { qfi.scrollIntoView({ block: "center" }); qfi.click(); } return; }
     if (act === "pk-pick") { addKeep(); var rr = ((S.pkR || {})[k] || [])[Number(t.getAttribute("data-i"))]; if (rr) { S.add[k] = { name: rr.n, code: rr.c, town: rr.t }; } render(); return; }
     if (act === "pk-new") { addKeep(); var tv = el("pk_" + k); var nm = String((tv && tv.value) || (S.add[k] || {}).name || "").trim(); if (nm.length < 2) { toast("Type his name."); return; } S.add[k] = { name: nm, isNew: 1, mob: /^\d{10}$/.test(nm.replace(/\D/g, "")) ? nm.replace(/\D/g, "") : "" }; render(); setTimeout(function () { var m = el("pkm_" + k); if (m) m.focus(); }, 60); return; }
@@ -634,6 +823,7 @@ body.away::after{content:"Hidden while you are away";position:fixed;inset:0;disp
   document.addEventListener("input", function (ev) {
     var t = ev.target;
     if (/^pk_(ar|pl)$/.test(t.id || "")) { var f = t.id.slice(3); clearTimeout(_pkT[f]); _pkT[f] = setTimeout(function () { pkFind(f); }, 280); return; }   /* 1.4.0 */
+    if (t.id === "qz_find" && S.qz) { S.qz.find = t.value; var H2 = el("qz_hits"); if (H2) H2.innerHTML = qzHitsHtml(t.value); return; }   /* 1.6.0 */
     if (t.id === "q") { S.q = t.value; var L = el("list"); if (L) { var q = low(S.q); L.innerHTML = listHtml(S.sites.map(function (s) { return { s: s, st: myState(s), f: lastFu(s.client) }; }).filter(function (x) { return (S.f === "all" || x.st === S.f) && (!q || low([x.s.client, x.s.code, x.s.area, x.s.city, x.s.stage, x.s.architect && x.s.architect.name, x.s.plumber && x.s.plumber.name].join(" ")).indexOf(q) >= 0); })); } }
   });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Enter" && ev.target.id === "ad_m") { var bc = document.querySelector('[data-act="add-chk"]'); if (bc) addCheck(bc); return; } if (ev.key === "Enter" && (ev.target.id === "lp" || ev.target.id === "lm")) { var b = document.querySelector('[data-act="login"]'); if (b) doLogin(b); } if (ev.key === "Enter" && (ev.target.id === "ap" || ev.target.id === "an")) { var b2 = document.querySelector('[data-act="adm-login"]'); if (b2) doAdmLogin(b2); } });
