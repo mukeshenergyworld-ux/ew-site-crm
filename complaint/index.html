@@ -309,7 +309,7 @@ html[data-ewdark="1"] .topbar{filter:invert(1) hue-rotate(180deg)}
       </div>
 
       <div class="field" id="f-name">
-        <label for="name">Your name <span class="req">*</span></label>
+        <label for="name">Your name <span class="hint">(optional if you have bought from us &mdash; we find you by your mobile)</span></label>
         <input id="name" name="name" type="text" placeholder="e.g. Rajiv Sharma" autocomplete="name">
         <div class="errmsg">Please enter your name.</div>
       </div>
@@ -435,7 +435,7 @@ var GAS_URL = "https://script.google.com/macros/s/AKfycbzVkPHWyPq-w8RFD_HdG0vCjm
    answered and this one said "no version in the file". Without it nobody can tell whether a
    customer is looking at today's form or one from three weeks ago - and this is the one app
    whose users are customers, who will not be asked to refresh. */
-var BUILD = "2026.12.01-1";   /* 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
+var BUILD = "2026.12.01-2";   /* 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
 
 /* 2026.11.16-1 - every delivery challan now carries a QR that opens this form with ?ch=<challan no>. */
 try {
@@ -501,7 +501,7 @@ function validate(){
   var phone = document.getElementById('phone').value.trim();
   var desc = document.getElementById('desc').value.trim();
 
-  if(!name){ document.getElementById('f-name').classList.add('err'); ok=false; }
+  /* 2026.12.01-2: name no longer required - the office's Service app names him from the CRM by his mobile */
   if(phone.length!==10){ document.getElementById('f-phone').classList.add('err'); ok=false; }
   if(!state.category){ document.getElementById('f-cat').classList.add('err'); ok=false; }
   if(desc.length<10){ document.getElementById('f-desc').classList.add('err'); ok=false; }
@@ -579,7 +579,7 @@ document.getElementById('cForm').addEventListener('submit', async function(e){
   var payload = {
     action:'complaint',
     ref: ref,
-    name: document.getElementById('name').value.trim(),
+    name: document.getElementById('name').value.trim() || '(name on file)',   /* the Service app swaps this for his name on the book */
     phone: document.getElementById('phone').value.trim(),
     city: document.getElementById('city').value,
     category: state.category,
@@ -629,7 +629,7 @@ function showTicket(ref, p){
   document.getElementById('refNo').textContent = ref;
   var cityBit = p.city ? (' · ' + p.city) : '';
   document.getElementById('ticketSummary').innerHTML =
-    '<b>' + esc(p.name) + '</b>' + cityBit + '<br>' +
+    '<b>' + esc(p.name === '(name on file)' ? p.phone : p.name) + '</b>' + cityBit + '<br>' +
     'Issue: <b>' + esc(p.category) + '</b> · Priority: <b>' + p.urgency.charAt(0).toUpperCase()+p.urgency.slice(1) + '</b><br>' +
     'We\'ll contact you on <b>' + p.phone + '</b>.';
   document.getElementById('formView').style.display = 'none';
