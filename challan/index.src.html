@@ -284,7 +284,71 @@ body{background:#F4F6F9}
      an approval is a row added, not a row changed.
      ========================================================================== */
 
-  var APP_VERSION = "1.171.0";   /* 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
+  var APP_VERSION = "1.172.0";   /* 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
+  /* ===== MOBILE FIRST, ONE SEARCH  (CRM 6.9.1084 / Service 4.6.0 / Challan 1.172.0 / Collect 1.81.0, 1 Dec 2026) =====
+     HIS WORDS: "make a standard rule that while registering anything or selecting anything it must be mobile no first to
+     check duplicate entry strictly; can it be possible to take access of device contacts to select mobile no from them;
+     while registering service first enter mobile no; moreover that search will be master one, if typing name initials will
+     suggest names; it will show suggestion while typing".
+     THESE FOUR FUNCTIONS ARE THE SAME, LETTER FOR LETTER, IN EVERY APP THAT HAS THEM (t_ewfind.js checks it).
+     ewDigits - a mobile as its last ten digits, whatever was typed or saved ("+91 78640 44000", "078640-44000").
+     ewNameHit - how well a name matches what is typed: 3 starts with it, 2 the typed pieces start its words in order or
+       are its initials ("r k" or "rk" finds Rajesh Kumar), 1 anywhere in it, 0 not at all.
+     ewCanContacts / ewPickContact - the phone's own contact list. Only Android Chrome lets a web page ask for it (the
+       Contact Picker); iPhone Safari and computers do not, so there the button simply is not drawn. The page never sees
+       the address book - the phone shows its own list and hands back only the one contact tapped. */
+  function ewDigits(s) {
+    var d = String(s == null ? "" : s).replace(/\D/g, "");
+    return d.length > 10 ? d.slice(-10) : d;
+  }
+  function ewNameHit(name, q) {
+    var n = String(name == null ? "" : name).toLowerCase(), t = String(q == null ? "" : q).toLowerCase().trim();
+    if (!t || !n) return 0;
+    if (n.indexOf(t) === 0) return 3;
+    var words = n.split(/[^a-z0-9]+/).filter(Boolean), toks = t.split(/[^a-z0-9]+/).filter(Boolean);
+    if (!toks.length) return 0;
+    var i = 0, inOrder = toks.every(function (k) {
+      while (i < words.length && words[i].indexOf(k) !== 0) i++;
+      if (i >= words.length) return false;
+      i++; return true;
+    });
+    if (inOrder) return 2;
+    if (toks.length === 1 && toks[0].length >= 2 && words.map(function (w) { return w.charAt(0); }).join("").indexOf(toks[0]) === 0) return 2;
+    return n.indexOf(t) >= 0 ? 1 : 0;
+  }
+  function ewCanContacts() {
+    try { return !!(window.isSecureContext && navigator.contacts && typeof navigator.contacts.select === "function"); } catch (e) { return false; }
+  }
+  function ewPickContact() {
+    if (!ewCanContacts()) return Promise.resolve(null);
+    return navigator.contacts.select(["name", "tel"], { multiple: false }).then(function (a) {
+      var c = a && a[0]; if (!c) return null;
+      var tels = (c.tel || []).map(ewDigits).filter(function (d) { return d.length === 10; });
+      return { name: String((c.name || [])[0] || "").trim(), mobile: tels[0] || "", all: tels };
+    }).catch(function () { return null; });
+  }
+  /* The button beside a mobile box. data-ewc is the box it fills; data-ewn, if given, a name box it fills when empty.
+     One listener for the whole page, on the capture side, so no app's own tap handler has to know about it. */
+  function ewContactBtn(forId, nameId) {
+    if (!ewCanContacts()) return "";
+    return '<button type="button" class="btn ghost sm" data-ewc="' + forId + '" data-ewn="' + (nameId || "") + '" style="min-height:44px;white-space:nowrap">&#128211; Contacts</button>';
+  }
+  var ewLastContact = null;
+  try {
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-ewc]") : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      ewPickContact().then(function (c) {
+        if (!c) return;
+        ewLastContact = c;
+        var inp = document.getElementById(b.getAttribute("data-ewc"));
+        if (inp) { inp.value = c.mobile || c.name; inp.dispatchEvent(new Event("input", { bubbles: true })); try { inp.focus(); } catch (e2) { } }
+        var nn = b.getAttribute("data-ewn"), ni = nn ? document.getElementById(nn) : null;
+        if (ni && !ni.value && c.name) { ni.value = c.name; ni.dispatchEvent(new Event("input", { bubbles: true })); }
+      });
+    }, true);
+  } catch (e) { }
   /* before: */ /* 1.169.0 */   /* 1.169.0 (28 Nov 2026) - the challan detail shows each item's name (it read only "- Heliroma": the name is in desc, the detail looked in name / product); the Passed step is done only when a pass is on record, as in the CRM 6.9.1070 (a delivery that skipped the pass no longer reads Passed). */
   /* before: */ /* 1.168.0 */   /* 1.168.0 (28 Nov 2026) - the heartbeat no longer waits untimed behind a long upload: after 20 s it lets go and the next beat asks again (measured: the CRM's book went 12-71 min stale this way, "beatBusy"). */
   /* before: */ /* 1.167.0 */   /* 1.167.0 (26 Nov 2026) - HIS RULE: "drp is always from 32 % to 35% maximum" - a DRP discount above 35% typed when a delivery is added to the hisab is refused, as in the CRM. */
@@ -4866,13 +4930,15 @@ function rnLines(r) {
        already a client's picks that client instead of making a second one. */
     var ncHtml = function (z, p, typed) {
       if (!roleIs("admin")) return "";
-      var nc = z.nc || {}, nm = nc.name != null ? nc.name : typed;
+      var _td = /^[\d\s+()-]+$/.test(String(typed || "")) ? ewDigits(typed) : "";   /* 1.172.0 - a typed number is his mobile, not his name */
+      var nc = z.nc || {}, nm = nc.name != null ? nc.name : (_td ? (ewLastContact && ewLastContact.mobile === _td ? ewLastContact.name : "") : typed);
+      if (nc.mobile == null && _td.length === 10) nc.mobile = _td;
       if (!z.ncOpen) return '<div style="margin-top:10px"><button class="btn sm" data-act="nc-open" data-p="' + p + '" style="min-height:44px">+ Add &ldquo;' + esc(typed || "a new client") + '&rdquo; as a new lead or client</button></div>';
       var dl = districts().map(function (d) { return '<option value="' + esc(d.name) + '"></option>'; }).join("");
       var inp = function (f, lab, v, ph, extra) { return '<label>' + lab + '</label><input class="nc-in" data-p="' + p + '" data-f="' + f + '" id="' + p + '_nc_' + f + '" value="' + esc(v || "") + '" placeholder="' + esc(ph) + '"' + (extra || "") + '/>'; };
       return '<div class="card" style="margin-top:10px;border:2px solid #0f766e;background:#f0fdfa"><div style="font-weight:800;margin-bottom:4px">New on the book</div>' +
+        inp("mobile", "Mobile &mdash; first", nc.mobile, "10 digits", ' inputmode="numeric"') +   /* 1.172.0 - the number first */
         inp("name", "Name", nm, "his full name") +
-        inp("mobile", "Mobile", nc.mobile, "10 digits", ' inputmode="numeric"') +
         inp("location", "District", nc.location, "Panipat", ' list="' + p + '_nc_dl"') + '<datalist id="' + p + '_nc_dl">' + dl + '</datalist>' +
         inp("area", "Area", nc.area, "colony / sector") +
         '<label>He is</label><div class="row" style="gap:6px;flex-wrap:wrap">' +
@@ -4895,14 +4961,21 @@ function rnLines(r) {
        today. */
     var gq = String(z.gq || "").trim();
     h2 += '<label>Search any client &mdash; his name, his <b>firm</b>, area or number</label>' +
-      '<input id="' + p + '_gq" placeholder="name, firm, area or number" value="' + esc(String(z.gq || "")) + '" autocomplete="off"/>';   /* 1.154.1 - the box shows what he typed, space and all: the trimmed copy is only for searching. HIS REPORT: "not able to give space here" - each letter repaints, and the trailing space was cut off before the next letter came */
+      '<div class="row" style="gap:6px;align-items:center"><input id="' + p + '_gq" class="grow" placeholder="mobile, name (initials too), firm or area" value="' + esc(String(z.gq || "")) + '" autocomplete="off"/>' + ewContactBtn(p + "_gq") + '</div>';   /* 1.172.0 - contacts */   /* 1.154.1 - the box shows what he typed, space and all: the trimmed copy is only for searching. HIS REPORT: "not able to give space here" - each letter repaints, and the trailing space was cut off before the next letter came */
     if (gq.length >= 2) {
       var qq = lower(gq);
+      /* 1.172.0 - a mobile matches however it was saved (spaces, +91, 0), and a name by its initials ("r k" finds Rajesh Kumar);
+         the best match first */
+      var _gd = /^[\d\s+()-]+$/.test(gq) ? ewDigits(gq) : "";
+      var _gs = function (c) {
+        if (_gd.length >= 3) return [c.mobile, c.mobile2].some(function (m) { return ewDigits(m) === _gd; }) ? 5 : [c.mobile, c.mobile2].some(function (m) { var d = ewDigits(m); return d && d.indexOf(_gd) >= 0; }) ? 4 : 0;
+        return ewNameHit(c.name, gq) || (clientHay(c).indexOf(qq) >= 0 ? 1 : 0);
+      };
       var hits = clients().filter(function (c) {
         /* v1.22.0 - one haystack, so this box finds the firm on the cheque as well as the
            man on the challan. See clientHay(). */
-        return clientHay(c).indexOf(qq) >= 0;
-      }).sort(function (a, b) { return alpha(a.name, b.name); });
+        return _gs(c) > 0;
+      }).sort(function (a, b) { return _gs(b) - _gs(a) || alpha(a.name, b.name); });
       if (!hits.length) {
         var _ba = bookAge(S.syncAt);
       h2 += '<div class="empty" style="padding:14px 8px">Nobody by that. Try fewer letters.<br>' +
