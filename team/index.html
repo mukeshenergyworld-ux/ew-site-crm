@@ -289,8 +289,8 @@ function ewmHtml(n, pre, act, brands, products, chip) {
     sug.concat(rest).concat(f.prods.filter(function (p) { return sug.indexOf(p) < 0 && rest.indexOf(p) < 0; })).map(function (p) { return ch(f.prods.indexOf(p) >= 0, "mp", p, p); }).join("") + '</div>' +
     '<div class="grid2"><div><input id="' + pre + '_pn" placeholder="Not in the list? Type the product" value="' + ewmEsc(f.prodNew || "") + '"/></div><div><button type="button" class="btn sm" data-act="' + act + '-mpn" style="min-height:44px">+ Add this product</button></div></div>';
   h += f.prods.map(function (p, i) { return '<label>Model / capacity &mdash; ' + ewmEsc(p) + '</label><input id="' + pre + '_m' + i + '" placeholder="e.g. 1054, 5 kW, 1 HP" value="' + ewmEsc(f.models[p] || "") + '"/>'; }).join("");
-  h += '<div class="grid2"><div><label>Installed on</label><input id="' + pre + '_d" type="date" max="' + ewmToday() + '" value="' + ewmEsc(f.od || "") + '"/></div>' +
-    '<div><label>Commissioned on (if different)</label><input id="' + pre + '_c" type="date" max="' + ewmToday() + '" value="' + ewmEsc(f.oc || "") + '"/></div></div>' +
+  h += '<div class="grid2"><div><label>Installed (month &amp; year)</label><input id="' + pre + '_d" type="month" max="' + ewmToday().slice(0, 7) + '" value="' + ewmEsc(String(f.od || "").slice(0, 7)) + '"/></div>' +
+    '<div><label>Commissioned (month &amp; year, if different)</label><input id="' + pre + '_c" type="month" max="' + ewmToday().slice(0, 7) + '" value="' + ewmEsc(String(f.oc || "").slice(0, 7)) + '"/></div></div>' +
     '<div class="grid2"><div><label>Warranty</label><select id="' + pre + '_w">' + [["auto", "As per the brand (worked out)"], ["out", "Out of warranty"], ["amc", "Under AMC"]].map(function (o) { return '<option value="' + o[0] + '"' + ((f.ow || "auto") === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join("") + '</select></div>' +
     '<div><label>AMC till (if AMC)</label><input id="' + pre + '_a" type="date" value="' + ewmEsc(f.oa || "") + '"/></div></div>';
   return h;
@@ -308,7 +308,10 @@ function ewmBuild(n, pre) {
   var f = ewmKeep(n, pre), brand = f.brand === "__new__" ? String(f.brandNew || "").trim() : f.brand;
   if (!brand) return f.brand === "__new__" ? "Type the brand name." : "Tap the brand.";
   if (!f.prods.length) return "Tap the product(s) installed.";
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.od || "")) return "Put the date it was installed.";
+  /* 1 Dec 2026 - HIS WORDS: "if old then register a new item with its commissioning month and year only" - the 1st of that month */
+  if (/^\d{4}-\d{2}$/.test(f.od || "")) f.od = f.od + "-01";
+  if (/^\d{4}-\d{2}$/.test(f.oc || "")) f.oc = f.oc + "-01";
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.od || "")) return "Put the month and year it was installed.";
   if (f.oc && f.oc < f.od) return "Commissioned before it was installed? Check the dates.";
   var w = f.ow || "auto";
   if (w === "amc" && !/^\d{4}-\d{2}-\d{2}$/.test(f.oa || "")) return "Put the date his AMC runs till.";
