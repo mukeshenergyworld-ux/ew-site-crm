@@ -34,8 +34,8 @@ H.ok("Visit: a Follow-up tab in the bottom bar and its view", /\["fu", "&#9989;"
 var c = R("team/app.src.js");
 var bb = c.slice(c.indexOf("  function bxPartnerCard("), c.indexOf("  function bxCall("));
 H.ok("CRM: a partner goes to the brand app as name, code, town - never a phone", /return \{ name: nm, code: String\(a\.code \|\| ""\), town:/.test(bb) && !/a\.mobile/.test(bb));
-H.ok("CRM: the site book has no client mobile and no quote value", !/c\.mobile/.test(bb) && !/total/.test(bb));
-H.ok("CRM: Brand executives is the owner's screen, in the Clients group", /"brief","attendance","brandexec"\]/.test(c) && /"brandfollow", "brandexec", "crlog"/.test(c) && /brandexec: viewBrandExecs/.test(c));
+H.ok("CRM 6.9.1088: the site book carries the client mobile (his choice: they call and pitch), never a quote value", /mobile: String\(c\.mobile/.test(bb) && !/total/.test(bb));
+H.ok("CRM 6.9.1088: Brand executives is the owner's screen, in the Admin group", /"brief","attendance","brandexec"\]/.test(c) && /\["Admin",      \["brandexec", "payroll"/.test(c) && /brandexec: viewBrandExecs/.test(c));
 H.ok("CRM: a client or lead number wears his executive's ink", /OWN\[String\(c\.code\)\.trim\(\)\] = String\(c\.ownedBy \|\| c\.createdBy/.test(c) && /if \(\/\^\(CL\|LD\)\/\.test\(code\) && OWN\[code\]\)/.test(c));
 /* the brand app's guards */
 var b = R("brand/index.html");
