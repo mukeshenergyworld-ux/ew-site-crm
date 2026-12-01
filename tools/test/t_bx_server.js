@@ -20,7 +20,7 @@ const call=b=>{const r=ctx.bxTry_({postData:{contents:JSON.stringify(b)}});retur
 let pass=0,fail=0;const ok=(m,c)=>{if(c){pass++;console.log("  ok   ",m)}else{fail++;console.log("  FAIL ",m)}};
 ctx.bxSetup();
 ok("not ours: another action is left to the Companion", call({action:"login"})===null);
-ok("ping", call({action:"bxPing"}).v==="BX6");
+ok("ping", call({action:"bxPing"}).v==="BX7");
 const own={action:"bxAdmin",crmUser:"Mukesh Verma",crmPin:"9999"};
 ok("a non-owner cannot sync", call({action:"bxAdmin",crmUser:"Vivek",crmPin:"1",op:"sync"}).ok===false);
 const site={client:"Nitin Jain",code:"CL010",area:"Model Town",city:"Panipat",stage:"Brickwork",brand:"HULIOT",kind:"Client",ew:"Going on",quotes:2,lastQuote:"2026-11-02",architect:{name:"Roshan Lal - Radiant",code:"AR020",town:"Panipat"},plumber:null,exec:{name:"Mukesh Verma",mobile:"9466600611"}};
@@ -156,5 +156,35 @@ ok("BX3: the owner's decision goes back to his app", call(Object.assign({op:"lea
   const pl=call(Object.assign({op:"pull",since:""},own6)).rows.find(f=>f.won);
   ok("BX6: the owner's pull carries them", pl&&pl.won.pays[0].ref==="UTR123");
   ok("BX6: and the owner's whole view", call(Object.assign({op:"all"},own6)).fus.some(f=>f.won&&f.won.amount===185000));
+}
+
+/* ---- BX7: a quote made by the brand executive, on behalf of Energy World ---- */
+{
+  const own7={action:"bxAdmin",crmUser:"Mukesh Verma",crmPin:"9999"};
+  call(Object.assign({op:"sync",people:[{id:"BX7A",name:"Prityush Mangal",mobile:"9810000007",brand:"TOTO",company:"TOTO India",active:"Y"}],
+    books:[{bxId:"BX7A",sites:[{client:"Ram Lal - Sec 6",brand:"TOTO",area:"Sec 6",city:"Panipat",kind:"Client"}]}],
+    cats:{TOTO:{max:45,items:[{c:"CW552",d:"Wall Hung Toilet",p:100000,u:"Set"},{c:"LW1",d:"Basin",p:20000,u:"No"}]},HELIROMA:{max:55,items:[{c:"H1",d:"Pipe",p:500,u:"Mtr"}]}}},own7));
+  call(Object.assign({op:"pin",id:"BX7A",pin:"7777"},own7));
+  const t7=call({action:"bxLogin",mobile:"9810000007",pin:"7777"}).tok;
+  let c=call({action:"bxQuote",op:"cat",tok:t7});
+  ok("BX7: he gets only his brand's list, and its max", c.ok&&c.items.length===2&&c.max===45&&c.items.every(x=>x.c!=="H1"));
+  ok("BX7: a quote for a site not his is refused", /not given/.test(call({action:"bxQuote",op:"save",tok:t7,client:"Somebody",lines:[{c:"LW1",q:1,d:0}]}).err));
+  ok("BX7: an item from another brand is refused", /not in your price list/.test(call({action:"bxQuote",op:"save",tok:t7,client:"Ram Lal - Sec 6",lines:[{c:"H1",q:1,d:0}]}).err));
+  let q=call({action:"bxQuote",op:"save",tok:t7,client:"ram lal - sec 6",lines:[{c:"CW552",q:2,d:40,p:1},{c:"LW1",q:1,d:45}]});
+  ok("BX7: priced here, not from the phone: 2 x 60,000 + 11,000", q.ok&&q.quote.net===131000&&q.quote.lines[0].rate===60000&&q.quote.gst===23580&&q.quote.total===154580);
+  ok("BX7: within the max - ready, numbered BQ/TOTO/..., his name on it", q.quote.status==="ready"&&/^BQ\/TOTO\/[0-9_]+\/001$/.test(q.quote.qno)&&q.quote.me.name==="Prityush Mangal"&&q.quote.client==="Ram Lal - Sec 6");
+  let q2=call({action:"bxQuote",op:"save",tok:t7,client:"Ram Lal - Sec 6",lines:[{c:"LW1",q:1,d:50}]});
+  ok("BX7: above the max - waiting for the owner, number 002", q2.quote.status==="waiting"&&/\/002$/.test(q2.quote.qno));
+  ok("BX7: no PDF while waiting", /waiting/.test(call({action:"bxQuote",op:"pdf",tok:t7,qid:q2.quote.qid,b64:"JVBERg=="}).err));
+  const nf=files.length;
+  let pd=call({action:"bxQuote",op:"pdf",tok:t7,qid:q.quote.qid,b64:Buffer.from("%PDF-1.4 quote").toString("base64")});
+  ok("BX7: a ready quote's PDF is filed and written as a follow-up", pd.ok&&files.length===nf+1&&pd.fu.hasFile&&/BQ\/TOTO/.test(pd.fu.remark));
+  ok("BX7: the owner sees both quotes", call(Object.assign({op:"quotes"},own7)).rows.length===2);
+  ok("BX7: a non-owner cannot decide", call({action:"bxAdmin",crmUser:"Vivek",crmPin:"1",op:"qdecide",qid:q2.quote.qid,ok:1}).ok===false);
+  let dd=call(Object.assign({op:"qdecide",qid:q2.quote.qid,ok:1},own7));
+  ok("BX7: the owner approves the waiting one", dd.ok&&dd.quote.status==="approved");
+  ok("BX7: then its PDF can go", call({action:"bxQuote",op:"pdf",tok:t7,qid:q2.quote.qid,b64:Buffer.from("%PDF-1.4 q2").toString("base64")}).ok);
+  ok("BX7: his book carries his quotes", call({action:"bxBook",tok:t7}).quotes.length===2);
+  ok("BX7: the owner's pull carries the quote follow-ups with the link", call(Object.assign({op:"pull",since:""},own7)).rows.filter(f=>/BQ\/TOTO/.test(f.remark)&&f.file).length===2);
 }
 console.log(`\n${pass} passed, ${fail} failed`);process.exit(fail?1:0);

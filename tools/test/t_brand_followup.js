@@ -42,7 +42,14 @@ var b = R("brand/index.html");
 H.ok("Brand app: watermark with his name, mobile and the time", /id="wm"/.test(b) && /S\.me\.name \+ " (\u00b7|\\u00b7) " \+ S\.me\.mobile/.test(b));
 H.ok("Brand app: no copy, no select, no right-click, no drag, no print", /\["copy", "cut"\]/.test(b) && /"selectstart"/.test(b) && /"contextmenu"/.test(b) && /"dragstart"/.test(b) && /@media print\{body \*\{display:none!important\}/.test(b));
 H.ok("Brand app: the screen blurs when he leaves it, signs out after 15 idle minutes", /body\.away #app/.test(b) && /visibilitychange/.test(b) && /IDLE_MS = 15 \* 60000/.test(b));
-H.ok("Brand app: nothing to download or share for a brand executive (the one download is the admin's)", !/navigator\.share|\.xlsx|jspdf|window\.print\(/.test(b) && (b.match(/a\.download = /g) || []).length === 1 && b.indexOf("a.download = ") > b.indexOf("function admCsv("));
+/* 1.6.0 - his decision (1 Dec 2026): the brand executive sends his own quote PDF himself. That is the ONLY thing he can download
+   or share, and only after the server has filed it; the other download is the admin's CSV. Nothing else, no print. */
+(function () {
+  var qf = b.slice(b.indexOf("function qzPdfGo("), b.indexOf("function render() {"));
+  var rest = b.replace(qf, "");
+  H.ok("Brand app: nothing to download or share for a brand executive except his own filed quote PDF", !/navigator\.share|\.xlsx|window\.print\(/.test(rest) && (rest.match(/a\.download = /g) || []).length === 1 && rest.indexOf("a.download = ") > rest.indexOf("function admCsv(") &&
+    /call\("bxQuote", \{ op: "pdf"/.test(qf) && qf.indexOf('op: "pdf"') < qf.indexOf("navigator.share"));
+})();
 H.ok("Brand app: talks only to the Companion, never to the CRM's server", /AKfycbxXTOOJ/.test(b) && !/AKfycbzVkPH/.test(b));
 H.ok("Brand app: the version is at the top", /Brand Followup v' \+ APP_VERSION/.test(b));
 H.ok("CRM 6.9.1030: Saathi is sent the book every 2 hours and 15 s after any partner change", /Date\.now\(\) - Date\.parse\(d\) < 2 \* 3600000/.test(c) && /function saathiSyncSoon\(\)/.test(c) && /saathiSyncSoon\(\); \} catch \(e\) \{ \} return moved\.length;/.test(c) && /try \{ saathiSyncSoon\(\); \} catch \(e\) \{ \}   \/\* 6\.9\.1030 \*\//.test(c));
