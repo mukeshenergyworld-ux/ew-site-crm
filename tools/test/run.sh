@@ -97,6 +97,7 @@ node tools/test/t_ewfind.js || fail=1
 node tools/test/t_xp_plan_doc.js || fail=1
 node tools/test/t_svc_pro.js || fail=1
 node tools/test/t_stage8.js || fail=1
+node tools/test/t_net_only.js || fail=1
 
 echo ""
 if [ "$fail" = "0" ]; then echo "ALL CLEAR — safe to build and upload"; else echo "SOMETHING FAILED — do not upload"; fi
