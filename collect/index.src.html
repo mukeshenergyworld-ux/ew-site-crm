@@ -209,7 +209,71 @@ table.ct td.wd{white-space:nowrap}
      Anyone else is refused at the door.
      ========================================================================== */
 
-  var APP_VERSION = "1.80.2";   /* 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "1.81.0";   /* 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  /* ===== MOBILE FIRST, ONE SEARCH  (CRM 6.9.1084 / Service 4.6.0 / Challan 1.172.0 / Collect 1.81.0, 1 Dec 2026) =====
+     HIS WORDS: "make a standard rule that while registering anything or selecting anything it must be mobile no first to
+     check duplicate entry strictly; can it be possible to take access of device contacts to select mobile no from them;
+     while registering service first enter mobile no; moreover that search will be master one, if typing name initials will
+     suggest names; it will show suggestion while typing".
+     THESE FOUR FUNCTIONS ARE THE SAME, LETTER FOR LETTER, IN EVERY APP THAT HAS THEM (t_ewfind.js checks it).
+     ewDigits - a mobile as its last ten digits, whatever was typed or saved ("+91 78640 44000", "078640-44000").
+     ewNameHit - how well a name matches what is typed: 3 starts with it, 2 the typed pieces start its words in order or
+       are its initials ("r k" or "rk" finds Rajesh Kumar), 1 anywhere in it, 0 not at all.
+     ewCanContacts / ewPickContact - the phone's own contact list. Only Android Chrome lets a web page ask for it (the
+       Contact Picker); iPhone Safari and computers do not, so there the button simply is not drawn. The page never sees
+       the address book - the phone shows its own list and hands back only the one contact tapped. */
+  function ewDigits(s) {
+    var d = String(s == null ? "" : s).replace(/\D/g, "");
+    return d.length > 10 ? d.slice(-10) : d;
+  }
+  function ewNameHit(name, q) {
+    var n = String(name == null ? "" : name).toLowerCase(), t = String(q == null ? "" : q).toLowerCase().trim();
+    if (!t || !n) return 0;
+    if (n.indexOf(t) === 0) return 3;
+    var words = n.split(/[^a-z0-9]+/).filter(Boolean), toks = t.split(/[^a-z0-9]+/).filter(Boolean);
+    if (!toks.length) return 0;
+    var i = 0, inOrder = toks.every(function (k) {
+      while (i < words.length && words[i].indexOf(k) !== 0) i++;
+      if (i >= words.length) return false;
+      i++; return true;
+    });
+    if (inOrder) return 2;
+    if (toks.length === 1 && toks[0].length >= 2 && words.map(function (w) { return w.charAt(0); }).join("").indexOf(toks[0]) === 0) return 2;
+    return n.indexOf(t) >= 0 ? 1 : 0;
+  }
+  function ewCanContacts() {
+    try { return !!(window.isSecureContext && navigator.contacts && typeof navigator.contacts.select === "function"); } catch (e) { return false; }
+  }
+  function ewPickContact() {
+    if (!ewCanContacts()) return Promise.resolve(null);
+    return navigator.contacts.select(["name", "tel"], { multiple: false }).then(function (a) {
+      var c = a && a[0]; if (!c) return null;
+      var tels = (c.tel || []).map(ewDigits).filter(function (d) { return d.length === 10; });
+      return { name: String((c.name || [])[0] || "").trim(), mobile: tels[0] || "", all: tels };
+    }).catch(function () { return null; });
+  }
+  /* The button beside a mobile box. data-ewc is the box it fills; data-ewn, if given, a name box it fills when empty.
+     One listener for the whole page, on the capture side, so no app's own tap handler has to know about it. */
+  function ewContactBtn(forId, nameId) {
+    if (!ewCanContacts()) return "";
+    return '<button type="button" class="btn ghost sm" data-ewc="' + forId + '" data-ewn="' + (nameId || "") + '" style="min-height:44px;white-space:nowrap">&#128211; Contacts</button>';
+  }
+  var ewLastContact = null;
+  try {
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-ewc]") : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      ewPickContact().then(function (c) {
+        if (!c) return;
+        ewLastContact = c;
+        var inp = document.getElementById(b.getAttribute("data-ewc"));
+        if (inp) { inp.value = c.mobile || c.name; inp.dispatchEvent(new Event("input", { bubbles: true })); try { inp.focus(); } catch (e2) { } }
+        var nn = b.getAttribute("data-ewn"), ni = nn ? document.getElementById(nn) : null;
+        if (ni && !ni.value && c.name) { ni.value = c.name; ni.dispatchEvent(new Event("input", { bubbles: true })); }
+      });
+    }, true);
+  } catch (e) { }
   /* before: */ /* 1.80.0 */   /* 1.80.0 (26 Nov 2026) - HIS RULE: "all discounts must be independent never to be interlinked": a brand reads its own rate or none - DRP no longer borrows Heliroma's, HT PRO no longer borrows Ultra Silent's (the shared core). */
   /* before: */   /* 1.79.0 (19 Nov 2026) - a DISCOUNT is not money, here as in the CRM (6.9.735 / 6.9.1043): a line filed as Discount, or narrated "extra discount" / "extra dist" under any mode, still clears the bill (the due is unchanged), but it is left out of "Collected today", is not a promise kept, is not his last payment, and says "Discount - not money" on his list. MEASURED 19 Nov: 18 such lines, Rs 83,749, were counted as cash here. */
   /* before: */   /* 1.78.0 (18 Nov 2026) - "Mark your attendance", with the location taken now and shown before it is saved */   /* 1.77.0 (18 Nov 2026) - new app icon */   /* 1.76.0 (17 Nov 2026) - one tap Present in the header, asks where the day is and the plan; one mark shows in every app */   /* 1.75.5 (17 Nov 2026) - FIX: RAWB and LIVE_TABS declared again; every pull had thrown "Can't find variable" since the 15 Nov core build, so the book on the phone stopped updating */   /* 1.75.4 (1.75.4 (15 Nov 2026) - the discount rule moves to its own shared section, now covering the Visit app too; no figure moves */   /* 1.75.3 (1.75.3 (15 Nov 2026) - FIX ON THE FIX: discRowsFor and discRowOn are now the CRM's text byte for byte, not merely the same behaviour; plus the shared stamp reader */   /* 1.75.2 (1.75.2 (15 Nov 2026) - six money rules now shared with the CRM as well, not just the Challan app */   /* 1.75.1 (1.75.1 (15 Nov 2026) - nine money rules now come from core/ew-core.js, byte-identical with the Challan app; no figure changes */   /* 1.75.0 (1.75.0 (14 Nov 2026) - FIX: a return line frozen at 0%% was credited at full list price; the CRM's rule (6.9.728) is now this app's rule too - Rs 2,12,214 across 5 clients */   /* 1.74.1 (1.74.1 (11 Nov 2026) - GHP+ logo in the registered Green Heat+ colours (#00539F / #ED1D24) on PDFs, quotes, challans and QR centres */   /* 1.74.0 (9 Nov 2026) - FIMA in every finish: a return or a hisab line in a finish code (F1301WLX9CS) finds its product, brand and price */     /* 1.73.1 (4 Nov 2026) - Set 2 logos: Energy World (World raised), GHP+ with TM; PDFs, quotes, challans and every QR centre */   /* 1.73.0 (3 Nov 2026) - the old hisab paper opens from here, for everyone */   /* 1.72.0 (3 Nov 2026) - a return is priced the same on every phone: old product codes found, a stale shelf catalogue refreshed */   /* 1.71.0 (31 Oct 2026) - one tap, one entry */   /* 1.70.1 (27 Oct 2026) - GHp mark in the middle of every QR, level H */   /* 1.67.0 - flush busy flag + B9 owner guard, narrower sign-out, Old book under ☰ */
@@ -4095,7 +4159,7 @@ function cancelMap() {
      wherever you are standing. Type a name or any part of a phone number. */
   function searchBox() {
     return '<div class="row" style="margin:2px 0 8px">' +
-      '<input id="q" class="grow" placeholder="Find any client — name or phone…" value="' + esc(S.q) + '"/>' +
+      '<input id="q" class="grow" placeholder="Find any client — mobile or name (initials too)…" value="' + esc(S.q) + '"/>' + ewContactBtn("q") +   /* 1.81.0 */
       (S.q ? '<button class="btn sm gry" data-act="qclear">Clear</button>' : '') +
       '</div>';
   }
@@ -4108,6 +4172,8 @@ function cancelMap() {
       /* v1.16.0 - his firm counts too. The ledger row is derived, so the client's own
          record is looked up for the names he is billed under. See clientHay(). */
       if (String(r.name).toLowerCase().indexOf(q) >= 0) return true;
+      if (ewNameHit(r.name, q) >= 2) return true;   /* 1.81.0 - initials */
+      if (digits.length >= 4 && digits.length === q.replace(/[\s+()-]/g, "").length && ewDigits(r.mobile).indexOf(ewDigits(digits)) >= 0) return true;   /* 1.81.0 - "+91 ..." or "0..." typed */
       var rec = ((S.data && S.data.clients) || []).filter(function (c) {
         return String(c.name || "").trim().toLowerCase() === String(r.name || "").trim().toLowerCase();
       })[0];
