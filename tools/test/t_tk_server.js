@@ -32,7 +32,7 @@ ok("a wrong PIN is refused", call({action:"tkLogin",user:"Vivek",pin:"0000"}).ok
 const as=(u,extra)=>Object.assign({action:"tkStaff",tkTok:TOK[u]},extra);
 const own={action:"tkAdmin",crmUser:"Mukesh Verma",crmPin:"9999"};
 ok("not ours: another action is left to the Companion", call({action:"login"})===null && call({action:"bxPing"})===null);
-ok("ping", call({action:"tkPing"}).v==="TK3");
+ok("ping", call({action:"tkPing"}).v==="TK4");
 ok("a made-up token is signed out", call({action:"tkStaff",tkTok:"x".repeat(40),op:"book"}).out===1);
 ok("a CRM name + token passed on is not a sign-in here any more", call({action:"tkStaff",crmUser:"Vivek",crmTok:"tok-Vivek",op:"book"}).out===1);
 ok("godown cannot add to the tool list", call(as("Jaiprakash",{op:"toolAdd",name:"Punching machine"})).ok===false);
@@ -78,7 +78,7 @@ ok("sign out kills the token", call({action:"tkLogout",tkTok:TOK.Vivek}).ok&&(Ob
 /* ---- TK3: the extras ---- */
 SS.sheets.TK_Events.v[0]=SS.sheets.TK_Events.v[0].slice(0,18);SS.sheets.TK_Tools.v[0]=SS.sheets.TK_Tools.v[0].slice(0,19);Object.keys(cache).forEach(k=>delete cache[k]);
 r=call(as("Gautam",{op:"toolAdd",name:"Drill machine",count:1,inGodown:1,dueDays:15}));
-ok("TK3: a tab made before TK3 gets the new column names on its header row", SS.sheets.TK_Events.v[0].slice(-2).join()==="photo,recVia"&&SS.sheets.TK_Tools.v[0].slice(-1)[0]==="dueDays");
+ok("TK3: a tab made before TK3 gets the new column names on its header row", SS.sheets.TK_Events.v[0].slice(-2).join()==="photo,recVia"&&SS.sheets.TK_Tools.v[0].slice(-2).join()==="dueDays,photo");
 ok("TK3: a tool carries its return-within days", r.ok&&r.tools[0].dueDays===15);
 const E=r.tools[0];
 ok("TK3: edit caps it at a year, and 0 means the usual", call(as("Gautam",{op:"toolEdit",tid:E.tid,name:"Drill machine",dueDays:900})).tool.dueDays===365&&call(as("Gautam",{op:"toolEdit",tid:E.tid,name:"Drill machine",dueDays:0})).tool.dueDays===0);
@@ -99,4 +99,10 @@ ok("TK3: the book carries every amount not yet recovered", r.dues.length===2&&r.
 ok("TK3: accounts cannot waive, the owner can", call(as("Gautam",{op:"recover",eid:eid3,via:"waived"})).ok===false&&call(as("Mukesh Verma",{op:"recover",eid:eid3,via:"waived"})).recVia==="waived");
 ok("TK3: recovered in cash says so; neither is still due", call(as("Gautam",{op:"recover",eid:eid2,via:"cash"})).recVia==="cash"&&call(as("Gautam",{op:"book"})).dues.length===0);
 ok("TK3: undo puts it back as due", call(as("Gautam",{op:"recover",eid:eid2,undo:1})).recovered===""&&call(as("Gautam",{op:"book"})).dues.length===1);
+/* ---- TK4: the tool's own picture ---- */
+{const nd=DRIVE.length;const rp=call(as("Gautam",{op:"toolAdd",name:"Core cutter",count:2,inGodown:1,photo:"data:image/jpeg;base64,"+Buffer.from("jpegbytes").toString("base64")}));
+ok("TK4: a photo with toolAdd goes to Drive once and every piece carries it", rp.ok&&DRIVE.length===nd+1&&rp.tools.length===2&&rp.tools.every(x=>x.photo&&x.photo===rp.tools[0].photo));
+const rq=call(as("Gautam",{op:"toolAdd",name:"Core cutter",count:1,inGodown:1,photoId:rp.tools[0].photo}));
+ok("TK4: a later piece of the same tool reuses the photo without a second upload", rq.ok&&DRIVE.length===nd+1&&rq.tools[0].photo===rp.tools[0].photo);
+ok("TK4: the book returns the photo", call(as("Gautam",{op:"book"})).tools.filter(x=>x.name==="Core cutter").every(x=>x.photo));}
 console.log(`\n${pass} passed, ${fail} failed`);process.exit(fail?1:0);

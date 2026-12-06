@@ -13,7 +13,7 @@ row("hr:adv", "2026-10-01T10:00:00Z", { aid: "A1", eid: "E2", date: "2026-10-01"
 row("hr:pay", "2026-11-01T10:00:00Z", { pid: "E2|2026-10", eid: "E2", month: "2026-10", advCut: 3000, paidOn: "2026-11-01", monthly: 10000 });
 row("hr:pay", "2026-12-01T10:00:00Z", { pid: "E2|2026-11", eid: "E2", month: "2026-11", advCut: 3000, advX: 2000, paidOn: "2026-12-01", monthly: 10000 });
 var ctx = { hrNum: function (v) { return v != null && v !== "" && v !== "auto" ? Number(v) || 0 : null; }, S: { data: { audit: A } }, ymLocal: function (d) { return d.toISOString().slice(0, 7); } };
-var F = H.lift("team", ["hrRows", "hrLatest", "hrSet", "hrStaff", "hrPay", "hrAdvs", "hrDim", "hrIncs", "hrSalSteps", "hrMonthlyAt", "hrAdvState", "hrCarry", "hrPick", "hrCalc", "hrEmp"], ctx, ["HR_DEF", "HR_NONSTAFF"]);
+var F = H.lift("team", ["hrRows", "hrLatest", "hrSet", "hrStaff", "hrPay", "hrAdvs", "hrDim", "hrIncs", "hrSalSteps", "hrMonthlyAt", "hrAdvState", "hrAdvPlan", "hrCarry", "hrPick", "hrCalc", "hrEmp"], ctx, ["HR_DEF", "HR_NONSTAFF"]);
 var sachin = F.hrEmp("E1"), ram = F.hrEmp("E2");
 H.eq("Sachin's October keeps 4,000 (it read 4,500 after November was raised)", F.hrMonthlyAt(sachin, "2026-10"), 4000);
 H.eq("...so his 22 days of October are 2,839, not 3,194", F.hrCalc(sachin, "2026-10").earned, 2839);
