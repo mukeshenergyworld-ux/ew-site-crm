@@ -32,5 +32,5 @@ H.eq("paid after 90 days: no second cut (it was taken at day 90 on what was unpa
 var S = H.read("team");
 H.ok("the app's own rates are the ones tested", /var XPS_SLABS = \[\[15, 0\], \[30, 0\], \[45, 0\], \[60, 0\], \[90, -0\.25\]\], XPS_LATE = -0\.5, XPS_LATE2 = -0\.8;/.test(S) && /var XPS_FROM = "2026-12-01";/.test(S));
 H.ok("the plan card has the column and the team PDF button", /th\("Payment speed"\)/.test(S) && /data-act="xp-team-pdf"/.test(S));
-H.ok("statement PDF and WhatsApp carry the line", /row\("Payment speed - "/.test(S) && /L\.push\("Payment speed: "/.test(S));
+H.ok("statement PDF and WhatsApp carry the line", /row\("Payment speed - "/.test(S) && /L\.push\("Late payment: "/.test(S));
 H.done();
