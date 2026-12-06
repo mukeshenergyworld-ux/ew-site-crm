@@ -473,7 +473,7 @@ var GAS_URL = "https://script.google.com/macros/s/AKfycbzVkPHWyPq-w8RFD_HdG0vCjm
    answered and this one said "no version in the file". Without it nobody can tell whether a
    customer is looking at today's form or one from three weeks ago - and this is the one app
    whose users are customers, who will not be asked to refresh. */
-var BUILD = "2026.12.06-4";   /* 2026.12.06-4: a machine not commissioned yet carries "Commission now" - it opens that delivery's commissioning form in the CRM (date, serial, warranty, photos, handover). 2026.12.06-3: 2026.12.06-3: HIS SCREEN - Bhavuk Matta's softener and sand filter (challan 425, received) showed "no product installed". The office card now reads machines off his delivered challans exactly as the Service app does (softener, sand filter, carbon filter, pressure pump, heat pump, recirculation, RO - commissioned or not, warranty), merges every copy of the book on the device (the CRM's has every challan), lists every brand supplied with what and how many, and lights up the brand tiles supplied to him. 2026.12.06-2: 2026.12.06-2: HIS WORDS "this to be a search bar for both name or mobile no, show suggestion, clicking a suggestion will fetch client data and autofill it". On a device signed in to an Energy World app (office / service staff) the mobile box is the master search: mobile digits or name (initials too), suggestions, a tap fills mobile, name and city and shows his file as a table (installed products with warranty / AMC, visits done, pending amount, site location with Navigate); defect photos go up with the complaint. A customer on his own phone sees no client data, as always. Pay Energy World (UPI QR + bank) on the page; WhatsApp-the-photos button after a complaint. 2026.12.06-1: 2026.12.06-1: his list of what a complaint is about (Product defect, Wrong / short supply, Installation, Commissioning, Under warranty, Out of warranty, Other) - more than one can be ticked; a "What is the problem?" list (a pick is enough, or write it); brand logos small, 8-10 a line. 2026.12.01-2: 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
+var BUILD = "2026.12.06-5";   /* 2026.12.06-5: HIS WORDS "every complaint is to be registered by admin or executives, giving link to client is in later stage" - the form opens only on a device signed in to an Energy World app; anyone else sees "the office registers it, call or WhatsApp 94666 00611" (PUBLIC_OPEN = false; one switch turns it back on for clients). The refresh button no longer stops him with an alert - what is typed is kept and put back after the reload (photos are picked again). 2026.12.06-4: 2026.12.06-4: a machine not commissioned yet carries "Commission now" - it opens that delivery's commissioning form in the CRM (date, serial, warranty, photos, handover). 2026.12.06-3: 2026.12.06-3: HIS SCREEN - Bhavuk Matta's softener and sand filter (challan 425, received) showed "no product installed". The office card now reads machines off his delivered challans exactly as the Service app does (softener, sand filter, carbon filter, pressure pump, heat pump, recirculation, RO - commissioned or not, warranty), merges every copy of the book on the device (the CRM's has every challan), lists every brand supplied with what and how many, and lights up the brand tiles supplied to him. 2026.12.06-2: 2026.12.06-2: HIS WORDS "this to be a search bar for both name or mobile no, show suggestion, clicking a suggestion will fetch client data and autofill it". On a device signed in to an Energy World app (office / service staff) the mobile box is the master search: mobile digits or name (initials too), suggestions, a tap fills mobile, name and city and shows his file as a table (installed products with warranty / AMC, visits done, pending amount, site location with Navigate); defect photos go up with the complaint. A customer on his own phone sees no client data, as always. Pay Energy World (UPI QR + bank) on the page; WhatsApp-the-photos button after a complaint. 2026.12.06-1: 2026.12.06-1: his list of what a complaint is about (Product defect, Wrong / short supply, Installation, Commissioning, Under warranty, Out of warranty, Other) - more than one can be ticked; a "What is the problem?" list (a pick is enough, or write it); brand logos small, 8-10 a line. 2026.12.01-2: 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
 
 /* 2026.11.16-1 - every delivery challan now carries a QR that opens this form with ?ch=<challan no>. */
 try {
@@ -938,26 +938,63 @@ document.getElementById('againBtn').addEventListener('click', function(){
 })();
 </script>
 <script>
-/* ---- REFRESH, WITH THE ONE GUARD THAT MATTERS HERE (17 Aug 2026) ----
-   "Give refresh button to all apps." This one is different from the six behind a PIN: the
-   person using it is a CUSTOMER, typing his complaint once, and he will not type it again.
-   A refresh that threw that away would be worse than no button at all. So it refuses the
-   moment anything has been entered, and says why. Untouched, it simply comes back fresh. */
+/* ---- STAFF ONLY, FOR NOW (6 Dec 2026, page 2026.12.06-5) ----
+   HIS WORDS: "every complaint is to be registered by admin or executives, giving link to client is in later
+   stage". The form opens only where an Energy World app is signed in (the same sessions office mode reads).
+   The day he hands the link to clients, PUBLIC_OPEN = true and nothing else changes. */
+var PUBLIC_OPEN = false;
 (function () {
+  if (PUBLIC_OPEN) return;
+  var SS = ["ew_service_session", "ew_team_session", "ew_challan_session", "ew_collect_session", "ew_vq_session"], ok = false;
+  for (var i = 0; i < SS.length; i++) { try { var s = JSON.parse(localStorage.getItem(SS[i]) || "null"); if (s && s.user && (s.tok || s.token || s.pin)) { ok = true; break; } } catch (e) {} }
+  if (ok) return;
+  var f = document.getElementById('cForm'); if (!f) return;
+  f.hidden = true; f.style.display = 'none';
+  var n = document.createElement('div'); n.className = 'card'; n.id = 'staffOnly';
+  n.innerHTML = '<p style="font-size:16px;margin:0 0 8px"><b>Complaints are registered by the Energy World office.</b></p>' +
+    '<p style="margin:0 0 12px">Call or WhatsApp us and our team registers it for you, with your reference number.</p>' +
+    '<p style="margin:0;display:flex;gap:10px;flex-wrap:wrap">' +
+    '<a href="tel:+919466600611" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#0d5c56;color:#fff;text-decoration:none;font-weight:700">Call 94666 00611</a>' +
+    '<a href="https://wa.me/919466600611?text=' + encodeURIComponent('I want to register a complaint') + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700">WhatsApp</a></p>' +
+    '<p style="margin:12px 0 0;font-size:13px;color:#64748b">Office staff: sign in to the Service app or the CRM on this device, then open this page again.</p>';
+  f.parentNode.insertBefore(n, f);
+})();
+</script>
+<script>
+/* ---- REFRESH THAT KEEPS WHAT IS TYPED (6 Dec 2026, page 2026.12.06-5) ----
+   Was: an alert refusing to reload once anything was typed (his screenshot). Now every field of the form is
+   kept in this tab's sessionStorage, the page reloads fresh, and the fields are put back. A file picker
+   cannot be refilled by a page, so photos are picked again - the page says so. */
+(function () {
+  var KEY = 'ew_cmp_draft';
+  function fields() { return Array.prototype.slice.call(document.querySelectorAll('#cForm input, #cForm textarea, #cForm select')); }
   var b = document.getElementById('hRef');
-  if (!b) return;
-  b.addEventListener('click', function () {
-    var typed = false;
+  if (b) b.addEventListener('click', function () {
     try {
-      var f = document.querySelectorAll('#cForm input, #cForm textarea, #cForm select');
-      for (var i = 0; i < f.length; i++) { if (String(f[i].value || '').trim()) { typed = true; break; } }
+      var any = false, d = fields().map(function (f) {
+        if (f.type === 'file') return null;
+        if (f.type === 'checkbox' || f.type === 'radio') { if (f.checked) any = true; return { c: !!f.checked }; }
+        if (String(f.value || '').trim()) any = true;
+        return { v: String(f.value || '') };
+      });
+      if (any) sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), n: d.length, d: d }));
     } catch (e) {}
-    if (typed) {
-      alert('You have already started typing. Send the complaint first — reloading now would clear it.');
-      return;
-    }
     location.replace(location.pathname + '?u=' + (new Date()).getTime());
   });
+  function restore() {
+    var raw = null; try { raw = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
+    if (!raw) return;
+    var j; try { j = JSON.parse(raw); } catch (e) { return; }
+    if (!j || !j.d || Date.now() - (j.at || 0) > 30 * 60000) return;
+    var fs = fields(); if (fs.length !== j.n) return;
+    fs.forEach(function (f, i) {
+      var x = j.d[i]; if (!x) return;
+      if ('c' in x) { if (f.checked !== x.c) { f.checked = x.c; f.dispatchEvent(new Event('change', { bubbles: true })); } }
+      else if (x.v) f.value = x.v;   /* no input event: the search list stays shut */
+    });
+    var p = document.getElementById('picsSay'); if (p) p.textContent = 'Page refreshed - what you typed is back. Pick the photos again if you had added any.';
+  }
+  if (document.readyState === 'complete') setTimeout(restore, 400); else window.addEventListener('load', function () { setTimeout(restore, 400); });
 })();
 </script>
 </body>
