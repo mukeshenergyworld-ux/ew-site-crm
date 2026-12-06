@@ -473,7 +473,7 @@ var GAS_URL = "https://script.google.com/macros/s/AKfycbzVkPHWyPq-w8RFD_HdG0vCjm
    answered and this one said "no version in the file". Without it nobody can tell whether a
    customer is looking at today's form or one from three weeks ago - and this is the one app
    whose users are customers, who will not be asked to refresh. */
-var BUILD = "2026.12.06-5";   /* 2026.12.06-5: HIS WORDS "every complaint is to be registered by admin or executives, giving link to client is in later stage" - the form opens only on a device signed in to an Energy World app; anyone else sees "the office registers it, call or WhatsApp 94666 00611" (PUBLIC_OPEN = false; one switch turns it back on for clients). The refresh button no longer stops him with an alert - what is typed is kept and put back after the reload (photos are picked again). 2026.12.06-4: 2026.12.06-4: a machine not commissioned yet carries "Commission now" - it opens that delivery's commissioning form in the CRM (date, serial, warranty, photos, handover). 2026.12.06-3: 2026.12.06-3: HIS SCREEN - Bhavuk Matta's softener and sand filter (challan 425, received) showed "no product installed". The office card now reads machines off his delivered challans exactly as the Service app does (softener, sand filter, carbon filter, pressure pump, heat pump, recirculation, RO - commissioned or not, warranty), merges every copy of the book on the device (the CRM's has every challan), lists every brand supplied with what and how many, and lights up the brand tiles supplied to him. 2026.12.06-2: 2026.12.06-2: HIS WORDS "this to be a search bar for both name or mobile no, show suggestion, clicking a suggestion will fetch client data and autofill it". On a device signed in to an Energy World app (office / service staff) the mobile box is the master search: mobile digits or name (initials too), suggestions, a tap fills mobile, name and city and shows his file as a table (installed products with warranty / AMC, visits done, pending amount, site location with Navigate); defect photos go up with the complaint. A customer on his own phone sees no client data, as always. Pay Energy World (UPI QR + bank) on the page; WhatsApp-the-photos button after a complaint. 2026.12.06-1: 2026.12.06-1: his list of what a complaint is about (Product defect, Wrong / short supply, Installation, Commissioning, Under warranty, Out of warranty, Other) - more than one can be ticked; a "What is the problem?" list (a pick is enough, or write it); brand logos small, 8-10 a line. 2026.12.01-2: 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
+var BUILD = "2026.12.06-6";   /* 2026.12.06-6: HIS SCREEN (Bhavuk Matta, Site location "Not set") - "click to enter site location option". The row now has "Use where I am" (phone GPS, for someone standing at the site) and "Paste a Google Maps link"; it saves the same site:loc record the CRM writes (target cl:<client>|), so the CRM, this card and Navigate all read it. A set location shows Navigate and Change. 2026.12.06-5: 2026.12.06-5: HIS WORDS "every complaint is to be registered by admin or executives, giving link to client is in later stage" - the form opens only on a device signed in to an Energy World app; anyone else sees "the office registers it, call or WhatsApp 94666 00611" (PUBLIC_OPEN = false; one switch turns it back on for clients). The refresh button no longer stops him with an alert - what is typed is kept and put back after the reload (photos are picked again). 2026.12.06-4: 2026.12.06-4: a machine not commissioned yet carries "Commission now" - it opens that delivery's commissioning form in the CRM (date, serial, warranty, photos, handover). 2026.12.06-3: 2026.12.06-3: HIS SCREEN - Bhavuk Matta's softener and sand filter (challan 425, received) showed "no product installed". The office card now reads machines off his delivered challans exactly as the Service app does (softener, sand filter, carbon filter, pressure pump, heat pump, recirculation, RO - commissioned or not, warranty), merges every copy of the book on the device (the CRM's has every challan), lists every brand supplied with what and how many, and lights up the brand tiles supplied to him. 2026.12.06-2: 2026.12.06-2: HIS WORDS "this to be a search bar for both name or mobile no, show suggestion, clicking a suggestion will fetch client data and autofill it". On a device signed in to an Energy World app (office / service staff) the mobile box is the master search: mobile digits or name (initials too), suggestions, a tap fills mobile, name and city and shows his file as a table (installed products with warranty / AMC, visits done, pending amount, site location with Navigate); defect photos go up with the complaint. A customer on his own phone sees no client data, as always. Pay Energy World (UPI QR + bank) on the page; WhatsApp-the-photos button after a complaint. 2026.12.06-1: 2026.12.06-1: his list of what a complaint is about (Product defect, Wrong / short supply, Installation, Commissioning, Under warranty, Out of warranty, Other) - more than one can be ticked; a "What is the problem?" list (a pick is enough, or write it); brand logos small, 8-10 a line. 2026.12.01-2: 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
 
 /* 2026.11.16-1 - every delivery challan now carries a QR that opens this form with ?ch=<challan no>. */
 try {
@@ -793,11 +793,76 @@ document.getElementById('againBtn').addEventListener('click', function(){
     if (!hits.length && q.length >= 2) html = '<button type="button" data-new="1"><b>+ Register a new caller</b><small>' + (dg.length === 10 ? dg + " is not on the book - fill the name below" : "Not on the book - type his 10-digit mobile, then his name below") + '</small></button>';
     L.innerHTML = html; L.hidden = !html; L._hits = hits;
   }
+  /* ---- SITE LOCATION FROM THE CARD (2026.12.06-6) ----
+     The same record the CRM's Site location writes: audit "site:loc", target "cl:<client>|" (client-level, no site
+     name), detail {lat, lng, acc, link, how, by}. locParse is the CRM's, byte for byte in what it accepts. */
+  var CUR = null;
+  function locParse(s) {
+    s = String(s || "").trim(); if (!s) return null;
+    var pats = [/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/,
+                /[?&](?:q|query|destination|ll|daddr)=(?:loc:)?(-?\d{1,2}\.\d+)(?:,|%2C)\s*\+?(-?\d{1,3}\.\d+)/i,
+                /@(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/,
+                /^(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/];
+    for (var i = 0; i < pats.length; i++) {
+      var m = s.match(pats[i]); if (!m) continue;
+      var la = Number(m[1]), ln = Number(m[2]);
+      if (Math.abs(la) <= 90 && Math.abs(ln) <= 180 && (la || ln)) return { lat: Number(la.toFixed(6)), lng: Number(ln.toFixed(6)), link: /^https?:/i.test(s) ? s.slice(0, 500) : "" };
+    }
+    if (/^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs|(www\.)?google\.[a-z.]+\/maps|maps\.google\.)/i.test(s)) return { lat: 0, lng: 0, link: s.split(/\s/)[0].slice(0, 500) };
+    return null;
+  }
+  function locSave(L, how) {
+    var st = staffUser(), p = CUR; if (!st || !p) return;
+    var say = $("locSay"), now = new Date().toISOString();
+    var row = { id: "SL-" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), createdAt: now, actor: st.user, action: "site:loc",
+      target: "cl:" + low(p.name) + "|", detail: JSON.stringify({ at: now, lat: L.lat || 0, lng: L.lng || 0, acc: L.acc || 0, link: L.link || "", how: how, by: st.user }), ip: "" };
+    if (say) say.textContent = "Saving…";
+    fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "teamSave", user: st.user, tok: st.tok || undefined, pin: st.pin || undefined, app: "Complaint page", tab: "audit", row: row }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || j.ok === false) throw new Error((j && j.error) || "the server refused it");
+        (BOOK.d.audit = BOOK.d.audit || []).push(row);
+        $("sxCard").innerHTML = cardHtml(p);
+        var s2 = $("locSay"); if (s2) s2.textContent = how === "gps" ? "Saved from where you are standing - the CRM and Navigate use it now." : "Saved - the CRM and Navigate use it now.";
+      })
+      .catch(function (e) { var s3 = $("locSay"); if (s3) s3.textContent = "Not saved: " + (e && e.message || "no signal") + ". Try again."; });
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-loc]"); if (!b) return;
+    ev.preventDefault();
+    var k = b.getAttribute("data-loc"), say = $("locSay");
+    if (k === "open") { var bx = $("locBox"); if (bx) { bx.hidden = false; b.hidden = true; } return; }
+    if (k === "gps") {
+      if (!navigator.geolocation) { if (say) say.textContent = "This browser cannot give the location - paste a Maps link."; return; }
+      if (say) say.textContent = "Finding where you are…";
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var c = pos.coords, acc = Math.round(c.accuracy || 0);
+        if (acc > 150 && !confirm("The phone is sure only to " + acc + " m. Save it anyway? (Better: step outside and try again.)")) { if (say) say.textContent = ""; return; }
+        locSave({ lat: Number(c.latitude.toFixed(6)), lng: Number(c.longitude.toFixed(6)), acc: acc }, "gps");
+      }, function (er) { if (say) say.textContent = er && er.code === 1 ? "Location permission was refused - allow it for this site, or paste a Maps link." : "Could not get the location - paste a Maps link."; }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+      return;
+    }
+    if (k === "paste") {
+      var L = locParse(($("locIn") || {}).value);
+      if (!L) { if (say) say.textContent = "That is not a Google Maps link or a lat, lng pair."; return; }
+      locSave(L, "link");
+    }
+  });
+  function locCell(nav) {
+    var btn = 'display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #0d5c56;background:#fff;color:#0d5c56;font-weight:700;cursor:pointer;font-size:14px;margin:4px 6px 4px 0';
+    var box = '<div id="locBox"' + (nav ? ' hidden' : '') + ' style="margin-top:4px">' +
+      '<button type="button" data-loc="gps" style="' + btn + '">&#128205; Use where I am (at the site)</button>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px"><input id="locIn" type="url" placeholder="Paste a Google Maps link, or 29.3, 76.4" style="flex:1;min-width:180px;min-height:44px;font-size:14px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px"/>' +
+      '<button type="button" data-loc="paste" style="' + btn + '">Save link</button></div></div><div id="locSay" style="font-size:13px;color:#0f766e;margin-top:2px"></div>';
+    return nav ? '<a href="' + esc(nav) + '" target="_blank" rel="noopener"><b>&#129517; Navigate</b></a> <button type="button" data-loc="open" style="' + btn + '">Change</button>' + box
+               : '<span style="color:#b45309">Not set</span>' + box;
+  }
   function pick(p) {
     var ph = $("phone"); ph.value = p.mob || ""; $("name").value = p.name;
     var city = $("city"); if (city && p.city) { var hit = Array.prototype.filter.call(city.options, function (o) { return low(o.value) === low(p.city); })[0]; city.value = hit ? hit.value : "Other"; }
     $("sxList").hidden = true; document.getElementById('f-phone').classList.remove('err');
-    $("sxCard").innerHTML = cardHtml(p);
+    $("sxCard").innerHTML = cardHtml(p); CUR = p;   /* 2026.12.06-6 - kept for the site location buttons */
     try { lightBrands(p.name); } catch (eL) { }
     if (!p.mob) { ph.focus(); }
   }
@@ -834,7 +899,7 @@ document.getElementById('againBtn').addEventListener('click', function(){
     return '<table class="cxt"><tr><th colspan="2">' + esc(p.name) + (p.code ? ' &middot; ' + esc(p.code) : '') + ' &mdash; from the book</th></tr>' +
       '<tr><td class="k">Mobile</td><td>' + esc([p.mob, p.mob2].filter(Boolean).join(" / ") || "-") + '</td></tr>' +
       '<tr><td class="k">Area</td><td>' + esc([c.area || p.area, c.location || p.city].filter(Boolean).join(", ") || "-") + (c.address ? '<br><small>' + esc(c.address) + '</small>' : '') + '</td></tr>' +
-      '<tr><td class="k">Site location</td><td>' + (nav ? '<a href="' + esc(nav) + '" target="_blank" rel="noopener"><b>&#129517; Navigate</b></a>' : '<span style="color:#b45309">Not set &mdash; the service engineer fetches it at the site (Service app takes the GPS when he finishes)</span>') + '</td></tr>' +
+      '<tr><td class="k">Site location</td><td>' + locCell(nav) + '</td></tr>' +
       '<tr><td class="k">Visits done</td><td>' + vis.length + (vis.length ? ' &middot; last ' + esc(dmy(vis[0].date || vis[0].createdAt)) + (vis[0].engineer || vis[0].createdBy ? ' (' + esc(vis[0].engineer || vis[0].createdBy) + ')' : '') : '') + '</td></tr>' +
       '<tr><td class="k">Pending</td><td>' + (acct > 0.5 || svc > 0.5 ? '<b style="color:#b91c1c">' + rs(acct + svc) + '</b>' + '<br><small>' + [acct > 0.5 ? rs(acct) + " on account" : "", svc > 0.5 ? rs(svc) + " service charges not collected" : ""].filter(Boolean).join(" + ") + '</small>' : '<span style="color:#166534">Nothing pending</span>') + '</td></tr>' +
       '</table>' +
