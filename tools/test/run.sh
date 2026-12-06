@@ -107,6 +107,7 @@ node tools/test/t_plan_one.js || fail=1
 node tools/test/t_quarter_each.js || fail=1
 node tools/test/t_complaint_machines.js || fail=1
 node tools/test/t_comm_wait.js || fail=1
+node tools/test/t_svc_410.js || fail=1
 
 echo ""
 if [ "$fail" = "0" ]; then echo "ALL CLEAR — safe to build and upload"; else echo "SOMETHING FAILED — do not upload"; fi
