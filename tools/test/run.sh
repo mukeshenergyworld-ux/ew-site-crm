@@ -100,6 +100,7 @@ node tools/test/t_stage8.js || fail=1
 node tools/test/t_net_only.js || fail=1
 node tools/test/t_bx_quote.js || fail=1
 node tools/test/t_bxpdf.js || fail=1
+node tools/test/t_review.js || fail=1
 
 echo ""
 if [ "$fail" = "0" ]; then echo "ALL CLEAR — safe to build and upload"; else echo "SOMETHING FAILED — do not upload"; fi
