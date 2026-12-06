@@ -209,7 +209,7 @@ table.ct td.wd{white-space:nowrap}
      Anyone else is refused at the door.
      ========================================================================== */
 
-  var APP_VERSION = "1.81.0";   /* 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "1.81.1";   /* 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* ===== MOBILE FIRST, ONE SEARCH  (CRM 6.9.1084 / Service 4.6.0 / Challan 1.172.0 / Collect 1.81.0, 1 Dec 2026) =====
      HIS WORDS: "make a standard rule that while registering anything or selecting anything it must be mobile no first to
      check duplicate entry strictly; can it be possible to take access of device contacts to select mobile no from them;
@@ -1442,7 +1442,7 @@ function rnLines(r) {
       var t0 = Date.now(); say();
       return sendPart(0, 0).then(function () {
         var took = Date.now() - t0;
-        if (took < 8000) { lanes = 3; clock = 60000; } else { lanes = 1; clock = 90000; }
+        if (took < 20000) { lanes = 4; clock = 60000; } else { lanes = 2; clock = 90000; }   /* 6 Dec 2026 - HIS SCREEN (iCloud note): "Uploading the document - 1 of 8 parts up - 478 KB - 9s". The first part took 9 s, just over the old 8 s line, so the other seven went ONE AT A TIME and paid Google's 2-17 s queue wait seven more times. Measured on 22 Sep: the wait is per call, not per byte. Now four lanes unless the first part took over 20 s (a truly choked line), and two lanes even then. */
         var restI = []; for (var i = 1; i < n; i++) restI.push(i);
         return pool(restI);
       });
