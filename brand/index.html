@@ -87,7 +87,7 @@ body.away::after{content:"Hidden while you are away";position:fixed;inset:0;disp
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "1.6.0";   /* 1.6.0 (1 Dec 2026) - THE OWNER'S WORDS: "for brand executives, make provision to make quote on behalf of Energy World, will show their name also in quote as brand executive, will show only related brand items". Make a quote for Energy World on any of his sites: only his brand's items (code, name or first letters), quantity, one discount with a per-line override, totals with GST. Up to the brand's max it is ready at once; above it waits for the owner. PDF / Send: Energy World's quotation with "Prepared by <him>, Brand Executive - <brand>, on behalf of Energy World", filed with Energy World as a follow-up, then shared or downloaded. Needs Companion BX7. 1.5.1 - 1.5.1 (1 Dec 2026) - a site added here picks one of the eight stages the CRM now uses. 1.5.0 - 1.5.0 (1 Dec 2026) - the client's mobile and a Call button on every site (the owner's decision: brand executives call and pitch; every follow-up and quote comes back to his CRM). Sites now come by themselves: his brand quoted / in play / won, or the stage his product is bought (CRM 6.9.1088). 1.4.0 (27 Nov 2026) - THE OWNER'S WORDS: "plumber and architect name also to avoid duplicate entry, type initial name or initial phone no will show drop down to select ... add new if not there, option to attach quotation by brand executive, if any site won he can mark won and type model no which won or can mark any quote won, can also enter payment details, finalized at what amount, GST extra or included, payment received details advance received, part payment received, cash, upi or cheque". Architect and plumber are picked from Energy World's own list (name, code or the first digits of his mobile; the number itself never comes to this phone) or added new with his mobile. Won carries the models, the quote that won, the final amount, GST extra / included and every payment; the site shows the deal: amount, received, balance. "Attach a quotation" is one tap on the site. */
+  var APP_VERSION = "1.6.1";   /* 1.6.1 (1 Dec 2026) - HIS WORDS: "quote format will be same like of Energy World ... detailed one". The quote PDF is Energy World's own (qpdf.js, lifted from the Visit app): logos, distributor strip, pictures and features, payment details, about the brand, terms; PREPARED BY him, with "Brand Executive - <brand>, on behalf of Energy World". 1.6.0 - 1.6.0 (1 Dec 2026) - THE OWNER'S WORDS: "for brand executives, make provision to make quote on behalf of Energy World, will show their name also in quote as brand executive, will show only related brand items". Make a quote for Energy World on any of his sites: only his brand's items (code, name or first letters), quantity, one discount with a per-line override, totals with GST. Up to the brand's max it is ready at once; above it waits for the owner. PDF / Send: Energy World's quotation with "Prepared by <him>, Brand Executive - <brand>, on behalf of Energy World", filed with Energy World as a follow-up, then shared or downloaded. Needs Companion BX7. 1.5.1 - 1.5.1 (1 Dec 2026) - a site added here picks one of the eight stages the CRM now uses. 1.5.0 - 1.5.0 (1 Dec 2026) - the client's mobile and a Call button on every site (the owner's decision: brand executives call and pitch; every follow-up and quote comes back to his CRM). Sites now come by themselves: his brand quoted / in play / won, or the stage his product is bought (CRM 6.9.1088). 1.4.0 (27 Nov 2026) - THE OWNER'S WORDS: "plumber and architect name also to avoid duplicate entry, type initial name or initial phone no will show drop down to select ... add new if not there, option to attach quotation by brand executive, if any site won he can mark won and type model no which won or can mark any quote won, can also enter payment details, finalized at what amount, GST extra or included, payment received details advance received, part payment received, cash, upi or cheque". Architect and plumber are picked from Energy World's own list (name, code or the first digits of his mobile; the number itself never comes to this phone) or added new with his mobile. Won carries the models, the quote that won, the final amount, GST extra / included and every payment; the site shows the deal: amount, received, balance. "Attach a quotation" is one tap on the site. */
   /* before: */   /* 1.3.0 (26 Nov 2026) - THE OWNER'S WORDS: "executive can enter new site which is in their followup not in ours list, to avoid duplicate make provision to check by entering phone no initially ... if brand executive search client by entering phone no and found its there in our record, show him he is our client for which brand and quoted for which brand, do not show any quote or any download option... he can only view site assigned to him or sites added by him". Adding a site starts with the mobile alone. Already Energy World's: he sees the name, the brands bought and the brands quoted (names only - no quote, no value, no file) and one tap puts it on his list. New: the form, and it is on his list at once (Energy World's CRM adds it by itself). Measured first: with no site given yet the screen stopped at "No site has been given to you yet" and the Add button never showed (Naveen Kumar, Oyster, 26 Nov). */
   /* before: */   /* 18 Nov 2026 - new app icon */   /* 1.2.0 (17 Nov 2026) - he adds a site himself: checked at once against Energy World's book and his own list, a duplicate said in plain words; his added sites show what Energy World decided */
   var APP_VERSION_PREV = "1.1.0";   /* 1.1.0 (17 Nov 2026) - Energy World admin sign-in: every brand executive, his sites, every follow-up and quote, a download; none of the guards */   /* 1.0.0 (17 Nov 2026) - first release */
@@ -736,12 +736,54 @@ body.away::after{content:"Hidden while you are away";position:fixed;inset:0;disp
     var pages = doc.getNumberOfPages(); for (var pg = 1; pg <= pages; pg++) { doc.setPage(pg); doc.setFontSize(8); doc.setTextColor(148, 163, 184); doc.text(pg + " / " + pages, R, 289, { align: "right" }); }
     return doc;
   }
+  /* 1.6.1 - THE OWNER'S WORDS: "quote format will be same like of Energy World ... like this, detailed one" (his QT116).
+     The PDF is now Energy World's own: brand/qpdf.js is the Visit app's quote PDF lifted word for word by
+     tools/build_bxpdf.py (logos, authorised-distributor strip, product pictures and features, TOTO technologies, payment
+     details with QR, amount in words, about the brand, terms), with his name under PREPARED BY and his role below it.
+     The pictures and features come from Energy World's public catalogue, his brand only, kept on the phone for a day. */
+  var KIT_LS = "ew_bx_kitcat";
+  function kitReady() {
+    return jsPdfReady().then(function () {
+      if (window.EWQPDF) return window.EWQPDF;
+      return new Promise(function (res, rej) {
+        var sc = document.createElement("script"); sc.src = "qpdf.js?v=" + APP_VERSION;
+        sc.onload = function () { window.EWQPDF ? res(window.EWQPDF) : rej(new Error("quote maker did not load")); };
+        sc.onerror = function () { rej(new Error("quote maker did not load")); };
+        document.head.appendChild(sc);
+      });
+    });
+  }
+  function kitNorm(b) { return String(b || "").toUpperCase().replace(/[^A-Z0-9]+/g, ""); }
+  function kitProducts(K, brand) {
+    var w = kitNorm(brand);
+    try { var c = JSON.parse(load(KIT_LS) || "null"); if (c && c.b === w && c.d === today() && c.items && c.items.length) return Promise.resolve(c.items); } catch (e) { }
+    return fetch(K.GAS + "?action=catalog", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (rows) {
+      var items = K.parse(rows).filter(function (p) { var k = kitNorm(p.brand); return k && (k === w || k.indexOf(w) === 0 || w.indexOf(k) === 0); });
+      try { store(KIT_LS, JSON.stringify({ b: w, d: today(), items: items })); } catch (e) { }
+      return items;
+    }).catch(function () { return []; });
+  }
+  function kitDoc(q) {
+    var me = q.me || S.me || {}, site = siteOf(q.client) || {};
+    return kitReady().then(function (K) {
+      return kitProducts(K, me.brand || q.brand).then(function (P) {
+        var by = {}; P.forEach(function (p) { by[String(p.code || "").trim().toUpperCase()] = p; });
+        var items = (q.lines || []).map(function (l) {
+          var p = by[String(l.c || "").trim().toUpperCase()] || {};
+          return { code: l.c, desc: p.desc || l.d, price: l.mrp, qty: l.q, unit: p.unit || l.u || "", brand: p.brand || q.brand, pic: p.pic || "", bd: 0, disc: l.disc };
+        });
+        var row = { quoteNo: q.qno, client: q.client, createdBy: me.name || "", createdAt: q.at, discountPct: 0, items: JSON.stringify(items),
+          bxRole: "Brand Executive - " + (me.brand || q.brand || "") + (me.company ? " (" + me.company + ")" : "") + ", on behalf of Energy World" };
+        return K.make(row, P, { name: me.name, mobile: me.mobile }, { area: site.area || "", location: site.city || "" });
+      });
+    });
+  }
   function qzPdfGo(b, qid) {
     var q = (S.quotes || []).filter(function (x) { return x.qid === qid; })[0]; if (!q) return;
     b.disabled = true; var t0 = b.textContent; b.textContent = "Making the PDF…";
     var blob = null, fname = String(q.qno).replace(/[^A-Za-z0-9]+/g, "_") + "_" + String(q.client).replace(/[^A-Za-z0-9]+/g, "_").slice(0, 30) + ".pdf";
-    jsPdfReady().then(function (J) {
-      var doc = qzPdf(q, J); blob = doc.output("blob");
+    kitDoc(q).catch(function () { return jsPdfReady().then(function (J) { return qzPdf(q, J); }); }).then(function (doc) {   /* 1.6.1 - Energy World's own format; the plain one only if that fails */
+      blob = doc.output("blob");
       var b64 = doc.output("datauristring").split(",")[1];
       return q.fid ? { ok: true } : call("bxQuote", { op: "pdf", qid: q.qid, b64: b64 });
     }).then(function (r) {
