@@ -54,6 +54,18 @@ textarea{min-height:80px;resize:vertical}
 .tool .mid{flex:1;min-width:0}.tool .nm{font-weight:800;font-size:15px;overflow-wrap:anywhere}
 .kv{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:14px}.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .hist{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:8px 0;font-size:14px}.hist.ev{border-color:#fca5a5}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+table.t th{background:var(--navy);color:#fff;font-size:12px;font-weight:800;text-align:left;padding:8px 8px;white-space:nowrap;position:sticky;top:0}
+table.t td{padding:7px 8px;border-top:1px solid #eef2f7;vertical-align:middle}
+table.t tr:nth-child(even) td{background:#f8fafc}
+table.t .r{text-align:right;font-variant-numeric:tabular-nums}table.t .c{text-align:center}
+table.t tr.tot td{background:#e2e8f0!important;font-weight:800}
+table.t tr.on td{background:#ecfdf5!important}
+table.t tr.tap{cursor:pointer}
+.nb{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.nb.z{color:#94a3b8;border-color:transparent;background:transparent}.nb.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .empty{color:var(--muted);text-align:center;padding:26px 8px}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0D2340;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:90;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(13,35,64,.45);display:flex;align-items:flex-end;justify-content:center}
@@ -98,7 +110,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "1.3.0";   /* 1.3.0 (6 Dec 2026) - HIS WORDS: "simple tool tracking: tool picture, how many pieces, tool name, unique serial for EACH piece, where is the tool (godown / plumber / client site), everything drop-down with add new". One "Add tools" sheet: photo first, the name picked from the tools already on the list (or typed new), - / + for the pieces with the numbers each piece will get shown before saving (EWT-006 to EWT-010), and where they are now - Godown, a plumber, a site or staff picked from the CRM lists, or a new name typed. The photo needs the tool server TK4; on TK3 the tools are added without it. 1.2.0 - 1.2.0 (18 Nov 2026) - HIS WORDS: "do all" (the extras): a photo with a damage / loss line (or added afterwards); a "return within" number of days per tool, and a "Held too long" tile; QR stickers to print, and a Scan button that opens the tool; a printable tool statement for each holder; an amount due from a plumber is cut from his incentive in the CRM, and the owner or accounts mark one recovered in cash (or the owner waives it). Needs the tool server TK3. */   /* 1.1.1 (18 Nov 2026) - its own icon (a toolbox) */   /* 1.1.0 (17 Nov 2026) - signs in on the tool server itself with the CRM name + PIN, once, and keeps that server's token (60 days). 1.0.0 passed the CRM's saved token on, and the tool server's check of it against the CRM hung for 6 minutes, three times in three. The pick lists come from the tool server only (the owner's CRM sends them every 2 hours). */     /* 1.0.0 (17 Nov 2026) - first: the tool list, where each tool is, hand-over, back to godown, damage / loss with recovery, who has what, the log */
+  var APP_VERSION = "1.4.0";   /* 1.4.0 (6 Dec 2026) - HIS RULE: "show all in table format, make it a standard rule for every data display", and "show in table format total tools how many of a category, issued to plumber how many (click to view), issued at site how many (click to view), its price (click and edit with PIN); download complete tool data in PDF or Excel, and the list with a plumber or a site to present to them". Tools: one row a tool (Total / Godown / Plumbers / Sites / Staff / Not traced / Damaged / Price / Value) - every number opens its pieces as a table; the price is changed for every piece of that tool after the PIN is typed again. Every piece, Who has what and the Log are tables. Excel (CSV) and PDF of everything, of a tool, of a holder. Picking a tool already on the list in Add tools shows how many we have and with whom. 1.3.0 - 1.3.0 (6 Dec 2026) - HIS WORDS: "simple tool tracking: tool picture, how many pieces, tool name, unique serial for EACH piece, where is the tool (godown / plumber / client site), everything drop-down with add new". One "Add tools" sheet: photo first, the name picked from the tools already on the list (or typed new), - / + for the pieces with the numbers each piece will get shown before saving (EWT-006 to EWT-010), and where they are now - Godown, a plumber, a site or staff picked from the CRM lists, or a new name typed. The photo needs the tool server TK4; on TK3 the tools are added without it. 1.2.0 - 1.2.0 (18 Nov 2026) - HIS WORDS: "do all" (the extras): a photo with a damage / loss line (or added afterwards); a "return within" number of days per tool, and a "Held too long" tile; QR stickers to print, and a Scan button that opens the tool; a printable tool statement for each holder; an amount due from a plumber is cut from his incentive in the CRM, and the owner or accounts mark one recovered in cash (or the owner waives it). Needs the tool server TK3. */   /* 1.1.1 (18 Nov 2026) - its own icon (a toolbox) */   /* 1.1.0 (17 Nov 2026) - signs in on the tool server itself with the CRM name + PIN, once, and keeps that server's token (60 days). 1.0.0 passed the CRM's saved token on, and the tool server's check of it against the CRM hung for 6 minutes, three times in three. The pick lists come from the tool server only (the owner's CRM sends them every 2 hours). */     /* 1.0.0 (17 Nov 2026) - first: the tool list, where each tool is, hand-over, back to godown, damage / loss with recovery, who has what, the log */
   var CO_GAS = "https://script.google.com/macros/s/AKfycbxXTOOJNJL3uQyuf7z81sSkFCVVXvt8MPuWHb5H8G09PFsCt-I-7esIDJ-tvuT1AP0A/exec";
   var STORE = "ew_tools_session", BOOK = "ew_tools_book", DIRK = "ew_tools_dir";
   /* the other Energy World apps on this phone: the name signed in there is filled in, so only the PIN is typed */
@@ -421,12 +433,99 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       '<button class="btn sm ghost" data-act="selmode">' + (S.selMode ? 'Done selecting' : 'Select several') + '</button></div>';
     if (boss()) h = '<button class="btn full" style="min-height:52px;margin-bottom:10px" data-act="add-open">+ Add tools</button>' + h;   /* 1.3.0 */
     if (!L.length) h += '<div class="card empty">No tool on the list yet.' + (boss() ? '<br>Press <b>+ Add tools</b> above: a photo, the name, how many, and where they are.' : '<br>The owner or accounts makes the tool list first.') + '</div>';
-    else if (!show.length) h += '<div class="card empty">Nothing matches.</div>';
-    else h += '<div id="rows">' + show.slice(0, 300).map(toolRow).join("") + '</div>';
+    else {
+      /* 1.4.0 - HIS RULE: every data display is a table. One row a tool; every number opens its pieces below. */
+      h += '<h3 style="margin:12px 0 0">Tools by name</h3>' + catTable(L);
+      var shw = shown(), ct = S.cat ? (cats(L).filter(function (c) { return c.k === S.cat.k; })[0] || {}).name + (S.cat.ty === "all" ? "" : " - " + (S.cat.ty === "bad" ? "Damaged / lost" : (HT.filter(function (x) { return x[0] === S.cat.ty; })[0] || [0, ""])[1])) : "";
+      h += '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px"><h3 style="margin:0;flex:1">' + (ct ? esc(ct) : 'Every piece') + ' &middot; ' + shw.length + '</h3>' +
+        (S.cat ? '<button class="btn sm ghost" data-act="cat-x">Show all</button>' : '') +
+        '<button class="btn sm ghost" data-act="dl-csv">Excel</button><button class="btn sm ghost" data-act="dl-pdf">PDF</button></div>' +
+        (shw.length ? pieceTable(shw) : '<div class="card empty">Nothing matches.</div>');
+    }
     var ns = Object.keys(S.sel).length;
     if (S.selMode && ns) h += '<div class="bar"><div class="row"><button class="btn" style="flex:2" data-act="move-open">Hand over ' + ns + ' tool' + (ns === 1 ? '' : 's') + '</button>' +
       '<button class="btn ghost" style="flex:1" data-act="stk-sel">Stickers</button></div></div>';
     return h;
+  }
+
+  /* ---------- 1.4.0 - EVERYTHING AS A TABLE ---------- */
+  var HT = [["godown", "Godown"], ["partner", "Plumbers"], ["site", "Sites"], ["staff", "Staff"], ["unknown", "Not traced"]];
+  function cats(L) {
+    var m = {}, out = [];
+    L.forEach(function (t) { var k = key(t.name); var c = m[k]; if (!c) { c = m[k] = { k: k, name: t.name, n: 0, by: {}, bad: 0, val: 0, prices: {}, photo: "", make: t.make || "" }; out.push(c); }
+      c.n++; var ty = t.hType || "unknown"; c.by[ty] = (c.by[ty] || 0) + 1; if (t.cond === "Damaged" || t.cond === "Lost") c.bad++;
+      c.val += Number(t.value) || 0; c.prices[Number(t.value) || 0] = 1; if (!c.photo && t.photo) c.photo = t.photo; });
+    return out.sort(function (a, b) { return a.name.localeCompare(b.name); });
+  }
+  function nbtn(n, cat, ty) {
+    var on = S.cat && S.cat.k === cat && S.cat.ty === ty;
+    return n ? '<button type="button" class="nb' + (on ? ' on' : '') + '" data-act="cat" data-k="' + esc(cat) + '" data-ty="' + esc(ty) + '">' + n + '</button>' : '<span class="nb z">-</span>';
+  }
+  function catTable(L) {
+    var C = cats(L); if (!C.length) return "";
+    var T = { n: 0, by: {}, bad: 0, val: 0 };
+    var rows = C.map(function (c) {
+      T.n += c.n; T.bad += c.bad; T.val += c.val; HT.forEach(function (h) { T.by[h[0]] = (T.by[h[0]] || 0) + (c.by[h[0]] || 0); });
+      var pr = Object.keys(c.prices).map(Number), price = pr.length === 1 ? (pr[0] ? money(pr[0]) : "set") : "mixed";
+      return '<tr' + (S.cat && S.cat.k === c.k ? ' class="on"' : '') + '><td>' + (c.photo ? '<img src="' + esc(phThumb(c.photo, 96)) + '" alt="" style="width:30px;height:30px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px"/>' : '') + '<b>' + esc(c.name) + '</b>' + (c.make ? '<br><small style="color:#64748b">' + esc(c.make) + '</small>' : '') + '</td>' +
+        '<td class="c">' + nbtn(c.n, c.k, "all") + '</td>' + HT.map(function (h) { return '<td class="c">' + nbtn(c.by[h[0]] || 0, c.k, h[0]) + '</td>'; }).join("") +
+        '<td class="c">' + nbtn(c.bad, c.k, "bad") + '</td>' +
+        '<td class="r">' + (boss() ? '<button type="button" class="nb" data-act="cat-price" data-k="' + esc(c.k) + '" title="Change the price of every piece - asks for your PIN">' + price + ' &#9998;</button>' : price) + '</td>' +
+        '<td class="r">' + (c.val ? money(c.val) : '-') + '</td></tr>';
+    }).join("");
+    return '<div class="tw"><table class="t"><thead><tr><th>Tool</th><th class="c">Total</th>' + HT.map(function (h) { return '<th class="c">' + h[1] + '</th>'; }).join("") + '<th class="c">Damaged / lost</th><th class="r">Price each</th><th class="r">Value</th></tr></thead><tbody>' + rows +
+      '<tr class="tot"><td>All tools</td><td class="c">' + T.n + '</td>' + HT.map(function (h) { return '<td class="c">' + (T.by[h[0]] || 0) + '</td>'; }).join("") + '<td class="c">' + T.bad + '</td><td></td><td class="r">' + money(T.val) + '</td></tr></tbody></table></div>';
+  }
+  function whereTxt(t) { var ty = t.hType || "unknown"; return ty === "godown" ? "Godown" : ty === "unknown" ? "Not traced" : (t.hCode ? t.hCode + " " : "") + t.hName + (t.site && ty !== "site" ? " (at " + t.site + ")" : ""); }
+  function pieceRows(list) {
+    return list.map(function (t) {
+      var sel = !!S.sel[t.tid];
+      return '<tr class="tap' + (sel ? ' on' : '') + '" data-act="' + (S.selMode ? 'tsel' : 'open') + '" data-id="' + esc(t.tid) + '">' + (S.selMode ? '<td class="c">' + (sel ? '&#9745;' : '&#9744;') + '</td>' : '') +
+        '<td><span class="code">' + esc(t.code) + '</span></td><td>' + esc(t.name) + '</td><td><span class="pill p-' + esc(t.hType || "unknown") + '">' + esc(TYPES[t.hType || "unknown"] || "") + '</span> ' + esc(t.hType === "godown" || !t.hType || t.hType === "unknown" ? "" : whereTxt(t)) + '</td>' +
+        '<td>' + (t.since && isOut(t) ? dmy(t.since) : '') + '</td><td class="r">' + (t.since && isOut(t) ? days(t.since) + (lateBy(t) ? ' <span class="pill p-late">+' + lateBy(t) + '</span>' : '') : '') + '</td>' +
+        '<td>' + (t.cond && t.cond !== "OK" ? '<span class="pill p-' + esc(t.cond) + '">' + esc(t.cond) + '</span>' : 'OK') + '</td><td class="r">' + (t.value ? money(t.value) : '') + '</td></tr>';
+    }).join("");
+  }
+  function pieceTable(list) {
+    return '<div class="tw"><table class="t"><thead><tr>' + (S.selMode ? '<th></th>' : '') + '<th>Code</th><th>Tool</th><th>Where / with whom</th><th>Since</th><th class="r">Days</th><th>Condition</th><th class="r">Value</th></tr></thead><tbody id="rows">' + pieceRows(list) + '</tbody></table></div>';
+  }
+  function shown() {
+    return live().filter(function (t) { return inF(t, S.f) && matchQ(t, S.q) && (!S.cat || (key(t.name) === S.cat.k && (S.cat.ty === "all" || (S.cat.ty === "bad" ? (t.cond === "Damaged" || t.cond === "Lost") : (t.hType || "unknown") === S.cat.ty)))); })
+      .sort(S.f === "late" ? function (a, b) { return lateBy(b) - lateBy(a); } : function (a, b) { return String(a.code).localeCompare(String(b.code)); });
+  }
+  /* downloads: Excel opens a CSV straight away; the PDF is the print page (Save as PDF) */
+  function csvOut(name, head, rows) {
+    var q = function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var txt = "﻿" + [head].concat(rows).map(function (r) { return r.map(q).join(","); }).join("\r\n");
+    var b = new Blob([txt], { type: "text/csv;charset=utf-8" }), u = URL.createObjectURL(b), a = document.createElement("a");
+    a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 1500);
+    toast("Downloaded " + name);
+  }
+  function pieceCsv(list, title) {
+    csvOut("EW_tools_" + String(title || "all").replace(/[^A-Za-z0-9]+/g, "_") + "_" + new Date().toISOString().slice(0, 10) + ".csv",
+      ["Code", "Tool", "Make", "Model", "Maker serial", "Where", "With whom", "At site", "Since", "Days", "Condition", "Value (Rs)", "Return within (days)"],
+      list.map(function (t) { return [t.code, t.name, t.make, t.model, t.serial, TYPES[t.hType || "unknown"], t.hType === "godown" || t.hType === "unknown" ? "" : ((t.hCode ? t.hCode + " " : "") + t.hName), t.site, t.since && isOut(t) ? dmy(t.since) : "", t.since && isOut(t) ? days(t.since) : "", t.cond || "OK", Number(t.value) || 0, dueOf(t)]; }));
+  }
+  function piecePdf(list, title) {
+    var tot = 0, rows = list.map(function (t, i) { tot += Number(t.value) || 0;
+      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(t.code) + '</b></td><td>' + esc(t.name) + (t.make ? '<br><small>' + esc(t.make) + '</small>' : '') + '</td><td>' + esc(whereTxt(t)) + '</td><td>' + (t.since && isOut(t) ? dmy(t.since) + '<br><small>' + days(t.since) + ' days</small>' : '') + '</td><td>' + esc(t.cond || "OK") + '</td><td class="r">' + (t.value ? money(t.value) : '') + '</td></tr>'; }).join("");
+    printNow('<div class="stm"><h1>Energy World &mdash; tools' + (title ? ': ' + esc(title) : '') + '</h1><div class="sub">As on ' + dmy(new Date().toISOString()) + ' &middot; ' + list.length + ' piece' + (list.length === 1 ? '' : 's') + (tot ? ' worth ' + money(tot) : '') + '</div>' +
+      '<table><thead><tr><th>#</th><th>Code</th><th>Tool</th><th>Where / with whom</th><th>Since</th><th>Condition</th><th class="r">Value</th></tr></thead><tbody>' + rows + (tot ? '<tr><td colspan="6"><b>Total</b></td><td class="r"><b>' + money(tot) + '</b></td></tr>' : '') + '</tbody></table></div>');
+  }
+  function sheetPrice() {
+    var c = cats(live()).filter(function (x) { return x.k === S.sheet.k; })[0] || { name: "", n: 0, prices: {} };
+    var pr = Object.keys(c.prices).map(Number);
+    return '<div class="hd"><h2>Price of ' + esc(c.name) + '</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
+      '<div class="meta">' + c.n + ' piece' + (c.n === 1 ? '' : 's') + ' &middot; now ' + (pr.length === 1 ? money(pr[0]) : 'mixed (' + pr.map(money).join(", ") + ')') + '. The new price goes on every piece.</div>' +
+      '<label for="p_val">New price of one (Rs)</label><input id="p_val" type="text" inputmode="numeric" value="' + (pr.length === 1 && pr[0] ? pr[0] : '') + '"/>' +
+      '<label for="p_pin">Your PIN</label><input id="p_pin" type="password" inputmode="numeric" autocomplete="off"/>' +
+      '<button class="btn full" style="margin-top:14px" data-act="price-go">Change the price</button>';
+  }
+  function haveNow(name) {   /* Add tools: a tool already on the list - how many, and where */
+    var L = live().filter(function (t) { return key(t.name) === key(name); }); if (!L.length) return "";
+    var by = {}; L.forEach(function (t) { var w = whereTxt(t); by[w] = (by[w] || 0) + 1; });
+    return '<div class="tw" style="margin-top:6px"><table class="t" style="min-width:0"><thead><tr><th>Already with us: ' + L.length + '</th><th class="r">Pieces</th></tr></thead><tbody>' +
+      Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).map(function (w) { return '<tr><td>' + esc(w) + '</td><td class="r">' + by[w] + '</td></tr>'; }).join("") + '</tbody></table></div>';
   }
   function viewPeople() {
     var g = {}, L = live();
@@ -441,19 +540,17 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     var rows = Object.keys(g).map(function (k) { return g[k]; }).sort(function (a, b) { return (order[a.ty] - order[b.ty]) || (b.tools.length - a.tools.length) || a.name.localeCompare(b.name); });
     if (!rows.length) return '<div class="card empty">No tool on the list yet.</div>';
     var tot = du.reduce(function (a, e) { return a + Number(e.amount); }, 0);
+    /* 1.4.0 - a table: one row a holder; tap a row for his pieces (a table too), his statement as PDF or Excel */
     return '<h2>Who has what</h2><div class="meta">' + L.length + ' tools · worth ' + money(L.reduce(function (a, t) { return a + (Number(t.value) || 0); }, 0)) + (tot ? ' · <span class="rec">' + money(tot) + ' to recover</span>' : '') + '</div>' +
+      '<div class="tw"><table class="t"><thead><tr><th>With</th><th>Type</th><th class="r">Pieces</th><th class="r">Value</th><th class="r">Held too long</th><th class="r">To recover</th><th>List</th></tr></thead><tbody>' +
       rows.map(function (o) {
-        var open = S.grp === o.k;
-        return '<div class="card grp" data-act="grp" data-k="' + esc(o.k) + '"><div class="top"><div class="nm">' + (o.code ? '<span class="code">' + esc(o.code) + '</span>' : '') + esc(o.name) + '</div>' +
-          '<span class="pill p-' + o.ty + '">' + esc(TYPES[o.ty] || o.ty) + '</span></div>' +
-          '<div class="meta">' + o.tools.length + ' tool' + (o.tools.length === 1 ? '' : 's') + (o.val ? ' · worth ' + money(o.val) : '') + (o.due ? ' · <span class="rec">' + money(o.due) + ' to recover</span>' : '') +
-            (function () { var nl = o.tools.filter(function (t) { return lateBy(t) > 0; }).length; return nl ? ' · <span class="rec">' + nl + ' held too long</span>' : ''; })() + '</div>' +
-          (open ? '<div style="margin-top:8px">' + o.tools.map(function (t) {
-            return '<div class="hist" data-act="open" data-id="' + esc(t.tid) + '"><span class="code">' + esc(t.code) + '</span><b>' + esc(t.name) + '</b>' + (t.site && o.ty !== "site" ? ' · at ' + esc(t.site) : '') +
-              (t.since && o.ty !== "godown" && o.ty !== "unknown" ? ' · ' + days(t.since) + ' days' : '') + (t.cond !== "OK" ? ' <span class="pill p-' + esc(t.cond) + '">' + esc(t.cond) + '</span>' : '') + '</div>'; }).join("") +
-            du.filter(function (e) { return key(e.who) === key(o.name); }).map(function (e) { return evLine(e, true); }).join("") +
-            (o.ty !== "godown" && o.ty !== "unknown" ? '<button class="btn sm ghost" style="margin-top:8px" data-act="stmt" data-k="' + esc(o.k) + '">Print tool statement</button>' : '') + '</div>' : '') + '</div>';
-      }).join("");
+        var open = S.grp === o.k, nl = o.tools.filter(function (t) { return lateBy(t) > 0; }).length, out = o.ty !== "godown" && o.ty !== "unknown";
+        return '<tr class="tap' + (open ? ' on' : '') + '" data-act="grp" data-k="' + esc(o.k) + '"><td>' + (o.code ? '<span class="code">' + esc(o.code) + '</span>' : '') + '<b>' + esc(o.name) + '</b></td><td><span class="pill p-' + o.ty + '">' + esc(TYPES[o.ty] || o.ty) + '</span></td>' +
+          '<td class="r">' + o.tools.length + '</td><td class="r">' + (o.val ? money(o.val) : '-') + '</td><td class="r">' + (nl ? '<span class="rec">' + nl + '</span>' : '-') + '</td><td class="r">' + (o.due ? '<span class="rec">' + money(o.due) + '</span>' : '-') + '</td>' +
+          '<td>' + (out ? '<button class="btn sm ghost" style="min-height:36px" data-act="stmt" data-k="' + esc(o.k) + '">PDF</button> ' : '') + '<button class="btn sm ghost" style="min-height:36px" data-act="grp-csv" data-k="' + esc(o.k) + '">Excel</button></td></tr>' +
+          (open ? '<tr><td colspan="7" style="padding:0 6px 8px">' + pieceTable(o.tools.slice().sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); })) +
+            du.filter(function (e) { return key(e.who) === key(o.name); }).map(function (e) { return evLine(e, true); }).join("") + '</td></tr>' : '');
+      }).join("") + '</tbody></table></div>';
   }
   function mvLine(m, withTool) {
     var side = function (ty, nm, site) { return ty === "godown" ? "Godown" : (ty === "unknown" || !ty) ? "Not traced" : ty === "site" ? "Site " + nm : nm + (site ? " (at " + site + ")" : ""); };
@@ -480,8 +577,15 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     var all = S.moves.map(function (m) { return { at: m.at, m: m }; }).concat(S.events.map(function (e) { return { at: e.at, e: e }; }))
       .filter(function (x) { var r = x.m || x.e; return !S.logQ || key([r.code, r.tool, r.fName, r.tName, r.fSite, r.tSite, r.who, r.site, r.by, r.kind, r.note].join(" ")).indexOf(key(S.logQ)) >= 0; })
       .sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+    /* 1.4.0 - a table, newest first; a damage line keeps its photo and its recovery buttons on the tool's own page */
+    var side = function (ty, nm, site) { return ty === "godown" ? "Godown" : (ty === "unknown" || !ty) ? "Not traced" : ty === "site" ? "Site " + nm : nm + (site ? " (at " + site + ")" : ""); };
     return '<h2>Log</h2><input id="lq" type="search" placeholder="Search the log" value="' + esc(S.logQ) + '"/><div class="meta" style="margin-top:6px">Every hand-over and every damage, newest first. Nothing is edited or removed.</div>' +
-      '<div id="logrows">' + (all.length ? all.slice(0, 200).map(function (x) { return '<div class="card" style="padding:6px 12px">' + (x.m ? mvLine(x.m, true) : evLine(x.e, true)) + '</div>'; }).join("") : '<div class="card empty">Nothing yet.</div>') + '</div>';
+      (all.length ? '<div class="tw"><table class="t"><thead><tr><th>Date</th><th>Code</th><th>Tool</th><th>What</th><th>From</th><th>To / where</th><th class="r">Amount</th><th>By</th><th>Note</th></tr></thead><tbody>' +
+        all.slice(0, 300).map(function (x) { var m = x.m, e = x.e, r = m || e;
+          return '<tr class="tap" data-act="open" data-id="' + esc(r.tid) + '"><td>' + dmy(r.at) + ' ' + hm(r.at) + '</td><td><span class="code">' + esc(r.code) + '</span></td><td>' + esc(r.tool) + '</td><td><b>' + esc(r.kind) + '</b></td>' +
+            (m ? '<td>' + esc(side(m.fType, m.fName, m.fSite)) + '</td><td>' + esc(side(m.tType, (m.tCode ? m.tCode + " " : "") + m.tName, m.tSite)) + '</td><td></td>'
+               : '<td>' + esc(e.who || "") + '</td><td>' + esc(e.site || "") + '</td><td class="r">' + (Number(e.amount) > 0 ? money(e.amount) + (e.recovered === "Y" ? ' <small>(' + (e.recVia === "waived" ? "waived" : "recovered") + ')</small>' : '') : '') + '</td>') +
+            '<td>' + esc(r.by) + '</td><td>' + esc(r.note || "") + '</td></tr>'; }).join("") + '</tbody></table></div>' : '<div class="card empty">Nothing yet.</div>');
   }
   function viewList() {
     if (!boss()) return '<div class="card empty">The owner and accounts keep the tool list.</div>';
@@ -489,9 +593,9 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     return '<h2>Tool list</h2><button class="btn full" style="min-height:52px" data-act="add-open">+ Add tools</button>' +   /* 1.3.0 - one sheet */
       
       '<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><div class="meta" style="flex:1">' + L.length + ' on the list</div>' +
-      (L.length ? '<button class="btn sm ghost" data-act="stk-all">Print stickers</button>' : '') + '</div>' + L.map(function (t) {
-        return '<div class="card" style="padding:8px 12px" data-act="open" data-id="' + esc(t.tid) + '"><span class="code">' + esc(t.code) + '</span><b>' + esc(t.name) + '</b> ' + (t.off ? '<span class="pill p-off">off the list</span>' : '') +
-          '<div class="meta">' + esc([t.make, t.model, t.serial ? "S/N " + t.serial : "", t.value ? money(t.value) : "", t.dueDays ? "return within " + t.dueDays + " days" : ""].filter(Boolean).join(" · ")) + '</div></div>'; }).join("");
+      (L.length ? '<button class="btn sm ghost" data-act="stk-all">Print stickers</button>' : '') + '</div>' +
+      (L.length ? '<div class="tw"><table class="t"><thead><tr><th>Code</th><th>Tool</th><th>Make / model</th><th>Maker serial</th><th class="r">Value</th><th class="r">Return within</th><th>Status</th></tr></thead><tbody>' + L.map(function (t) {   /* 1.4.0 - a table */
+        return '<tr class="tap" data-act="open" data-id="' + esc(t.tid) + '"><td><span class="code">' + esc(t.code) + '</span></td><td><b>' + esc(t.name) + '</b></td><td>' + esc([t.make, t.model].filter(Boolean).join(" ")) + '</td><td>' + esc(t.serial || "") + '</td><td class="r">' + (t.value ? money(t.value) : '') + '</td><td class="r">' + dueOf(t) + ' d</td><td>' + (t.off ? '<span class="pill p-off">off the list</span>' : 'on the list') + '</td></tr>'; }).join("") + '</tbody></table></div>' : '');
   }
 
   /* ---------- sheets ---------- */
@@ -568,6 +672,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
                  '<label class="btn ghost full" style="display:flex;align-items:center;justify-content:center;min-height:48px;cursor:pointer">&#128247; Take / pick a photo<input id="a_ph" type="file" accept="image/*" capture="environment" style="display:none"/></label>') +
       '<label for="a_name">2. Tool name *</label><input id="a_name" type="text" list="dl_tnames" autocomplete="off" placeholder="Pick from the list or type a new one" value="' + esc(a.name0 || "") + '"/>' +
       '<datalist id="dl_tnames">' + toolNames().map(function (x) { return '<option value="' + esc(x) + '">'; }).join("") + '</datalist>' +
+      '<div id="a_have">' + haveNow(a.name0 || "") + '</div>' +   /* 1.4.0 */
       '<label>3. How many pieces</label><div style="display:flex;gap:8px;align-items:center">' +
         '<button type="button" class="btn ghost" style="min-width:52px;font-size:22px" data-act="a-cnt" data-k="-1">&minus;</button>' +
         '<input id="a_count" type="text" inputmode="numeric" value="' + n + '" style="width:80px;text-align:center;font-size:18px;font-weight:700"/>' +
@@ -659,7 +764,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     if (!S.user) { app.innerHTML = viewLogin(); return; }
     var y = window.scrollY, sh = document.querySelector(".sheet .in"), sy = sh ? sh.scrollTop : 0;
     var body = S.tab === "people" ? viewPeople() : S.tab === "log" ? viewLog() : S.tab === "list" ? viewList() : viewTools();
-    var sheet = S.sheet ? (S.sheet.kind === "move" ? sheetMove() : S.sheet.kind === "event" ? sheetEvent() : S.sheet.kind === "scan" ? sheetScan() : S.sheet.kind === "add" ? sheetAdd() : sheetEdit()) : (S.open ? sheetTool() : "");
+    var sheet = S.sheet ? (S.sheet.kind === "move" ? sheetMove() : S.sheet.kind === "event" ? sheetEvent() : S.sheet.kind === "scan" ? sheetScan() : S.sheet.kind === "add" ? sheetAdd() : S.sheet.kind === "price" ? sheetPrice() : sheetEdit()) : (S.open ? sheetTool() : "");
     if (S.sheet && S.sheet.kind === "scan" && S._scanStream) { setTimeout(scanAttach, 0); }
     var tabs = [["tools", "Tools"], ["people", "Who has what"], ["log", "Log"]].concat(boss() ? [["list", "Tool list"]] : []);
     app.innerHTML = '<header><div class="row"><div class="t"><b>Tool Tracking</b><small>' + esc(S.user) + (S.me && S.me.role ? ' · ' + esc(S.me.role) : '') + ' · v' + APP_VERSION + (S.busy ? ' · updating…' : '') + '</small></div>' +
@@ -759,6 +864,30 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       }).catch(function (e) { toast(e.message); render(); });
       return;
     }
+    if (act === "cat") { ev.stopPropagation(); var ck = t.getAttribute("data-k"), cty = t.getAttribute("data-ty"); S.cat = (S.cat && S.cat.k === ck && S.cat.ty === cty) ? null : { k: ck, ty: cty }; render(); return; }   /* 1.4.0 */
+    if (act === "cat-x") { S.cat = null; render(); return; }
+    if (act === "dl-csv") { var dl = shown(); pieceCsv(dl, S.cat ? (cats(live()).filter(function (c) { return c.k === S.cat.k; })[0] || {}).name : "all"); return; }
+    if (act === "dl-pdf") { piecePdf(shown(), S.cat ? (cats(live()).filter(function (c) { return c.k === S.cat.k; })[0] || {}).name : ""); return; }
+    if (act === "grp-csv") { ev.stopPropagation(); var gc = (S._grps || {})[t.getAttribute("data-k")]; if (gc) pieceCsv(gc.tools, gc.name); return; }
+    if (act === "cat-price") { ev.stopPropagation(); if (!boss()) return; S.sheet = { kind: "price", k: t.getAttribute("data-k") }; render(); return; }
+    if (act === "price-go") {
+      var pv = Math.round(Number(String(val("p_val")).replace(/[^0-9.]/g, "")) || 0), pp = val("p_pin");
+      if (!(pv > 0)) { toast("Type the price."); return; }
+      if (!pp) { toast("Type your PIN."); return; }
+      var pl = live().filter(function (x) { return key(x.name) === S.sheet.k; });
+      busyBtn(t, "Checking your PIN…");
+      /* the PIN is checked by the same sign-in the app uses; it is sent once, never kept */
+      post(CO_GAS, { action: "tkLogin", user: S.user, pin: pp, app: "Tools " + APP_VERSION + " price" }, 60000).then(function (r) {
+        if (!r || !r.ok) throw new Error("Wrong PIN - the price was not changed.");
+        var i = 0, step = function () {
+          if (i >= pl.length) { S.sheet = null; render(); toast("Price " + money(pv) + " on " + pl.length + " piece" + (pl.length === 1 ? "" : "s") + "."); return; }
+          var x = pl[i++]; t.textContent = "Saving " + i + " of " + pl.length + "…";
+          return tk("toolEdit", { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: pv, notes: x.notes || "", dueDays: Number(x.dueDays) || 0 }).then(function (r2) { mergeTools([r2.tool]); return step(); });
+        };
+        return step();
+      }).catch(function (e) { toast(e.message); render(); });
+      return;
+    }
     if (act === "add-open") { S.open = null; S.sheet = { kind: "add", ty: "godown", q: "", name: "", count: 1, photo: "" }; dirLoad(false); render(); return; }   /* 1.3.0 */
     if (act === "a-cnt") { keepAdd(); S.sheet.count = Math.max(1, Math.min(50, (Math.round(Number(S.sheet.count) || 1)) + Number(t.getAttribute("data-k")))); render(); return; }
     if (act === "a-new") { keepAdd(); S.sheet.name = String(S.sheet.q || "").trim(); S.sheet.ref = ""; S.sheet.code = ""; S.sheet.isNew = 1; render(); return; }
@@ -821,8 +950,9 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
   });
   document.addEventListener("input", function (ev) {
     var t = ev.target;
-    if (t.id === "q") { S.q = t.value; var L = live().filter(function (x) { return inF(x, S.f) && matchQ(x, S.q); }).sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); }); var r = $("rows"); if (r) r.innerHTML = L.slice(0, 300).map(toolRow).join(""); else render(); return; }
+    if (t.id === "q") { S.q = t.value; var r = $("rows"); if (r) r.innerHTML = pieceRows(shown()); else render(); return; }   /* 1.4.0 - the table body */
     if (t.id === "lq") { S.logQ = t.value; clearTimeout(t._t); t._t = setTimeout(function () { var had = document.activeElement === $("lq"); render(); var n = $("lq"); if (n && had) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); return; }
+    if (t.id === "a_name" && S.sheet && S.sheet.kind === "add") { var hv = $("a_have"); if (hv) hv.innerHTML = haveNow(t.value); return; }   /* 1.4.0 */
     if (t.id === "m_q" && S.sheet) { S.sheet.q = t.value; var p = $("m_pick"); if (p) p.innerHTML = pickHtml(S.sheet.ty, S.sheet.q, S.sheet.name); var nw = $("m_new"); if (nw) nw.innerHTML = addNewHtml(); return; }
   });
 
