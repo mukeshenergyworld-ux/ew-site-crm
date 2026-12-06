@@ -202,6 +202,20 @@ a[href^="tel:"]{white-space:nowrap;}
 .btile.on{border-color:var(--teal-700);box-shadow:0 0 0 2px var(--teal-700) inset;}
 .btile.on::after{content:"\2713";position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--teal-700);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;}
 .bnote{font-size:12px;color:var(--ink-60);margin:0 0 8px;}
+/* 6 Dec 2026 - the office search: one box for mobile or name, suggestions under it, the client's file as a table */
+.sx{border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-top:6px;overflow:hidden;box-shadow:0 8px 24px -10px rgba(15,23,42,.25)}
+.sx button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #eef2f7;background:#fff;padding:10px 12px;min-height:48px;font:inherit;cursor:pointer}
+.sx button:first-child{border-top:0}.sx button:hover,.sx button:focus{background:#f0fdfa}
+.sx b{color:var(--ink)}.sx small{display:block;color:var(--ink-60);font-size:12.5px}
+.cxt{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cxt th{background:#0f3b36;color:#fff;text-align:left;font-size:12.5px;padding:7px 9px}
+.cxt td{padding:7px 9px;border-top:1px solid #eef2f7;vertical-align:top}.cxt tr:nth-child(even) td{background:#f8fafc}
+.cxt .k{color:var(--ink-60);font-weight:600;width:34%}
+.staffbar{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+.paybox{margin:14px auto 0;max-width:560px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.paybox summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.paybox img{display:block;max-width:220px;width:100%;margin:8px auto}
+.pt{width:100%;border-collapse:collapse;font-size:13.5px}.pt td{padding:5px 6px;border-top:1px solid #eef2f7}
 .topbar{border-bottom:3px solid #C9A24A}
 html[data-ewdark="1"] .topbar{filter:invert(1) hue-rotate(180deg)}
 </style>
@@ -307,6 +321,8 @@ html[data-ewdark="1"] .topbar{filter:invert(1) hue-rotate(180deg)}
         <label for="phone">Your mobile number <span class="req">*</span></label>
         <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" autofocus autocomplete="tel">
         <div class="errmsg">Enter a valid 10-digit mobile number.</div>
+        <div id="sxList" class="sx" hidden></div>
+        <div id="sxCard"></div>
       </div>
 
       <div class="field" id="f-name">
@@ -391,6 +407,12 @@ html[data-ewdark="1"] .topbar{filter:invert(1) hue-rotate(180deg)}
         </div>
       </div>
 
+      <div class="field" id="f-pics" hidden>
+        <label for="pics">Photos of the defect <span class="hint">(up to 4)</span></label>
+        <input id="pics" type="file" accept="image/*" multiple capture="environment">
+        <div class="hint" id="picsSay" style="font-size:12px;margin-top:4px"></div>
+      </div>
+
       <button type="submit" class="submit" id="submitBtn">
         <span class="spinner"></span>
         <span class="label">Submit complaint</span>
@@ -401,6 +423,10 @@ html[data-ewdark="1"] .topbar{filter:invert(1) hue-rotate(180deg)}
       Prefer to talk? Call <a href="tel:+919466600611">+91 94666 00611</a><br>
       Your details are used only to resolve your complaint.
     </p>
+    <details class="paybox"><summary>Pay Energy World (UPI / bank)</summary>
+      <img src="../assets/upi_qr.png?v=1" alt="Energy World UPI QR code" loading="lazy">
+      <table class="pt"><tr><td>UPI</td><td><b>Pos.11363629@indus</b></td></tr><tr><td>A/c name</td><td>Energy World</td></tr><tr><td>Bank</td><td>IndusInd Bank, Faridpur, Panipat</td></tr><tr><td>A/c no</td><td>201031712906</td></tr><tr><td>IFSC</td><td>INDB0000660</td></tr></table>
+    </details>
   </div>
 
   <!-- SUCCESS VIEW -->
@@ -422,6 +448,7 @@ html[data-ewdark="1"] .topbar{filter:invert(1) hue-rotate(180deg)}
           <button class="copy" id="copyBtn">Copy</button>
         </div>
         <p class="summary" id="ticketSummary"></p>
+        <a class="again" id="waPics" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">&#128247; Send photos of the defect on WhatsApp</a>
         <button class="again" id="againBtn">Register another complaint</button>
       </div>
     </div>
@@ -445,7 +472,7 @@ var GAS_URL = "https://script.google.com/macros/s/AKfycbzVkPHWyPq-w8RFD_HdG0vCjm
    answered and this one said "no version in the file". Without it nobody can tell whether a
    customer is looking at today's form or one from three weeks ago - and this is the one app
    whose users are customers, who will not be asked to refresh. */
-var BUILD = "2026.12.06-1";   /* 2026.12.06-1: his list of what a complaint is about (Product defect, Wrong / short supply, Installation, Commissioning, Under warranty, Out of warranty, Other) - more than one can be ticked; a "What is the problem?" list (a pick is enough, or write it); brand logos small, 8-10 a line. 2026.12.01-2: 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
+var BUILD = "2026.12.06-2";   /* 2026.12.06-2: HIS WORDS "this to be a search bar for both name or mobile no, show suggestion, clicking a suggestion will fetch client data and autofill it". On a device signed in to an Energy World app (office / service staff) the mobile box is the master search: mobile digits or name (initials too), suggestions, a tap fills mobile, name and city and shows his file as a table (installed products with warranty / AMC, visits done, pending amount, site location with Navigate); defect photos go up with the complaint. A customer on his own phone sees no client data, as always. Pay Energy World (UPI QR + bank) on the page; WhatsApp-the-photos button after a complaint. 2026.12.06-1: 2026.12.06-1: his list of what a complaint is about (Product defect, Wrong / short supply, Installation, Commissioning, Under warranty, Out of warranty, Other) - more than one can be ticked; a "What is the problem?" list (a pick is enough, or write it); brand logos small, 8-10 a line. 2026.12.01-2: 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
 
 /* 2026.11.16-1 - every delivery challan now carries a QR that opens this form with ?ch=<challan no>. */
 try {
@@ -587,6 +614,8 @@ document.getElementById('cForm').addEventListener('submit', async function(e){
   btn.classList.add('loading'); btn.disabled = true;
 
   var ref = refId();
+  var picUrls = [];
+  try { if (window.ewComplaintPics) picUrls = await window.ewComplaintPics(ref); } catch (ePic) { picUrls = []; }   /* 6 Dec 2026 - office mode */
   var payload = {
     action:'complaint',
     ref: ref,
@@ -595,7 +624,7 @@ document.getElementById('cForm').addEventListener('submit', async function(e){
     city: document.getElementById('city').value,
     category: state.category,
     order: document.getElementById('order').value.trim(),
-    description: (state.brand ? 'Brand: ' + state.brand + ' - ' : '') + (function(){ var i = document.getElementById('issue').value; return i && !/^Other/.test(i) ? i + '. ' : ''; })() + document.getElementById('desc').value.trim(),   /* the CRM reads the brand off the first words */
+    description: (state.brand ? 'Brand: ' + state.brand + ' - ' : '') + (function(){ var i = document.getElementById('issue').value; return i && !/^Other/.test(i) ? i + '. ' : ''; })() + document.getElementById('desc').value.trim() + (picUrls.length ? ' | Photos: ' + picUrls.join(' ') : ''),   /* the CRM reads the brand off the first words */
     brand: state.brand,
     urgency: state.urgency,
     at: new Date().toISOString(),
@@ -638,6 +667,7 @@ function showFailed(p, why){
 
 function showTicket(ref, p){
   document.getElementById('refNo').textContent = ref;
+  try { var wa = document.getElementById('waPics'); if (wa) wa.href = 'https://wa.me/919466600611?text=' + encodeURIComponent('Complaint ' + ref + ' - photos of the defect attached'); } catch (eW) {}
   var cityBit = p.city ? (' · ' + p.city) : '';
   document.getElementById('ticketSummary').innerHTML =
     '<b>' + esc(p.name === '(name on file)' ? p.phone : p.name) + '</b>' + cityBit + '<br>' +
@@ -672,6 +702,173 @@ document.getElementById('againBtn').addEventListener('click', function(){
   document.getElementById('formView').style.display = 'block';
   window.scrollTo({top:0, behavior:'smooth'});
 });
+</script>
+<script>
+/* ===== 6 Dec 2026 - HIS WORDS: "this to be a search bar for both name or mobile no, show suggestion, clicking a suggestion will
+   fetch client data and autofill it". THE SAFE WAY TO DO IT ON A PUBLIC PAGE: the client book never travels to this page from the
+   internet. When the person at the keyboard is SIGNED IN to an Energy World app on this device (office / service staff), the page
+   reads that app's own saved copy of the book (same device, IndexedDB "ew_store") and the mobile box becomes the master search:
+   mobile digits or name (initials too), suggestions, a tap fills mobile / name / city and shows his file as a table - products
+   installed, warranty / AMC, visits done, pending amount, site location. A CUSTOMER on his own phone has no such copy, so for him
+   the box stays "your mobile number" and no client data can ever be shown - which is the rule this page has always kept. ===== */
+(function () {
+  var SESS = ["ew_service_session", "ew_team_session", "ew_challan_session", "ew_collect_session", "ew_vq_session"];
+  var SNAPS = function (u) { return ["ew_service_snap_" + u, "ew_snap_" + u, "ew_challan_snap_" + u, "ew_collect_snap_" + u]; };
+  var BOOK = null, ME = "";
+  var $ = function (id) { return document.getElementById(id); };
+  var low = function (x) { return String(x || "").trim().toLowerCase(); };
+  var m10 = function (x) { var d = String(x || "").replace(/\D/g, ""); if (d.length > 10 && d.slice(0, 2) === "91") d = d.slice(2); if (d.length > 10 && d.charAt(0) === "0") d = d.slice(1); return d.slice(-10); };
+  var rs = function (n) { return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"); };
+  var dmy = function (d) { d = String(d || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4) : d; };
+  function idbGet(k) {
+    return new Promise(function (res) {
+      try {
+        var rq = indexedDB.open("ew_store"); var done = false; setTimeout(function () { if (!done) { done = true; res(null); } }, 2500);
+        rq.onerror = function () { if (!done) { done = true; res(null); } };
+        rq.onsuccess = function () { try { var db = rq.result; if (!db.objectStoreNames.contains("kv")) { done = true; res(null); return; }
+          var g = db.transaction("kv", "readonly").objectStore("kv").get(k); g.onsuccess = function () { if (!done) { done = true; res(g.result == null ? null : g.result); } }; g.onerror = function () { if (!done) { done = true; res(null); } };
+        } catch (e) { if (!done) { done = true; res(null); } } };
+        rq.onupgradeneeded = function () { try { rq.transaction.abort(); } catch (e) { } };
+      } catch (e) { res(null); }
+    });
+  }
+  function staffUser() {
+    for (var i = 0; i < SESS.length; i++) { try { var s = JSON.parse(localStorage.getItem(SESS[i]) || "null"); if (s && s.user && (s.tok || s.token || s.pin)) return { user: String(s.user), tok: String(s.tok || s.token || ""), pin: String(s.pin || "") }; } catch (e) { } }
+    return null;
+  }
+  function loadBook(u) {
+    var keys = SNAPS(u), i = 0;
+    var next = function () {
+      if (i >= keys.length) return Promise.resolve(null);
+      var k = keys[i++];
+      return idbGet(k).then(function (v) {
+        if (v == null) { try { v = localStorage.getItem(k); } catch (e) { v = null; } }
+        if (v) { try { var j = typeof v === "string" ? JSON.parse(v) : v; var d = j && (j.d || j.data || j); if (d && d.clients && d.clients.length) return { d: d, at: j.at || 0 }; } catch (e) { } }
+        return next();
+      });
+    };
+    return next();
+  }
+  function people() {
+    var d = BOOK.d, out = [], seen = {};
+    (d.clients || []).forEach(function (c) { if (!c || !c.name) return; var k = low(c.name); if (seen[k]) return; seen[k] = 1;
+      out.push({ kind: "Client", name: c.name, code: c.code || "", mob: m10(c.mobile), mob2: m10(c.mobile2), city: c.location || "", area: c.area || "", c: c }); });
+    (d.installs || []).forEach(function (n) { if (!n || !n.client || seen[low(n.client)]) return; seen[low(n.client)] = 1;
+      out.push({ kind: "Service customer", name: n.client, code: "", mob: m10(n.mobile), mob2: "", city: n.area || "", area: n.address || "", c: { name: n.client, mobile: n.mobile, location: n.area } }); });
+    return out;
+  }
+  var _P = null;
+  function initials(n) { return String(n || "").split(/[\s.\-]+/).filter(Boolean).map(function (w) { return w.charAt(0).toLowerCase(); }).join(""); }
+  function find(q) {
+    _P = _P || people();
+    var dg = q.replace(/\D/g, ""), t = low(q).replace(/[^a-z0-9 ]/g, " ").trim(), tn = t.replace(/\s+/g, "");
+    var hits = _P.map(function (p) {
+      var sc = 0, nm = low(p.name);
+      if (dg.length >= 3 && !/[a-z]/.test(t)) { if (p.mob.indexOf(dg) >= 0 || (p.mob2 && p.mob2.indexOf(dg) >= 0)) sc = p.mob === dg || p.mob2 === dg ? 100 : 60; }
+      else if (t.length >= 2) {
+        if (nm.indexOf(t) === 0) sc = 90; else if (nm.indexOf(" " + t) >= 0) sc = 80; else if (nm.indexOf(t) >= 0) sc = 60;
+        else if (tn.length >= 2 && initials(p.name).indexOf(tn) === 0) sc = 50;
+        if (!sc && p.code && low(p.code).indexOf(t) === 0) sc = 70;
+      }
+      return { p: p, sc: sc };
+    }).filter(function (x) { return x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc || a.p.name.localeCompare(b.p.name); });
+    return hits.slice(0, 8).map(function (x) { return x.p; });
+  }
+  function showList(q) {
+    var L = $("sxList"); if (!L) return;
+    var hits = q.length >= 2 ? find(q) : [];
+    var dg = q.replace(/\D/g, "");
+    var html = hits.map(function (p, i) {
+      return '<button type="button" data-i="' + i + '"><b>' + esc(p.name) + '</b>' + (p.code ? ' <span style="color:#0f766e;font-size:12px;font-weight:800">' + esc(p.code) + '</span>' : '') +
+        '<small>' + esc([p.mob, p.city, p.area, p.kind].filter(Boolean).join(" · ")) + '</small></button>';
+    }).join("");
+    if (!hits.length && q.length >= 2) html = '<button type="button" data-new="1"><b>+ Register a new caller</b><small>' + (dg.length === 10 ? dg + " is not on the book - fill the name below" : "Not on the book - type his 10-digit mobile, then his name below") + '</small></button>';
+    L.innerHTML = html; L.hidden = !html; L._hits = hits;
+  }
+  function pick(p) {
+    var ph = $("phone"); ph.value = p.mob || ""; $("name").value = p.name;
+    var city = $("city"); if (city && p.city) { var hit = Array.prototype.filter.call(city.options, function (o) { return low(o.value) === low(p.city); })[0]; city.value = hit ? hit.value : "Other"; }
+    $("sxList").hidden = true; document.getElementById('f-phone').classList.remove('err');
+    $("sxCard").innerHTML = cardHtml(p);
+    if (!p.mob) { ph.focus(); }
+  }
+  function cardHtml(p) {
+    var d = BOOK.d, k = low(p.name), c = p.c || {};
+    var ins = (d.installs || []).filter(function (n) { return n && low(n.client) === k && String(n.status || "Active") !== "Removed"; });
+    var vis = (d.visits || []).filter(function (v) { return v && low(v.client) === k; }).sort(function (a, b) { return String(b.date || b.createdAt).localeCompare(String(a.date || a.createdAt)); });
+    var svc = vis.reduce(function (t, v) { return t + Math.max(0, (Number(v.visitCharge) || 0) + (Number(v.saltAmt) || 0) + (Number(v.partsAmt) || 0) - (Number(v.collected) || 0)); }, 0);
+    var acct = Number(c.dueOnAccount) || 0;
+    var today = new Date().toISOString().slice(0, 10);
+    var prodRows = [];
+    ins.forEach(function (n) {
+      var ps = []; try { ps = JSON.parse(n.productsJson || "[]") || []; } catch (e) { ps = []; }
+      if (!ps.length) ps = [{ brand: n.model, product: n.product, serial: n.serial, installDate: n.installDate, warrantyMonths: 0 }];
+      ps.forEach(function (x) {
+        var w = "";
+        if (Number(x.warrantyMonths) > 0 && x.installDate) { var e = new Date(String(x.installDate).slice(0, 10) + "T12:00:00"); e.setMonth(e.getMonth() + Number(x.warrantyMonths)); var es = e.toISOString().slice(0, 10); w = es >= today ? "Under warranty till " + dmy(es) : "Out of warranty (" + dmy(es) + ")"; }
+        var amc = n.amcType && n.amcType !== "None" ? "AMC " + n.amcType + (n.amcEnd ? " till " + dmy(n.amcEnd) + (String(n.amcEnd) < today ? " - expired" : "") : "") : "No AMC";
+        prodRows.push("<tr><td>" + esc([x.brand, x.product].filter(Boolean).join(" ")) + (x.serial ? "<br><small>S/N " + esc(x.serial) + "</small>" : "") + "</td><td>" + esc(dmy(x.installDate || n.installDate)) + "</td><td>" + esc(w || "-") + "<br><small>" + esc(amc) + "</small></td></tr>");
+      });
+    });
+    /* the site: a location set on purpose (site:loc), else the site's own GPS */
+    var loc = null;
+    (d.sites || []).forEach(function (st) { if (!loc && st && low(st.client) === k && Number(st.lat) && Number(st.lng)) loc = { lat: st.lat, lng: st.lng }; });
+    (d.audit || []).forEach(function (a) { if (!a || a.action !== "site:loc") return; var sid = (d.sites || []).filter(function (st) { return st && String(st.id) === String(a.target) && low(st.client) === k; })[0];
+      if (sid || String(a.target).indexOf("cl:" + k + "|") === 0) { try { var x = JSON.parse(a.detail || "{}"); if (Number(x.lat) || x.link) loc = { lat: x.lat, lng: x.lng, link: x.link }; } catch (e) { } } });
+    var nav = loc ? (Number(loc.lat) ? "https://www.google.com/maps/dir/?api=1&destination=" + loc.lat + "," + loc.lng : loc.link) : "";
+    return '<table class="cxt"><tr><th colspan="2">' + esc(p.name) + (p.code ? ' &middot; ' + esc(p.code) : '') + ' &mdash; from the book</th></tr>' +
+      '<tr><td class="k">Mobile</td><td>' + esc([p.mob, p.mob2].filter(Boolean).join(" / ") || "-") + '</td></tr>' +
+      '<tr><td class="k">Area</td><td>' + esc([c.area || p.area, c.location || p.city].filter(Boolean).join(", ") || "-") + (c.address ? '<br><small>' + esc(c.address) + '</small>' : '') + '</td></tr>' +
+      '<tr><td class="k">Site location</td><td>' + (nav ? '<a href="' + esc(nav) + '" target="_blank" rel="noopener"><b>&#129517; Navigate</b></a>' : '<span style="color:#b45309">Not set &mdash; the service engineer fetches it at the site (Service app takes the GPS when he finishes)</span>') + '</td></tr>' +
+      '<tr><td class="k">Visits done</td><td>' + vis.length + (vis.length ? ' &middot; last ' + esc(dmy(vis[0].date || vis[0].createdAt)) + (vis[0].engineer || vis[0].createdBy ? ' (' + esc(vis[0].engineer || vis[0].createdBy) + ')' : '') : '') + '</td></tr>' +
+      '<tr><td class="k">Pending</td><td>' + (acct > 0.5 || svc > 0.5 ? '<b style="color:#b91c1c">' + rs(acct + svc) + '</b>' + '<br><small>' + [acct > 0.5 ? rs(acct) + " on account" : "", svc > 0.5 ? rs(svc) + " service charges not collected" : ""].filter(Boolean).join(" + ") + '</small>' : '<span style="color:#166534">Nothing pending</span>') + '</td></tr>' +
+      '</table>' +
+      (prodRows.length ? '<table class="cxt"><tr><th>Installed</th><th>On</th><th>Warranty / AMC</th></tr>' + prodRows.join("") + '</table>' : '<div class="hint" style="margin-top:6px">No product installed on the book for him.</div>') +
+      '<div class="hint" style="margin-top:4px;font-size:11.5px">From the copy saved on this device ' + (BOOK.at ? 'at ' + new Date(BOOK.at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : '') + '. Open the Service app to refresh it.</div>';
+  }
+  /* photos of the defect - office mode only: they go up with the signed-in token, the same way the Service app files a photo */
+  function shrink(file) { return new Promise(function (ok, no) { var fr = new FileReader(); fr.onerror = no; fr.onload = function () { var im = new Image(); im.onerror = no; im.onload = function () {
+    var m = 1100, w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, m / Math.max(w, h)), cv = document.createElement("canvas"); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+    cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); ok(cv.toDataURL("image/jpeg", 0.6)); }; im.src = fr.result; }; fr.readAsDataURL(file); }); }
+  window.ewComplaintPics = function (ref) {
+    var f = $("pics"), st = staffUser(); if (!f || !f.files || !f.files.length || !st) return Promise.resolve([]);
+    var files = Array.prototype.slice.call(f.files, 0, 4), urls = [], i = 0;
+    var one = function () {
+      if (i >= files.length) return Promise.resolve(urls);
+      var fl = files[i++]; $("picsSay").textContent = "Sending photo " + i + " of " + files.length + "…";
+      return shrink(fl).then(function (u) {
+        return fetch(GAS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "pdfHost", user: st.user, tok: st.tok || undefined, pin: st.pin || undefined, app: "Complaint page", pdfBase64: u.split(",")[1], filename: "complaint_" + ref + "_" + i + ".jpg", mime: "image/jpeg" }) })
+          .then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && j.url) urls.push(j.url); });
+      }).catch(function () { }).then(one);
+    };
+    return one();
+  };
+  var st = staffUser(); if (!st) return;
+  loadBook(st.user).then(function (b) {
+    if (!b) return;
+    BOOK = b; ME = st.user;
+    var ph = $("phone"), lab = document.querySelector('label[for="phone"]');
+    if (lab) lab.innerHTML = 'Mobile number or name <span class="req">*</span> <span class="hint">(search the book)</span>';
+    ph.setAttribute("inputmode", "text"); ph.removeAttribute("maxlength"); ph.setAttribute("type", "search"); ph.setAttribute("autocomplete", "off");
+    ph.placeholder = "Type a mobile number or a name (initials work)";
+    var bar = document.createElement("div"); bar.className = "staffbar"; bar.innerHTML = "Office mode &middot; signed in as <b>" + esc(ME) + "</b> &middot; " + (b.d.clients || []).length + " clients on this device";
+    var form = $("cForm"); form.insertBefore(bar, form.firstChild);
+    $("f-pics").hidden = false;
+    /* this listener runs before the page's own digits-only one, which would throw away a typed name */
+    document.addEventListener("input", function (ev) {
+      if (ev.target !== ph) return; ev.stopImmediatePropagation();
+      var q = ph.value; $("sxCard").innerHTML = "";
+      if (!/[a-z]/i.test(q)) { var d = m10(q); if (q.replace(/\D/g, "").length > 10) ph.value = d; }
+      showList(ph.value.trim());
+    }, true);
+    $("sxList").addEventListener("click", function (ev) {
+      var b2 = ev.target.closest("button"); if (!b2) return;
+      if (b2.getAttribute("data-new")) { var d = m10(ph.value); ph.value = /^\d{10}$/.test(d) ? d : ""; $("sxList").hidden = true; $("name").focus(); return; }
+      var p = ($("sxList")._hits || [])[Number(b2.getAttribute("data-i"))]; if (p) pick(p);
+    });
+    $("pics").addEventListener("change", function () { var n = this.files ? Math.min(4, this.files.length) : 0; $("picsSay").textContent = n ? n + " photo" + (n === 1 ? "" : "s") + " ready - they go up with the complaint" : ""; });
+  });
+})();
 </script>
 <script>
 /* ---- REFRESH, WITH THE ONE GUARD THAT MATTERS HERE (17 Aug 2026) ----
