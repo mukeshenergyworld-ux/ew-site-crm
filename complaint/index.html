@@ -193,11 +193,12 @@ a[href^="tel:"]{white-space:nowrap;}
 }
 
 /* 4 Oct 2026 - THE BRANDS WE ARE AUTHORISED FOR, the same marks the challan and quotation print */
-.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;}
-.btile{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:58px;padding:8px;
+/* 6 Dec 2026 - HIS WORDS: "brand logo show in small size, 8 to 10 logo in a line" (about 5 on a phone) */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px;}
+.btile{position:relative;background:#fff;border:1.5px solid var(--line);border-radius:10px;min-height:44px;padding:5px;
   display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;}
-.btile img{max-width:100%;max-height:40px;object-fit:contain;display:block;}
-.btile.txt{font-size:13px;font-weight:700;color:var(--ink-60);text-align:center;line-height:1.2;}
+.btile img{max-width:100%;max-height:24px;object-fit:contain;display:block;}
+.btile.txt{font-size:12px;font-weight:700;color:var(--ink-60);text-align:center;line-height:1.2;}
 .btile.on{border-color:var(--teal-700);box-shadow:0 0 0 2px var(--teal-700) inset;}
 .btile.on::after{content:"\2713";position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--teal-700);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;}
 .bnote{font-size:12px;color:var(--ink-60);margin:0 0 8px;}
@@ -327,14 +328,15 @@ html[data-ewdark="1"] .topbar{filter:invert(1) hue-rotate(180deg)}
       </div>
 
       <div class="field" id="f-cat">
-        <label>What is this about? <span class="req">*</span></label>
+        <label>What is this about? <span class="req">*</span> <span class="hint">(tick all that apply)</span></label>
         <div class="chips" id="chips">
+          <!-- 6 Dec 2026 - HIS LIST, and more than one can be ticked -->
           <div class="chip" data-v="Product Defect">Product defect</div>
           <div class="chip" data-v="Wrong / Short Supply">Wrong / short supply</div>
-          <div class="chip" data-v="Delivery Delay">Delivery delay</div>
           <div class="chip" data-v="Installation Issue">Installation</div>
-          <div class="chip" data-v="Billing / Payment">Billing</div>
-          <div class="chip" data-v="Warranty / Service">Warranty</div>
+          <div class="chip" data-v="Commissioning">Commissioning</div>
+          <div class="chip" data-v="Under Warranty">Under warranty</div>
+          <div class="chip" data-v="Out of Warranty">Out of warranty</div>
           <div class="chip" data-v="Other">Other</div>
         </div>
         <div class="errmsg">Please choose a category.</div>
@@ -367,7 +369,15 @@ html[data-ewdark="1"] .topbar{filter:invert(1) hue-rotate(180deg)}
       </div>
 
       <div class="field" id="f-desc">
-        <label for="desc">Describe the issue <span class="req">*</span></label>
+        <label for="issue">What is the problem? <span class="hint">(pick one, or write it below)</span></label>
+        <select id="issue">
+          <option value="">Choose the problem</option>
+          <option>Leakage / dripping</option><option>No hot water</option><option>Low water pressure</option><option>Pump not starting / no power</option>
+          <option>Noise or vibration</option><option>Error code on the display</option><option>Broken / cracked part</option><option>Missing part / short supply</option>
+          <option>Wrong item supplied</option><option>Needs installation</option><option>Needs commissioning / first start</option><option>Blockage / drainage slow</option>
+          <option>Salt / softener service</option><option>Other - I will write it below</option>
+        </select>
+        <label for="desc" style="margin-top:10px">Describe the issue <span class="req">*</span></label>
         <textarea id="desc" name="desc" placeholder="What happened? Include product name, brand, and what you'd like us to do."></textarea>
         <div class="errmsg">Please describe the issue (at least 10 characters).</div>
       </div>
@@ -435,7 +445,7 @@ var GAS_URL = "https://script.google.com/macros/s/AKfycbzVkPHWyPq-w8RFD_HdG0vCjm
    answered and this one said "no version in the file". Without it nobody can tell whether a
    customer is looking at today's form or one from three weeks ago - and this is the one app
    whose users are customers, who will not be asked to refresh. */
-var BUILD = "2026.12.01-2";   /* 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
+var BUILD = "2026.12.06-1";   /* 2026.12.06-1: his list of what a complaint is about (Product defect, Wrong / short supply, Installation, Commissioning, Under warranty, Out of warranty, Other) - more than one can be ticked; a "What is the problem?" list (a pick is enough, or write it); brand logos small, 8-10 a line. 2026.12.01-2: 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
 
 /* 2026.11.16-1 - every delivery challan now carries a QR that opens this form with ?ch=<challan no>. */
 try {
@@ -457,8 +467,8 @@ document.getElementById('bgrid').addEventListener('click', function(e){
 /* ---- Category chips ---- */
 document.getElementById('chips').addEventListener('click', function(e){
   var c = e.target.closest('.chip'); if(!c) return;
-  document.querySelectorAll('#chips .chip').forEach(function(x){x.classList.remove('on');});
-  c.classList.add('on'); state.category = c.dataset.v;
+  c.classList.toggle('on');   /* 6 Dec 2026 - more than one */
+  state.category = Array.prototype.map.call(document.querySelectorAll('#chips .chip.on'), function(x){ return x.dataset.v; }).join(', ');
   document.getElementById('f-cat').classList.remove('err');
 });
 
@@ -504,7 +514,8 @@ function validate(){
   /* 2026.12.01-2: name no longer required - the office's Service app names him from the CRM by his mobile */
   if(phone.length!==10){ document.getElementById('f-phone').classList.add('err'); ok=false; }
   if(!state.category){ document.getElementById('f-cat').classList.add('err'); ok=false; }
-  if(desc.length<10){ document.getElementById('f-desc').classList.add('err'); ok=false; }
+  var iss = document.getElementById('issue').value;
+  if(desc.length<10 && !(iss && !/^Other/.test(iss))){ document.getElementById('f-desc').classList.add('err'); ok=false; }   /* a picked problem is enough */
 
   if(!ok){
     var firstErr = document.querySelector('.field.err');
@@ -584,7 +595,7 @@ document.getElementById('cForm').addEventListener('submit', async function(e){
     city: document.getElementById('city').value,
     category: state.category,
     order: document.getElementById('order').value.trim(),
-    description: (state.brand ? 'Brand: ' + state.brand + ' - ' : '') + document.getElementById('desc').value.trim(),   /* the CRM reads the brand off the first words */
+    description: (state.brand ? 'Brand: ' + state.brand + ' - ' : '') + (function(){ var i = document.getElementById('issue').value; return i && !/^Other/.test(i) ? i + '. ' : ''; })() + document.getElementById('desc').value.trim(),   /* the CRM reads the brand off the first words */
     brand: state.brand,
     urgency: state.urgency,
     at: new Date().toISOString(),
