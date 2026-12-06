@@ -103,6 +103,7 @@ node tools/test/t_bxpdf.js || fail=1
 node tools/test/t_review.js || fail=1
 node tools/test/t_site_loc.js || fail=1
 node tools/test/t_adv_plan.js || fail=1
+node tools/test/t_plan_one.js || fail=1
 
 echo ""
 if [ "$fail" = "0" ]; then echo "ALL CLEAR — safe to build and upload"; else echo "SOMETHING FAILED — do not upload"; fi
