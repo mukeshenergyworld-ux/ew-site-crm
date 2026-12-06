@@ -202,6 +202,7 @@ a[href^="tel:"]{white-space:nowrap;}
 .btile.on{border-color:var(--teal-700);box-shadow:0 0 0 2px var(--teal-700) inset;}
 .btile.on::after{content:"\2713";position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:var(--teal-700);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;}
 .bnote{font-size:12px;color:var(--ink-60);margin:0 0 8px;}
+.btile.had{border-color:#16a34a;background:#f0fdf4;box-shadow:0 0 0 2px #16a34a inset}
 /* 6 Dec 2026 - the office search: one box for mobile or name, suggestions under it, the client's file as a table */
 .sx{border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-top:6px;overflow:hidden;box-shadow:0 8px 24px -10px rgba(15,23,42,.25)}
 .sx button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #eef2f7;background:#fff;padding:10px 12px;min-height:48px;font:inherit;cursor:pointer}
@@ -472,7 +473,7 @@ var GAS_URL = "https://script.google.com/macros/s/AKfycbzVkPHWyPq-w8RFD_HdG0vCjm
    answered and this one said "no version in the file". Without it nobody can tell whether a
    customer is looking at today's form or one from three weeks ago - and this is the one app
    whose users are customers, who will not be asked to refresh. */
-var BUILD = "2026.12.06-2";   /* 2026.12.06-2: HIS WORDS "this to be a search bar for both name or mobile no, show suggestion, clicking a suggestion will fetch client data and autofill it". On a device signed in to an Energy World app (office / service staff) the mobile box is the master search: mobile digits or name (initials too), suggestions, a tap fills mobile, name and city and shows his file as a table (installed products with warranty / AMC, visits done, pending amount, site location with Navigate); defect photos go up with the complaint. A customer on his own phone sees no client data, as always. Pay Energy World (UPI QR + bank) on the page; WhatsApp-the-photos button after a complaint. 2026.12.06-1: 2026.12.06-1: his list of what a complaint is about (Product defect, Wrong / short supply, Installation, Commissioning, Under warranty, Out of warranty, Other) - more than one can be ticked; a "What is the problem?" list (a pick is enough, or write it); brand logos small, 8-10 a line. 2026.12.01-2: 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
+var BUILD = "2026.12.06-3";   /* 2026.12.06-3: HIS SCREEN - Bhavuk Matta's softener and sand filter (challan 425, received) showed "no product installed". The office card now reads machines off his delivered challans exactly as the Service app does (softener, sand filter, carbon filter, pressure pump, heat pump, recirculation, RO - commissioned or not, warranty), merges every copy of the book on the device (the CRM's has every challan), lists every brand supplied with what and how many, and lights up the brand tiles supplied to him. 2026.12.06-2: 2026.12.06-2: HIS WORDS "this to be a search bar for both name or mobile no, show suggestion, clicking a suggestion will fetch client data and autofill it". On a device signed in to an Energy World app (office / service staff) the mobile box is the master search: mobile digits or name (initials too), suggestions, a tap fills mobile, name and city and shows his file as a table (installed products with warranty / AMC, visits done, pending amount, site location with Navigate); defect photos go up with the complaint. A customer on his own phone sees no client data, as always. Pay Energy World (UPI QR + bank) on the page; WhatsApp-the-photos button after a complaint. 2026.12.06-1: 2026.12.06-1: his list of what a complaint is about (Product defect, Wrong / short supply, Installation, Commissioning, Under warranty, Out of warranty, Other) - more than one can be ticked; a "What is the problem?" list (a pick is enough, or write it); brand logos small, 8-10 a line. 2026.12.01-2: 2026.12.01-2: his report - a registered number still had to type a name. The name is now optional; the office's Service app puts his name on the complaint from the CRM by the mobile. Still nothing from the book is SHOWN here - anyone can type any number; 2026.12.01-1: mobile number first (his rule: mobile first everywhere). This page is open to the public, so it never shows anything from the book for a typed number - the office's Service app fetches his details, products and dues from the mobile; 2026.11.16-2: the heat pump brand reads GHP+ (his name rule, 16 Nov); 2026.11.16-1: the challan QR fills the challan no in; 2026.10.31-1: the brand picker */
 
 /* 2026.11.16-1 - every delivery challan now carries a QR that opens this form with ?ch=<challan no>. */
 try {
@@ -736,18 +737,25 @@ document.getElementById('againBtn').addEventListener('click', function(){
     for (var i = 0; i < SESS.length; i++) { try { var s = JSON.parse(localStorage.getItem(SESS[i]) || "null"); if (s && s.user && (s.tok || s.token || s.pin)) return { user: String(s.user), tok: String(s.tok || s.token || ""), pin: String(s.pin || "") }; } catch (e) { } }
     return null;
   }
+  /* 6 Dec 2026 - HIS SCREEN: Bhavuk Matta's softener and sand filter (challan 20/11/2026/425, received) were "not installed on the
+     book". The card read the installs tab only, and a machine reaches installs only when an engineer presses Commissioning done.
+     Now every copy of the book on this device is read and merged, each tab from the copy that has most of it (the CRM's has
+     every challan), and the machines are read off his DELIVERED challans the same way the Service app does (SV2_COMM). */
   function loadBook(u) {
-    var keys = SNAPS(u), i = 0;
-    var next = function () {
-      if (i >= keys.length) return Promise.resolve(null);
-      var k = keys[i++];
+    return Promise.all(SNAPS(u).map(function (k) {
       return idbGet(k).then(function (v) {
         if (v == null) { try { v = localStorage.getItem(k); } catch (e) { v = null; } }
-        if (v) { try { var j = typeof v === "string" ? JSON.parse(v) : v; var d = j && (j.d || j.data || j); if (d && d.clients && d.clients.length) return { d: d, at: j.at || 0 }; } catch (e) { } }
-        return next();
+        if (!v) return null;
+        try { var j = typeof v === "string" ? JSON.parse(v) : v; var d = j && (j.d || j.data || j); return d && d.clients && d.clients.length ? { d: d, at: j.at || 0 } : null; } catch (e) { return null; }
       });
-    };
-    return next();
+    })).then(function (L) {
+      L = L.filter(Boolean); if (!L.length) return null;
+      var out = { d: {}, at: Math.max.apply(null, L.map(function (x) { return x.at || 0; })) };
+      ["clients", "installs", "visits", "sites", "audit", "challans", "returns"].forEach(function (t) {
+        var best = []; L.forEach(function (x) { var a = x.d[t] || []; if (a.length > best.length) best = a; }); out.d[t] = best;
+      });
+      return out;
+    });
   }
   function people() {
     var d = BOOK.d, out = [], seen = {};
@@ -790,6 +798,7 @@ document.getElementById('againBtn').addEventListener('click', function(){
     var city = $("city"); if (city && p.city) { var hit = Array.prototype.filter.call(city.options, function (o) { return low(o.value) === low(p.city); })[0]; city.value = hit ? hit.value : "Other"; }
     $("sxList").hidden = true; document.getElementById('f-phone').classList.remove('err');
     $("sxCard").innerHTML = cardHtml(p);
+    try { lightBrands(p.name); } catch (eL) { }
     if (!p.mob) { ph.focus(); }
   }
   function cardHtml(p) {
@@ -800,7 +809,13 @@ document.getElementById('againBtn').addEventListener('click', function(){
     var acct = Number(c.dueOnAccount) || 0;
     var today = new Date().toISOString().slice(0, 10);
     var prodRows = [];
+    var M = suppliedTo(p.name);
+    M.machines.forEach(function (x) {
+      prodRows.push("<tr><td>" + esc([x.brand, x.desc].filter(Boolean).join(" ")) + "<br><small>" + esc(x.label) + (x.sn ? " \u00b7 S/N " + esc(x.sn) : "") + "</small></td><td>" + esc(dmy(x.date)) + "<br><small>challan " + esc(x.no) + "</small></td><td>" +
+        (x.comm ? "Commissioned " + esc(dmy(x.comm)) : '<b style="color:#b45309">Not commissioned yet</b>') + "<br><small>" + esc(x.w) + "</small></td></tr>");
+    });
     ins.forEach(function (n) {
+      if (M.covered[low(n.product)]) return;   /* the same machine, already read off its challan */
       var ps = []; try { ps = JSON.parse(n.productsJson || "[]") || []; } catch (e) { ps = []; }
       if (!ps.length) ps = [{ brand: n.model, product: n.product, serial: n.serial, installDate: n.installDate, warrantyMonths: 0 }];
       ps.forEach(function (x) {
@@ -823,8 +838,60 @@ document.getElementById('againBtn').addEventListener('click', function(){
       '<tr><td class="k">Visits done</td><td>' + vis.length + (vis.length ? ' &middot; last ' + esc(dmy(vis[0].date || vis[0].createdAt)) + (vis[0].engineer || vis[0].createdBy ? ' (' + esc(vis[0].engineer || vis[0].createdBy) + ')' : '') : '') + '</td></tr>' +
       '<tr><td class="k">Pending</td><td>' + (acct > 0.5 || svc > 0.5 ? '<b style="color:#b91c1c">' + rs(acct + svc) + '</b>' + '<br><small>' + [acct > 0.5 ? rs(acct) + " on account" : "", svc > 0.5 ? rs(svc) + " service charges not collected" : ""].filter(Boolean).join(" + ") + '</small>' : '<span style="color:#166534">Nothing pending</span>') + '</td></tr>' +
       '</table>' +
-      (prodRows.length ? '<table class="cxt"><tr><th>Installed</th><th>On</th><th>Warranty / AMC</th></tr>' + prodRows.join("") + '</table>' : '<div class="hint" style="margin-top:6px">No product installed on the book for him.</div>') +
+      (prodRows.length ? '<table class="cxt"><tr><th>Machines at his site</th><th>Supplied</th><th>Service / warranty</th></tr>' + prodRows.join("") + '</table>' : '<div class="hint" style="margin-top:6px">No machine (softener, filter, pump, heat pump, RO) supplied to him on the book.</div>') +
+      (M.brands.length ? '<table class="cxt"><tr><th>Brand supplied</th><th>What (qty)</th></tr>' + M.brands.map(function (b) {
+        return '<tr><td><b>' + esc(b.brand) + '</b><br><small>' + b.n + ' line' + (b.n === 1 ? '' : 's') + '</small></td><td>' + b.items.slice(0, 8).map(function (x) { return esc(x.d) + ' &times; ' + esc(String(x.q)); }).join('<br>') + (b.items.length > 8 ? '<br><small>+ ' + (b.items.length - 8) + ' more</small>' : '') + '</td></tr>'; }).join("") + '</table>' : '') +
       '<div class="hint" style="margin-top:4px;font-size:11.5px">From the copy saved on this device ' + (BOOK.at ? 'at ' + new Date(BOOK.at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : '') + '. Open the Service app to refresh it.</div>';
+  }
+  /* the machines that need service, by the Service app's own words (keep in step with service/index.src.html SV2_COMM) */
+  var SV2_COMM = [
+    { kw: ["softener"], label: "Water Softener", months: 12 },
+    { kw: ["sand filter"], label: "Sand Filter", months: 12 },
+    { kw: ["carbon filter"], label: "Carbon Filter", months: 12 },
+    { kw: ["pressure pump"], label: "Pressure Pump", months: 12 },
+    { kw: ["heat pump"], label: "Heat Pump", months: 24 },
+    { kw: ["recirculation"], label: "Recirculation Pump", months: 12 },
+    { kw: ["purifier", "reverse osmosis"], label: "RO / Purifier", months: 12 }
+  ];
+  function commCat(desc) { var d = " " + low(desc) + " "; for (var i = 0; i < SV2_COMM.length; i++) if (SV2_COMM[i].kw.some(function (k) { return d.indexOf(k) >= 0; })) return SV2_COMM[i]; return null; }
+  function addM(ymd, m) { var x = new Date(String(ymd).slice(0, 10) + "T12:00:00"); if (isNaN(x)) return ""; x.setMonth(x.getMonth() + m); return x.toISOString().slice(0, 10); }
+  function addD(ymd, n) { var x = new Date(String(ymd).slice(0, 10) + "T12:00:00"); if (isNaN(x)) return ""; x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }
+  function suppliedTo(name) {
+    var d = BOOK.d, k = low(name), today = new Date().toISOString().slice(0, 10), machines = [], by = {}, covered = {};
+    var cancelled = {}; (d.audit || []).forEach(function (a) { if (a && a.action === "rec:cancel") { try { var x = JSON.parse(a.detail || "{}"); if (x.tab === "challans" && x.recId) cancelled[String(x.recId)] = !x.undo; } catch (e) { } } });
+    var comm = {}; (d.audit || []).forEach(function (a) { if (a && a.action === "comm:done") { try { var x = JSON.parse(a.detail || "{}"); (x.lines || []).forEach(function (l) { if (!l.skip) comm[x.chId + ":" + l.idx] = { date: x.date, sn: l.sn, till: l.till }; }); } catch (e) { } } });
+    (d.challans || []).filter(function (c) { return c && low(c.customerName) === k && !cancelled[String(c.id)] && (/^(dispatched|received|delivered)$/i.test(String(c.status || "")) || String(c.receiptReceived || "").toUpperCase() === "Y"); })
+      .sort(function (a, b) { return String(a.createdAt || "").localeCompare(String(b.createdAt || "")); })
+      .forEach(function (c) {
+        var it = []; try { it = JSON.parse(c.itemsJson || "[]") || []; } catch (e) { it = []; }
+        var cd = String(c.dispatchedAt || c.createdAt || "").slice(0, 10);
+        it.forEach(function (i, idx) {
+          var b = String(i.brand || "Other").trim() || "Other", bk = low(b), dsc = String(i.desc || i.name || i.code || "").trim();
+          var g = by[bk] || (by[bk] = { brand: b, n: 0, items: [], m: {} }); g.n++;
+          if (g.m[dsc]) g.m[dsc].q += Number(i.qty) || 0; else { g.m[dsc] = { d: dsc, q: Number(i.qty) || 0 }; g.items.push(g.m[dsc]); }
+          var cat = commCat(dsc); if (!cat) return;
+          var st = (i.comm && i.comm.date) ? i.comm : comm[c.id + ":" + idx] || null;
+          var start = st && st.date ? st.date : (addD(cd, 60) <= today ? addD(cd, 60) : ""), till = st && st.till ? st.till : (start ? addM(start, Number(st && st.wm) || cat.months) : "");
+          machines.push({ brand: b, desc: dsc, label: cat.label, no: c.challanNo || "", date: cd, comm: st && st.date ? st.date : "", sn: st && st.sn || "",
+            w: till ? (till >= today ? "Under warranty till " + dmy(till) : "Out of warranty since " + dmy(till)) : "Warranty starts at commissioning (or 60 days after delivery)" });
+          covered[low(dsc)] = 1; covered[low(cat.label)] = 1;
+        });
+      });
+    var brands = Object.keys(by).map(function (x) { return by[x]; }).sort(function (a, b) { return b.n - a.n; });
+    return { machines: machines, brands: brands, covered: covered };
+  }
+  /* the brand tiles: the brands supplied to him light up and move to the front, so the right one is one tap */
+  function lightBrands(name) {
+    var grid = document.getElementById("bgrid"); if (!grid) return;
+    var have = suppliedTo(name).brands.map(function (b) { return low(b.brand).replace(/[^a-z]/g, ""); });
+    var hit = function (tile) { var t = low(tile.getAttribute("data-b")).replace(/[^a-z]/g, ""); if (t === "ghp") t = "greenheat";
+      return have.some(function (h) { return h.indexOf(t.slice(0, 5)) >= 0 || t.indexOf(h.slice(0, 5)) >= 0 || (t === "greenheat" && /ghp|greenheat/.test(h)); }); };
+    var tiles = Array.prototype.slice.call(grid.querySelectorAll(".btile"));
+    tiles.forEach(function (t) { t.classList.remove("had"); });
+    tiles.filter(hit).reverse().forEach(function (t) { t.classList.add("had"); grid.insertBefore(t, grid.firstChild); });
+    var note = document.getElementById("bhad"); if (!note) { note = document.createElement("p"); note.id = "bhad"; note.className = "bnote"; grid.parentNode.insertBefore(note, grid); }
+    var n = tiles.filter(function (t) { return t.classList.contains("had"); }).length;
+    note.innerHTML = n ? '<b style="color:#0f766e">Green = supplied to his site</b> (' + n + ' brand' + (n === 1 ? '' : 's') + ')' : 'None of these brands is on his challans.';
   }
   /* photos of the defect - office mode only: they go up with the signed-in token, the same way the Service app files a photo */
   function shrink(file) { return new Promise(function (ok, no) { var fr = new FileReader(); fr.onerror = no; fr.onload = function () { var im = new Image(); im.onerror = no; im.onload = function () {
