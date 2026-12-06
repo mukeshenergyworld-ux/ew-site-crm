@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1093";   /* 6.9.1093 (6 Dec 2026) - "Ask for a Google review" on every client\u2019s Everything-about page (WhatsApp opens with the review link ready; he presses send). A brand executive\u2019s ready or approved quote can be opened as a CRM quote draft (same lines and rates) from Admin > Brand executives. 6.9.1092 - 6.9.1092 (1 Dec 2026) - HIS WORDS: "for brand executives, make provision to make quote on behalf of Energy World, will show their name also in quote as brand executive, will show only related brand items". "Send to brand app" now also sends each brand executive\u2019s brand price list (that brand only: code, name, MRP, unit) and its max discount (target limit, else the top separate-incentive slab, never above a ceiling). Admin > Brand executives lists every quote they make, itemised, with Approve / Decline for one over the max. 6.9.1091 - 6.9.1091 (1 Dec 2026) - HIS WORDS: "if sometimes we want to put disc. rate only for any brand, make provision for that also, let us say LEO want to hide rate & disc % and only to show Qty, Disc. rate & Amt". A "Net rate only on quote" tick on each brand row of the quote review: that brand prints with no list price and no discount %, only Qty, Disc. Price and Amount; saved on the quote, kept on a revision. If every discounted line is net-rate-only, the PRICE and DIS.% columns go altogether. 6.9.1090 - 6.9.1090 (1 Dec 2026) - HIS WORDS: "crm will set stage as per product supplied in challan, also minimise stages ... max 4 to 5" and his eight: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Every old stage name folds into one of them; a dispatched challan moves the client forward by itself (pipes -> Concealed Plumbing, sanitary / CP -> Sanitary & CP, heat pumps / softeners / pumps / solar / ventilation -> Fit-out), never back. The 14 pitch rules are read on the eight. 6.9.1089 - 6.9.1089 (1 Dec 2026) - HIS WORDS: "show which brand included in target and at what %age max discount, a more detailed view". The executive statement now lists the brands in his target with the discount up to which each counts in full, the half-value grace above it, and that anything higher counts only with the owner's approval; the brands paid separately with their %; and the brands with no incentive - read from the Target brands settings in force that month. 6.9.1088 (1 Dec 2026) - HIS WORDS: "put brand executives section under Admin tab, show all leads and clients there under brand executives ... brand executives will call and pitch their brand to client and can also upload their quote, do followup with client and that I can see centralized"; his choice: matching brand + stage. Brand executives moved to Admin. Each one now gets by himself every live lead/client where his brand is quoted, in play or won, and every one at the stage his product is bought (TOTO/FIMA/Oyster/Geberit at plastering-to-sanitary, pipes at design-to-concealed plumbing, water systems at concealed plumbing-to-handover, solar at painting-to-completed), plus hand-picked ones; one taken away stays away. The client's mobile now goes with each site so he can call. New "All leads & clients" table: one row a client, one column a brand executive, his tick (by hand / his brand / stage), last follow-up, next date and quote link. 6.9.1087 (1 Dec 2026) - HIS WORDS on an executive's statement: "show more detailed document". The monthly incentive statement now also shows: where he stands (amount and per-day to the next slab, incentive there, the monthly cap), the quarter month by month with what is left to the quarter target, every challan of the month (sales, counted, how much the client has paid), client by client, brand by brand (counted, not counted, separate %), the returns booked, and payment speed band by band. "Q1 at / Q2 at" now reads "quarter targets". 6.9.1086 (1 Dec 2026) - HIS WORDS: "show in pdf for all employees also include in crm as pdf and excel to download any time, any changes made will reflect in that". The Executive incentive plan card has "The plan (PDF)" and "The plan (Excel)": periods and ladders, each executive's targets in rupees for each period, the brand limits, the separate-rate brands, the payment-speed slabs and the rules - all read from the CRM when the button is pressed, so a changed salary, brand limit or slab shows in the next copy. 6.9.1085 - 6.9.1085 (1 Dec 2026) - HIS QUESTION "how can we make it strict if a builder having more than one ongoing sites?", then "ok build it". New lead: a mobile already on the book can no longer be saved again with a second Save. The card shows his cards (Open) and "+ New site for <him>", which fills his name, mobile, executive, partners, district and type and asks only the site ("Ashish Bhuker - Panipat - Sector 15"); each site stays its own card. The only way past is an admin with a typed reason (family member / new owner), written as dup:mobile with the reason. 6.9.1084 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first to check duplicate entry strictly; can it be possible to take access of device contacts; ... if typing name initials will suggest names". New partner now asks the mobile FIRST (checked as typed, as 6.9.1074), like New lead (6.9.1050). A Contacts button beside the mobile on New lead, New partner and Which client? picks the number from the phone (Android Chrome - iPhone and computers do not allow a web page this, so there the button is not drawn). Which client? and every partner search also find a name by its initials ("r k" or "rk" finds Rajesh Kumar). 6.9.1083 - 6.9.1083 (30 Nov 2026) - measured on 6.9.1082 live: a return naming no challan read the AVERAGE its brand earned, so Manish Singla printed lines at 4.28%, 4.24%, 4.21%. It now reverses at the rate of that brand's last delivery to the client on or before the return - a real rate (5% or 4.2%), which joins that rate's line. 6.9.1082 (30 Nov 2026) - 6.9.1082 (30 Nov 2026) - HIS SCREEN: Mahabir's statement, Manish Singla 4.1%, Pawan Narang 4.9%, Rajesh Mittal 4.8%; his words "fix for all, its still showing 4.9, do fix that 5% on basic or other all %age on basic for all". Two causes. (1) A client whose brands earn at different rates printed one blended %; now every rate gets its own line under the client - brands, Basic Amt, rate, incentive - so each line is Basic Amt x rate. (2) A return naming no challan reversed at the rate of the return's day (the card's), not at what the goods earned - which is how Manish Singla read 4.1%, below every rate he earned there; it now reverses at the rate that brand earned on that client, as the statement says. 6.9.1081 (30 Nov 2026) - 6.9.1081 (30 Nov 2026) - HIS SCREEN: Vikas's statement "Ar Manish Gupta ... Basic Amt 2,72,882 Rate 4.9% Incentive 13,412"; his words "instead of 4.9% show 5% on basic amt (amt before gst), for all", and his answer "Basic Amt for all". Every incentive is now on the amount before GST - deliveries before the card (05/10) too, which earned on the full bill. The Basic Amt column is the part that earns (a 0% brand on the same challan is left out) and the rate is the brand's own, so 5% x Basic Amt = the incentive. 6.9.1080 (30 Nov 2026) - 6.9.1080 (30 Nov 2026) - HIS WORDS on the Old deliveries list: "its must reduce incentive for material return, its calculating only on dispatch must consider material return also for all". The list now shows each man's figure after his client's received returns, worked by the incentive book itself, with the amount the returns take back. 6.9.1079 (30 Nov 2026) - 6.9.1079 (30 Nov 2026) - HIS SCREEN: Ar Manish Gupta - Karnal - NK Const., plumber Vikas, rates 5/3/1 and "Earned on this client Rs 0"; his words "I have preset plumber incentive from start date and press ok, still its not calculating his incentive, do fix for all partners such issue". Every delivery there is before the incentive card started (05/10); the 5/3/1 is the card's, which pays only from that day, and before it a delivery pays the client's own rate - never typed. The client panel now says so with the amount, and "Old deliveries with no rate" (client panel and Incentives) lists every such line in the book; the ones he ticks are paid at the card's rate. 6.9.1078 (30 Nov 2026) - 6.9.1078 (30 Nov 2026) - HIS SCREEN: quoting for architect AR095 Mehaul Jain, tapped him in Which client? and got a New lead form saying "Not a client's number - it belongs to partner AR095" and "Already registered: site Friend Colony 45"; his words "selecting an architect for new quote saying to register it as new lead, why so?". Every quote and challan is filed on a client card (the HISAB, dues and stage live there), and a partner buying in his own name had none - so 6.9.1077 sent him through the New lead form, whose mobile check is built to stop a partner's number being typed as a client's. Now a partner tapped in Which client? gets his client card made in one confirmed step - his own name, mobile, town and area, marked as his own account, his executive as owner - and the quote goes straight on. 6.9.1077 (30 Nov 2026) - HIS WORDS (screen: "Which client? Type client name..."): "make provision to search client by its phone no, also include partners in search result, sometime challan is to be made by partners name". The box under Which client? now searches name, mobile (any part, with or without +91 / spaces), area and town of every client - across all towns when digits are typed - and every partner too. A tap on a client goes straight on; a tap on a partner uses his client card if he has one (same name or same mobile), else opens New lead with his name, mobile and town filled. 6.9.1076 (30 Nov 2026) - HIS WORDS: "fix all such duplicates, they are screwing me, and wasting lots of time". The 20 shared names were fixed on his book with his approval (2 merged, the rest renamed "Name - Town", audit partners:dedupe). This stops it coming back: a NEW partner, or a rename, whose name another partner already carries is refused, and the form offers "<name> - <city>" in one tap. 6.9.1075 (30 Nov 2026) - ALSO HIS WORDS: "once selected, show partner phone no also to cross check" - under every partner picker the picked man's number, town and mobile now show (a tap rings him); a name two partners carry says so with both. AND HIS SCREEN, on 6.9.1074: Plumber search "7864044000" -> "No plumber matches". MEASURED on his book: two partners are called "Sunil" (PL091 Panipat, PL108 Sonipat - the one with this mobile), and 21 names are carried by more than one partner. Every partner list kept the FIRST of a name and dropped the rest before searching, so PL108 could never be found. The search list now looks at every partner (by record, not by name). A partner whose name another partner also carries cannot be picked by that name - a delivery records the partner by name, so his incentive could land on the other man - so tapping him opens his card with a name of his own already written ("Sunil - Sonipat"); Save renames him everywhere and he is picked. 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
+  var APP_VERSION = "6.9.1094";   /* 6.9.1094 (6 Dec 2026) - HIS WORDS: "executive will enter location of each site before material starts to dispatch, godown can see". Edit site shows the site location with a Navigate button, or an amber "No site location yet" with a pasted-Google-Maps-link box and an "I am at the site - use my location" button. The Challan app shows the same on every open challan. SALARY: accounts and the owner can change an advance (amount, date, note) and its RECOVERY from a month - type the cut per month or the number of months and the other works itself out ("Rs 7,000 a month for 8 months, Dec 2026 to Jul 2027, the last one Rs 1,000"); months already saved keep what was cut. A new advance takes months instead of a cut too. 6.9.1093 - 6.9.1093 (6 Dec 2026) - "Ask for a Google review" on every client\u2019s Everything-about page (WhatsApp opens with the review link ready; he presses send). A brand executive\u2019s ready or approved quote can be opened as a CRM quote draft (same lines and rates) from Admin > Brand executives. 6.9.1092 - 6.9.1092 (1 Dec 2026) - HIS WORDS: "for brand executives, make provision to make quote on behalf of Energy World, will show their name also in quote as brand executive, will show only related brand items". "Send to brand app" now also sends each brand executive\u2019s brand price list (that brand only: code, name, MRP, unit) and its max discount (target limit, else the top separate-incentive slab, never above a ceiling). Admin > Brand executives lists every quote they make, itemised, with Approve / Decline for one over the max. 6.9.1091 - 6.9.1091 (1 Dec 2026) - HIS WORDS: "if sometimes we want to put disc. rate only for any brand, make provision for that also, let us say LEO want to hide rate & disc % and only to show Qty, Disc. rate & Amt". A "Net rate only on quote" tick on each brand row of the quote review: that brand prints with no list price and no discount %, only Qty, Disc. Price and Amount; saved on the quote, kept on a revision. If every discounted line is net-rate-only, the PRICE and DIS.% columns go altogether. 6.9.1090 - 6.9.1090 (1 Dec 2026) - HIS WORDS: "crm will set stage as per product supplied in challan, also minimise stages ... max 4 to 5" and his eight: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Every old stage name folds into one of them; a dispatched challan moves the client forward by itself (pipes -> Concealed Plumbing, sanitary / CP -> Sanitary & CP, heat pumps / softeners / pumps / solar / ventilation -> Fit-out), never back. The 14 pitch rules are read on the eight. 6.9.1089 - 6.9.1089 (1 Dec 2026) - HIS WORDS: "show which brand included in target and at what %age max discount, a more detailed view". The executive statement now lists the brands in his target with the discount up to which each counts in full, the half-value grace above it, and that anything higher counts only with the owner's approval; the brands paid separately with their %; and the brands with no incentive - read from the Target brands settings in force that month. 6.9.1088 (1 Dec 2026) - HIS WORDS: "put brand executives section under Admin tab, show all leads and clients there under brand executives ... brand executives will call and pitch their brand to client and can also upload their quote, do followup with client and that I can see centralized"; his choice: matching brand + stage. Brand executives moved to Admin. Each one now gets by himself every live lead/client where his brand is quoted, in play or won, and every one at the stage his product is bought (TOTO/FIMA/Oyster/Geberit at plastering-to-sanitary, pipes at design-to-concealed plumbing, water systems at concealed plumbing-to-handover, solar at painting-to-completed), plus hand-picked ones; one taken away stays away. The client's mobile now goes with each site so he can call. New "All leads & clients" table: one row a client, one column a brand executive, his tick (by hand / his brand / stage), last follow-up, next date and quote link. 6.9.1087 (1 Dec 2026) - HIS WORDS on an executive's statement: "show more detailed document". The monthly incentive statement now also shows: where he stands (amount and per-day to the next slab, incentive there, the monthly cap), the quarter month by month with what is left to the quarter target, every challan of the month (sales, counted, how much the client has paid), client by client, brand by brand (counted, not counted, separate %), the returns booked, and payment speed band by band. "Q1 at / Q2 at" now reads "quarter targets". 6.9.1086 (1 Dec 2026) - HIS WORDS: "show in pdf for all employees also include in crm as pdf and excel to download any time, any changes made will reflect in that". The Executive incentive plan card has "The plan (PDF)" and "The plan (Excel)": periods and ladders, each executive's targets in rupees for each period, the brand limits, the separate-rate brands, the payment-speed slabs and the rules - all read from the CRM when the button is pressed, so a changed salary, brand limit or slab shows in the next copy. 6.9.1085 - 6.9.1085 (1 Dec 2026) - HIS QUESTION "how can we make it strict if a builder having more than one ongoing sites?", then "ok build it". New lead: a mobile already on the book can no longer be saved again with a second Save. The card shows his cards (Open) and "+ New site for <him>", which fills his name, mobile, executive, partners, district and type and asks only the site ("Ashish Bhuker - Panipat - Sector 15"); each site stays its own card. The only way past is an admin with a typed reason (family member / new owner), written as dup:mobile with the reason. 6.9.1084 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first to check duplicate entry strictly; can it be possible to take access of device contacts; ... if typing name initials will suggest names". New partner now asks the mobile FIRST (checked as typed, as 6.9.1074), like New lead (6.9.1050). A Contacts button beside the mobile on New lead, New partner and Which client? picks the number from the phone (Android Chrome - iPhone and computers do not allow a web page this, so there the button is not drawn). Which client? and every partner search also find a name by its initials ("r k" or "rk" finds Rajesh Kumar). 6.9.1083 - 6.9.1083 (30 Nov 2026) - measured on 6.9.1082 live: a return naming no challan read the AVERAGE its brand earned, so Manish Singla printed lines at 4.28%, 4.24%, 4.21%. It now reverses at the rate of that brand's last delivery to the client on or before the return - a real rate (5% or 4.2%), which joins that rate's line. 6.9.1082 (30 Nov 2026) - 6.9.1082 (30 Nov 2026) - HIS SCREEN: Mahabir's statement, Manish Singla 4.1%, Pawan Narang 4.9%, Rajesh Mittal 4.8%; his words "fix for all, its still showing 4.9, do fix that 5% on basic or other all %age on basic for all". Two causes. (1) A client whose brands earn at different rates printed one blended %; now every rate gets its own line under the client - brands, Basic Amt, rate, incentive - so each line is Basic Amt x rate. (2) A return naming no challan reversed at the rate of the return's day (the card's), not at what the goods earned - which is how Manish Singla read 4.1%, below every rate he earned there; it now reverses at the rate that brand earned on that client, as the statement says. 6.9.1081 (30 Nov 2026) - 6.9.1081 (30 Nov 2026) - HIS SCREEN: Vikas's statement "Ar Manish Gupta ... Basic Amt 2,72,882 Rate 4.9% Incentive 13,412"; his words "instead of 4.9% show 5% on basic amt (amt before gst), for all", and his answer "Basic Amt for all". Every incentive is now on the amount before GST - deliveries before the card (05/10) too, which earned on the full bill. The Basic Amt column is the part that earns (a 0% brand on the same challan is left out) and the rate is the brand's own, so 5% x Basic Amt = the incentive. 6.9.1080 (30 Nov 2026) - 6.9.1080 (30 Nov 2026) - HIS WORDS on the Old deliveries list: "its must reduce incentive for material return, its calculating only on dispatch must consider material return also for all". The list now shows each man's figure after his client's received returns, worked by the incentive book itself, with the amount the returns take back. 6.9.1079 (30 Nov 2026) - 6.9.1079 (30 Nov 2026) - HIS SCREEN: Ar Manish Gupta - Karnal - NK Const., plumber Vikas, rates 5/3/1 and "Earned on this client Rs 0"; his words "I have preset plumber incentive from start date and press ok, still its not calculating his incentive, do fix for all partners such issue". Every delivery there is before the incentive card started (05/10); the 5/3/1 is the card's, which pays only from that day, and before it a delivery pays the client's own rate - never typed. The client panel now says so with the amount, and "Old deliveries with no rate" (client panel and Incentives) lists every such line in the book; the ones he ticks are paid at the card's rate. 6.9.1078 (30 Nov 2026) - 6.9.1078 (30 Nov 2026) - HIS SCREEN: quoting for architect AR095 Mehaul Jain, tapped him in Which client? and got a New lead form saying "Not a client's number - it belongs to partner AR095" and "Already registered: site Friend Colony 45"; his words "selecting an architect for new quote saying to register it as new lead, why so?". Every quote and challan is filed on a client card (the HISAB, dues and stage live there), and a partner buying in his own name had none - so 6.9.1077 sent him through the New lead form, whose mobile check is built to stop a partner's number being typed as a client's. Now a partner tapped in Which client? gets his client card made in one confirmed step - his own name, mobile, town and area, marked as his own account, his executive as owner - and the quote goes straight on. 6.9.1077 (30 Nov 2026) - HIS WORDS (screen: "Which client? Type client name..."): "make provision to search client by its phone no, also include partners in search result, sometime challan is to be made by partners name". The box under Which client? now searches name, mobile (any part, with or without +91 / spaces), area and town of every client - across all towns when digits are typed - and every partner too. A tap on a client goes straight on; a tap on a partner uses his client card if he has one (same name or same mobile), else opens New lead with his name, mobile and town filled. 6.9.1076 (30 Nov 2026) - HIS WORDS: "fix all such duplicates, they are screwing me, and wasting lots of time". The 20 shared names were fixed on his book with his approval (2 merged, the rest renamed "Name - Town", audit partners:dedupe). This stops it coming back: a NEW partner, or a rename, whose name another partner already carries is refused, and the form offers "<name> - <city>" in one tap. 6.9.1075 (30 Nov 2026) - ALSO HIS WORDS: "once selected, show partner phone no also to cross check" - under every partner picker the picked man's number, town and mobile now show (a tap rings him); a name two partners carry says so with both. AND HIS SCREEN, on 6.9.1074: Plumber search "7864044000" -> "No plumber matches". MEASURED on his book: two partners are called "Sunil" (PL091 Panipat, PL108 Sonipat - the one with this mobile), and 21 names are carried by more than one partner. Every partner list kept the FIRST of a name and dropped the rest before searching, so PL108 could never be found. The search list now looks at every partner (by record, not by name). A partner whose name another partner also carries cannot be picked by that name - a delivery records the partner by name, so his incentive could land on the other man - so tapping him opens his card with a name of his own already written ("Sunil - Sonipat"); Save renames him everywhere and he is picked. 6.9.1074 (30 Nov 2026) - TWO OF HIS SCREENS. (1) "its showing pl already there, and now showing while search, fix it permanently, and make it simple to search": the plumber he searched for by mobile was already on the book as PL108, Save refused him with a toast and nothing to tap. Now the mobile is checked as it is typed on the New partner form, and the card says who it is with "Use PL108 Sunil" - from a picker that puts him straight into the delivery; the same card on Save. A partner whose trade was never filled in is read from his number (PL plumber, AR architect, BL builder), so the search finds him in his trade. (2) New partner, City Ganaur, Area an empty dropdown; his words "while picking any location area, must suggest as per map, so that in future we can search nearby plumbers at a location, do it now". Under every Area box (partner form and client form) a map search: type a colony, sector or landmark and the matching places in that city come from the map (OpenStreetMap, through Photon); a tap puts the name in Area (registered under the city if new) and keeps the place's map point (area:geo audit row), so partners and clients in that area can later be found by distance. 6.9.1073 (30 Nov 2026) - HIS SCREEN: the Finalise partner picker with "7864044000" typed in the Plumber search and "- nobody -" still in the box; his words "searching partner by name or phone no must show suggestion to select from dropdown". The search box only refilled the closed partner box, so nothing showed under his finger, and a mobile saved as "78640 44000" or "+91 ..." never matched digits typed whole. Now: a list of matches opens under the search box as he types (his trade first; the same person in another trade is shown, greyed, saying so), a tap picks him, and "+ Add new <trade>" is the last row; a mobile matches with or without spaces, +91 or 0. 6.9.1072 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside PDF on every challan: ticked, PDF and Send make an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the Challan app). The 15 x 21 sheet and the Telegram copy are unchanged. 6.9.1071 (30 Nov 2026) - HIS SCREEN: "Loading your book..." for ever, "14 items waiting to upload", and his words "make sure and do provisions that this will not happen again". CAUSE (read off his Mac): the saved sign-in was refused by the server (the token from 30 Sep runs out after 60 days). The opening code then cleared the PIN and the session and DELETED the book on this device - but left the dead token in memory, so the screen took him for signed in and showed "Loading your book" while every pull was refused, with no way out but closing the window. Now: a refused sign-in shows the sign-in screen with the server's own words and his name filled in; the book and every held record stay on the device (only a man removed from the team loses the book); the refusal is written to the crash log; a stuck Loading screen says why after the first failure and offers Sign in again; a PIN typed to pass a challan renews the saved sign-in, so it does not run out while he is using the app. */
   /* before: */   /* 6.9.1069 (28 Nov 2026) - HIS WORDS: "make it a standard rule that at the time of challan finalization, if item included tablet salt, always ask to add service charge" and "in hisab client, master account and sites under it can have different owners ... all sites can also have different owners". Finalise asks, every time a challan carries salt and no service line: add the service charge (filled from the rate card / the client's past charge, Rs 0 when the softener is under warranty or AMC) or say why not - one of the two is required, both are audited. Master accounts: each site's owner is shown and changed on the master's card (the same PIN-checked change, from today or from the start); a new site opened under a master asks whose it is; the HISAB list names each site's owner under its builder. */
   /* before: */   /* 6.9.1068 (27 Nov 2026) - Stock in hand: MRP and value at MRP beside the purchase rate (live: 17 TOTO lines in hand, none with a purchase rate, so the value read Rs 0); names held to two lines. */
   /* before: */   /* 6.9.1067 (27 Nov 2026) - HIS WORDS: "Stock in hand section is very confusing, we have to make it simple, let us say i want to check current TOTO stock in hand its not showing any option, want proper display in table format with product pics". The Stock screen opens on "Stock in hand": a button per brand (TOTO, Huliot, ...) with how many products and their value, search, a category pick, and a table with the picture, product, category, in hand, on challans, free, rate and value - grouped by category with subtotals. The per-box ordering table he had as "All stock" is one tap away as "Ordering sheet", unchanged. */
@@ -9377,6 +9377,121 @@ window.addEventListener("beforeunload", function (ev) {
   var SITE_FIELDS = ["s_name", "s_client", "s_mobile", "s_stage", "s_city", "s_type",
                      "s_arch", "s_plumb", "s_build", "s_owner", "s_notes"];
 
+
+  /* ================= SITE LOCATION  (CRM 6.9.1094 / Challan 1.173.0 / Visit 1.31.0, 6 Dec 2026) =================
+     HIS WORDS: "executive will enter location of each site before material starts to dispatch,
+     godown can see". A site's place is the GPS taken by the first visit made standing there
+     (sites.lat / sites.lng, unchanged), or one set on purpose: a Google Maps link pasted from the
+     office, or "I am at the site - use my location". The set-on-purpose one is an audit fact
+     "site:loc" keyed by the site's id (a challan with no site row: "cl:<client>|<site>"), newest
+     wins, and it beats the visit GPS because a man chose it. A short maps.app.goo.gl link carries
+     no coordinates a phone can read; it is kept as the link and Navigate opens it.
+     THE SAME TEXT IN ALL THREE APPS - t_site_loc compares them. */
+  function locParse(s) {
+    s = String(s || "").trim(); if (!s) return null;
+    var pats = [/!3d(-?\d{1,2}\.\d+)!4d(-?\d{1,3}\.\d+)/,
+                /[?&](?:q|query|destination|ll|daddr)=(?:loc:)?(-?\d{1,2}\.\d+)(?:,|%2C)\s*\+?(-?\d{1,3}\.\d+)/i,
+                /@(-?\d{1,2}\.\d+),\s*(-?\d{1,3}\.\d+)/,
+                /^(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)$/];
+    for (var i = 0; i < pats.length; i++) {
+      var m = s.match(pats[i]); if (!m) continue;
+      var la = Number(m[1]), ln = Number(m[2]);
+      if (Math.abs(la) <= 90 && Math.abs(ln) <= 180 && (la || ln)) return { lat: Number(la.toFixed(6)), lng: Number(ln.toFixed(6)), link: /^https?:/i.test(s) ? s.slice(0, 500) : "" };
+    }
+    if (/^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs|(www\.)?google\.[a-z.]+\/maps|maps\.google\.)/i.test(s)) return { lat: 0, lng: 0, link: s.split(/\s/)[0].slice(0, 500) };
+    return null;
+  }
+  function locCk(client, site) { var c = String(client || "").trim().toLowerCase(), s = String(site || "").trim().toLowerCase(); return c ? "cl:" + c + "|" + s : ""; }
+  function locId(k) { return "locin_" + String(k || "").replace(/[^\w]/g, "_"); }
+  function siteLocOf(st, client, siteName) {
+    var keys = [];
+    if (st && st.id) keys.push(String(st.id));
+    var ck = locCk(client || (st && st.client), siteName || (st && st.name)); if (ck) keys.push(ck);
+    var best = null;
+    ((S.data && S.data.audit) || []).forEach(function (r) {
+      if (!r || r.action !== "site:loc" || keys.indexOf(String(r.target || "")) < 0) return;
+      if (best && String(r.createdAt || "") <= String(best.createdAt || "")) return;
+      best = r;
+    });
+    if (best) {
+      var d = {}; try { d = JSON.parse(best.detail || "{}") || {}; } catch (e) { d = {}; }
+      if (Number(d.lat) || d.link) return { lat: Number(d.lat) || 0, lng: Number(d.lng) || 0, link: String(d.link || ""), by: String(best.actor || ""), at: String(best.createdAt || ""), how: String(d.how || "link") };
+    }
+    if (st && Number(st.lat) && Number(st.lng)) return { lat: Number(st.lat), lng: Number(st.lng), link: "", by: "", at: "", how: "visit" };
+    return null;
+  }
+  function locNav(L) {
+    if (!L) return "";
+    if (Number(L.lat) && Number(L.lng)) return "https://www.google.com/maps/dir/?api=1&destination=" + L.lat + "," + L.lng;
+    return String(L.link || "");
+  }
+  function locRow(target, L, how) {
+    var now = new Date().toISOString();
+    return { id: "SL-" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), createdAt: now, actor: S.user || "",
+             action: "site:loc", target: String(target),
+             detail: JSON.stringify({ at: now, lat: L.lat || 0, lng: L.lng || 0, acc: L.acc || 0, link: L.link || "", how: how || "link", by: S.user || "" }), ip: "" };
+  }
+  function locStripHtml(st, client, siteName, opt) {
+    opt = opt || {};
+    var key = (st && st.id) ? String(st.id) : locCk(client, siteName);
+    if (!key) return "";
+    var L = siteLocOf(st, client, siteName), nav = locNav(L);
+    var form = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">' +
+      '<input id="' + locId(key) + '" placeholder="Paste the Google Maps link of the site" style="flex:1 1 220px;min-height:44px;font-size:14px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px"/>' +
+      '<button class="btn sm" data-act="loc-paste" data-k="' + esc(key) + '" style="min-height:44px">Save link</button>' +
+      '<button class="btn sm gry" data-act="loc-gps" data-k="' + esc(key) + '" style="min-height:44px">&#128205; I am at the site &mdash; use my location</button></div>' +
+      '<div style="font-size:12px;color:#64748b;margin-top:4px">In Google Maps: press and hold on the site to drop a pin &rsaquo; Share &rsaquo; Copy link, then paste it here.</div>';
+    if (L && nav) {
+      var who = L.how === "visit" ? "from the first visit at the site" : ("set by " + (L.by || "?") + (L.at ? " on " + String(L.at).slice(8, 10) + "/" + String(L.at).slice(5, 7) + "/" + String(L.at).slice(0, 4) : "") + (L.how === "gps" ? " standing there" : " from a Maps link"));
+      return '<div style="margin-top:8px;padding:9px 11px;border:1px solid #86efac;background:#f0fdf4;border-radius:10px;font-size:13.5px">' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 160px">&#128205; <b>Site location</b> <span style="color:#64748b;font-size:12px">' + esc(who) + '</span></span>' +
+        '<a class="btn sm" href="' + esc(nav) + '" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center">&#129517; Navigate</a></div>' +
+        (opt.edit ? '<details style="margin-top:4px"><summary style="min-height:32px;cursor:pointer;color:#0f766e;font-size:13px">Wrong place? Change it</summary>' + form + '</details>' : '') + '</div>';
+    }
+    return '<div style="margin-top:8px;padding:9px 11px;border:1px solid #fcd34d;background:#fffbeb;border-radius:10px;font-size:13.5px">' +
+      '&#128205; <b>No site location yet.</b> <span style="color:#92400e">' + esc(opt.why || "The godown and the driver need it before the material goes.") + '</span>' +
+      (opt.edit ? form : '') + '</div>';
+  }
+  /* true when it handled the tap. write(row) saves one audit row and returns a promise; after() redraws. */
+  function locAct(act, k, t, write, after) {
+    if (act !== "loc-paste" && act !== "loc-gps") return false;
+    if (!k) return true;
+    var keep = function (row) {
+      var a = (S.data.audit = S.data.audit || []);
+      if (!a.some(function (x) { return x && x.id === row.id; })) a.push(row);
+    };
+    var go = function (L, how) {
+      var row = locRow(k, L, how);
+      keep(row);
+      if (t) t.disabled = true;
+      Promise.resolve(write(row)).then(function (r) {
+        if (r && (r.ok === false || r.refused)) throw new Error((r && r.error) || "the server refused it");
+        keep(row);
+        toast(how === "gps" ? "Site location saved from where you are standing." : (L.lat ? "Site location saved." : "Link saved — Navigate will open it."));
+        after();
+      }).catch(function (e) {
+        var a = S.data.audit || [], i = a.indexOf(row); if (i >= 0) a.splice(i, 1);
+        if (t) t.disabled = false;
+        toast("The location was NOT saved — " + String((e && e.message) || e || "no answer") + ".");
+        after();
+      });
+    };
+    if (act === "loc-paste") {
+      var inp = document.getElementById(locId(k)), L = locParse(inp && inp.value);
+      if (!L) { toast("That is not a Google Maps link. In Google Maps: hold on the site, Share, Copy link — then paste it here."); return true; }
+      go(L, "link"); return true;
+    }
+    if (!navigator.geolocation) { toast("This phone or browser cannot give a location."); return true; }
+    toast("Finding where you are…");
+    navigator.geolocation.getCurrentPosition(function (p) {
+      var acc = Math.round(p.coords.accuracy || 0);
+      if (acc > 150) { toast("Your location is only good to " + acc + " m. Step out into the open, wait a moment and try again."); return; }
+      go({ lat: Number(p.coords.latitude.toFixed(6)), lng: Number(p.coords.longitude.toFixed(6)), acc: acc, link: "" }, "gps");
+    }, function () { toast("No location — allow location for this app in the phone's settings and try again."); },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    return true;
+  }
+  /* ================= END SITE LOCATION ================= */
   function modalSite(x) {
     x = x || {};
     try { S.siteEditing = x.id || ""; } catch (e) {}
@@ -9388,6 +9503,7 @@ window.addEventListener("beforeunload", function (ev) {
          for is a building with no owner, and that is exactly how PreetPal Singh vanished. */
       strictClientField("s_client", x.client) +
       '<label>Mobile</label><input id="s_mobile" inputmode="numeric" value="' + esc(x.mobile) + '"/>' +
+      (x.id ? '<label>Site location</label>' + locStripHtml(x, x.client, x.name, { edit: true, why: "Set it before the first challan goes \u2014 the godown and the driver use it to find the site." }) : '') +   /* 6.9.1094 */
       '<label>Current construction stage</label><select id="s_stage">' + opts(STAGES2, stgNorm(x.stage) || STAGES2[0]) + '</select>' +
       '<div class="grid2"><div><label>City</label><input id="s_city" value="' + esc(x.city) + '"/></div>' +
       '<div><label>Type</label><select id="s_type">' + opts(["Bungalow","Apartment","Villa Project","Commercial","Hotel","Hospital","Other"], x.type || "Bungalow") + '</select></div></div>' +
@@ -12153,7 +12269,52 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     var cut = 0;
     hrLatest("hr:pay", function (d) { return d.pid; }).forEach(function (p) { if (p.eid === eid && p.month < month) cut += (Number(p.advCut) || 0) + (Number(p.advX) || 0); });   /* 6.9.1035 - and the additional recovery */
     var owed = Math.max(0, given - cut);
-    return { given: given, recovered: cut, owed: owed, plan: Math.min(owed, plan) };
+    /* 6.9.1094 - HIS WORDS: "Gautam and accounts full access to change salary, advance amount, advance duration and advance
+       deduction from this month; if recovery is 10,000 a month and the employee now wants 7,000, the duration recalculates".
+       hr:advplan {eid, from, perMonth} - the newest one from on or before the month replaces the cut set on the advances;
+       months already saved keep what was cut. 0 = nothing cut from that month. */
+    var ap = hrAdvPlan(eid, month);
+    if (ap) plan = Number(ap.perMonth) || 0;
+    return { given: given, recovered: cut, owed: owed, plan: Math.min(owed, plan), planFrom: ap ? ap.from : "" };
+  }
+  function hrAdvPlan(eid, month) {
+    var best = null;
+    hrRows("hr:advplan").forEach(function (d) {
+      if (d.eid !== eid || !d.from || String(d.from) > String(month)) return;
+      if (!best || String(d.from) > String(best.from) || (String(d.from) === String(best.from) && String(d._at) >= String(best._at))) best = d;
+    });
+    return best && !best.removed ? best : null;
+  }
+  /* months to clear what is owed at a cut, and the month it ends: 10,000 a month on 50,000 is 5; 7,000 is 8 (the last 1,000) */
+  function hrAdvMonths(owed, per) { owed = Math.max(0, Number(owed) || 0); per = Math.max(0, Number(per) || 0); return owed <= 0 ? 0 : per <= 0 ? Infinity : Math.ceil(owed / per); }
+  function hrAdvPer(owed, months) { owed = Math.max(0, Number(owed) || 0); months = Math.max(0, Math.round(Number(months) || 0)); return months <= 0 ? 0 : Math.ceil(owed / months); }
+  function hrAdvEnd(from, months) { return !isFinite(months) || months <= 0 ? "" : hrAddMonths(from, months - 1); }
+  function hrAdvSay(owed, per, from) {
+    var n = hrAdvMonths(owed, per);
+    if (owed <= 0) return "Nothing is owed.";
+    if (!isFinite(n)) return "Nothing will be cut \u2014 " + money(owed) + " stays owed.";
+    var last = owed - per * (n - 1);
+    return money(per) + " a month for " + n + " month" + (n === 1 ? "" : "s") + " (" + fullMonth(from) + " to " + fullMonth(hrAdvEnd(from, n)) + ")" + (n > 1 && last !== per ? ", the last one " + money(last) : "") + ".";
+  }
+  function modalHrAdvPlan(e) {
+    var m0 = ymLocal(new Date()), a = hrAdvState(e.eid, m0), cur = a.plan || 0, opts = [];
+    for (var i = 0; i <= 3; i++) { var mm = hrAddMonths(m0, i); opts.push('<option value="' + mm + '">From ' + esc(fullMonth(mm)) + '</option>'); }
+    return '<h2>Advance recovery &mdash; ' + esc(e.name) + '</h2>' +
+      '<div class="meta" style="font-size:13.5px;line-height:1.7">Given ' + money(a.given) + ' &middot; recovered ' + money(a.recovered) + ' &middot; <b>still owed ' + money(a.owed) + '</b><br>Now: ' + esc(hrAdvSay(a.owed, cur, m0)) + '</div>' +
+      '<label>The new cut counts</label><select id="hr_rfrom" style="min-height:44px">' + opts.join("") + '</select>' +
+      '<div class="grid2"><div><label>Cut per month (Rs)</label><input id="hr_rcut" inputmode="numeric" value="' + (cur || "") + '" style="min-height:44px"/></div>' +
+      '<div><label>Or: in how many months</label><input id="hr_rmon" inputmode="numeric" value="' + (cur ? hrAdvMonths(a.owed, cur) : "") + '" style="min-height:44px"/></div></div>' +
+      '<div id="hr_rsay" class="meta" style="font-size:13.5px;margin-top:8px;color:#0f766e;font-weight:700" data-owed="' + a.owed + '">' + esc(hrAdvSay(a.owed, cur, m0)) + '</div>' +
+      '<div class="meta" style="font-size:12.5px;margin-top:6px">Type either box &mdash; the other works itself out. Months already saved keep what was cut. A cut typed on the salary sheet for one month still wins for that month.</div>' +
+      '<div class="foot"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="hr-rplan-save" data-e="' + esc(e.eid) + '">Save</button></div>';
+  }
+  function modalHrAdvEdit(a) {
+    return '<h2>Change this advance</h2>' +
+      '<div class="grid2"><div><label>Date</label><input id="hr_edate" type="date" value="' + esc(a.date || "") + '" style="min-height:44px"/></div>' +
+      '<div><label>Amount (Rs)</label><input id="hr_eamt" inputmode="numeric" value="' + esc(a.amount || "") + '" style="min-height:44px"/></div></div>' +
+      '<label>Note</label><input id="hr_enote" value="' + esc(a.note || "") + '" style="min-height:44px"/>' +
+      '<div class="meta" style="font-size:12.5px;margin-top:6px">What was already cut stays cut. The monthly cut and the months are changed with <b>Change recovery</b>.</div>' +
+      '<div class="foot"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="hr-adv-edit-save" data-a="' + esc(a.aid) + '">Save</button></div>';
   }
   var hrNum = function (v) { return v != null && v !== "" && v !== "auto" ? Number(v) || 0 : null; };
   /* 6.9.924 - a figure typed for a month carries on to the next months until another is typed, or the box is cleared ("auto") */
@@ -12179,7 +12340,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
        for the month, else the cut per month set on the advance, else the last figure typed (not 0), every month until
        what is owed is nil. Additional recovery: typed for that month only, on top. */
     var adv = hrAdvState(e.eid, month), _ac = hrCarry(e.eid, month, "advCut");
-    var advMon = hrNum(p.advCut) != null ? Math.min(adv.owed, hrNum(p.advCut)) : (adv.plan > 0 ? adv.plan : (_ac && _ac.v > 0 ? Math.min(adv.owed, _ac.v) : 0));
+    var advMon = hrNum(p.advCut) != null ? Math.min(adv.owed, hrNum(p.advCut)) : ((adv.planFrom || adv.plan > 0) ? adv.plan : (_ac && _ac.v > 0 ? Math.min(adv.owed, _ac.v) : 0));   /* 6.9.1094 - a recovery changed from a month wins over the last figure typed */
     var advX = Math.max(0, Math.min(adv.owed - advMon, Number(p.advX) || 0)), advCut = advMon + advX;
     var other = Number(p.other) || 0;
     if (!staff) {
@@ -12559,13 +12720,16 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       '<div><label style="margin-top:0">Date</label><input id="hr_adate" type="date" value="' + esc(today()) + '" style="min-height:44px"/></div>' +
       '<div><label style="margin-top:0">Amount Rs</label><input id="hr_aamt" inputmode="numeric" style="width:110px;min-height:44px"/></div>' +
       '<div><label style="margin-top:0">Cut per month Rs (optional)</label><input id="hr_aper" inputmode="numeric" placeholder="blank = type each month" style="width:150px;min-height:44px"/></div>' +
+      '<div><label style="margin-top:0">Or months</label><input id="hr_amon" inputmode="numeric" placeholder="e.g. 5" style="width:90px;min-height:44px"/></div>' +   /* 6.9.1094 */
       '<div style="flex:1 1 140px"><label style="margin-top:0">Note</label><input id="hr_anote" style="min-height:44px"/></div>' +
       '<button class="btn" style="min-height:44px" data-act="hr-adv-add">+ Advance</button></div>' : '<div class="empty">Add employees first.</div>') + '</div>';
     var rows = es.map(function (e) { var a = hrAdvState(e.eid, "9999-12"), list = hrAdvs(e.eid); return { e: e, a: a, list: list }; }).filter(function (x) { return x.list.length; });
     if (rows.length) h += '<div class="card"><h3 style="margin:0 0 4px">Advances</h3>' + pevTable([["Name"], ["Given", "right"], ["Recovered", "right"], ["Still owed", "right"], ["Each advance"]], rows.map(function (x) {
       return ['<b>' + esc(x.e.name) + '</b>', money(x.a.given), money(x.a.recovered), '<b style="color:' + (x.a.owed ? '#b45309' : '#166534') + '">' + money(x.a.owed) + '</b>',
         x.list.map(function (a) { return esc(dmy(a.date)) + ' ' + money(Number(a.amount) || 0) + (Number(a.perMonth) ? ' (' + money(Number(a.perMonth)) + '/month)' : '') + (a.note ? ' · ' + esc(a.note) : '') +
-          (roleIs("admin") ? ' <button class="btn sm ghost" style="min-height:44px;padding:0 8px" data-act="hr-adv-rm" data-a="' + esc(a.aid) + '">Off</button>' : ''); }).join("<br>")];
+          ' <button class="btn sm ghost" style="min-height:44px;padding:0 8px" data-act="hr-adv-edit" data-a="' + esc(a.aid) + '">Edit</button>' +   /* 6.9.1094 - owner and accounts */
+          (roleIs("admin") ? ' <button class="btn sm ghost" style="min-height:44px;padding:0 8px" data-act="hr-adv-rm" data-a="' + esc(a.aid) + '">Off</button>' : ''); }).join("<br>") +
+        (x.a.owed > 0 ? '<div style="margin-top:6px"><span class="meta" style="font-size:12.5px">' + esc(hrAdvSay(hrAdvState(x.e.eid, ymLocal(new Date())).owed, hrAdvState(x.e.eid, ymLocal(new Date())).plan, ymLocal(new Date()))) + '</span> <button class="btn sm" style="min-height:44px" data-act="hr-rplan" data-e="' + esc(x.e.eid) + '">Change recovery</button></div>' : '')];
     })) + '<div class="meta" style="font-size:12.5px;margin-top:4px">Recovered = the advance cut on every saved month. Type the cut for each month on the salary sheet (e.g. 2,000, then 3,000, then 1,000); with a cut per month set, that figure is filled in until you type another (0 skips a month).</div></div>';
     return h;
   }
@@ -12700,6 +12864,25 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       '<div class="grid2">' + f("bonusCeil", "Bonus: salary counted up to (Rs/month)") + f("bonusPct", "Bonus: legal minimum %") + '</div>' +
       (roleIs("admin") ? '<div class="foot"><button class="btn" data-act="hr-set-save">Save rates</button></div>' : '<div class="meta" style="font-size:12.5px">Only the owner changes the rates.</div>') + '</div>';
   }
+  /* 6.9.1094 - cut per month and months work each other out as he types */
+  try {
+    document.addEventListener("input", function (ev) {
+      var t = ev.target; if (!t || !t.id) return;
+      if (t.id === "hr_rcut" || t.id === "hr_rmon") {
+        var sayEl = el("hr_rsay"); if (!sayEl) return;
+        var owed = Number(sayEl.getAttribute("data-owed")) || 0, fr = val("hr_rfrom") || ymLocal(new Date()), per;
+        if (t.id === "hr_rcut") { per = Math.round(nAmt(t.value) || 0); var mb = el("hr_rmon"); if (mb) mb.value = per > 0 ? hrAdvMonths(owed, per) : ""; }
+        else { per = hrAdvPer(owed, nAmt(t.value) || 0); var cb = el("hr_rcut"); if (cb) cb.value = per || ""; }
+        sayEl.textContent = hrAdvSay(owed, per, fr);
+        return;
+      }
+      if (t.id === "hr_aper" || t.id === "hr_amon") {
+        var amt = Math.round(nAmt(val("hr_aamt")) || 0); if (!(amt > 0)) return;
+        if (t.id === "hr_aper") { var mo = el("hr_amon"), pp = Math.round(nAmt(t.value) || 0); if (mo) mo.value = pp > 0 ? hrAdvMonths(amt, pp) : ""; }
+        else { var pe = el("hr_aper"), nn = Math.round(nAmt(t.value) || 0); if (pe) pe.value = nn > 0 ? hrAdvPer(amt, nn) : ""; }
+      }
+    });
+  } catch (e) { }
   /* boxes on the sheets save as he leaves them */
   try {
     document.addEventListener("change", function (ev) {
@@ -12795,11 +12978,35 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     }
     if (act === "hr-adv-add") {
       var ae = hrEmp(val("hr_aemp")), amt = Math.round(nAmt(val("hr_aamt")) || 0), per = Math.round(nAmt(val("hr_aper")) || 0);
+      if (!per && Math.round(nAmt(val("hr_amon")) || 0) > 0) per = hrAdvPer(amt, nAmt(val("hr_amon")));   /* 6.9.1094 - months typed instead */
       if (!ae) { toast("Pick the employee."); return; }
       if (!(amt > 0)) { toast("Type the amount."); return; }
       /* 6.9.921 - the cut per month is optional: blank = typed on the salary sheet month by month */
       t.disabled = true;
       hrSave("hr:adv", ae.name, { aid: mintId("HA"), eid: ae.eid, date: val("hr_adate") || today(), amount: amt, perMonth: Math.min(per, amt), note: String(val("hr_anote") || "").trim() }).then(function () { keepScroll = true; render(); toast(ae.name + ": advance " + money(amt) + (per > 0 ? ", " + money(Math.min(per, amt)) + " a month." : " - type the cut each month on the salary sheet.")); });
+      return;
+    }
+    if (act === "hr-rplan") { var _re = hrEmp(t.getAttribute("data-e")); if (_re) { S.modal = modalHrAdvPlan(_re); render(); } return; }   /* 6.9.1094 */
+    if (act === "hr-rplan-save") {
+      var re = hrEmp(t.getAttribute("data-e")); if (!re) return;
+      var rf = val("hr_rfrom") || ymLocal(new Date()), rc = Math.max(0, Math.round(nAmt(val("hr_rcut")) || 0));
+      if (String(val("hr_rcut")).trim() === "" && String(val("hr_rmon")).trim() === "") { toast("Type the cut per month, or the months."); return; }
+      var ra = hrAdvState(re.eid, rf);
+      if (rc > ra.owed && ra.owed > 0) rc = ra.owed;
+      t.disabled = true;
+      hrSave("hr:advplan", re.name, { eid: re.eid, from: rf, perMonth: rc, months: isFinite(hrAdvMonths(ra.owed, rc)) ? hrAdvMonths(ra.owed, rc) : 0, owedThen: ra.owed })
+        .then(function () { S.modal = null; keepScroll = true; render(); toast(re.name + ": " + hrAdvSay(ra.owed, rc, rf)); });
+      return;
+    }
+    if (act === "hr-adv-edit") { var _ea = hrAdvs().filter(function (x) { return x.aid === t.getAttribute("data-a"); })[0]; if (_ea) { S.modal = modalHrAdvEdit(_ea); render(); } return; }
+    if (act === "hr-adv-edit-save") {
+      var ea = hrAdvs().filter(function (x) { return x.aid === t.getAttribute("data-a"); })[0]; if (!ea) return;
+      var eamt = Math.round(nAmt(val("hr_eamt")) || 0); if (!(eamt > 0)) { toast("Type the amount."); return; }
+      var eemp = hrEmp(ea.eid), done = hrAdvState(ea.eid, "9999-12").recovered, others = hrAdvs(ea.eid).filter(function (x) { return x.aid !== ea.aid; }).reduce(function (s0, x) { return s0 + (Number(x.amount) || 0); }, 0);
+      if (eamt + others < done) { toast("Already recovered " + money(done) + " \u2014 the advances cannot total less than that."); return; }
+      t.disabled = true;
+      hrSave("hr:adv", eemp ? eemp.name : ea.eid, Object.assign(hrClean(ea), { amount: eamt, perMonth: Math.min(Number(ea.perMonth) || 0, eamt), date: val("hr_edate") || ea.date, note: String(val("hr_enote") || "").trim(), was: Number(ea.amount) || 0 }))
+        .then(function () { S.modal = null; keepScroll = true; render(); toast("Advance changed to " + money(eamt) + " (the old figure is kept in the record)."); });
       return;
     }
     if (act === "hr-adv-rm") {
@@ -75128,6 +75335,12 @@ function viewCatalogue() {
       else if (_prole === "pmc") _seed.pmc = _pn;
       else _seed.builder = _pn;   /* builder or any other role → builder field (free text) */
       S.modal = modalSite(_seed); render(); return;
+    }
+    if (act === "loc-paste" || act === "loc-gps") {   /* 6.9.1094 */
+      var _lk = t.getAttribute("data-k");
+      locAct(act, _lk, t, function (row) { return save("audit", row, true); }, function () {
+        var _ls = siteById(_lk); if (_ls && S.modal && S.siteEditing === _lk) S.modal = modalSite(_ls); render(); });
+      return;
     }
     if (act === "site-open") { S.modal = modalSite(siteById(id)); render(); return; }
     if (act === "dup-peek") { S.dupPeek = (S.dupPeek === t.getAttribute("data-k")) ? "" : (t.getAttribute("data-k") || ""); keepScroll = true; render(); return; }   /* v6.9.539 */
