@@ -5,8 +5,15 @@ var blk = function (s) { var i = s.indexOf("/* ==EW-TOOLS== "), j = s.indexOf("<
 var c = blk(raw("challan")), sv = blk(raw("service")), v = blk(raw("visit"));
 H.ok("the Tools block is in all three apps", c.length > 1000 && sv.length > 1000 && v.length > 1000);
 H.ok("byte-identical in the three", c === sv && sv === v);
+var tm = blk(fs.readFileSync(path.join(__dirname, "..", "..", "team", "index.html"), "utf8")), co = blk(raw("collect"));
+H.ok("and the same block in the CRM and the Payment app (every app)", tm === c && co === c);
+H.ok("the whole list, counted by where each tool is", /\["godown", "In godown"\]/.test(c) && /\["late", "Held too long"\]/.test(c) && /Every tool &middot; /.test(c) && /data-ewt="f"/.test(c));
+H.ok("every detail and the whole history of a tool", /function ewtDetails/.test(c) && /"Make \/ model"/.test(c) && /History &middot; /.test(c) && /T\.log = \{ moves:/.test(c));
+H.ok("damage / loss with a photo goes as the server event", /op: "event", tkTok: t, tid: x\.i/.test(c) && /id="ewt_ph"/.test(c) && /Write what happened/.test(c));
+H.ok("a WhatsApp reminder draft for a tool held too long (nothing sent by itself)", /function ewtRemind/.test(c) && /https:\/\/wa\.me\/\?text=/.test(c));
+H.ok("a challan still to be delivered shows our tools at that site", /function chToolsLine/.test(raw("challan")) && /window\.ewToolsAfter = function/.test(raw("challan")) && /window\.ewToolsAt = function/.test(c));
 ["challan", "service", "visit"].forEach(function (a) { H.ok(a + " tells it the client / site on screen", /window\.ewToolsCtx = function/.test(raw(a))); });
-H.ok("each app's own sign-in is used", ["ew_challan_session", "ew_service_session", "ew_vq_session"].every(function (k) { return c.indexOf('"' + k + '"') > 0; }));
+H.ok("each app's own sign-in is used", ["ew_challan_session", "ew_service_session", "ew_vq_session", "ew_team_session", "ew_collect_session"].every(function (k) { return c.indexOf('"' + k + '"') > 0; }));
 H.ok("a row opens Take / Give, and the tool page is one link away", /data-ewt="mv"/.test(c) && /\.\.\/tooltrack\/\?t=/.test(c));
 H.ok("the sheet is never repainted under a typed PIN", /if \(!T\.open\) draw\(\)/.test(c));
 H.ok("Take / Give uses the server move with the picked name", /op: "move", tkTok: t, tids: \[x\.i\]/.test(c) && /data-ewt="take"/.test(c) && /data-ewt="give"/.test(c) && /is not on the list/.test(c));
