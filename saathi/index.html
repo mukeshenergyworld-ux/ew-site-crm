@@ -1331,7 +1331,7 @@ function ewRefresh(){
    Nothing you have typed or queued is touched. The sign-in and the
    offline queue live in localStorage and this never goes near them.
 --------------------------------------------------------------------- */
-var BUILD  = '2026.11.26-2';   /* 26 Nov 2026 - his Partner Club standing; Join the Partner Club from the sign-in screen */   /* before: */   /* 26 Nov 2026 - his old balance (purana hisab) shown from the CRM */   /* 18 Nov 2026 - new app icon */   /* 17 Nov 2026 - the Energy World tools a partner is holding, from the Tool Tracking app */   /* 17 Nov 2026 - ongoing sites come from the CRM's own count, a site with no material yet shown with 0 points */
+var BUILD  = '2026.12.07-1';   /* 7 Dec 2026 - the tools with him as a table with each tool's photo, red once past their return-within days, and one tap to tell Energy World on WhatsApp when he returns them */   /* before: */   /* 26 Nov 2026 - his Partner Club standing; Join the Partner Club from the sign-in screen */   /* before: */   /* 26 Nov 2026 - his old balance (purana hisab) shown from the CRM */   /* 18 Nov 2026 - new app icon */   /* 17 Nov 2026 - the Energy World tools a partner is holding, from the Tool Tracking app */   /* 17 Nov 2026 - ongoing sites come from the CRM's own count, a site with no material yet shown with 0 points */
 var DROPS = '<svg viewBox="0 0 130 120" width="100%" height="100%" aria-hidden="true"><path d="M48 6C48 6 12 52 12 76a36 36 0 0 0 72 0C84 52 48 6 48 6Z" fill="#0A4F94"/><path d="M82 6C82 6 46 52 46 76a36 36 0 0 0 72 0C118 52 82 6 82 6Z" fill="#F28C28" fill-opacity=".88"/></svg>';   /* the Saathi mark */        /* which build of this file is running */
 var APPKEY = 'SAATHI';
 var VKEY   = 'ew_saathi_ver_v1';
@@ -1455,15 +1455,29 @@ function toolsLoad(ref, name){
   }).catch(function(){});
 }
 function toolsCard(){
+  /* 7 Dec 2026 - HIS WORDS: "apply 1 and 3 suggestion" (1 = the plumber sees what he must return, without being chased).
+     A table (his rule: every data display a table): tool, site, since, days - red once past its return-within days -
+     and one tap to tell Energy World on WhatsApp that it is being returned, or how long he still needs it. */
   var L = D.tools || []; if (!L.length) return '';
   var dd = function(iso){ var t = Date.parse(iso); return isNaN(t) ? 0 : Math.max(0, Math.floor((Date.now() - t) / 86400000)); };
-  return '<div class="card" style="padding:12px 14px"><p class="eyebrow" style="margin:0 0 6px">Energy World ke tools aapke paas &middot; ' + L.length + '</p>' +
-    L.map(function(t){
-      return '<div style="padding:7px 0;border-top:1px solid rgba(0,0,0,.08)"><div class="sm"><b>' + esc(t.name) + '</b> <span class="xs mut">' + esc(t.code) + '</span>' +
-        (t.cond && t.cond !== 'OK' ? ' <span class="xs" style="color:#b91c1c;font-weight:700">' + esc(t.cond) + '</span>' : '') + '</div>' +
-        '<div class="xs mut">' + esc([t.make, t.site ? 'Site: ' + t.site : '', dd(t.since) + ' din se'].filter(Boolean).join(' \u00b7 ')) + '</div></div>';
-    }).join('') +
-    '<div class="xs mut" style="margin-top:6px">Kaam poora hone par tool godown mein wapas karein, ya Energy World ko batayein kisko diya.</div></div>';
+  var dm = function(iso){ var d = new Date(iso); return isNaN(d) ? '' : ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); };
+  var lim = function(t){ return Number(t.dueDays) > 0 ? Number(t.dueDays) : 30; };
+  var late = L.filter(function(t){ return dd(t.since) > lim(t); });
+  var td = 'padding:6px 4px;border-top:1px solid rgba(0,0,0,.08);vertical-align:top';
+  var who = (ST && ST.view && ST.view.name) || (D.me && D.me.name) || '';
+  var msg = 'Namaste Energy World,\n' + (who ? who + ' - ' : '') + 'mere paas yeh tools hain:\n' + L.map(function(t){ return t.code + ' ' + t.name + ' (' + dd(t.since) + ' din)'; }).join('\n') + '\n\nMain inhe ____ tak godown wapas kar dunga / inki abhi ____ din aur zaroorat hai.';
+  return '<div class="card" style="padding:12px 14px"><p class="eyebrow" style="margin:0 0 6px">Energy World ke tools aapke paas &middot; ' + L.length + (late.length ? ' &middot; <span style="color:#b91c1c">' + late.length + ' wapas karne ka samay ho gaya</span>' : '') + '</p>' +
+    '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr>' +
+      ['Tool', 'Site', 'Kab se', 'Din'].map(function(h, i){ return '<th style="text-align:' + (i === 3 ? 'right' : 'left') + ';font-size:12px;color:#64748b;padding:4px">' + h + '</th>'; }).join('') + '</tr>' +
+    L.map(function(t){ var d = dd(t.since), lt = d > lim(t);
+      var ph = t.photo ? '<img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(t.photo) + '&sz=w150" alt="" loading="lazy" style="width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none;border:1px solid rgba(0,0,0,.1)"/>' : '<span style="width:48px;height:48px;border-radius:8px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:rgba(0,0,0,.05);font-size:20px">&#128295;</span>';   /* "everywhere show with tool pic" */
+      return '<tr><td style="' + td + '"><div style="display:flex;gap:8px;align-items:flex-start">' + ph + '<div><b>' + esc(t.name) + '</b><div class="xs mut">' + esc([t.code, t.make].filter(Boolean).join(' · ')) + '</div>' +
+        (t.cond && t.cond !== 'OK' ? '<div class="xs" style="color:#b91c1c;font-weight:700">' + esc(t.cond) + '</div>' : '') + '</div></div></td>' +
+        '<td style="' + td + '">' + esc(t.site || '-') + '</td><td style="' + td + ';white-space:nowrap">' + esc(dm(t.since)) + '</td>' +
+        '<td style="' + td + ';text-align:right;white-space:nowrap;' + (lt ? 'color:#b91c1c;font-weight:800' : '') + '">' + d + (lt ? '<div class="xs">' + lim(t) + ' din tak</div>' : '') + '</td></tr>';
+    }).join('') + '</table></div>' +
+    '<a href="https://wa.me/919466600611?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none">Energy World ko batayein (WhatsApp)</a>' +
+    '<div class="xs mut" style="margin-top:6px">Kaam poora hone par tool godown mein wapas karein, ya Energy World ko batayein kisko diya. Tool kharab ya gum ho to turant batayein.</div></div>';
 }
 function bookLoad(){
   if (!ST) toolsLoad();
