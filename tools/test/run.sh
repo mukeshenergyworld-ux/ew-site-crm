@@ -110,6 +110,7 @@ node tools/test/t_comm_wait.js || fail=1
 node tools/test/t_svc_410.js || fail=1
 node tools/test/t_cmp_loc.js || fail=1
 node tools/test/t_ewtools.js || fail=1
+node tools/test/t_drv_accounts.js || fail=1
 
 echo ""
 if [ "$fail" = "0" ]; then echo "ALL CLEAR — safe to build and upload"; else echo "SOMETHING FAILED — do not upload"; fi
