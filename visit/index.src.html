@@ -273,7 +273,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       button: function () { return '<button type="button" class="ewthm" onclick="ewTheme.next(this)">' + ewtLabel() + '</button>'; }
     };
   })();
-  var APP_VERSION = "1.34.0";   /* 1.34.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.33.0 - 1.33.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 1.32.0 - 1.32.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.31.0 - 1.31.0 (6 Dec 2026) - HIS WORDS: "executive will enter location of each site before material starts to dispatch". Every site sheet shows its location with a Navigate button, or an amber "No site location yet" with two ways to set it: paste the Google Maps link, or "I am at the site - use my location". The godown sees it on the challan. 1.30.1 - 1.30.1 (1 Dec 2026) - a quote whose brand is set to "net rate only" in the CRM prints that brand with no list price and no discount % here too. 1.30.0 - 1.30.0 (1 Dec 2026) - HIS EIGHT STAGES: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Old names read as one of them, and a site moves forward by itself from what his challans supplied, never back (CRM 6.9.1090). 1.29.0 - 1.29.0 (1 Dec 2026) - HIS RULE: one mobile, one person, his sites under him (CRM 6.9.1085). New client: a number that is a client's offers Quote him or "+ New site for <him>" (his name then the site, his district and partners carried over); a partner's or staff number cannot become a client. "Another site - save him" with any name is gone. 1.28.0 - 1.28.0 (27 Nov 2026) - HIS WORDS: "executive can see their daily visit log with site pic and site location, can see area wise site details and visit log, provide to enter site location at the time of visit entry, in future he can see nearby sites for that location, if executive type model town then he can see how many sites he has visited and entered for that area, clicking a site will show how many times that site visited and which brands are quoted, which brands we won at site, which brands still to quote, executive can see at top of app - sale this month, collection this month, total pending - in attractive table format ... type initial name or initial phone no will show drop down to select" and "show executive score to him ... salary X 4 time or something that we have designed for executives, also include that incentive for timely payment collection". My day opens with the month table (sale, collection, pending), his Scorecard, the plan slabs as multiples of salary and the payment-speed slabs. A Visit log by day with photos and the map. An Areas tab. The first visit with GPS fixes a site's location; Near me looks 1 km round and says how far. Plumber / architect boxes drop down by name, code or the first digits of the mobile. */
+  var APP_VERSION = "1.35.0";   /* 1.35.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.34.0 - 1.34.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.33.0 - 1.33.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 1.32.0 - 1.32.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.31.0 - 1.31.0 (6 Dec 2026) - HIS WORDS: "executive will enter location of each site before material starts to dispatch". Every site sheet shows its location with a Navigate button, or an amber "No site location yet" with two ways to set it: paste the Google Maps link, or "I am at the site - use my location". The godown sees it on the challan. 1.30.1 - 1.30.1 (1 Dec 2026) - a quote whose brand is set to "net rate only" in the CRM prints that brand with no list price and no discount % here too. 1.30.0 - 1.30.0 (1 Dec 2026) - HIS EIGHT STAGES: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Old names read as one of them, and a site moves forward by itself from what his challans supplied, never back (CRM 6.9.1090). 1.29.0 - 1.29.0 (1 Dec 2026) - HIS RULE: one mobile, one person, his sites under him (CRM 6.9.1085). New client: a number that is a client's offers Quote him or "+ New site for <him>" (his name then the site, his district and partners carried over); a partner's or staff number cannot become a client. "Another site - save him" with any name is gone. 1.28.0 - 1.28.0 (27 Nov 2026) - HIS WORDS: "executive can see their daily visit log with site pic and site location, can see area wise site details and visit log, provide to enter site location at the time of visit entry, in future he can see nearby sites for that location, if executive type model town then he can see how many sites he has visited and entered for that area, clicking a site will show how many times that site visited and which brands are quoted, which brands we won at site, which brands still to quote, executive can see at top of app - sale this month, collection this month, total pending - in attractive table format ... type initial name or initial phone no will show drop down to select" and "show executive score to him ... salary X 4 time or something that we have designed for executives, also include that incentive for timely payment collection". My day opens with the month table (sale, collection, pending), his Scorecard, the plan slabs as multiples of salary and the payment-speed slabs. A Visit log by day with photos and the map. An Areas tab. The first visit with GPS fixes a site's location; Near me looks 1 km round and says how far. Plumber / architect boxes drop down by name, code or the first digits of the mobile. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -6410,7 +6410,7 @@ table.att td.ok,table.att td.no{font-size:16px}
    HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to
    always track tools". One block, byte-identical in the three apps (t_ewtools.js holds them to it). A "Tools" button
    (bottom left) opens: the tools WITH YOU, the tools at the client / site / partner on your screen (window.ewToolsCtx,
-   set by each app), and a search of every tool - who has it and for how many days. Each row has Take / Give (and damage / loss, and a WhatsApp reminder for a tool held too long): the
+   set by each app), and a search of every tool - who has it and for how many days. Each row shows the tool's photo and has Take / Give (and damage / loss, and a WhatsApp reminder for a tool held too long): the
    hand-over is made right here (the Tool Tracking server's own "move", the same record the app writes); the full
    tool page is one link away (?t=CODE). It reads the Tool Tracking book with the Tool Tracking sign-in: the one
    already on this phone, or made once from this app's saved PIN, or - failing both - the man types his PIN here once. */
@@ -6439,7 +6439,7 @@ table.att td.ok,table.att td.no{font-size:16px}
     }
     function load() {
       var m = g(MINI), s = me();
-      if (m && s && key(m.user) === key(s.user)) { T.tools = m.tools || []; T.at = m.at || 0; if (m.dir) T.dir = m.dir; if (m.log) T.log = m.log; }
+      if (m && s && key(m.user) === key(s.user) && m.ver === 2) {   /* 7 Dec 2026 - ver 2 carries make, value, photo; an older copy waits for the pull */ T.tools = m.tools || []; T.at = m.at || 0; if (m.dir) T.dir = m.dir; if (m.log) T.log = m.log; }
     }
     function pull(force) {
       var s = me(); if (!s || T.busy) return Promise.resolve();
@@ -6456,7 +6456,7 @@ table.att td.ok,table.att td.no{font-size:16px}
         T.tools = (r.tools || []).filter(function (x) { return !x.off; }).map(ewtPub);
         if (r.dir) T.dir = { partners: r.dir.partners || [], sites: r.dir.sites || [], staff: r.dir.staff || [] };
         T.at = Date.now(); T.msg = ""; T.log = { moves: (r.moves || []).slice(-400).map(ewtMvPub), events: (r.events || []).slice(-300).map(ewtEvPub) };
-        put(MINI, { user: s.user, at: T.at, tools: T.tools, dir: T.dir, log: T.log }); draw();
+        put(MINI, { ver: 2, user: s.user, at: T.at, tools: T.tools, dir: T.dir, log: T.log }); draw();
         try { if (typeof window.ewToolsAfter === "function") window.ewToolsAfter(); } catch (eA) { }   /* the app repaints its own "tools at this site" lines */
       }).catch(function () { T.busy = false; T.msg = "No signal - showing the last list this phone saw."; draw(); });
     }
@@ -6474,7 +6474,7 @@ table.att td.ok,table.att td.no{font-size:16px}
         T.busy = false;
         if (!r || !r.ok) { T.mvSay = (r && r.err) || "Not saved - try again."; draw(); return; }
         (r.tools || []).forEach(function (y) { var p = ewtPub(y); T.tools = T.tools.map(function (z) { return z.i === p.i ? p : z; }); });
-        var s = me(); put(MINI, { user: s ? s.user : "", at: Date.now(), tools: T.tools, dir: T.dir });
+        var s = me(); put(MINI, { ver: 2, user: s ? s.user : "", at: Date.now(), tools: T.tools, dir: T.dir, log: T.log });
         T.mv = null; T.mvSay = ""; T.msg = x.c + " " + (to.type === "godown" ? "is back in the godown." : (to.type === "staff" && s && key(to.name) === key(s.user) ? "is with you now." : "handed to " + to.name + (to.site && to.site !== to.name ? " at " + to.site : "") + ".")); draw();
       }).catch(function () { T.busy = false; T.mvSay = "No signal - not saved."; draw(); });
     }
@@ -6482,7 +6482,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       var s = me(), M = T.mv, ty = M.type || "partner", list = ty === "partner" ? T.dir.partners : ty === "site" ? T.dir.sites : T.dir.staff;
       var btn = "min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px;";
       var mineNow = x.t === "staff" && s && key(x.h) === key(s.user);
-      var h = '<div style="display:flex;align-items:center;gap:8px"><div style="font-weight:800;font-size:17px;flex:1">' + esc(x.c) + ' ' + esc(x.n) + '</div>' +
+      var h = '<div style="display:flex;align-items:center;gap:10px">' + ewtPic(x, 72) + '<div style="font-weight:800;font-size:17px;flex:1">' + esc(x.c) + ' ' + esc(x.n) + '</div>' +
         '<button type="button" data-ewt="mvx" aria-label="Back" style="' + btn + 'border:0;background:#f1f5f9">&lsaquo; Back</button></div>' +
         '<div style="font-size:13px;color:#334155;margin:4px 0 10px">Now: <b>' + esc(WHO[x.t] || x.t) + (x.h && x.t !== "godown" ? ' &middot; ' + esc(x.h) : '') + '</b>' + (x.s ? ' at ' + esc(x.s) : '') + (x.since && x.t !== "godown" ? ' &middot; ' + days(x.since) + ' days' : '') + '</div>' +
         ewtDetails(x) +
@@ -6566,7 +6566,7 @@ table.att td.ok,table.att td.no{font-size:16px}
         T.busy = false;
         if (!r || !r.ok) { T.mvSay = (r && r.err) || "Not saved - try again."; draw(); return; }
         if (r.tool) { var p = ewtPub(r.tool); T.tools = T.tools.map(function (z) { return z.i === p.i ? p : z; }); }
-        var s = me(); put(MINI, { user: s ? s.user : "", at: Date.now(), tools: T.tools, dir: T.dir });
+        var s = me(); put(MINI, { ver: 2, user: s ? s.user : "", at: Date.now(), tools: T.tools, dir: T.dir, log: T.log });
         T.mv = null; T.mvSay = ""; T.msg = x.c + " reported " + M.dk.toLowerCase() + (amt ? " - Rs " + amt + " to recover from " + (hit ? hit.n : who) : "") + "."; draw();
       }).catch(function () { T.busy = false; T.mvSay = "No signal - not saved."; draw(); });
     }
@@ -6583,6 +6583,13 @@ table.att td.ok,table.att td.no{font-size:16px}
       var ks = (names || []).map(key).filter(function (k) { return k.length > 2; }); if (!ks.length) return [];
       return T.tools.filter(function (x) { var a = key(x.h), b = key(x.s); return ks.some(function (k) { return (a && (a === k || a.indexOf(k) === 0 || k.indexOf(a) === 0)) || (b && (b === k || b.indexOf(k) === 0 || k.indexOf(b) === 0)); }); });
     }
+    /* 7 Dec 2026 - HIS WORDS: "everywhere show with tool pic". The photo the Tool Tracking app keeps in Drive, small. */
+    function ewtPic(x, px) {
+      px = px || 48;
+      var box = 'width:' + px + 'px;height:' + px + 'px;border-radius:8px;flex:none;';
+      if (!x || !x.ph) return '<span style="' + box + 'display:inline-flex;align-items:center;justify-content:center;background:#f1f5f9;color:#94a3b8;font-size:' + Math.round(px / 2.4) + 'px">&#128295;</span>';
+      return '<a href="https://drive.google.com/file/d/' + encodeURIComponent(x.ph) + '/view" target="_blank" rel="noopener" style="flex:none"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(x.ph) + '&sz=w' + (px * 3) + '" alt="" loading="lazy" style="' + box + 'object-fit:cover;border:1px solid #e2e8f0;display:block"/></a>';
+    }
     function rs(n) { return n ? "₹" + Math.round(n).toLocaleString("en-IN") : "-"; }
     function dmy(iso) { var d = new Date(iso); return isNaN(d) ? "" : ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
     function table(list, empty) {
@@ -6590,11 +6597,88 @@ table.att td.ok,table.att td.no{font-size:16px}
       var td = 'padding:5px 4px;border-bottom:1px solid #f1f5f9;vertical-align:top';
       return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr>' + ["Tool", "With", "Since", "Value", ""].map(function (h, i) { return '<th style="text-align:' + (i === 2 || i === 3 ? 'right' : 'left') + ';font-size:12px;color:#64748b;padding:4px 4px;border-bottom:1px solid #e2e8f0;white-space:nowrap">' + h + '</th>'; }).join("") + '</tr>' +
         list.map(function (x) { var d = x.since ? days(x.since) : 0, L = late(x);
-          return '<tr><td style="' + td + '"><b>' + esc(x.c) + '</b> ' + esc(x.n) + (x.mk || x.md ? '<div style="font-size:12px;color:#64748b">' + esc([x.mk, x.md].filter(Boolean).join(" ")) + '</div>' : '') + (x.cond !== "OK" ? ' <span style="color:#b91c1c;font-weight:700">' + esc(x.cond) + '</span>' : '') + '</td>' +
+          return '<tr><td style="' + td + '"><div style="display:flex;gap:8px;align-items:flex-start">' + ewtPic(x, 48) + '<div><b>' + esc(x.c) + '</b> ' + esc(x.n) + (x.mk || x.md ? '<div style="font-size:12px;color:#64748b">' + esc([x.mk, x.md].filter(Boolean).join(" ")) + '</div>' : '') + (x.cond !== "OK" ? ' <span style="color:#b91c1c;font-weight:700">' + esc(x.cond) + '</span>' : '') + '</div></div></td>' +
             '<td style="' + td + '">' + esc(WHO[x.t] || x.t) + (x.h && x.t !== "godown" ? '<div style="font-size:12px;color:#334155">' + esc(x.h) + '</div>' : '') + (x.s && x.s !== x.h ? '<div style="font-size:12px;color:#64748b">at ' + esc(x.s) + '</div>' : '') + '</td>' +
             '<td style="' + td + ';text-align:right;white-space:nowrap;' + (L ? 'color:#b91c1c;font-weight:700' : '') + '">' + (x.since ? esc(dmy(x.since)) + '<div style="font-size:12px">' + d + ' d' + (L ? ' late' : '') + '</div>' : '-') + '</td>' +
             '<td style="' + td + ';text-align:right;white-space:nowrap">' + rs(x.v) + '</td>' +
             '<td style="padding:2px 0;border-bottom:1px solid #f1f5f9;vertical-align:top"><button type="button" data-ewt="mv" data-i="' + esc(x.i) + '" style="min-height:44px;padding:0 8px;border:0;background:transparent;font-weight:700;color:#0d5c56;font-size:13px">Open &rsaquo;</button></td></tr>'; }).join("") + '</table></div>';
+    }
+    /* ===== 7 Dec 2026 - THE MONTHLY TOOL REPORT, A REAL .xlsx (HIS WORDS: "apply 1 and 3 suggestion" - "a monthly tool report in
+       Excel: where each tool is, days out, damage recovered - one file for accounts at month-end"). Built on the phone from the
+       book this sheet already holds: no library, no server. Four sheets - Summary, Tools, Movements of the month, Damage & loss.
+       The zip is "stored" (no compression), which Excel, Numbers and Google Sheets all open. ===== */
+    var _crcT = null;
+    function ewtCrc(u) {
+      if (!_crcT) { _crcT = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; _crcT[n] = c >>> 0; } }
+      var x = 0xFFFFFFFF; for (var i = 0; i < u.length; i++) x = _crcT[(x ^ u[i]) & 255] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0;
+    }
+    function ewtZip(files) {
+      var enc = new TextEncoder(), parts = [], cen = [], off = 0;
+      var w16 = function (a, v) { a.push(v & 255, (v >>> 8) & 255); }, w32 = function (a, v) { a.push(v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255); };
+      files.forEach(function (f) {
+        var nm = enc.encode(f[0]), d = enc.encode(f[1]), crc = ewtCrc(d), h = [];
+        w32(h, 0x04034b50); w16(h, 20); w16(h, 0x0800); w16(h, 0); w16(h, 0); w16(h, 0x21); w32(h, crc); w32(h, d.length); w32(h, d.length); w16(h, nm.length); w16(h, 0);
+        parts.push(new Uint8Array(h), nm, d);
+        var c = []; w32(c, 0x02014b50); w16(c, 20); w16(c, 20); w16(c, 0x0800); w16(c, 0); w16(c, 0); w16(c, 0x21); w32(c, crc); w32(c, d.length); w32(c, d.length); w16(c, nm.length); w16(c, 0); w16(c, 0); w16(c, 0); w16(c, 0); w32(c, 0); w32(c, off);
+        cen.push(new Uint8Array(c), nm); off += h.length + nm.length + d.length;
+      });
+      var cl = cen.reduce(function (t, a) { return t + a.length; }, 0), e = [];
+      w32(e, 0x06054b50); w16(e, 0); w16(e, 0); w16(e, files.length); w16(e, files.length); w32(e, cl); w32(e, off); w16(e, 0);
+      return new Blob(parts.concat(cen, [new Uint8Array(e)]), { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    }
+    function ewtXlsx(sheets) {   /* sheets: [{ name, rows: [[cell...]...] }] - row 1 is the header (bold); numbers stay numbers */
+      var x = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ""); };
+      var col = function (n) { var s = ""; n++; while (n) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; };
+      var files = [["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+          sheets.map(function (s, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join("") + '</Types>'],
+        ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+        ["xl/workbook.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+          sheets.map(function (s, i) { return '<sheet name="' + x(String(s.name).slice(0, 31)) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join("") + '</sheets></workbook>'],
+        ["xl/_rels/workbook.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          sheets.map(function (s, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join("") +
+          '<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+        ["xl/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>']];
+      sheets.forEach(function (s, i) {
+        var wid = (s.rows[0] || []).map(function (h, c) { var m = 8; s.rows.forEach(function (r) { m = Math.max(m, Math.min(60, String(r[c] == null ? "" : r[c]).length + 2)); }); return '<col min="' + (c + 1) + '" max="' + (c + 1) + '" width="' + m + '" customWidth="1"/>'; }).join("");
+        files.push(["xl/worksheets/sheet" + (i + 1) + ".xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' + (wid ? '<cols>' + wid + '</cols>' : '') + '<sheetData>' +
+          s.rows.map(function (r, ri) { return '<row r="' + (ri + 1) + '">' + r.map(function (v, ci) { var ref = col(ci) + (ri + 1), st = ri === 0 || (s.bold && s.bold.indexOf(ri) >= 0) ? ' s="1"' : '';
+            return typeof v === "number" && isFinite(v) ? '<c r="' + ref + '"' + st + '><v>' + v + '</v></c>' : '<c r="' + ref + '" t="inlineStr"' + st + '><is><t xml:space="preserve">' + x(v) + '</t></is></c>'; }).join("") + '</row>'; }).join("") + '</sheetData></worksheet>']);
+      });
+      return ewtZip(files);
+    }
+    function ewtMonths() { var o = [], d = new Date(); d.setDate(1); for (var k = 0; k < 6; k++) { o.push(d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2)); d.setMonth(d.getMonth() - 1); } return o; }
+    function ewtMonthName(ym) { var m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; return m[Number(ym.slice(5, 7)) - 1] + " " + ym.slice(0, 4); }
+    function ewtReport(ym) {
+      var inM = function (iso) { var d = new Date(iso); if (isNaN(d)) return false; return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) === ym; };
+      var byI = {}; T.tools.forEach(function (x) { byI[x.i] = x; });
+      var tools = T.tools.slice().sort(function (a, b2) { return a.c.localeCompare(b2.c, "en", { numeric: true }); });
+      var where = {}; tools.forEach(function (x) { var k = WHO[x.t] || x.t; where[k] = where[k] || { n: 0, v: 0 }; where[k].n++; where[k].v += x.v; });
+      var ppl = {}; tools.forEach(function (x) { if (!(x.t === "partner" || x.t === "site" || x.t === "staff")) return; var k = (WHO[x.t] || x.t) + "|" + x.h; var p = ppl[k] || (ppl[k] = { t: WHO[x.t] || x.t, h: x.h, n: 0, v: 0, old: 0, late: 0 }); p.n++; p.v += x.v; p.old = Math.max(p.old, x.since ? days(x.since) : 0); if (late(x)) p.late++; });
+      var mv = (T.log.moves || []).filter(function (m) { return inM(m.at); }).sort(function (a, b2) { return String(a.at).localeCompare(String(b2.at)); });
+      var ev = (T.log.events || []).filter(function (e) { return inM(e.at) || (e.amt > 0 && !e.rec); }).sort(function (a, b2) { return String(a.at).localeCompare(String(b2.at)); });
+      var due = ev.filter(function (e) { return e.amt > 0 && !e.rec; }).reduce(function (t, e) { return t + e.amt; }, 0), rec = ev.filter(function (e) { return e.amt > 0 && e.rec && inM(e.at); }).reduce(function (t, e) { return t + e.amt; }, 0);
+      var sum = [["Energy World - tool report", ewtMonthName(ym)], ["Made", dmy(new Date().toISOString()) + " by " + ((me() || {}).user || "")], ["Book of", T.at ? dmy(new Date(T.at).toISOString()) : ""], [], ["Where", "Tools", "Value (Rs)"]];
+      var b0 = [0, 4];
+      Object.keys(where).forEach(function (k) { sum.push([k, where[k].n, where[k].v]); });
+      sum.push(["Total", tools.length, tools.reduce(function (t, x) { return t + x.v; }, 0)]); b0.push(sum.length - 1);
+      sum.push([], ["Held too long", tools.filter(late).length], ["Damaged / lost now", tools.filter(function (x) { return x.cond !== "OK"; }).length], ["Hand-overs in the month", mv.length], ["Damage still to recover (Rs)", due], ["Recovered in the month (Rs)", rec], [], ["Who holds tools", "Type", "Tools", "Value (Rs)", "Oldest (days)", "Held too long"]);
+      b0.push(sum.length - 1);
+      Object.keys(ppl).map(function (k) { return ppl[k]; }).sort(function (a, b2) { return b2.old - a.old; }).forEach(function (p) { sum.push([p.h, p.t, p.n, p.v, p.old, p.late]); });
+      var tl = [["Code", "Tool", "Make", "Model", "Serial", "Value (Rs)", "Condition", "Where", "With", "Site", "Since", "Days out", "Return within (days)", "Held too long", "Notes", "Photo"]];
+      tools.forEach(function (x) { var out = x.t === "partner" || x.t === "site" || x.t === "staff"; tl.push([x.c, x.n, x.mk, x.md, x.sn, x.v, x.cond, WHO[x.t] || x.t, x.t === "godown" ? "" : x.h, x.s, x.since ? dmy(x.since) : "", out && x.since ? days(x.since) : "", x.due || LATE, late(x) ? "YES" : "", x.no, x.ph ? "https://drive.google.com/file/d/" + x.ph + "/view" : ""]); });
+      var mt = [["Date", "Code", "Tool", "What", "From", "To", "By", "Note"]];
+      mv.forEach(function (m) { var t0 = byI[m.i] || {}; mt.push([dmy(m.at), t0.c || "", t0.n || "", m.k, m.f, m.to, m.by, m.note]); });
+      var et = [["Date", "Code", "Tool", "What", "Details", "Amount (Rs)", "From whom", "Recovered", "By"]];
+      ev.forEach(function (e) { var t0 = byI[e.i] || {}; et.push([dmy(e.at), t0.c || "", t0.n || "", e.k, e.note, e.amt || "", e.who, e.amt ? (e.rec ? "Yes" : "No") : "", e.by]); });
+      return ewtXlsx([{ name: "Summary", rows: sum, bold: b0 }, { name: "Tools", rows: tl }, { name: "Movements " + ym, rows: mt }, { name: "Damage & loss", rows: et }]);
+    }
+    function ewtDownload(ym) {
+      try {
+        var blob = ewtReport(ym), a = document.createElement("a"), u = URL.createObjectURL(blob);
+        a.href = u; a.download = "EW_Tools_" + ym + ".xlsx"; document.body.appendChild(a); a.click();
+        setTimeout(function () { try { URL.revokeObjectURL(u); a.remove(); } catch (e) { } }, 4000);
+        T.msg = "EW_Tools_" + ym + ".xlsx downloaded - 4 sheets."; draw();
+      } catch (e) { T.msg = "The Excel could not be made: " + (e && e.message || e); draw(); }
     }
     function sheet() {
       if (T.mv) { var mx = T.tools.filter(function (z) { return z.i === T.mv.i; })[0]; if (mx) return ewtMvPanel(mx); T.mv = null; }
@@ -6615,7 +6699,7 @@ table.att td.ok,table.att td.no{font-size:16px}
           '<div style="display:flex;gap:8px"><input id="ewt_pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" style="flex:1;min-height:44px;font-size:16px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px"/>' +
           '<button type="button" data-ewt="pin" style="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#0d5c56;color:#fff;font-weight:700">Open</button></div>';
       }
-      h += (T.msg ? '<div style="font-size:13px;color:' + (/is with you|handed to|back in the godown| reported /.test(T.msg) ? '#0f766e' : '#b45309') + ';margin-top:6px">' + esc(T.msg) + '</div>' : '') +
+      h += (T.msg ? '<div style="font-size:13px;color:' + (/is with you|handed to|back in the godown| reported |downloaded/.test(T.msg) ? '#0f766e' : '#b45309') + ';margin-top:6px">' + esc(T.msg) + '</div>' : '') +
         (T.at ? '<div style="font-size:12px;color:#64748b">List of ' + new Date(T.at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) + ' &middot; ' + T.tools.length + ' tools</div>' : '');
       h += head("With you &middot; " + M.length) + table(M, "No tool is on your name.");
       if (H.length) h += head("At this client / site / plumber &middot; " + H.length) + table(H, "");
@@ -6623,6 +6707,11 @@ table.att td.ok,table.att td.no{font-size:16px}
         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0">' + FN.map(function (o) { var n = T.tools.filter(F[o[0]]).length; if (!n && o[0] !== "all") return ''; return '<button type="button" data-ewt="f" data-k="' + o[0] + '" style="min-height:44px;padding:0 10px;border-radius:22px;font-size:13px;font-weight:700;border:1px solid ' + (fk === o[0] ? '#0d5c56;background:#0d5c56;color:#fff' : (o[0] === "late" || o[0] === "bad" ? '#fca5a5;background:#fff;color:#b91c1c' : '#cbd5e1;background:#fff;color:#0f172a')) + '">' + o[1] + ' ' + n + '</button>'; }).join("") + '</div>' +
         '<input id="ewt_q" value="' + esc(T.q) + '" placeholder="Find a tool, a plumber or a site" autocomplete="off" style="width:100%;min-height:44px;font-size:15px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px;margin:4px 0 6px;box-sizing:border-box"/>' +
         table(all.slice(0, 400), q ? "Nothing matches." : "No tool here.");
+      var yms = ewtMonths(), dflt = new Date().getDate() <= 7 ? yms[1] : yms[0];   /* the first week of a month is for closing the last one */
+      h += '<div style="font-weight:800;font-size:14px;margin:16px 0 6px">Monthly report (Excel)</div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="ewt_ym" style="min-height:44px;font-size:15px;padding:0 8px;border:1px solid #cbd5e1;border-radius:10px;flex:1;min-width:150px">' +
+        yms.map(function (ym) { return '<option value="' + ym + '"' + (ym === dflt ? ' selected' : '') + '>' + ewtMonthName(ym) + '</option>'; }).join("") + '</select>' +
+        '<button type="button" data-ewt="xl" style="min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #0d5c56;background:#fff;color:#0d5c56;font-weight:800">Download .xlsx</button></div>' +
+        '<div style="font-size:12px;color:#64748b;margin-top:4px">Summary, every tool, the month\'s hand-overs, damage &amp; loss (recovered or not).</div>';
       h += '<a href="../tooltrack/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;border-radius:12px;background:#0d5c56;color:#fff;font-weight:800;text-decoration:none">Open Tool Tracking</a>';
       return h;
     }
@@ -6660,6 +6749,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       if (k === "open") { T.open = true; draw(); pull(false); return; }
       if (k === "x") { T.open = false; T.mv = null; draw(); return; }
       if (k === "f") { T.f = b.getAttribute("data-k"); draw(); return; }
+      if (k === "xl") { var ys = document.getElementById("ewt_ym"); ewtDownload(ys ? ys.value : ewtMonths()[0]); return; }
       if (k === "mv") { T.mv = { i: b.getAttribute("data-i"), type: "partner" }; T.mvSay = ""; draw(); return; }
       if (k === "mvx") { T.mv = null; draw(); return; }
       if (k === "dmg") { ewtMvKeep(); T.mv.dmg = 1; T.mvSay = ""; draw(); return; }
@@ -6682,7 +6772,7 @@ table.att td.ok,table.att td.no{font-size:16px}
     }
     function start() { if (!document.body) return setTimeout(start, 200); load(); draw(); pull(false); setInterval(function () { if (!T.open) draw(); }, 15000);   /* never repaints the sheet under a typed PIN or search */ }
     window.ewToolsAgain = function () { try { draw(); } catch (e) { } };
-    window.ewToolsAt = function (names) { try { if (!T.tools.length) load(); return atNames(names).filter(function (x) { return x.t !== "godown"; }).map(function (x) { return { code: x.c, name: x.n, type: WHO[x.t] || x.t, who: x.h, site: x.s, days: x.since ? days(x.since) : 0, late: late(x) }; }); } catch (e) { return []; } };
+    window.ewToolsAt = function (names) { try { if (!T.tools.length) load(); return atNames(names).filter(function (x) { return x.t !== "godown"; }).map(function (x) { return { code: x.c, name: x.n, photo: x.ph, pic: ewtPic(x, 40), type: WHO[x.t] || x.t, who: x.h, site: x.s, days: x.since ? days(x.since) : 0, late: late(x) }; }); } catch (e) { return []; } };
     start();
 })();
 </script>
