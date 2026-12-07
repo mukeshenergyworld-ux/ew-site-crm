@@ -18,7 +18,7 @@
        var _tk = tkTry_(e); if (_tk) return _tk;
    Staff sign in once with the CRM's name + PIN (teamAuth, checked by the CRM); after that this server's own token.
    ===================================================================================================== */
-var TK_V = "TK4";   /* TK4 (6 Dec 2026) - HIS WORDS: "tool picture". TK_Tools gets a photo column at the END (tkHdr_ names it once); toolAdd and toolEdit take a photo (to Drive "EW Tool Photos" before the lock, like a damage photo) or a photoId already there, and every piece of the batch carries it. */   /* TK3 (18 Nov 2026) - HIS WORDS: "do all" (the tool tracking extras). (1) a photo with a damage / loss entry, kept in Drive
+var TK_V = "TK5";   /* TK5 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic". tkMine (the Saathi app's "tools with him") also sends the tool's photo and its return-within days. */   /* TK4 (6 Dec 2026) - HIS WORDS: "tool picture". TK_Tools gets a photo column at the END (tkHdr_ names it once); toolAdd and toolEdit take a photo (to Drive "EW Tool Photos" before the lock, like a damage photo) or a photoId already there, and every piece of the batch carries it. */   /* TK3 (18 Nov 2026) - HIS WORDS: "do all" (the tool tracking extras). (1) a photo with a damage / loss entry, kept in Drive
    ("EW Tool Photos"), and a photo can be added to an entry later; (2) each tool has a "return within" number of days, so a tool held too long is
    flagged; (3) the book carries every unrecovered amount (not only the last 600 lines), which the owner's CRM files and cuts from the partner's
    incentive; (4) a recovery says how: "cash" or "waived" (an unrecovered amount on a partner is cut from his incentive by the CRM).
@@ -272,6 +272,6 @@ function tkMine_(b) {
   var mine = bxRows_("TK_Tools").filter(function (t) {
     if (String(t.off || "") === "1" || String(t.hType) !== "partner") return false;
     return (ref && String(t.hRef) === ref) || (nk && tkKey_(t.hName) === nk);
-  }).map(function (t) { return { code: t.code, name: t.name, make: t.make, model: t.model, site: t.site, since: t.since, cond: t.cond || "OK" }; });
+  }).map(function (t) { return { code: t.code, name: t.name, make: t.make, model: t.model, site: t.site, since: t.since, cond: t.cond || "OK", photo: String(t.photo || ""), dueDays: Number(t.dueDays) || 0 }; });   /* TK5 - his photo and return-within days, for Saathi */
   return { ok: true, tools: mine, v: TK_V };
 }
