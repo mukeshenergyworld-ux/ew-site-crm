@@ -32,7 +32,7 @@ ok("a wrong PIN is refused", call({action:"tkLogin",user:"Vivek",pin:"0000"}).ok
 const as=(u,extra)=>Object.assign({action:"tkStaff",tkTok:TOK[u]},extra);
 const own={action:"tkAdmin",crmUser:"Mukesh Verma",crmPin:"9999"};
 ok("not ours: another action is left to the Companion", call({action:"login"})===null && call({action:"bxPing"})===null);
-ok("ping", call({action:"tkPing"}).v==="TK4");
+ok("ping", call({action:"tkPing"}).v==="TK5");
 ok("a made-up token is signed out", call({action:"tkStaff",tkTok:"x".repeat(40),op:"book"}).out===1);
 ok("a CRM name + token passed on is not a sign-in here any more", call({action:"tkStaff",crmUser:"Vivek",crmTok:"tok-Vivek",op:"book"}).out===1);
 ok("godown cannot add to the tool list", call(as("Jaiprakash",{op:"toolAdd",name:"Punching machine"})).ok===false);

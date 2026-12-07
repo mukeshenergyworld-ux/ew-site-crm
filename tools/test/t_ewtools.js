@@ -23,4 +23,14 @@ var ch = raw("challan");
 H.ok("hidden / pagehide / freeze commit the box and keep the screen", /visibilitychange", function \(\) \{ if \(document\.hidden\) flush\(\); \}/.test(ch) && /addEventListener\("pagehide", flush\)/.test(ch) && /addEventListener\("freeze", flush\)/.test(ch) && /a\.blur\(\)/.test(ch));
 H.ok("a form is kept in localStorage, which a killed app does not lose", /localStorage\.setItem\(KEY \+ "_L"/.test(ch) && /localStorage\.getItem\(KEY \+ "_L"\)/.test(ch));
 H.ok("a return has its own draft, banner, and is cleared when saved or cancelled", /function rtDraftKeep/.test(ch) && /rtDraftBanner\(\) \+/.test(ch) && /S\.rt = null; rtDraftClear\(\)/.test(ch) && /S\.tab = "return"; rtDraftClear\(\)/.test(ch));
+/* 7 Dec 2026 - "apply 1 and 3 suggestion" */
+var X = H.lift("challan", ["ewtXlsx", "ewtZip", "ewtCrc"], { _crcT: null });
+var blob = X.ewtXlsx([{ name: "Summary", rows: [["Where", "Tools"], ["Godown", 34]] }, { name: "Tools", rows: [["Code", "Tool"], ["EWT-001", "Pipe Cutter <SS> & co"]] }]);
+H.ok("the monthly report is a real .xlsx (zip, 4 parts + 2 sheets)", blob.type.indexOf("spreadsheetml") > 0 && blob.size > 1500);
+H.ok("the report has Summary, Tools, the month's movements and Damage & loss", /name: "Summary"/.test(c) && /name: "Movements " \+ ym/.test(c) && /name: "Damage & loss"/.test(c) && /data-ewt="xl"/.test(c));
+var sa = fs.readFileSync(path.join(__dirname, "..", "..", "saathi", "index.html"), "utf8");
+var SA = H.lift("saathi/index.html", ["toolsCard"], { D: { tools: [{ code: "EWT-002", name: "Drill", make: "Bosch", site: "Bhavuk Matta", since: new Date(Date.now() - 41 * 864e5).toISOString(), cond: "OK" }], me: { name: "Ramesh" } }, ST: null, esc: function (x) { return String(x); } });
+var card = SA.toolsCard();
+H.ok("Saathi: the plumber's tools as a table, red once past 30 days", /<table/.test(card) && /color:#b91c1c;font-weight:800">41/.test(card) && /wapas karne ka samay ho gaya/.test(card));
+H.ok("Saathi: one tap to tell Energy World on WhatsApp", /wa\.me\/919466600611\?text=/.test(card));
 H.done();
