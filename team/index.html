@@ -401,5 +401,286 @@ window.addEventListener("beforeinstallprompt", function (e) {
     });
 })();
 </script>
+<script>
+/* ==EW-TOOLS== 7 Dec 2026 - TOOL TRACKING INSIDE THE CHALLAN, SERVICE AND VISIT & QUOTE APPS.
+   HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to
+   always track tools". One block, byte-identical in the three apps (t_ewtools.js holds them to it). A "Tools" button
+   (bottom left) opens: the tools WITH YOU, the tools at the client / site / partner on your screen (window.ewToolsCtx,
+   set by each app), and a search of every tool - who has it and for how many days. Each row has Take / Give (and damage / loss, and a WhatsApp reminder for a tool held too long): the
+   hand-over is made right here (the Tool Tracking server's own "move", the same record the app writes); the full
+   tool page is one link away (?t=CODE). It reads the Tool Tracking book with the Tool Tracking sign-in: the one
+   already on this phone, or made once from this app's saved PIN, or - failing both - the man types his PIN here once. */
+(function () {
+    "use strict";
+    var CO_GAS = "https://script.google.com/macros/s/AKfycbxXTOOJNJL3uQyuf7z81sSkFCVVXvt8MPuWHb5H8G09PFsCt-I-7esIDJ-tvuT1AP0A/exec";
+    var TT = "ew_tools_session", MINI = "ew_tools_mini", FRESH = 10 * 60000, LATE = 30;
+    var p = String(location.pathname || "");
+    var SK = /\/challan\//.test(p) ? "ew_challan_session" : /\/service\//.test(p) ? "ew_service_session" : /\/visit\//.test(p) ? "ew_vq_session" : /\/team\//.test(p) ? "ew_team_session" : /\/collect\//.test(p) ? "ew_collect_session" : "";   /* 7 Dec 2026 - and the CRM and the Payment app: "a complete tool tracking and transfer in every app" */
+    if (!SK) return;
+    var T = { tools: [], log: { moves: [], events: [] }, f: "all", dir: { partners: [], sites: [], staff: [] }, at: 0, user: "", busy: false, open: false, q: "", msg: "", mv: null };
+    function g(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+    function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+    function key(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+    function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+    function days(iso) { var t = Date.parse(iso); return isNaN(t) ? 0 : Math.max(0, Math.floor((Date.now() - t) / 86400000)); }
+    function me() { var s = g(SK); return s && s.user ? s : null; }
+    function tok() { var s = me(), t = g(TT); return s && t && t.tok && key(t.user) === key(s.user) ? String(t.tok) : ""; }
+    function post(b) { return fetch(CO_GAS, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }); }
+    function login(pin) {
+      var s = me(); if (!s || !pin) return Promise.resolve(false);
+      return post({ action: "tkLogin", user: s.user, pin: String(pin), app: "Tools in " + SK.replace(/^ew_|_session$/g, "") }).then(function (r) {
+        if (r && r.ok && r.tok) { put(TT, { user: (r.me && r.me.name) || s.user, tok: r.tok }); return true; }
+        T.msg = (r && r.err) || "Name or PIN not right."; return false;
+      }).catch(function () { T.msg = "No signal - try again."; return false; });
+    }
+    function load() {
+      var m = g(MINI), s = me();
+      if (m && s && key(m.user) === key(s.user)) { T.tools = m.tools || []; T.at = m.at || 0; if (m.dir) T.dir = m.dir; if (m.log) T.log = m.log; }
+    }
+    function pull(force) {
+      var s = me(); if (!s || T.busy) return Promise.resolve();
+      if (!force && Date.now() - T.at < FRESH) return Promise.resolve();
+      var t = tok();
+      if (!t) {
+        if (s.pin) { T.busy = true; return login(s.pin).then(function (ok) { T.busy = false; if (ok) return pull(true); T.at = Date.now(); draw(); }); }
+        T.msg = "need-pin"; draw(); return Promise.resolve();
+      }
+      T.busy = true; draw();
+      return post({ action: "tkStaff", op: "book", tkTok: t, wantDir: true }).then(function (r) {
+        T.busy = false;
+        if (!r || !r.ok) { if (r && r.out) { try { localStorage.removeItem(TT); } catch (e) { } T.msg = "need-pin"; } else T.msg = "The tool list did not load - try Refresh."; draw(); return; }
+        T.tools = (r.tools || []).filter(function (x) { return !x.off; }).map(ewtPub);
+        if (r.dir) T.dir = { partners: r.dir.partners || [], sites: r.dir.sites || [], staff: r.dir.staff || [] };
+        T.at = Date.now(); T.msg = ""; T.log = { moves: (r.moves || []).slice(-400).map(ewtMvPub), events: (r.events || []).slice(-300).map(ewtEvPub) };
+        put(MINI, { user: s.user, at: T.at, tools: T.tools, dir: T.dir, log: T.log }); draw();
+        try { if (typeof window.ewToolsAfter === "function") window.ewToolsAfter(); } catch (eA) { }   /* the app repaints its own "tools at this site" lines */
+      }).catch(function () { T.busy = false; T.msg = "No signal - showing the last list this phone saw."; draw(); });
+    }
+    function ewtPub(x) {
+      return { i: String(x.tid || ""), c: String(x.code || ""), n: String(x.name || ""), t: String(x.hType || "unknown"), h: String(x.hName || ""), s: String(x.site || ""), since: String(x.since || ""), cond: String(x.cond || "OK"), due: Number(x.dueDays) || 0,
+        mk: String(x.make || ""), md: String(x.model || ""), sn: String(x.serial || ""), v: Number(x.value) || 0, no: String(x.notes || ""), ph: String(x.photo || "") };   /* 7 Dec 2026 - every detail, to everyone */
+    }
+    function ewtMvPub(x) { return { i: String(x.tid || ""), at: String(x.at || ""), k: String(x.kind || ""), f: [WHO[x.fType] || x.fType || "", x.fName || ""].filter(Boolean).join(" "), to: [WHO[x.tType] || x.tType || "", x.tName || ""].filter(Boolean).join(" ") + (x.tSite && x.tSite !== x.tName ? " at " + x.tSite : ""), by: String(x.by || ""), note: String(x.note || "") }; }
+    function ewtEvPub(x) { return { i: String(x.tid || ""), at: String(x.at || ""), k: String(x.kind || ""), note: String(x.note || ""), amt: Number(x.amount) || 0, who: String(x.who || ""), rec: String(x.recovered || "") === "Y", by: String(x.by || ""), ph: String(x.photo || "") }; }
+    /* ---- TAKE / GIVE, from the sheet (the server's "move": who it goes to, and a line in the hand-over log) ---- */
+    function ewtMove(x, to) {
+      var t = tok(); if (!t) { T.msg = "need-pin"; draw(); return; }
+      T.busy = true; T.mvSay = "Saving…"; draw();
+      post({ action: "tkStaff", op: "move", tkTok: t, tids: [x.i], tType: to.type, tName: to.name || "", tRef: to.ref || "", tCode: to.code || "", tSite: to.site || "", note: to.note || "" }).then(function (r) {
+        T.busy = false;
+        if (!r || !r.ok) { T.mvSay = (r && r.err) || "Not saved - try again."; draw(); return; }
+        (r.tools || []).forEach(function (y) { var p = ewtPub(y); T.tools = T.tools.map(function (z) { return z.i === p.i ? p : z; }); });
+        var s = me(); put(MINI, { user: s ? s.user : "", at: Date.now(), tools: T.tools, dir: T.dir });
+        T.mv = null; T.mvSay = ""; T.msg = x.c + " " + (to.type === "godown" ? "is back in the godown." : (to.type === "staff" && s && key(to.name) === key(s.user) ? "is with you now." : "handed to " + to.name + (to.site && to.site !== to.name ? " at " + to.site : "") + ".")); draw();
+      }).catch(function () { T.busy = false; T.mvSay = "No signal - not saved."; draw(); });
+    }
+    function ewtMvPanel(x) {
+      var s = me(), M = T.mv, ty = M.type || "partner", list = ty === "partner" ? T.dir.partners : ty === "site" ? T.dir.sites : T.dir.staff;
+      var btn = "min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px;";
+      var mineNow = x.t === "staff" && s && key(x.h) === key(s.user);
+      var h = '<div style="display:flex;align-items:center;gap:8px"><div style="font-weight:800;font-size:17px;flex:1">' + esc(x.c) + ' ' + esc(x.n) + '</div>' +
+        '<button type="button" data-ewt="mvx" aria-label="Back" style="' + btn + 'border:0;background:#f1f5f9">&lsaquo; Back</button></div>' +
+        '<div style="font-size:13px;color:#334155;margin:4px 0 10px">Now: <b>' + esc(WHO[x.t] || x.t) + (x.h && x.t !== "godown" ? ' &middot; ' + esc(x.h) : '') + '</b>' + (x.s ? ' at ' + esc(x.s) : '') + (x.since && x.t !== "godown" ? ' &middot; ' + days(x.since) + ' days' : '') + '</div>' +
+        ewtDetails(x) +
+        '<div style="font-weight:800;font-size:14px;margin:14px 0 6px">Hand over</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (mineNow ? '' : '<button type="button" data-ewt="take" style="' + btn + 'border:0;background:#0d5c56;color:#fff">Take it &mdash; it is with me</button>') +
+        (x.t === "godown" ? '' : '<button type="button" data-ewt="gd" style="' + btn + 'border:1px solid #0d5c56;background:#fff;color:#0d5c56">Back to godown</button>') + '</div>' +
+        '<div style="font-weight:800;font-size:14px;margin:16px 0 6px">Give it to</div>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' + [["partner", "Plumber"], ["site", "Site"], ["staff", "Staff"]].map(function (o) {
+          return '<button type="button" data-ewt="ty" data-k="' + o[0] + '" style="' + btn + 'border:1px solid ' + (ty === o[0] ? '#0d5c56;background:#0d5c56;color:#fff' : '#cbd5e1;background:#fff;color:#0f172a') + '">' + o[1] + '</button>'; }).join("") + '</div>' +
+        '<input id="ewt_to" list="ewt_dl" value="' + esc(M.name || "") + '" placeholder="' + (ty === "partner" ? "Plumber's name" : ty === "site" ? "Site name" : "Staff name") + '" autocomplete="off" style="width:100%;min-height:44px;font-size:15px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0 0;box-sizing:border-box"/>' +
+        '<datalist id="ewt_dl">' + (list || []).slice(0, 800).map(function (p) { return '<option value="' + esc(p.n) + '">' + esc([p.c, p.t || p.cl || p.r].filter(Boolean).join(" · ")) + '</option>'; }).join("") + '</datalist>' +
+        (ty === "partner" ? '<input id="ewt_site" list="ewt_sl" value="' + esc(M.site || "") + '" placeholder="At which site (optional)" autocomplete="off" style="width:100%;min-height:44px;font-size:15px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0 0;box-sizing:border-box"/><datalist id="ewt_sl">' + (T.dir.sites || []).slice(0, 800).map(function (p) { return '<option value="' + esc(p.n) + '">'; }).join("") + '</datalist>' : '') +
+        '<input id="ewt_note" value="' + esc(M.note || "") + '" placeholder="Note (optional)" autocomplete="off" style="width:100%;min-height:44px;font-size:15px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0 0;box-sizing:border-box"/>' +
+        '<button type="button" data-ewt="give" style="' + btn + 'width:100%;margin-top:10px;border:0;background:#0d5c56;color:#fff;min-height:48px">Give it</button>' +
+        (T.mvSay ? '<div style="font-size:13px;color:#b45309;margin-top:8px">' + esc(T.mvSay) + '</div>' : '') +
+        ewtRemind(x) + ewtDmgPanel(x) +
+        '<a href="../tooltrack/?t=' + encodeURIComponent(x.c) + '" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:700;color:#0d5c56;text-decoration:none">Damage, photo, history &rsaquo; Tool Tracking</a>';
+      return h;
+    }
+    /* 7 Dec 2026 - HIS WORDS: "apply all suggestion". A plumber or site holding a tool too long: a ready WhatsApp
+       reminder (the man picks the contact - the tool list carries no phone numbers, and nothing is sent by itself). */
+    /* 7 Dec 2026 - every detail of one tool, and its whole history (hand-overs and damage lines), for everyone */
+    function ewtDetails(x) {
+      var row = function (k, v) { return v ? '<tr><td style="padding:4px 6px;color:#64748b;font-size:12.5px;white-space:nowrap;vertical-align:top">' + k + '</td><td style="padding:4px 6px;font-size:13px">' + v + '</td></tr>' : ''; };
+      var h = '<table style="width:100%;border-collapse:collapse;background:#f8fafc;border-radius:10px">' +
+        row("Make / model", esc([x.mk, x.md].filter(Boolean).join(" "))) + row("Serial", esc(x.sn)) + row("Value", x.v ? rs(x.v) : "") +
+        row("Condition", x.cond === "OK" ? "OK" : '<b style="color:#b91c1c">' + esc(x.cond) + '</b>') +
+        row("Return within", (x.due || LATE) + " days") + row("Notes", esc(x.no)) +
+        row("Photo", x.ph ? '<a href="https://drive.google.com/file/d/' + encodeURIComponent(x.ph) + '/view" target="_blank" rel="noopener"><img src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(x.ph) + '&sz=w240" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0"/></a>' : "") + '</table>';
+      var ev = []; (T.log.moves || []).forEach(function (m) { if (m.i === x.i) ev.push({ at: m.at, what: esc(m.k) + ': ' + esc(m.f || "-") + ' &rarr; <b>' + esc(m.to || "-") + '</b>' + (m.note ? ' <span style="color:#64748b">(' + esc(m.note) + ')</span>' : ''), by: m.by }); });
+      (T.log.events || []).forEach(function (e) { if (e.i === x.i) ev.push({ at: e.at, what: '<b style="color:' + (/Damaged|Lost|Scrapped/.test(e.k) ? '#b91c1c' : '#0f766e') + '">' + esc(e.k) + '</b> ' + esc(e.note) + (e.amt ? ' &middot; ' + rs(e.amt) + ' from ' + esc(e.who) + (e.rec ? ' (recovered)' : ' (to recover)') : '') + (e.ph ? ' <a href="https://drive.google.com/file/d/' + encodeURIComponent(e.ph) + '/view" target="_blank" rel="noopener">photo</a>' : ''), by: e.by }); });
+      ev.sort(function (a, b2) { return String(b2.at).localeCompare(String(a.at)); });
+      h += '<div style="font-weight:800;font-size:14px;margin:12px 0 4px">History &middot; ' + ev.length + '</div>' +
+        (ev.length ? '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><tr>' + ["Date", "What", "By"].map(function (t) { return '<th style="text-align:left;color:#64748b;padding:3px 4px;border-bottom:1px solid #e2e8f0">' + t + '</th>'; }).join("") + '</tr>' +
+          ev.slice(0, 40).map(function (e) { return '<tr><td style="padding:4px;border-bottom:1px solid #f1f5f9;white-space:nowrap;vertical-align:top">' + esc(dmy(e.at)) + '</td><td style="padding:4px;border-bottom:1px solid #f1f5f9">' + e.what + '</td><td style="padding:4px;border-bottom:1px solid #f1f5f9;vertical-align:top">' + esc(e.by) + '</td></tr>'; }).join("") + '</table></div>'
+          : '<div style="font-size:13px;color:#64748b">No hand-over recorded yet.</div>');
+      return h;
+    }
+    function ewtRemind(x) {
+      if (!late(x) || (x.t !== "partner" && x.t !== "site")) return '';
+      var txt = "Namaste " + (x.h || "") + " ji,\nEnergy World ka tool " + x.c + " (" + x.n + ")" + (x.s && x.s !== x.h ? " " + x.s + " site par" : "") + " aapke paas " + days(x.since) + " din se hai.\nKaam ho gaya ho to kripya godown bhej dijiye, ya batayein kab tak chahiye.\n- Energy World, Panipat · 94666 00611";
+      return '<a href="https://wa.me/?text=' + encodeURIComponent(txt) + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none">Remind on WhatsApp (' + days(x.since) + ' days)</a>';
+    }
+    /* 7 Dec 2026 - damage / loss reported right here: the server's own "event" (the same line the Tool Tracking app writes,
+       the photo to Drive, the amount to be recovered - cut from a plumber's incentive in the CRM). */
+    function ewtDmgPanel(x) {
+      var M = T.mv, btn = "min-height:44px;padding:0 14px;border-radius:10px;font-weight:700;font-size:14px;";
+      if (!M.dmg) return '<button type="button" data-ewt="dmg" style="' + btn + 'width:100%;margin-top:10px;border:1px solid #b91c1c;background:#fff;color:#b91c1c">Report damage / loss</button>';
+      var inp = "width:100%;min-height:44px;font-size:15px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px;margin:8px 0 0;box-sizing:border-box";
+      var who = M.dw == null ? ((x.t === "partner" || x.t === "staff") ? x.h : "") : M.dw;
+      return '<div style="margin-top:14px;padding:10px;border:1px solid #fecaca;border-radius:12px;background:#fff7f7"><div style="font-weight:800;font-size:14px;color:#b91c1c">Damage / loss</div>' +
+        '<div style="display:flex;gap:6px;margin-top:6px">' + ["Damaged", "Lost"].map(function (k) { return '<button type="button" data-ewt="dk" data-k="' + k + '" style="' + btn + 'border:1px solid ' + (M.dk === k ? '#b91c1c;background:#b91c1c;color:#fff' : '#cbd5e1;background:#fff;color:#0f172a') + '">' + k + '</button>'; }).join("") + '</div>' +
+        '<input id="ewt_dn" value="' + esc(M.dn || "") + '" placeholder="What happened (a line)" autocomplete="off" style="' + inp + '"/>' +
+        '<input id="ewt_da" value="' + esc(M.da || "") + '" inputmode="numeric" placeholder="Amount to recover, Rs (0 if none)" autocomplete="off" style="' + inp + '"/>' +
+        '<input id="ewt_dw" list="ewt_wl" value="' + esc(who || "") + '" placeholder="Recover from (plumber / staff)" autocomplete="off" style="' + inp + '"/><datalist id="ewt_wl">' + (T.dir.partners || []).concat(T.dir.staff || []).slice(0, 900).map(function (p) { return '<option value="' + esc(p.n) + '">'; }).join("") + '</datalist>' +
+        '<label style="display:block;font-size:13px;margin-top:8px;font-weight:700">Photo of the tool</label><input id="ewt_ph" type="file" accept="image/*" capture="environment" style="margin-top:4px;min-height:44px"/>' +
+        (M.ph ? '<div style="font-size:13px;color:#0f766e">Photo ready - it goes up with the report.</div>' : '') +
+        '<button type="button" data-ewt="dsave" style="' + btn + 'width:100%;margin-top:10px;border:0;background:#b91c1c;color:#fff;min-height:48px">Report it</button></div>';
+    }
+    function ewtDmgKeep() { var M = T.mv; if (!M) return; var g2 = function (id) { var e = document.getElementById(id); return e ? e.value : null; }; var a = g2("ewt_dn"), b2 = g2("ewt_da"), c = g2("ewt_dw"); if (a != null) M.dn = a; if (b2 != null) M.da = b2; if (c != null) M.dw = c; }
+    function ewtShrink(f) {
+      return new Promise(function (ok, no) {
+        var fr = new FileReader(); fr.onerror = function () { no(new Error("That photo could not be read.")); };
+        fr.onload = function () { var im = new Image(); im.onerror = function () { no(new Error("That photo could not be read.")); };
+          im.onload = function () { var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, k = Math.min(1, 1100 / Math.max(w, h)); var c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL("image/jpeg", 0.6)); };
+          im.src = fr.result; };
+        fr.readAsDataURL(f);
+      });
+    }
+    function ewtDmgSave(x) {
+      ewtMvKeep(); ewtDmgKeep();
+      var M = T.mv, t = tok(); if (!t) { T.msg = "need-pin"; draw(); return; }
+      var note = String(M.dn || "").trim(), amt = Math.max(0, Math.round(Number(String(M.da || "").replace(/[^0-9.]/g, "")) || 0)), who = String(M.dw == null ? ((x.t === "partner" || x.t === "staff") ? x.h : "") : M.dw).trim();
+      if (!M.dk) { T.mvSay = "Tap Damaged or Lost."; draw(); return; }
+      if (note.length < 4) { T.mvSay = "Write what happened, in a line."; draw(); return; }
+      if (amt > 0 && !who) { T.mvSay = "Write who it is to be recovered from."; draw(); return; }
+      var hit = (T.dir.partners || []).concat(T.dir.staff || []).filter(function (p) { return key(p.n) === key(who); })[0];
+      if (who && !hit && ((T.dir.partners || []).length || (T.dir.staff || []).length)) { T.mvSay = who + " is not on the list - pick a name from the suggestions."; draw(); return; }
+      T.busy = true; T.mvSay = M.ph ? "Sending the photo and the report…" : "Saving…"; draw();
+      post({ action: "tkStaff", op: "event", tkTok: t, tid: x.i, code: x.c, kind: M.dk, site: x.s || "", who: hit ? hit.n : who, whoRef: hit ? (hit.i || "") : "", note: note, amount: amt, photo: M.ph || undefined }).then(function (r) {
+        T.busy = false;
+        if (!r || !r.ok) { T.mvSay = (r && r.err) || "Not saved - try again."; draw(); return; }
+        if (r.tool) { var p = ewtPub(r.tool); T.tools = T.tools.map(function (z) { return z.i === p.i ? p : z; }); }
+        var s = me(); put(MINI, { user: s ? s.user : "", at: Date.now(), tools: T.tools, dir: T.dir });
+        T.mv = null; T.mvSay = ""; T.msg = x.c + " reported " + M.dk.toLowerCase() + (amt ? " - Rs " + amt + " to recover from " + (hit ? hit.n : who) : "") + "."; draw();
+      }).catch(function () { T.busy = false; T.mvSay = "No signal - not saved."; draw(); });
+    }
+    function ewtMvKeep() { var M = T.mv; if (!M) return; var a = document.getElementById("ewt_to"), b = document.getElementById("ewt_site"), c = document.getElementById("ewt_note"); if (a) M.name = a.value; if (b) M.site = b.value; if (c) M.note = c.value; }
+    var WHO = { godown: "Godown", partner: "Plumber", site: "Site", staff: "Staff", unknown: "Not traced" };
+    function late(x) { return (x.t === "partner" || x.t === "site" || x.t === "staff") && x.since && days(x.since) > (x.due || LATE); }
+    function mine() { var s = me(); return s ? T.tools.filter(function (x) { return x.t === "staff" && key(x.h) === key(s.user); }) : []; }
+    function here() {
+      var names = []; try { names = (window.ewToolsCtx && window.ewToolsCtx()) || []; } catch (e) { names = []; }
+      return atNames(names);
+    }
+    /* 7 Dec 2026 - the tools at these names (a client, a site, a plumber), for any screen of the app: window.ewToolsAt */
+    function atNames(names) {
+      var ks = (names || []).map(key).filter(function (k) { return k.length > 2; }); if (!ks.length) return [];
+      return T.tools.filter(function (x) { var a = key(x.h), b = key(x.s); return ks.some(function (k) { return (a && (a === k || a.indexOf(k) === 0 || k.indexOf(a) === 0)) || (b && (b === k || b.indexOf(k) === 0 || k.indexOf(b) === 0)); }); });
+    }
+    function rs(n) { return n ? "₹" + Math.round(n).toLocaleString("en-IN") : "-"; }
+    function dmy(iso) { var d = new Date(iso); return isNaN(d) ? "" : ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + "/" + d.getFullYear(); }
+    function table(list, empty) {
+      if (!list.length) return '<div style="font-size:13px;color:#64748b;padding:6px 0">' + empty + '</div>';
+      var td = 'padding:5px 4px;border-bottom:1px solid #f1f5f9;vertical-align:top';
+      return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr>' + ["Tool", "With", "Since", "Value", ""].map(function (h, i) { return '<th style="text-align:' + (i === 2 || i === 3 ? 'right' : 'left') + ';font-size:12px;color:#64748b;padding:4px 4px;border-bottom:1px solid #e2e8f0;white-space:nowrap">' + h + '</th>'; }).join("") + '</tr>' +
+        list.map(function (x) { var d = x.since ? days(x.since) : 0, L = late(x);
+          return '<tr><td style="' + td + '"><b>' + esc(x.c) + '</b> ' + esc(x.n) + (x.mk || x.md ? '<div style="font-size:12px;color:#64748b">' + esc([x.mk, x.md].filter(Boolean).join(" ")) + '</div>' : '') + (x.cond !== "OK" ? ' <span style="color:#b91c1c;font-weight:700">' + esc(x.cond) + '</span>' : '') + '</td>' +
+            '<td style="' + td + '">' + esc(WHO[x.t] || x.t) + (x.h && x.t !== "godown" ? '<div style="font-size:12px;color:#334155">' + esc(x.h) + '</div>' : '') + (x.s && x.s !== x.h ? '<div style="font-size:12px;color:#64748b">at ' + esc(x.s) + '</div>' : '') + '</td>' +
+            '<td style="' + td + ';text-align:right;white-space:nowrap;' + (L ? 'color:#b91c1c;font-weight:700' : '') + '">' + (x.since ? esc(dmy(x.since)) + '<div style="font-size:12px">' + d + ' d' + (L ? ' late' : '') + '</div>' : '-') + '</td>' +
+            '<td style="' + td + ';text-align:right;white-space:nowrap">' + rs(x.v) + '</td>' +
+            '<td style="padding:2px 0;border-bottom:1px solid #f1f5f9;vertical-align:top"><button type="button" data-ewt="mv" data-i="' + esc(x.i) + '" style="min-height:44px;padding:0 8px;border:0;background:transparent;font-weight:700;color:#0d5c56;font-size:13px">Open &rsaquo;</button></td></tr>'; }).join("") + '</table></div>';
+    }
+    function sheet() {
+      if (T.mv) { var mx = T.tools.filter(function (z) { return z.i === T.mv.i; })[0]; if (mx) return ewtMvPanel(mx); T.mv = null; }
+      var s = me(), q = key(T.q), H = here(), M = mine();
+      /* 7 Dec 2026 - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and
+         transfer in every app". The WHOLE list, always: where every tool is, counted, each with its details and history. */
+      var F = { all: function () { return true; }, godown: function (x) { return x.t === "godown"; }, partner: function (x) { return x.t === "partner"; }, site: function (x) { return x.t === "site"; }, staff: function (x) { return x.t === "staff"; }, unknown: function (x) { return x.t === "unknown" || !WHO[x.t]; }, late: late, bad: function (x) { return x.cond !== "OK"; } };
+      var FN = [["all", "All"], ["godown", "In godown"], ["partner", "With plumbers"], ["site", "At sites"], ["staff", "With staff"], ["unknown", "Not traced"], ["late", "Held too long"], ["bad", "Damaged / lost"]];
+      var fk = F[T.f] ? T.f : "all";
+      var all = T.tools.filter(F[fk]).filter(function (x) { return !q || key([x.c, x.n, x.h, x.s, x.mk, x.md, x.sn].join(" ")).indexOf(q) >= 0; })
+        .sort(function (a, b2) { return a.c.localeCompare(b2.c, "en", { numeric: true }); });
+      var head = function (t) { return '<div style="font-weight:800;font-size:14px;margin:14px 0 2px;color:#0f172a">' + t + '</div>'; };
+      var h = '<div style="display:flex;align-items:center;gap:8px"><div style="font-weight:800;font-size:17px;flex:1">Tools</div>' +
+        '<button type="button" data-ewt="ref" style="min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700">' + (T.busy ? 'Loading…' : 'Refresh') + '</button>' +
+        '<button type="button" data-ewt="x" aria-label="Close" style="min-height:44px;min-width:44px;border-radius:10px;border:0;background:#f1f5f9;font-size:18px">&times;</button></div>';
+      if (T.msg === "need-pin") {
+        return h + '<div style="font-size:14px;margin:10px 0">Type your PIN once to see the tools on this phone' + (s ? ' (' + esc(s.user) + ')' : '') + '.</div>' +
+          '<div style="display:flex;gap:8px"><input id="ewt_pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" style="flex:1;min-height:44px;font-size:16px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px"/>' +
+          '<button type="button" data-ewt="pin" style="min-height:44px;padding:0 16px;border-radius:10px;border:0;background:#0d5c56;color:#fff;font-weight:700">Open</button></div>';
+      }
+      h += (T.msg ? '<div style="font-size:13px;color:' + (/is with you|handed to|back in the godown| reported /.test(T.msg) ? '#0f766e' : '#b45309') + ';margin-top:6px">' + esc(T.msg) + '</div>' : '') +
+        (T.at ? '<div style="font-size:12px;color:#64748b">List of ' + new Date(T.at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) + ' &middot; ' + T.tools.length + ' tools</div>' : '');
+      h += head("With you &middot; " + M.length) + table(M, "No tool is on your name.");
+      if (H.length) h += head("At this client / site / plumber &middot; " + H.length) + table(H, "");
+      h += head("Every tool &middot; " + T.tools.length + (T.tools.length ? ' &middot; value ' + rs(T.tools.reduce(function (t, x) { return t + x.v; }, 0)) : '')) +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0">' + FN.map(function (o) { var n = T.tools.filter(F[o[0]]).length; if (!n && o[0] !== "all") return ''; return '<button type="button" data-ewt="f" data-k="' + o[0] + '" style="min-height:44px;padding:0 10px;border-radius:22px;font-size:13px;font-weight:700;border:1px solid ' + (fk === o[0] ? '#0d5c56;background:#0d5c56;color:#fff' : (o[0] === "late" || o[0] === "bad" ? '#fca5a5;background:#fff;color:#b91c1c' : '#cbd5e1;background:#fff;color:#0f172a')) + '">' + o[1] + ' ' + n + '</button>'; }).join("") + '</div>' +
+        '<input id="ewt_q" value="' + esc(T.q) + '" placeholder="Find a tool, a plumber or a site" autocomplete="off" style="width:100%;min-height:44px;font-size:15px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px;margin:4px 0 6px;box-sizing:border-box"/>' +
+        table(all.slice(0, 400), q ? "Nothing matches." : "No tool here.");
+      h += '<a href="../tooltrack/" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;border-radius:12px;background:#0d5c56;color:#fff;font-weight:800;text-decoration:none">Open Tool Tracking</a>';
+      return h;
+    }
+    var fab, ov;
+    function draw() {
+      var s = me();
+      if (!fab) {
+        fab = document.createElement("button"); fab.type = "button"; fab.id = "ewtFab"; fab.setAttribute("data-ewt", "open");
+        fab.style.cssText = "position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #0d5c56;background:#fff;color:#0d5c56;font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(15,23,42,.18)";
+        document.body.appendChild(fab);
+        ov = document.createElement("div"); ov.id = "ewtOv"; ov.style.cssText = "position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.5);display:none;align-items:flex-end;justify-content:center";
+        ov.innerHTML = '<div id="ewtIn" style="background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:inherit;color:#0f172a"></div>';
+        document.body.appendChild(ov);
+        document.addEventListener("click", click, true);
+        document.addEventListener("change", function (e) {
+          if (!e.target || e.target.id !== "ewt_ph" || !T.mv) return;
+          var f = e.target.files && e.target.files[0]; if (!f) return;
+          ewtMvKeep(); ewtDmgKeep();
+          ewtShrink(f).then(function (d) { if (T.mv) { T.mv.ph = d; draw(); } }).catch(function (er) { T.mvSay = er.message; draw(); });
+        });
+        document.addEventListener("input", function (e) { if (e.target && e.target.id === "ewt_q") { T.q = e.target.value; var pos = e.target.selectionStart; draw(); var n = document.getElementById("ewt_q"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { } } } });
+      }
+      if (fab && !fab.isConnected) { document.body.appendChild(fab); document.body.appendChild(ov); }   /* an app that repaints the whole body (the CRM) took them with it */
+      var M = s ? mine() : [], lt = M.filter(late).length;
+      fab.style.display = s && !document.getElementById("ln") ? "" : "none";
+      fab.innerHTML = "&#128295; Tools" + (M.length ? ' <span style="background:' + (lt ? '#b91c1c' : '#0d5c56') + ';color:#fff;border-radius:10px;padding:1px 7px;font-size:12px">' + M.length + '</span>' : '');
+      ov.style.display = T.open ? "flex" : "none";
+      if (T.open) document.getElementById("ewtIn").innerHTML = sheet();
+    }
+    function click(e) {
+      var b = e.target.closest && e.target.closest("[data-ewt]");
+      if (!b) { if (T.open && e.target === ov) { T.open = false; draw(); } return; }
+      e.preventDefault(); e.stopPropagation();
+      var k = b.getAttribute("data-ewt");
+      if (k === "open") { T.open = true; draw(); pull(false); return; }
+      if (k === "x") { T.open = false; T.mv = null; draw(); return; }
+      if (k === "f") { T.f = b.getAttribute("data-k"); draw(); return; }
+      if (k === "mv") { T.mv = { i: b.getAttribute("data-i"), type: "partner" }; T.mvSay = ""; draw(); return; }
+      if (k === "mvx") { T.mv = null; draw(); return; }
+      if (k === "dmg") { ewtMvKeep(); T.mv.dmg = 1; T.mvSay = ""; draw(); return; }
+      if (k === "dk") { ewtMvKeep(); ewtDmgKeep(); T.mv.dk = b.getAttribute("data-k"); draw(); return; }
+      if (k === "ty") { ewtMvKeep(); T.mv.type = b.getAttribute("data-k"); T.mv.name = ""; draw(); return; }
+      var mx = T.mv && T.tools.filter(function (z) { return z.i === T.mv.i; })[0];
+      if (mx && k === "dsave") { ewtDmgSave(mx); return; }
+      if (mx && k === "take") { var s0 = me(); if (s0) ewtMove(mx, { type: "staff", name: s0.user }); return; }
+      if (mx && k === "gd") { ewtMove(mx, { type: "godown" }); return; }
+      if (mx && k === "give") {
+        ewtMvKeep(); var M = T.mv, nm = String(M.name || "").trim(), ty = M.type || "partner";
+        var list = ty === "partner" ? T.dir.partners : ty === "site" ? T.dir.sites : T.dir.staff, hit = (list || []).filter(function (p) { return key(p.n) === key(nm); })[0];
+        if (nm.length < 2) { T.mvSay = "Type or pick the name."; draw(); return; }
+        if (!hit && (list || []).length) { T.mvSay = nm + " is not on the list - pick a name from the suggestions."; draw(); return; }
+        ewtMove(mx, { type: ty, name: hit ? hit.n : nm, ref: hit ? (hit.i || "") : "", code: hit ? (hit.c || "") : "", site: ty === "site" ? (hit ? hit.n : nm) : String(M.site || "").trim(), note: M.note || "" });
+        return;
+      }
+      if (k === "ref") { T.msg = ""; pull(true); return; }
+      if (k === "pin") { var v = (document.getElementById("ewt_pin") || {}).value; T.msg = ""; b.disabled = true; login(v).then(function (ok) { if (ok) pull(true); else draw(); }); }
+    }
+    function start() { if (!document.body) return setTimeout(start, 200); load(); draw(); pull(false); setInterval(function () { if (!T.open) draw(); }, 15000);   /* never repaints the sheet under a typed PIN or search */ }
+    window.ewToolsAgain = function () { try { draw(); } catch (e) { } };
+    window.ewToolsAt = function (names) { try { if (!T.tools.length) load(); return atNames(names).filter(function (x) { return x.t !== "godown"; }).map(function (x) { return { code: x.c, name: x.n, type: WHO[x.t] || x.t, who: x.h, site: x.s, days: x.since ? days(x.since) : 0, late: late(x) }; }); } catch (e) { return []; } };
+    start();
+})();
+</script>
 </body>
 </html>
