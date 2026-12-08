@@ -13,6 +13,6 @@ H.eq("no row on that day: nothing is written", F.admOldRows("Sanjeev Aggarwal", 
 ROWS[0].notes = JSON.stringify({ from: "2026-09-26", architect: 3 });
 H.eq("unchanged: nothing is written", F.admOldRows("Sanjeev Aggarwal", "2026-09-26", { k: { brand: "Huliot HT PRO", vals: { architect: "3" } } }).rows.length, 0);
 var S = H.read("team");
-H.ok("Set rates on a delivery before the card opens its own sheet, boxes open", /if \(_old\) return modalAdmChallanOld\(c, cl, brands, line, _old\);/.test(S) && /admCell\(cl, b, m\.role, v, false, day\)/.test(S) && /incCardLive\(""\) && !oldDay\) ro = true/.test(S));
+H.ok("Set rates on a delivery before the card opens its own sheet, boxes open", /if \(_old\) return modalAdmChallanOld\(c, cl, brands, line, _old\);/.test(S) && /admCell\(cl, b, m\.role, v, false, day\)/.test(S) && /if \(role !== "disc" && incCardLive\(""\) && !oldDay\) \{/.test(S));
 H.ok("the save is logged", /auditFact\("rate:before-card", aoCl/.test(S));
 H.done();
