@@ -5,8 +5,8 @@ var ctx = { S: { data: {
     sites: [{ id: "s1", name: "Sector 13 house", client: "Ashish Bhuker", mobile: "8168306759", createdBy: "Imran", createdAt: "2026-10-05" }],
     associates: [{ id: "a1", code: "PL07", name: "Ramesh", role: "Plumber", mobile: "9813562642" }],
     team: [{ name: "Sonu", role: "sales", mobile: "9999900000" }] } },
-  isCancelled: function () { return false; }, esc: function (s) { return String(s == null ? "" : s); }, dmy: function (s) { return s; }, roleIs: function (r) { return ctx.admin && r === "admin"; } };
-var F = H.lift("team", ["mobHits", "mobChkHtml", "mobNewSiteHtml", "mobAdminBtn", "mobPersonOf"], ctx);
+  isCancelled: function () { return false; }, plural: function (n, w) { return n + " " + w + (n === 1 ? "" : "s"); }, mstOf: function (n) { return ctx.mst[n] || ""; }, mstSites: function (m) { return ctx.under[m] || []; }, mst: {}, under: {}, esc: function (s) { return String(s == null ? "" : s); }, dmy: function (s) { return s; }, roleIs: function (r) { return ctx.admin && r === "admin"; } };
+var F = H.lift("team", ["mobHits", "mobChkHtml", "mobNewSiteHtml", "mobAdminBtn", "mobPersonOf", "nsMaster", "nsBannerHtml"], ctx);
 var L = F.mobHits("8168306759", "");
 H.eq("client and site both found (a +91 number matches)", L.map(function (x) { return x.kind; }).join(","), "client,site");
 var h = F.mobChkHtml("8168306759", "");
@@ -28,4 +28,13 @@ H.ok("a new site must name the site", /Add the site after his name/.test(src));
 var vs = H.read("visit").replace(/\/\*[\s\S]*?\*\//g, " ");
 H.ok("Visit: a client's number offers + New site for him, not a second person", /data-act="cn-newsite"/.test(vs) && !/Another site &mdash; save him/.test(vs));
 H.ok("Visit: a partner's or staff number cannot become a client", /if \(notCl && !mineC\)/.test(vs));
+/* 6.9.1102 - the new-site form says so with the master tick; the save does not ask the same-mobile question twice */
+ctx.S.newSiteOf = { from: "Aastha Ji", mob: "8558927855" };
+var nb = F.nsBannerHtml();
+H.ok("new-site form: says New site for him, tick on, bills through him", /New site for Aastha Ji/.test(nb) && /id="c_nsmst" checked/.test(nb) && /Bill through <b>&nbsp;Aastha Ji/.test(nb));
+ctx.mst["Space Construction - MT Site"] = "Space Construction"; ctx.under["Space Construction"] = ["Space Construction - MT Site", "Space Construction - Sec 12 Site"];
+ctx.S.newSiteOf = { from: "Space Construction - MT Site", mob: "9000000001" };
+H.ok("a site already under a master bills the new one through the same master", /Bill through <b>&nbsp;Space Construction&nbsp;/.test(F.nsBannerHtml()) && /2 sites already under him/.test(F.nsBannerHtml()));
+H.ok("Already registered names the master account", /Master account <b>Space Construction<\/b>/.test(F.mobNewSiteHtml([{ kind: "client", what: "Space Construction - MT Site" }])));
+H.ok("the save skips the second duplicate question for a new site / admin exception", /if \(_ns \|\| _ao\) \{/.test(src) && /mstWrite\(_nc\.name, _nsM\)/.test(src));
 H.done();
