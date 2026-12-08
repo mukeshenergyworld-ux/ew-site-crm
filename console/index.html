@@ -198,7 +198,7 @@ h2{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
 
 <div id="app">
   <header>
-    <div style="min-width:0"><h1>Energy World console</h1>
+    <div style="min-width:0"><h1>Energy World console <small id="hVer" style="font-size:12px;font-weight:600;opacity:.7"></small></h1>
       <div class="s" id="hSub">Broadcast &middot; log</div></div>
     <div style="margin-left:auto;display:flex;gap:4px">
       <button class="lnkb" id="hRef" style="color:#9FB0AA;font-size:16px" onclick="ewRefresh()"
@@ -1028,7 +1028,8 @@ function ewRefresh(){
    Nothing you have typed or queued is touched. The sign-in and the
    offline queue live in localStorage and this never goes near them.
 --------------------------------------------------------------------- */
-var BUILD  = '2026.10.31-1';        /* which build of this file is running */
+var BUILD  = '2026.12.08-1';   /* 2026.12.08-1: HIS WORDS "show app version on every app on top" - the build beside the title */        /* which build of this file is running */
+try { var _hv = document.getElementById('hVer'); if (_hv) _hv.textContent = 'v' + BUILD; } catch (eV) {}   /* on top */
 var APPKEY = 'CONSOLE';
 var VKEY   = 'ew_console_ver_v1';
 var VNEW   = '', VBUSY = false;
