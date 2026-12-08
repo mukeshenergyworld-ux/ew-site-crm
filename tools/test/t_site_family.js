@@ -2,8 +2,8 @@
    with the shapes measured on his book (Gurjinder Sec 18, Naveen Kundu Hk Textiles, Lucky Residents, a lead with no card). */
 var H = require("./harness.js");
 var src = H.read("team");
-var body = ["mstKinRec", "stuckWords", "sitesNoCard"].map(function (n) { return H.fnOf(src, n); }).join("\n");
-var alias = { "ar. gurjinder singh": "Ar Gurjinder Singh" };
+var body = ["dgKey", "mstKinRec", "stuckWords", "sitesNoCard"].map(function (n) { return H.fnOf(src, n); }).join("\n");
+var alias = {};   /* "Ar. Gurjinder Singh" / "Ar Gurjinder Singh": one dgKey - the merge cannot alias them, the key joins them */
 var S = { data: {
   clients: [
     { name: "Ar Gurjinder Singh" }, { name: "Ar. Gurjinder Singh" },
@@ -39,4 +39,20 @@ var s2 = src.replace(/\/\*[\s\S]*?\*\//g, " ");
 H.ok("the save question leaves his family out", /return !mstKinRec\(_dsr, hc\);/.test(s2));
 H.ok("the Duplicate check leaves his family out", /return !ids\.some\(function \(o\) \{ return o !== id && mstKinRec\(rr, byId\[o\]\); \}\);/.test(s2));
 H.ok("making the card files site:card, the row is never written", /action: "site:card"/.test(s2) && !/save\("sites", \{ id: _mk/.test(s2));
+/* the partial merge measured on his book: LD063 main, LD033 an alias, LD159 kept apart from each, all in one millisecond */
+var body2 = ["dgKey", "dupDecisions", "dupAliasMap", "dupMainName"].map(function (n) { return H.fnOf(src, n); }).join("\n");
+var T = "2026-12-08T16:00:00.000Z", S2 = { data: { audit: [
+  { action: "dup:keep", createdAt: T, target: "L3 L1", detail: "{}" },
+  { action: "dup:keep", createdAt: T, target: "L3 L5", detail: "{}" },
+  { action: "dup:fix", createdAt: T, target: "L1 L5", detail: JSON.stringify({ main: "L1", mainName: "Mahavir Traders", aliases: [{ id: "L5", name: "Mahabir Traders" }] }) },
+  { action: "dup:fix", createdAt: "2026-12-08T16:00:01.000Z", target: "L9", detail: JSON.stringify({ main: "L9", mainName: "Vijay Gupta", aliases: [{ id: "L9", name: "Viajy Gupta" }] }) },
+  { action: "dup:keep", createdAt: "2026-12-08T16:00:02.000Z", target: "L9 L7", detail: "{}" } ] } };
+var lib2 = new Function("S", "DUP_ACTIONS", "var _aliasCache = null;\n" + body2 + "\nreturn { main: dupMainName };")(S2,
+  { "dup:keep": 1, "dup:fix": 1, "dup:reopen": 1, "dup:manage": 1 });
+H.ok("a partial merge holds: Mahabir is filed under Mahavir after the site was kept apart from both", lib2.main("Mahabir Traders") === "Mahavir Traders");
+H.ok("a rename is not undone by an answer about another pair", lib2.main("Viajy Gupta") === "Vijay Gupta");
+S2.data.audit.push({ action: "dup:keep", createdAt: "2026-12-08T17:00:00.000Z", target: "L1 L5", detail: "{}" });
+var lib3 = new Function("S", "DUP_ACTIONS", "var _aliasCache = null;\n" + body2 + "\nreturn { main: dupMainName };")(S2,
+  { "dup:keep": 1, "dup:fix": 1, "dup:reopen": 1, "dup:manage": 1 });
+H.ok("\"different people\" on the pair itself still takes them apart", lib3.main("Mahabir Traders") === "Mahabir Traders");
 H.done();
