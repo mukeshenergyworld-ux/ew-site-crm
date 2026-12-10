@@ -52,7 +52,7 @@ var V = H.lift("service", ["spPhotos"], { S: { data: { audit: [
   { action: "spare:photo", createdAt: "2026-12-05", detail: JSON.stringify({ spareId: "S1", url: "u2" }) }] } },
   sv2J: function (x) { try { return JSON.parse(x); } catch (e) { return {}; } } });
 H.eq("the latest photo of a spare wins", V.spPhotos().S1.url, "u2");
-H.ok("Spares & prices is on Home and on the engineer's Jobs", /data-k="spares">Spares &amp; prices/.test(src) && /data-k="spares" style="min-height:52px">Spares/.test(src) && /spares: viewSpares/.test(src));
+H.ok("Spares & prices is on Home and on the engineer's Jobs (4.18.0: the Spares list tile, top row of both)", /<button data-act="tab" data-k="spares" style="background:#0f766e">[\s\S]{0,120}Spares list/.test(src) && /var h = svTop4\(pend\.length, late\.length, _ewn\.open\)/.test(src) && /var h = svTop4\(pend\.length, pend\.filter/.test(src) && /spares: viewSpares/.test(src));
 
 /* 4. an engineer's own complaint is assigned to him */
 H.ok("an engineer registering a complaint is assigned to it", /if \(svEng\(\)\) N\.eng = S\.user/.test(nc("sv2NewSave")));
