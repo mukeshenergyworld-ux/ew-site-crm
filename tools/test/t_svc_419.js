@@ -20,4 +20,7 @@ H.ok("4.20.0: the commissioning list says Delivered, not yet commissioned", /Del
 H.ok("4.21.0: spares come from the master catalogue - code, name, unit, price - linked to their godown stock", /function spCatAdd\(code\)/.test(bare) && /code: String\(p\.code\), name: String\(p\.desc \|\| p\.code\)/.test(bare) && /from: "catalogue"/.test(bare) && /data-act="sp-cat"/.test(bare));
 H.ok("4.21.0: + New spare stays for one not in the catalogue", /\+ New spare \(not in catalogue\)/.test(bare));
 H.ok("4.21.0: removing is a spare:off row (kept), remove-all asks twice, a Removed list with Bring back", /action: "spare:off"/.test(bare) && /Tap again: remove all/.test(bare) && /data-act="sp-back"/.test(bare) && /function spares\(\)   \{ return sparesAll\(\)\.filter\(function \(x\) \{ return !spOff\(x\.id\); \}\); \}/.test(bare));
+/* 4.22.0 */
+H.ok("4.22.0: spare rows this phone writes are kept on the phone and merged (the server sends service no spare:* rows)", /var SP_LOCAL = "ew_service_spare_rows"/.test(bare) && /function spAudit\(\)/.test(bare) && /function spPut\(a\)/.test(bare) && !/\(S\.data\.audit = S\.data\.audit \|\| \[\]\)\.push\((a|la|_su)\); saveRow\("audit", \1\)/.test(bare.slice(bare.indexOf("function spStockMap"), bare.indexOf("function spSave"))));
+H.ok("4.22.0: a spare whose own code is a catalogue code is linked by it", /var c = x && x\.code \? spCatOf\(x\.code\) : null;/.test(bare));
 H.done();

@@ -39,7 +39,7 @@ var SS = { S: { data: { spares: [{ id: "S1", code: "SP-004", name: "MPV seal kit
   num: function (x) { return Number(String(x).replace(/,/g, "")) || 0; }, mintId: function (p) { return p + "-1"; }, saveRow: function (tab, row) { saved.push([tab, row]); },
   render: function () {}, money: function (n) { return "Rs " + n; }, api: function () { return Promise.resolve(null); }, el: function () { return null; }, val: function () { return ""; },
   canRecord: function () { return SS.rec !== false; }, PRODUCTS: [], sv2J: function (x) { try { return JSON.parse(x || "{}"); } catch (e) { return {}; } }, sv2FinSheet: function () { return ""; } };
-var LIFT = ["spSave", "spKeep", "spCanEdit", "spCanPrice", "spStockOf", "spStockMap", "spCatOf"];
+var LIFT = ["spSave", "spKeep", "spCanEdit", "spCanPrice", "spStockOf", "spStockMap", "spCatOf", "spAudit", "spPut", "spLocal"];
 var SP = H.lift("service", LIFT, SS);
 SP.spSave(null);
 H.eq("a new spare is saved to the spares tab", saved.length && saved[0][0], "spares");
@@ -51,7 +51,7 @@ var SP2 = H.lift("service", LIFT, SS); SP2.spSave(null);
 H.ok("4.19.0: an engineer (service) adds a spare, but the price he typed is not kept - prices are the owner's", saved.length === 1 && saved[0][1].price === "");
 SS.rec = false; SS.S.sp = { name: "Yoke ring" }; saved = []; H.lift("service", LIFT, SS).spSave(null);
 H.ok("someone outside service / admin cannot add spares", saved.length === 0 && /service team and the owner/.test(SS.last));
-var V = H.lift("service", ["spPhotos"], { S: { data: { audit: [
+var V = H.lift("service", ["spPhotos", "spAudit", "spLocal"], { S: { data: { audit: [
   { action: "spare:photo", createdAt: "2026-12-01", detail: JSON.stringify({ spareId: "S1", url: "u1" }) },
   { action: "spare:photo", createdAt: "2026-12-05", detail: JSON.stringify({ spareId: "S1", url: "u2" }) }] } },
   sv2J: function (x) { try { return JSON.parse(x); } catch (e) { return {}; } } });
