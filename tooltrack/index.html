@@ -10,30 +10,30 @@
 <link rel="icon" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
 <style>
-/* Tool Tracking - who is holding which tool. 17 Nov 2026.
+/* Tool Tracking - who is holding which tool. 17 Nov 2026; redesigned 2.0.0 (10 Dec 2026).
    HIS WORDS: "we will register manually which tool is with whom, contractor or at godown ... I will make a tool list
    manually, assigning tool will be picked from that list only ... everyone can login with their CRM or Challan app
    login ... tools transferred from one site to other will be marked at the time of transferring, like debit credit ...
    linked to CRM, Visit, Service and Challan app ... in Saathi it will show the plumbing contractor which tool he has."
-   HIS ANSWERS: any staff transfers; the giver's entry is enough; every piece separately; damage is logged with the
-   site, the man and what is to be recovered; numbering starts fresh.
    ONE RULE: a tool has one holder at a time. A movement is a line (from -> to) that is never edited. */
 :root{--ink:#0D2340;--navy:#1F3A5F;--paper:#F4F6F9;--card:#fff;--line:#DCE3EA;--muted:#5E6875;--org:#E8762C;--ok:#166534;--bad:#b91c1c;--amb:#b45309}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 input,textarea,select{font:inherit;font-size:16px}
-.wrap{max-width:760px;margin:0 auto;padding:0 14px 30px}
+/* 2.0.0 - wider on a computer, so the whole tools table fits (it was cut off at Value) */
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 30px}
 header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
-header .row{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px}
+header .row{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px}
 header .t{flex:1;min-width:0}header b{display:block;font-size:16px}header small{display:block;font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hb{min-height:44px;min-width:44px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:10px;font-weight:700;padding:0 12px;font-size:14px}
 h2{font-size:18px;margin:14px 0 6px}h3{font-size:15px;margin:12px 0 4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
 .meta{font-size:13px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
-.btn.full{width:100%}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.warn{background:#fff;color:var(--bad);border:1px solid #fca5a5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.full{width:100%}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.warn{background:#fff;color:var(--bad);border:1px solid #fca5a5}.btn.red{background:var(--bad);color:#fff}
 .btn.sm{min-height:44px;font-size:14px;padding:0 12px}.btn:disabled{opacity:.6}
+.btn.xs{min-height:36px;font-size:12.5px;padding:0 9px;border-radius:9px;white-space:nowrap}
 label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 4px}
 input[type=text],input[type=password],input[type=search],input[type=number],textarea,select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink)}
 textarea{min-height:80px;resize:vertical}
@@ -42,52 +42,94 @@ textarea{min-height:80px;resize:vertical}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap}
 .p-godown{background:#dcfce7;color:var(--ok)}.p-partner{background:#dbeafe;color:#1d4ed8}.p-site{background:#ede9fe;color:#6d28d9}.p-staff{background:#e0f2fe;color:#0369a1}.p-unknown{background:#fef3c7;color:#92400e}
-.p-Damaged,.p-Lost{background:#fee2e2;color:var(--bad)}.p-Scrapped,.p-off{background:#f1f5f9;color:#64748b}
-.code{display:inline-block;font-size:12px;font-weight:800;color:#1F3A5F;background:#E8EEF5;border-radius:6px;padding:1px 7px;margin-right:6px;font-variant-numeric:tabular-nums}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:64px;text-align:left;color:var(--ink)}
+.p-Damaged,.p-Lost,.p-bad{background:#fee2e2;color:var(--bad)}.p-Scrapped,.p-off{background:#f1f5f9;color:#64748b}
+.code{display:inline-block;font-size:12px;font-weight:800;color:#1F3A5F;background:#E8EEF5;border-radius:6px;padding:1px 7px;margin-right:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:64px;text-align:left;color:var(--ink);cursor:pointer}
 .stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.stat span{display:block;font-size:12px;color:var(--muted);font-weight:700}
 .stat.on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}.stat.alert b{color:var(--bad)}
-.tool{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-.tool .bx{flex:none;width:26px;height:26px;border:2px solid #94a3b8;border-radius:7px;margin-top:2px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
-.tool.sel .bx{background:var(--navy);border-color:var(--navy)}.tool.sel{border-color:var(--navy);background:#f1f5fb}
-.tool .mid{flex:1;min-width:0}.tool .nm{font-weight:800;font-size:15px;overflow-wrap:anywhere}
-.kv{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:14px}.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media (min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:900px){.stats{grid-template-columns:repeat(7,1fr)}}
+/* a phone: the tiles in four across, a narrower name column so more counts show beside it */
+@media (max-width:559px){.stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{min-height:54px;padding:6px 7px}.stat b{font-size:17px}.stat span{font-size:11px;line-height:1.2}
+  .tcell{min-width:150px;max-width:190px;gap:8px}.tcell .nm{font-size:13.5px}.thumb{width:52px;height:52px}.nb{min-width:46px}}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:14px}.kv dt{color:var(--muted);font-weight:700}.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
 .hist{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:8px 0;font-size:14px}.hist.ev{border-color:#fca5a5}
+/* tables - his rule: every data display is a table */
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0}
-table.t{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
-table.t th{background:var(--navy);color:#fff;font-size:12px;font-weight:800;text-align:left;padding:8px 8px;white-space:nowrap;position:sticky;top:0}
-table.t td{padding:7px 8px;border-top:1px solid #eef2f7;vertical-align:middle}
+table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:13.5px}
+table.t th{background:var(--navy);color:#fff;font-size:12px;font-weight:800;text-align:left;padding:9px 8px;white-space:nowrap;position:sticky;top:0;z-index:1}
+table.t td{padding:8px;border-top:1px solid #eef2f7;vertical-align:middle;background:#fff}
 table.t tr:nth-child(even) td{background:#f8fafc}
 table.t .r{text-align:right;font-variant-numeric:tabular-nums}table.t .c{text-align:center}
 table.t tr.tot td{background:#e2e8f0!important;font-weight:800}
 table.t tr.on td{background:#ecfdf5!important}
 table.t tr.tap{cursor:pointer}
-.nb{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:36px;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
-.nb.z{color:#94a3b8;border-color:transparent;background:transparent}.nb.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.dl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+table.t tr.tap:hover td{background:#f1f5fb}
+/* the first column (photo + name) stays in view while the numbers scroll on a phone */
+table.t .stk1{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 #e2e8f0}
+table.t th.stk1{z-index:3}
+.tcell{display:flex;gap:10px;align-items:center;min-width:190px;max-width:300px}
+.tcell .nm{font-weight:800;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}
+.tcell small{display:block;color:#64748b;font-size:12px;font-weight:600}
+/* the tool's picture: big enough to recognise the tool; a tap opens it full */
+.thumb{flex:none;width:64px;height:64px;border-radius:10px;object-fit:cover;background:#eef2f7;border:1px solid var(--line);cursor:zoom-in;display:block}
+.thumb.s{width:44px;height:44px;border-radius:8px}
+.thumb.none{display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:22px;cursor:default}
+/* a count is a labelled button: what it is, and a tap shows where each piece is */
+.nb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;min-height:44px;padding:2px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:800;font-size:15px;color:var(--navy);font-variant-numeric:tabular-nums;cursor:pointer}
+.nb small{font-size:10px;font-weight:700;opacity:.75;line-height:1.1}
+.nb.z{color:#cbd5e1;border-color:transparent;background:transparent;cursor:default}
+.nb.godown{background:#f0fdf4;border-color:#bbf7d0;color:var(--ok)}.nb.partner{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.nb.site{background:#f5f3ff;border-color:#ddd6fe;color:#6d28d9}.nb.staff{background:#f0f9ff;border-color:#bae6fd;color:#0369a1}
+.nb.unknown{background:#fffbeb;border-color:#fde68a;color:#92400e}.nb.bad{background:#fef2f2;border-color:#fecaca;color:var(--bad)}
+.dl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.dlbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:10px 0}
+.dlbar .lb{flex:1;min-width:160px;font-weight:800;font-size:14px}
 .empty{color:var(--muted);text-align:center;padding:26px 8px}
-.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0D2340;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:90;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0D2340;color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;z-index:95;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(13,35,64,.45);display:flex;align-items:flex-end;justify-content:center}
-.sheet .in{background:var(--paper);width:100%;max-width:760px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+.sheet .in{background:var(--paper);width:100%;max-width:980px;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+@media (min-width:900px){.sheet{align-items:center}.sheet .in{border-radius:18px;max-height:88vh}}
 .sheet .hd{display:flex;gap:10px;align-items:center}.sheet .hd h2{flex:1;margin:0;min-width:0}
+.whead{display:flex;gap:12px;align-items:center;margin:8px 0}
+.whead .thumb{width:84px;height:84px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .row{max-width:760px;margin:0 auto;display:flex}
+nav.tabs .row{max-width:1180px;margin:0 auto;display:flex}
 nav.tabs button{flex:1;min-height:56px;border:0;background:transparent;font-weight:800;font-size:13px;color:var(--muted)}
 nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
 .bar{position:fixed;left:0;right:0;bottom:calc(57px + env(safe-area-inset-bottom));z-index:31;padding:8px 14px;background:#fff;border-top:1px solid var(--line)}
-.bar .row{max-width:760px;margin:0 auto;display:flex;gap:8px}
+.bar .row{max-width:1180px;margin:0 auto;display:flex;gap:8px}
 .pick{max-height:260px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:6px}
 .pick button{display:block;width:100%;text-align:left;min-height:48px;padding:6px 12px;border:0;border-bottom:1px solid #eef2f6;background:#fff;font-size:15px;color:var(--ink)}
 .pick button.on{background:#e8eef6;font-weight:800}.pick button small{display:block;font-size:12px;color:var(--muted)}
+/* 2.0.0 - every name box: a drop-down that suggests as you type, and "+ Add as new" when it is not on the list */
+.cb{position:relative}
+.cb .cbw{position:relative}
+.cb .cbw input{padding-right:46px}
+.cb .cbx{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:transparent;color:var(--muted);font-size:16px;cursor:pointer}
+.cbl{display:none;position:absolute;left:0;right:0;top:100%;z-index:60;max-height:300px;overflow-y:auto;background:#fff;border:1px solid #94a3b8;border-radius:10px;box-shadow:0 10px 24px rgba(13,35,64,.18);margin-top:4px}
+.cbl.open{display:block}
+.cbl button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;min-height:48px;padding:6px 12px;border:0;border-bottom:1px solid #eef2f6;background:#fff;font-size:15px;color:var(--ink);cursor:pointer}
+.cbl button:hover,.cbl button.hi{background:#eef4fb}
+.cbl button small{display:block;font-size:12px;color:var(--muted)}
+.cbl button b{font-weight:800}
+.cbl button.new{color:#0f766e;font-weight:800}
+.cbl .thumb{width:36px;height:36px;border-radius:7px}
+.cbok{font-size:12.5px;margin-top:4px;color:var(--ok);font-weight:700}.cbok.new{color:#0f766e}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grp{cursor:pointer}.grp .top{display:flex;gap:8px;align-items:center}.grp .nm{flex:1;min-width:0;font-weight:800;overflow-wrap:anywhere}
 .rec{color:var(--bad);font-weight:800}
-@media (min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}
 .p-late{background:#fee2e2;color:var(--bad)}
 .ph{display:block;margin-top:6px;max-width:220px}.ph img{width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .phprev{display:flex;gap:10px;align-items:center;margin-top:6px}.phprev img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.zoom img{max-width:100%;max-height:78vh;border-radius:12px;background:#fff}
+.zoom .zb{display:flex;gap:8px;margin-top:12px}
+.reasons{display:flex;flex-wrap:wrap;gap:6px}
+.warnbox{background:#fef2f2;border:1px solid #fecaca;color:#7f1d1d;border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+.busyov{position:fixed;inset:0;z-index:90;background:rgba(13,35,64,.35);display:flex;align-items:center;justify-content:center}
+.busyov div{background:#fff;border-radius:14px;padding:16px 20px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #scanv{width:100%;max-height:60vh;border-radius:12px;background:#000}
 #print{display:none}
 @media print{
@@ -100,9 +142,6 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
 .sk{border:0.3mm dashed #888;border-radius:2mm;padding:2.5mm;display:flex;gap:2.5mm;align-items:center;break-inside:avoid;height:34mm}
 .sk svg{width:29mm;height:29mm;flex:none}.sk .r{min-width:0}.sk .e{font-size:7pt;letter-spacing:.08em;font-weight:700}.sk .c{font-size:15pt;font-weight:900;line-height:1.1}
 .sk .n{font-size:8.5pt;line-height:1.2;max-height:21pt;overflow:hidden}.sk .f{font-size:6.5pt;color:#444;margin-top:1mm}
-.stm h1{font-size:16pt;margin:0}.stm .sub{font-size:10pt;color:#333;margin:2mm 0 4mm}
-.stm table{width:100%;border-collapse:collapse;font-size:9.5pt}.stm th,.stm td{border:0.3mm solid #999;padding:1.5mm 2mm;text-align:left;vertical-align:top}
-.stm th{background:#eee}.stm td.r,.stm th.r{text-align:right}.stm .sig{display:flex;gap:20mm;margin-top:18mm}.stm .sig div{flex:1;border-top:0.3mm solid #000;padding-top:1.5mm;font-size:9pt}
 </style>
 </head>
 <body>
@@ -110,7 +149,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "1.4.0";   /* 1.4.0 (6 Dec 2026) - HIS RULE: "show all in table format, make it a standard rule for every data display", and "show in table format total tools how many of a category, issued to plumber how many (click to view), issued at site how many (click to view), its price (click and edit with PIN); download complete tool data in PDF or Excel, and the list with a plumber or a site to present to them". Tools: one row a tool (Total / Godown / Plumbers / Sites / Staff / Not traced / Damaged / Price / Value) - every number opens its pieces as a table; the price is changed for every piece of that tool after the PIN is typed again. Every piece, Who has what and the Log are tables. Excel (CSV) and PDF of everything, of a tool, of a holder. Picking a tool already on the list in Add tools shows how many we have and with whom. 1.3.0 - 1.3.0 (6 Dec 2026) - HIS WORDS: "simple tool tracking: tool picture, how many pieces, tool name, unique serial for EACH piece, where is the tool (godown / plumber / client site), everything drop-down with add new". One "Add tools" sheet: photo first, the name picked from the tools already on the list (or typed new), - / + for the pieces with the numbers each piece will get shown before saving (EWT-006 to EWT-010), and where they are now - Godown, a plumber, a site or staff picked from the CRM lists, or a new name typed. The photo needs the tool server TK4; on TK3 the tools are added without it. 1.2.0 - 1.2.0 (18 Nov 2026) - HIS WORDS: "do all" (the extras): a photo with a damage / loss line (or added afterwards); a "return within" number of days per tool, and a "Held too long" tile; QR stickers to print, and a Scan button that opens the tool; a printable tool statement for each holder; an amount due from a plumber is cut from his incentive in the CRM, and the owner or accounts mark one recovered in cash (or the owner waives it). Needs the tool server TK3. */   /* 1.1.1 (18 Nov 2026) - its own icon (a toolbox) */   /* 1.1.0 (17 Nov 2026) - signs in on the tool server itself with the CRM name + PIN, once, and keeps that server's token (60 days). 1.0.0 passed the CRM's saved token on, and the tool server's check of it against the CRM hung for 6 minutes, three times in three. The pick lists come from the tool server only (the owner's CRM sends them every 2 hours). */     /* 1.0.0 (17 Nov 2026) - first: the tool list, where each tool is, hand-over, back to godown, damage / loss with recovery, who has what, the log */
+  var APP_VERSION = "2.0.0";   /* 2.0.0 (10 Dec 2026) - redesign: every count opens where each piece is; Excel (.xlsx) and PDF with the tool photo at every level; delete a wrongly entered piece (kept in the record); every name box a drop-down that suggests, with + Add as new; big photos everywhere. See the note above LIB_PDF. */   /* before: */   /* 1.4.0   /* 1.4.0 (6 Dec 2026) - HIS RULE: "show all in table format, make it a standard rule for every data display", and "show in table format total tools how many of a category, issued to plumber how many (click to view), issued at site how many (click to view), its price (click and edit with PIN); download complete tool data in PDF or Excel, and the list with a plumber or a site to present to them". Tools: one row a tool (Total / Godown / Plumbers / Sites / Staff / Not traced / Damaged / Price / Value) - every number opens its pieces as a table; the price is changed for every piece of that tool after the PIN is typed again. Every piece, Who has what and the Log are tables. Excel (CSV) and PDF of everything, of a tool, of a holder. Picking a tool already on the list in Add tools shows how many we have and with whom. 1.3.0 - 1.3.0 (6 Dec 2026) - HIS WORDS: "simple tool tracking: tool picture, how many pieces, tool name, unique serial for EACH piece, where is the tool (godown / plumber / client site), everything drop-down with add new". One "Add tools" sheet: photo first, the name picked from the tools already on the list (or typed new), - / + for the pieces with the numbers each piece will get shown before saving (EWT-006 to EWT-010), and where they are now - Godown, a plumber, a site or staff picked from the CRM lists, or a new name typed. The photo needs the tool server TK4; on TK3 the tools are added without it. 1.2.0 - 1.2.0 (18 Nov 2026) - HIS WORDS: "do all" (the extras): a photo with a damage / loss line (or added afterwards); a "return within" number of days per tool, and a "Held too long" tile; QR stickers to print, and a Scan button that opens the tool; a printable tool statement for each holder; an amount due from a plumber is cut from his incentive in the CRM, and the owner or accounts mark one recovered in cash (or the owner waives it). Needs the tool server TK3. */   /* 1.1.1 (18 Nov 2026) - its own icon (a toolbox) */   /* 1.1.0 (17 Nov 2026) - signs in on the tool server itself with the CRM name + PIN, once, and keeps that server's token (60 days). 1.0.0 passed the CRM's saved token on, and the tool server's check of it against the CRM hung for 6 minutes, three times in three. The pick lists come from the tool server only (the owner's CRM sends them every 2 hours). */     /* 1.0.0 (17 Nov 2026) - first: the tool list, where each tool is, hand-over, back to godown, damage / loss with recovery, who has what, the log */
   var CO_GAS = "https://script.google.com/macros/s/AKfycbxXTOOJNJL3uQyuf7z81sSkFCVVXvt8MPuWHb5H8G09PFsCt-I-7esIDJ-tvuT1AP0A/exec";
   var STORE = "ew_tools_session", BOOK = "ew_tools_book", DIRK = "ew_tools_dir";
   /* the other Energy World apps on this phone: the name signed in there is filled in, so only the PIN is typed */
@@ -393,11 +432,302 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     if (f === "late") return lateBy(t) > 0;
     return (t.hType || "unknown") === f;
   }
+  /* ======================================================================================================
+     2.0.0 (10 Dec 2026) - HIS WORDS (screen: Tools by name, Not traced 4): "redesign this app, show ways to delete any
+     tool if entered wrongly, all tools PDF or Excel download with tool pic, numbers click to view where tool is and can
+     download Excel and PDF at every level, display format also in better way, should be shown clearly tool pic, name of
+     everyone should be by drop down not manual typing, can add if not in list, typing name will show suggestion".
+     - Every count is a labelled button; a tap opens "where is it" - each piece, its photo, with whom, since when - and
+       that list downloads as Excel or PDF. Excel and PDF at every level: all tools, one tool, one count, one holder,
+       the log, the tool list, one piece. Both carry the tool's photo (a real .xlsx and a real .pdf, made on the phone).
+     - Delete a wrongly entered piece (one, several, or every piece of a name): the owner, with a reason. It goes off
+       every list but stays in the record (house rule: nothing is deleted) and comes back from Tool list > Deleted.
+       A name entered wrongly is fixed for every piece at once (Rename all).
+     - Every name box (tool, make, plumber, staff, site) is a drop-down that suggests as you type, with
+       "+ Add as new" when the name is not on the list.
+     - The photo is shown big everywhere and opens full on a tap.
+     ====================================================================================================== */
+  var LIB_PDF = "../assets/jspdf/jspdf.umd.min.js", LIB_XL = "../assets/exceljs/exceljs.min.js";
+  var REASONS = ["Entered twice", "Wrong tool name", "Too many pieces", "Test entry", "Other"];
+  function admin() { return S.me && S.me.role === "admin"; }
+  function stamp() { return new Date().toISOString().slice(0, 10); }
+  function fname(s) { return String(s || "all").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 50) || "all"; }
+  /* the photo as a picture on screen; a tap opens it full */
+  function thumbHtml(id, cls, title) {
+    if (!id) return '<span class="thumb none ' + (cls || "") + '" title="No photo yet">&#128295;</span>';
+    return '<img class="thumb ' + (cls || "") + '" src="' + esc(phThumb(id, cls === "s" ? 120 : 240)) + '" alt="' + esc(title || "") + '" loading="lazy" data-act="zoom" data-ph="' + esc(id) + '" data-t="' + esc(title || "") + '"/>';
+  }
+  function holderName(t) { var ty = t.hType || "unknown"; return ty === "godown" ? "Godown" : ty === "unknown" ? "Not traced" : (t.hCode ? t.hCode + " " : "") + (t.hName || ""); }
+  function siteOf(t) { return t.hType === "site" ? (t.hName || "") : (t.site || ""); }
+
+  /* ---------- downloads: a real .xlsx (ExcelJS) and a real .pdf (jsPDF), both with the tool's photo ---------- */
+  var _libs = {};
+  function loadLib(src, has) {
+    if (has()) return Promise.resolve();
+    if (_libs[src]) return _libs[src];
+    _libs[src] = new Promise(function (ok, no) {
+      var s = document.createElement("script"); s.src = src; s.async = true;
+      s.onload = function () { has() ? ok() : no(new Error("The download tool did not load.")); };
+      s.onerror = function () { delete _libs[src]; no(new Error("No signal - the download tool could not load.")); };
+      document.head.appendChild(s);
+    });
+    return _libs[src];
+  }
+  /* the photo as data for the file. lh3 answers with CORS (measured: drive.google.com/thumbnail does not). */
+  var _img = {};
+  function imgData(id) {
+    if (!id) return Promise.resolve("");
+    if (_img[id] !== undefined) return Promise.resolve(_img[id]);
+    var ctrl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+    return fetch("https://lh3.googleusercontent.com/d/" + encodeURIComponent(id) + "=w240-h240", { mode: "cors", signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("photo"); return r.blob(); })
+      .then(function (b) {
+        /* drawn square on a canvas: one JPEG for every file, the same size in Excel and PDF */
+        return new Promise(function (ok) {
+          var u = URL.createObjectURL(b), im = new Image();
+          im.onload = function () {
+            var c = document.createElement("canvas"), z = 160; c.width = z; c.height = z;
+            var g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, z, z);
+            var k = Math.min(z / im.width, z / im.height), w = im.width * k, h = im.height * k;
+            g.drawImage(im, (z - w) / 2, (z - h) / 2, w, h); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg", 0.8));
+          };
+          im.onerror = function () { URL.revokeObjectURL(u); ok(""); };
+          im.src = u;
+        });
+      })
+      .catch(function () { return ""; })
+      .then(function (d) { clearTimeout(tm); _img[id] = d; return d; });
+  }
+  function imgsFor(ids) {
+    var u = {}; ids.forEach(function (x) { if (x) u[x] = 1; });
+    var list = Object.keys(u), i = 0;
+    var next = function () { if (i >= list.length) return Promise.resolve(); var batch = list.slice(i, i + 6); i += 6; return Promise.all(batch.map(imgData)).then(next); };
+    return next();
+  }
+  function busyOn(msg) { busyOff(); var d = document.createElement("div"); d.className = "busyov"; d.id = "busyov"; d.innerHTML = "<div>" + esc(msg) + "</div>"; document.body.appendChild(d); }
+  function busyOff() { var o = $("busyov"); if (o) o.remove(); }
+  function saveBlob(blob, name) {
+    var u = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = u; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 4000);
+    toast("Downloaded " + name);
+  }
+  /* A report is one or more tables: { title, sub, cols: [{ h, w (mm in the PDF), x (Excel width), r (right), get(row) }],
+     rows, photo(row) -> Drive id, total: [cells] }. Excel: one sheet each. PDF: one after the other. */
+  function dlReport(kind, file, parts) {
+    parts = parts.filter(function (p) { return p && p.rows; });
+    var ids = [];
+    parts.forEach(function (p) { if (p.photo) p.rows.forEach(function (r) { ids.push(p.photo(r)); }); });
+    busyOn(kind === "xlsx" ? "Making the Excel file…" : "Making the PDF…");
+    var lib = kind === "xlsx" ? loadLib(LIB_XL, function () { return !!window.ExcelJS; }) : loadLib(LIB_PDF, function () { return !!(window.jspdf && window.jspdf.jsPDF); });
+    return lib.then(function () { return imgsFor(ids); })
+      .then(function () { return kind === "xlsx" ? makeXlsx(parts) : makePdf(parts); })
+      .then(function (blob) { busyOff(); saveBlob(blob, file + "." + kind); })
+      .catch(function (e) {
+        busyOff();
+        /* no signal for the library: Excel falls back to the plain sheet (no photos) */
+        if (kind === "xlsx") { toast((e && e.message) || "Excel could not be made."); var p = parts[0]; if (p) csvOut(file + ".csv", p.cols.map(function (c) { return c.h; }), p.rows.map(function (r) { return p.cols.map(function (c) { return c.get(r); }); })); }
+        else toast((e && e.message) || "The PDF could not be made.");
+      });
+  }
+  function makeXlsx(parts) {
+    var wb = new window.ExcelJS.Workbook(); wb.creator = "Energy World"; wb.created = new Date();
+    var used = {}, imgId = {};   /* one copy of each photo in the file, however many rows show it */
+    parts.forEach(function (p, pi) {
+      var nm = String(p.sheet || p.title || ("Sheet " + (pi + 1))).replace(/[\\\/\?\*\[\]:]/g, " ").slice(0, 28); while (used[nm]) nm += " "; used[nm] = 1;
+      var ws = wb.addWorksheet(nm, { views: [{ state: "frozen", ySplit: 4 }] });
+      var cols = (p.photo ? [{ h: "Photo", x: 11 }] : []).concat(p.cols);
+      ws.columns = cols.map(function (c) { return { width: c.x || Math.max(10, Math.round((c.w || 25) / 2.2)) }; });
+      ws.getCell(1, 1).value = "Energy World - " + p.title; ws.getCell(1, 1).font = { bold: true, size: 14, color: { argb: "FF1F3A5F" } };
+      ws.getCell(2, 1).value = p.sub || ""; ws.getCell(2, 1).font = { size: 10, color: { argb: "FF5E6875" } };
+      var hr = ws.getRow(4); cols.forEach(function (c, i) { var cell = hr.getCell(i + 1); cell.value = c.h; cell.font = { bold: true, color: { argb: "FFFFFFFF" } };
+        cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF1F3A5F" } }; cell.alignment = { vertical: "middle", horizontal: c.r ? "right" : "left", wrapText: true }; });
+      hr.height = 22;
+      p.rows.forEach(function (r, ri) {
+        var row = ws.getRow(5 + ri), off = p.photo ? 1 : 0;
+        p.cols.forEach(function (c, i) { var v = c.get(r); var cell = row.getCell(i + 1 + off); cell.value = (c.num && v !== "" && v != null) ? Number(v) : v;
+          cell.alignment = { vertical: "middle", horizontal: c.r ? "right" : "left", wrapText: true }; if (c.num && c.money) cell.numFmt = "#,##,##0"; });
+        if (p.photo) {
+          row.height = 50;
+          var d = _img[p.photo(r)] || "";
+          if (d) { var pid = p.photo(r), im = imgId[pid] != null ? imgId[pid] : (imgId[pid] = wb.addImage({ base64: d, extension: "jpeg" })); ws.addImage(im, { tl: { col: 0.08, row: 4 + ri + 0.06 }, ext: { width: 60, height: 60 }, editAs: "oneCell" }); }
+        } else row.height = 20;
+      });
+      if (p.total) { var tr = ws.getRow(5 + p.rows.length), off2 = p.photo ? 1 : 0; p.total.forEach(function (v, i) { var cell = tr.getCell(i + 1 + off2); cell.value = v; cell.font = { bold: true };
+        cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE2E8F0" } }; if (p.cols[i] && p.cols[i].r) cell.alignment = { horizontal: "right" }; if (p.cols[i] && p.cols[i].money && typeof v === "number") cell.numFmt = "#,##,##0"; }); }
+      if (p.foot) ws.getCell(7 + p.rows.length, 1).value = p.foot;
+    });
+    return wb.xlsx.writeBuffer().then(function (buf) { return new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); });
+  }
+  function makePdf(parts) {
+    var doc = new window.jspdf.jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+    var W = 297, H = 210, M = 10, y = M, first = true;
+    var navy = [31, 58, 95];
+    var pdfTxt = function (s) { return String(s == null ? "" : s).replace(/₹/g, "Rs ").replace(/[–—]/g, "-").replace(/[^\x00-\xFF]/g, ""); };
+    parts.forEach(function (p) {
+      if (!first) { doc.addPage(); y = M; } first = false;
+      var cols = (p.photo ? [{ h: "Photo", w: 18 }] : []).concat(p.cols);
+      var tw = cols.reduce(function (a, c) { return a + (c.w || 25); }, 0), k = Math.min(1, (W - 2 * M) / tw);
+      var ws = cols.map(function (c) { return (c.w || 25) * k; });
+      var head = function () {
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.5);
+        var hl = cols.map(function (c, i) { return doc.splitTextToSize(pdfTxt(c.h), ws[i] - 2.5); }), hh = Math.max(8, Math.max.apply(null, hl.map(function (l) { return l.length; })) * 3.6 + 3.5);
+        doc.setFillColor(navy[0], navy[1], navy[2]); doc.rect(M, y, W - 2 * M, hh, "F");
+        doc.setTextColor(255, 255, 255);
+        var x = M; cols.forEach(function (c, i) { doc.text(hl[i], c.r ? x + ws[i] - 1.5 : x + 1.5, y + 5.3, { align: c.r ? "right" : "left" }); x += ws[i]; });
+        y += hh; doc.setTextColor(13, 35, 64); doc.setFont("helvetica", "normal");
+      };
+      doc.setTextColor(13, 35, 64); doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.text(pdfTxt("Energy World - " + p.title), M, y + 5);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(94, 104, 117); doc.text(pdfTxt(p.sub || ""), M, y + 10.5);
+      y += 15; head();
+      doc.setFontSize(8.5);
+      p.rows.forEach(function (r, ri) {
+        var cells = p.cols.map(function (c) { var v = c.get(r); return c.money && v !== "" && v != null ? pdfTxt(money(v)) : pdfTxt(v); });
+        var lines = cells.map(function (s, i) { return doc.splitTextToSize(s, ws[i + (p.photo ? 1 : 0)] - 3); });
+        var hgt = Math.max(p.photo ? 17 : 7, Math.max.apply(null, lines.map(function (l) { return l.length; })) * 3.7 + 3);
+        if (y + hgt > H - 12) { doc.addPage(); y = M; head(); doc.setFontSize(8.5); }
+        if (ri % 2) { doc.setFillColor(248, 250, 252); doc.rect(M, y, W - 2 * M, hgt, "F"); }
+        doc.setDrawColor(226, 232, 240); doc.line(M, y + hgt, W - M, y + hgt);
+        var x = M;
+        if (p.photo) { var d = _img[p.photo(r)] || ""; if (d) { try { doc.addImage(d, "JPEG", x + 1.5, y + 1.5, 14, 14); } catch (e) { } } x += ws[0]; }
+        lines.forEach(function (l, i) { var c = p.cols[i], cw = ws[i + (p.photo ? 1 : 0)];
+          doc.setFont("helvetica", c.b ? "bold" : "normal");
+          doc.text(l, c.r ? x + cw - 1.5 : x + 1.5, y + 4.6, { align: c.r ? "right" : "left" }); x += cw; });
+        y += hgt;
+      });
+      if (p.total) {
+        if (y + 8 > H - 12) { doc.addPage(); y = M; }
+        doc.setFillColor(226, 232, 240); doc.rect(M, y, W - 2 * M, 8, "F"); doc.setFont("helvetica", "bold");
+        var x2 = M + (p.photo ? ws[0] : 0);
+        p.total.forEach(function (v, i) { var c = p.cols[i] || {}, cw = ws[i + (p.photo ? 1 : 0)] || 20; var s = c.money && typeof v === "number" ? pdfTxt(money(v)) : pdfTxt(v);
+          doc.text(s, c.r ? x2 + cw - 1.5 : x2 + 1.5, y + 5.3, { align: c.r ? "right" : "left" }); x2 += cw; });
+        y += 10; doc.setFont("helvetica", "normal");
+      }
+      if (p.foot) { doc.setFontSize(8.5); var fl = doc.splitTextToSize(pdfTxt(p.foot), W - 2 * M); if (y + fl.length * 4 > H - 12) { doc.addPage(); y = M; } doc.text(fl, M, y + 4); y += fl.length * 4 + 4; }
+      if (p.sign) {
+        if (y + 26 > H - 12) { doc.addPage(); y = M; }
+        y += 18; doc.setDrawColor(0, 0, 0); doc.line(M, y, M + 90, y); doc.line(W - M - 90, y, W - M, y);
+        doc.setFontSize(9); doc.text(pdfTxt("Received by (" + p.sign + ")"), M, y + 4.5); doc.text("For Energy World", W - M - 90, y + 4.5);
+      }
+    });
+    var n = doc.getNumberOfPages();
+    for (var i = 1; i <= n; i++) { doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(120, 120, 120); doc.text("Energy World tools - " + dmy(new Date().toISOString()) + " - page " + i + " of " + n, W - M, H - 5, { align: "right" }); }
+    return Promise.resolve(doc.output("blob"));
+  }
+  /* the report parts, one place for each level */
+  var PIECE_COLS = [
+    { h: "Code", w: 20, x: 11, b: 1, get: function (t) { return t.code; } },
+    { h: "Tool", w: 52, x: 30, get: function (t) { return t.name + (t.make || t.model ? "\n" + [t.make, t.model].filter(Boolean).join(" ") : ""); } },
+    { h: "Where", w: 24, x: 14, get: function (t) { return TYPES[t.hType || "unknown"] || ""; } },
+    { h: "With whom", w: 48, x: 26, get: function (t) { var ty = t.hType || "unknown"; return ty === "godown" || ty === "unknown" ? "" : holderName(t); } },
+    { h: "Site", w: 40, x: 22, get: function (t) { return siteOf(t); } },
+    { h: "Since", w: 20, x: 11, get: function (t) { return t.since && isOut(t) ? dmy(t.since) : ""; } },
+    { h: "Days", w: 13, x: 7, r: 1, num: 1, get: function (t) { return t.since && isOut(t) ? days(t.since) : ""; } },
+    { h: "Condition", w: 20, x: 11, get: function (t) { return (t.cond || "OK") + (lateBy(t) ? " (late " + lateBy(t) + "d)" : ""); } },
+    { h: "Value", w: 20, x: 11, r: 1, num: 1, money: 1, get: function (t) { return Number(t.value) || 0; } }];
+  function piecePart(list, title, sub) {
+    list = list.slice().sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
+    var v = list.reduce(function (a, t) { return a + (Number(t.value) || 0); }, 0);
+    return { title: title, sheet: "Pieces", sub: (sub ? sub + " - " : "") + "as on " + dmy(new Date().toISOString()) + " - " + list.length + " piece" + (list.length === 1 ? "" : "s") + (v ? " worth " + money(v).replace("₹", "Rs ") : ""),
+      cols: PIECE_COLS, rows: list, photo: function (t) { return t.photo; }, total: ["Total", list.length + " pieces", "", "", "", "", "", "", v] };
+  }
+  function catPart(L, title) {
+    var C = cats(L), T = { n: 0, by: {}, bad: 0, val: 0 };
+    C.forEach(function (c) { T.n += c.n; T.bad += c.bad; T.val += c.val; HT.forEach(function (h) { T.by[h[0]] = (T.by[h[0]] || 0) + (c.by[h[0]] || 0); }); });
+    var num = function (h, f) { return { h: h, w: 17, x: 10, r: 1, num: 1, get: f }; };
+    return { title: title || "all tools", sheet: "Tools by name", sub: "As on " + dmy(new Date().toISOString()) + " - " + C.length + " tools, " + T.n + " pieces worth " + money(T.val).replace("₹", "Rs "),
+      cols: [{ h: "Tool", w: 60, x: 30, b: 1, get: function (c) { return c.name + (c.make ? "\n" + c.make : ""); } }, num("Total", function (c) { return c.n; })]
+        .concat(HT.map(function (h) { return num(h[1], function (c) { return c.by[h[0]] || 0; }); }))
+        .concat([num("Damaged / lost", function (c) { return c.bad; }), { h: "Price each", w: 22, x: 12, r: 1, get: function (c) { var pr = Object.keys(c.prices).map(Number); return pr.length === 1 ? (pr[0] ? money(pr[0]).replace("₹", "Rs ") : "") : "mixed"; } },
+          { h: "Value", w: 24, x: 13, r: 1, num: 1, money: 1, get: function (c) { return c.val; } }]),
+      rows: C, photo: function (c) { return c.photo; },
+      total: ["All tools", T.n].concat(HT.map(function (h) { return T.by[h[0]] || 0; })).concat([T.bad, "", T.val]) };
+  }
+  function holderPart(o) {
+    var p = piecePart(o.tools, "tools with " + o.name, (o.code ? o.code + " " : "") + o.name + " (" + (TYPES[o.ty] || o.ty) + ")");
+    p.sheet = String(o.name).slice(0, 28);
+    if (o.ty !== "godown" && o.ty !== "unknown") { p.foot = "The tools above are the property of Energy World, Panipat, given for use at the site named. They are to be returned on asking, in the condition they were given. A tool damaged or lost is recovered."; p.sign = o.name; }
+    return p;
+  }
+  function duesPart(du, title) {
+    if (!du.length) return null;
+    var tot = du.reduce(function (a, e) { return a + (Number(e.amount) || 0); }, 0);
+    return { title: title || "damage / loss to recover", sheet: "To recover", sub: du.length + " line" + (du.length === 1 ? "" : "s"),
+      cols: [{ h: "Date", w: 20, x: 11, get: function (e) { return dmy(e.at); } }, { h: "Code", w: 20, x: 11, get: function (e) { return e.code; } }, { h: "Tool", w: 45, x: 26, get: function (e) { return e.tool; } },
+        { h: "What happened", w: 70, x: 40, get: function (e) { return e.kind + (e.site ? " at " + e.site : "") + (e.note ? " - " + e.note : ""); } }, { h: "From", w: 40, x: 22, get: function (e) { return e.who; } },
+        { h: "Amount", w: 24, x: 12, r: 1, num: 1, money: 1, get: function (e) { return Number(e.amount) || 0; } }],
+      rows: du, photo: function (e) { var t = toolOf(e.tid); return e.photo || (t && t.photo) || ""; }, total: ["Total", "", "", "", "", tot] };
+  }
+  function logPart(all, title) {
+    var side = function (ty, nm, site) { return ty === "godown" ? "Godown" : (ty === "unknown" || !ty) ? "Not traced" : ty === "site" ? "Site " + nm : nm + (site ? " (at " + site + ")" : ""); };
+    return { title: title || "tool log", sheet: "Log", sub: all.length + " lines, newest first",
+      cols: [{ h: "Date", w: 26, x: 16, get: function (x) { return dmy(x.at) + " " + hm(x.at); } }, { h: "Code", w: 20, x: 11, get: function (x) { return (x.m || x.e).code; } },
+        { h: "Tool", w: 40, x: 24, get: function (x) { return (x.m || x.e).tool; } }, { h: "What", w: 26, x: 14, get: function (x) { return (x.m || x.e).kind; } },
+        { h: "From", w: 40, x: 22, get: function (x) { return x.m ? side(x.m.fType, x.m.fName, x.m.fSite) : (x.e.who || ""); } },
+        { h: "To / where", w: 40, x: 22, get: function (x) { return x.m ? side(x.m.tType, (x.m.tCode ? x.m.tCode + " " : "") + x.m.tName, x.m.tSite) : (x.e.site || ""); } },
+        { h: "Amount", w: 18, x: 10, r: 1, get: function (x) { return x.e && Number(x.e.amount) > 0 ? money(x.e.amount).replace("₹", "Rs ") : ""; } },
+        { h: "By", w: 24, x: 14, get: function (x) { return (x.m || x.e).by; } }, { h: "Note", w: 40, x: 24, get: function (x) { return (x.m || x.e).note || ""; } }],
+      rows: all, photo: function (x) { var t = toolOf((x.m || x.e).tid); return (x.e && x.e.photo) || (t && t.photo) || ""; } };
+  }
+  function logRows() {
+    return S.moves.map(function (m) { return { at: m.at, m: m }; }).concat(S.events.map(function (e) { return { at: e.at, e: e }; }))
+      .filter(function (x) { var r = x.m || x.e; return !S.logQ || key([r.code, r.tool, r.fName, r.tName, r.fSite, r.tSite, r.who, r.site, r.by, r.kind, r.note].join(" ")).indexOf(key(S.logQ)) >= 0; })
+      .sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
+  }
+  function dlBtns(scope, extra) { return '<button type="button" class="btn xs ghost" data-act="dl" data-f="xlsx" data-s="' + esc(scope) + '"' + (extra || '') + ' title="Excel with photos">&#11015; Excel</button><button type="button" class="btn xs ghost" data-act="dl" data-f="pdf" data-s="' + esc(scope) + '"' + (extra || '') + ' title="PDF with photos">&#11015; PDF</button>'; }
+
+  /* ---------- 2.0.0 - THE NAME BOX: a drop-down that suggests as you type, and "+ Add as new" ---------- */
+  var CB = {};   /* id -> { items: [{ n, sub, ph, ref, code }], allowNew, what, pick(item, isNew) } */
+  function comboHtml(id, cfg, value, ph) {
+    CB[id] = cfg;
+    var st = cfg.state ? cfg.state() : null;
+    return '<div class="cb"><div class="cbw"><input id="' + id + '" type="text" autocomplete="off" autocapitalize="words" data-cb="' + id + '" placeholder="' + esc(ph || "Type to search, or pick") + '" value="' + esc(value || "") + '"/>' +
+      '<button type="button" class="cbx" data-act="cb-all" data-cb="' + id + '" aria-label="Show the list">&#9660;</button></div><div class="cbl" id="' + id + '_l"></div>' +
+      (st ? '<div class="cbok' + (st.isNew ? ' new' : '') + '">' + (st.isNew ? '&#10010; New: ' : '&#10003; ') + esc(st.n) + '</div>' : '') + '</div>';
+  }
+  function cbMatch(items, q) {
+    var k = key(q); if (!k) return items.slice(0, 60);
+    var ws = String(q).toLowerCase().split(/\s+/).filter(Boolean);
+    var sc = items.map(function (x) {
+      var n = String(x.n || "").toLowerCase(), nk = key(x.n), all = key(x.n + " " + (x.sub || "") + " " + (x.code || "")), s = -1;
+      if (nk.indexOf(k) === 0) s = 0;
+      else if (n.split(/[^a-z0-9]+/).some(function (w) { return w.indexOf(ws[0]) === 0; }) && ws.every(function (w) { return n.indexOf(w) >= 0; })) s = 1;
+      else if (nk.indexOf(k) >= 0) s = 2;
+      else if (all.indexOf(k) >= 0) s = 3;
+      else { var ini = n.split(/[^a-z0-9]+/).filter(Boolean).map(function (w) { return w[0]; }).join(""); if (k.length >= 2 && ini.indexOf(k) === 0) s = 4; }
+      return { x: x, s: s };
+    }).filter(function (o) { return o.s >= 0; });
+    sc.sort(function (a, b) { return a.s - b.s || String(a.x.n).localeCompare(String(b.x.n)); });
+    return sc.map(function (o) { return o.x; }).slice(0, 40);
+  }
+  function cbOpen(id, showAll) {
+    var c = CB[id], inp = $(id), box = $(id + "_l"); if (!c || !inp || !box) return;
+    var q = showAll ? "" : inp.value, L = cbMatch(c.items || [], q), exact = (c.items || []).some(function (x) { return key(x.n) === key(inp.value); });
+    var h = L.map(function (x, i) { return '<button type="button" data-act="cb-pick" data-cb="' + id + '" data-i="' + (c.items.indexOf(x)) + '">' + (x.ph !== undefined ? thumbHtml(x.ph, "s") : '') + '<span><b>' + esc(x.n) + '</b>' + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</span></button>'; }).join("");
+    if (c.allowNew && String(inp.value).trim().length >= 2 && !exact) h += '<button type="button" class="new" data-act="cb-new" data-cb="' + id + '">&#10010; Add &ldquo;' + esc(String(inp.value).trim()) + '&rdquo; as a new ' + esc(c.what || "name") + '</button>';
+    if (!h) h = '<div class="meta" style="padding:12px">' + ((c.items || []).length ? 'No name matches.' : 'The list is loading - wait a moment.') + (c.allowNew ? ' Type the full name to add it.' : '') + '</div>';
+    box.innerHTML = h; box.classList.add("open");
+  }
+  function cbClose(except) { Array.prototype.forEach.call(document.querySelectorAll(".cbl.open"), function (b) { if (b.id !== except + "_l") b.classList.remove("open"); }); }
+  /* a typed name that matches the list exactly counts as picked */
+  function cbResolve(id) {
+    var c = CB[id], v = val(id); if (!c || !v) return null;
+    var hit = (c.items || []).filter(function (x) { return key(x.n) === key(v); })[0];
+    return hit ? { item: hit, isNew: false } : null;
+  }
+  function personItems(ty) { return dirList(ty).map(function (x) { return { n: x.n, sub: x.sub, ref: x.ref, code: x.code }; }); }
+  function siteItems() { return ((S.dir && S.dir.sites) || []).map(function (x) { return { n: x.n, sub: x.cl && key(x.cl) !== key(x.n) ? "Client: " + x.cl : "", ref: x.i || "" }; }); }
+  function toolNameItems() {
+    var C = cats(live()), seen = {}, out = C.map(function (c) { seen[c.k] = 1; return { n: c.name, sub: c.n + " piece" + (c.n === 1 ? "" : "s") + (c.make ? " · " + c.make : ""), ph: c.photo }; });
+    TOOL_PRESETS.forEach(function (n) { if (!seen[key(n)]) out.push({ n: n, sub: "Not on the list yet" }); });
+    return out;
+  }
+  function makeItems() { var m = {}; S.tools.forEach(function (t) { if (t.make) m[key(t.make)] = t.make; }); return Object.keys(m).map(function (k) { return { n: m[k] }; }).sort(function (a, b) { return a.n.localeCompare(b.n); }); }
 
   /* ---------- screens ---------- */
   function viewLogin() {
     var pre = S.loginName || sibName();
-    return '<header><div class="row"><div class="t"><b>Tool Tracking</b><small>Energy World \u00b7 v' + APP_VERSION + '</small></div></div></header><div class="wrap">' +
+    return '<header><div class="row"><div class="t"><b>Tool Tracking</b><small>Energy World · v' + APP_VERSION + '</small></div></div></header><div class="wrap" style="max-width:520px">' +
       (S.msg ? '<div class="card" style="border-color:#fca5a5;color:#b91c1c">' + esc(S.msg) + '</div>' : '') +
       '<div class="card"><h3 style="margin-top:0">Sign in</h3><div class="meta">The same name and PIN as the CRM or the Challan app.</div>' +
       '<label for="l_user">Your name</label><input id="l_user" type="text" autocomplete="username" autocapitalize="words" value="' + esc(pre) + '"/>' +
@@ -406,117 +736,113 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       '<div class="meta" style="margin-top:8px">You stay signed in on this phone for 60 days. The PIN is not kept.</div></div></div>';
   }
   function statTile(k, n, lbl, alert) { return '<button class="stat' + (S.f === k ? ' on' : '') + (alert && n ? ' alert' : '') + '" data-act="f" data-k="' + k + '"><b>' + n + '</b><span>' + lbl + '</span></button>'; }
-  function toolRow(t) {
-    var sel = !!S.sel[t.tid];
-    return '<div class="card tool' + (sel ? ' sel' : '') + '" data-act="' + (S.selMode ? 'tsel' : 'open') + '" data-id="' + esc(t.tid) + '">' +
-      (S.selMode ? '<div class="bx">' + (sel ? '&#10003;' : '') + '</div>' : '') +
-      (t.photo ? '<img src="' + esc(phThumb(t.photo, 160)) + '" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none;margin-right:10px"/>' : '') +   /* 1.3.0 */
-      '<div class="mid"><div class="nm"><span class="code">' + esc(t.code) + '</span>' + esc(t.name) + '</div>' +
-      '<div class="meta">' + esc([t.make, t.model, t.serial ? "S/N " + t.serial : ""].filter(Boolean).join(" · ")) + '</div>' +
-      '<div style="margin-top:4px"><span class="pill p-' + esc(t.hType || "unknown") + '">' + esc(holderTxt(t)) + '</span> ' +
-      (t.cond && t.cond !== "OK" ? '<span class="pill p-' + esc(t.cond) + '">' + esc(t.cond) + '</span> ' : '') +
-      (lateBy(t) ? '<span class="pill p-late">' + days(t.since) + ' days &middot; over by ' + lateBy(t) + '</span>' : (t.hType !== "godown" && t.hType !== "unknown" && t.since ? '<span class="meta">' + days(t.since) + ' days</span>' : '')) + '</div></div></div>';
-  }
-  function viewTools() {
-    var L = live(), n = function (f) { return L.filter(function (t) { return inF(t, f); }).length; };
-    var due = dues().reduce(function (a, e) { return a + Number(e.amount); }, 0);
-    var show = L.filter(function (t) { return inF(t, S.f) && matchQ(t, S.q); }).sort(S.f === "late" ? function (a, b) { return lateBy(b) - lateBy(a); } : function (a, b) { return String(a.code).localeCompare(String(b.code)); });
-    var h = '<div class="stats">' + statTile("all", L.length, "All tools") + statTile("godown", n("godown"), "In godown") + statTile("out", n("out"), "Out") +
-      statTile("unknown", n("unknown"), "Not traced", 1) + statTile("late", n("late"), "Held too long", 1) + statTile("bad", n("bad"), "Damaged / lost", 1) +
-      '<button class="stat' + (due ? ' alert' : '') + '" data-act="tab" data-k="people"><b>' + money(due) + '</b><span>To recover</span></button></div>' +
-      '<div class="chips" style="margin-top:8px">' + [["all", "All"], ["partner", "With plumbers"], ["site", "At sites"], ["staff", "With staff"], ["godown", "Godown"], ["unknown", "Not traced"]].map(function (c) {
-        return '<button class="chip' + (S.f === c[0] ? ' on' : '') + '" data-act="f" data-k="' + c[0] + '">' + c[1] + '</button>'; }).join("") + '</div>' +
-      (S.f === "late" ? '<div class="meta" style="margin-bottom:6px">Out longer than its "return within" days (' + LATE + ' unless set on the tool). Oldest first.</div>' : '') +
-      '<div style="display:flex;gap:8px"><input id="q" type="search" placeholder="Search tool, code, plumber or site" value="' + esc(S.q) + '" style="flex:1"/>' +
-      '<button class="btn ghost" data-act="scan" style="flex:none">Scan</button></div>' +
-      '<div style="display:flex;gap:8px;margin-top:8px;align-items:center"><div class="meta" style="flex:1">' + show.length + ' tool' + (show.length === 1 ? '' : 's') + '</div>' +
-      '<button class="btn sm ghost" data-act="selmode">' + (S.selMode ? 'Done selecting' : 'Select several') + '</button></div>';
-    if (boss()) h = '<button class="btn full" style="min-height:52px;margin-bottom:10px" data-act="add-open">+ Add tools</button>' + h;   /* 1.3.0 */
-    if (!L.length) h += '<div class="card empty">No tool on the list yet.' + (boss() ? '<br>Press <b>+ Add tools</b> above: a photo, the name, how many, and where they are.' : '<br>The owner or accounts makes the tool list first.') + '</div>';
-    else {
-      /* 1.4.0 - HIS RULE: every data display is a table. One row a tool; every number opens its pieces below. */
-      h += '<h3 style="margin:12px 0 0">Tools by name</h3>' + catTable(L);
-      var shw = shown(), ct = S.cat ? (cats(L).filter(function (c) { return c.k === S.cat.k; })[0] || {}).name + (S.cat.ty === "all" ? "" : " - " + (S.cat.ty === "bad" ? "Damaged / lost" : (HT.filter(function (x) { return x[0] === S.cat.ty; })[0] || [0, ""])[1])) : "";
-      h += '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px"><h3 style="margin:0;flex:1">' + (ct ? esc(ct) : 'Every piece') + ' &middot; ' + shw.length + '</h3>' +
-        (S.cat ? '<button class="btn sm ghost" data-act="cat-x">Show all</button>' : '') +
-        '<button class="btn sm ghost" data-act="dl-csv">Excel</button><button class="btn sm ghost" data-act="dl-pdf">PDF</button></div>' +
-        (shw.length ? pieceTable(shw) : '<div class="card empty">Nothing matches.</div>');
-    }
-    var ns = Object.keys(S.sel).length;
-    if (S.selMode && ns) h += '<div class="bar"><div class="row"><button class="btn" style="flex:2" data-act="move-open">Hand over ' + ns + ' tool' + (ns === 1 ? '' : 's') + '</button>' +
-      '<button class="btn ghost" style="flex:1" data-act="stk-sel">Stickers</button></div></div>';
-    return h;
-  }
-
-  /* ---------- 1.4.0 - EVERYTHING AS A TABLE ---------- */
   var HT = [["godown", "Godown"], ["partner", "Plumbers"], ["site", "Sites"], ["staff", "Staff"], ["unknown", "Not traced"]];
   function cats(L) {
     var m = {}, out = [];
-    L.forEach(function (t) { var k = key(t.name); var c = m[k]; if (!c) { c = m[k] = { k: k, name: t.name, n: 0, by: {}, bad: 0, val: 0, prices: {}, photo: "", make: t.make || "" }; out.push(c); }
-      c.n++; var ty = t.hType || "unknown"; c.by[ty] = (c.by[ty] || 0) + 1; if (t.cond === "Damaged" || t.cond === "Lost") c.bad++;
+    L.forEach(function (t) { var k = key(t.name); var c = m[k]; if (!c) { c = m[k] = { k: k, name: t.name, n: 0, by: {}, bad: 0, val: 0, prices: {}, photo: "", make: t.make || "", codes: [] }; out.push(c); }
+      c.n++; c.codes.push(t.code); var ty = t.hType || "unknown"; c.by[ty] = (c.by[ty] || 0) + 1; if (t.cond === "Damaged" || t.cond === "Lost") c.bad++;
       c.val += Number(t.value) || 0; c.prices[Number(t.value) || 0] = 1; if (!c.photo && t.photo) c.photo = t.photo; });
     return out.sort(function (a, b) { return a.name.localeCompare(b.name); });
   }
-  function nbtn(n, cat, ty) {
-    var on = S.cat && S.cat.k === cat && S.cat.ty === ty;
-    return n ? '<button type="button" class="nb' + (on ? ' on' : '') + '" data-act="cat" data-k="' + esc(cat) + '" data-ty="' + esc(ty) + '">' + n + '</button>' : '<span class="nb z">-</span>';
+  function catOf(k) { return cats(live()).filter(function (c) { return c.k === k; })[0] || null; }
+  /* the pieces behind one count: a tool (k) and where (ty: all / bad / a holder type); k "" = every tool */
+  function piecesOf(k, ty) {
+    return live().filter(function (t) { return (!k || key(t.name) === k) && (ty === "all" || (ty === "bad" ? (t.cond === "Damaged" || t.cond === "Lost") : ty === "out" ? isOut(t) : ty === "late" ? lateBy(t) > 0 : (t.hType || "unknown") === ty)); })
+      .sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
   }
-  function catTable(L) {
-    var C = cats(L); if (!C.length) return "";
+  var TYL = { all: "All pieces", bad: "Damaged / lost", out: "Out", late: "Held too long", godown: "In the godown", partner: "With plumbers", site: "At sites", staff: "With staff", unknown: "Not traced" };
+  function nbtn(n, cat, ty, lbl) {
+    return n ? '<button type="button" class="nb ' + (ty === "all" ? "" : ty) + '" data-act="where" data-k="' + esc(cat) + '" data-ty="' + esc(ty) + '" title="' + esc(TYL[ty] + " - tap to see where each one is") + '">' + n + (lbl ? '<small>' + esc(lbl) + '</small>' : '') + '</button>' : '<span class="nb z">-</span>';
+  }
+  function catTable(C) {
+    if (!C.length) return '<div class="card empty">Nothing matches.</div>';
     var T = { n: 0, by: {}, bad: 0, val: 0 };
     var rows = C.map(function (c) {
       T.n += c.n; T.bad += c.bad; T.val += c.val; HT.forEach(function (h) { T.by[h[0]] = (T.by[h[0]] || 0) + (c.by[h[0]] || 0); });
       var pr = Object.keys(c.prices).map(Number), price = pr.length === 1 ? (pr[0] ? money(pr[0]) : "set") : "mixed";
-      return '<tr' + (S.cat && S.cat.k === c.k ? ' class="on"' : '') + '><td>' + (c.photo ? '<img src="' + esc(phThumb(c.photo, 96)) + '" alt="" style="width:30px;height:30px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px"/>' : '') + '<b>' + esc(c.name) + '</b>' + (c.make ? '<br><small style="color:#64748b">' + esc(c.make) + '</small>' : '') + '</td>' +
+      var codes = c.codes.slice().sort(); var cr = codes.length > 1 ? codes[0] + " … " + codes[codes.length - 1] : codes[0];
+      return '<tr><td class="stk1"><div class="tcell">' + thumbHtml(c.photo, "", c.name) + '<div><div class="nm" data-act="where" data-k="' + esc(c.k) + '" data-ty="all" style="cursor:pointer">' + esc(c.name) + '</div>' +
+          '<small>' + esc([c.make, cr].filter(Boolean).join(" · ")) + '</small></div></div></td>' +
         '<td class="c">' + nbtn(c.n, c.k, "all") + '</td>' + HT.map(function (h) { return '<td class="c">' + nbtn(c.by[h[0]] || 0, c.k, h[0]) + '</td>'; }).join("") +
         '<td class="c">' + nbtn(c.bad, c.k, "bad") + '</td>' +
-        '<td class="r">' + (boss() ? '<button type="button" class="nb" data-act="cat-price" data-k="' + esc(c.k) + '" title="Change the price of every piece - asks for your PIN">' + price + ' &#9998;</button>' : price) + '</td>' +
-        '<td class="r">' + (c.val ? money(c.val) : '-') + '</td></tr>';
+        '<td class="r">' + (boss() ? '<button type="button" class="nb" style="flex-direction:row;font-size:13px" data-act="cat-price" data-k="' + esc(c.k) + '" title="Change the price of every piece - asks for your PIN">' + price + ' &#9998;</button>' : price) + '</td>' +
+        '<td class="r"><b>' + (c.val ? money(c.val) : '-') + '</b></td>' +
+        '<td><div class="dl" style="flex-wrap:nowrap;margin:0">' + dlBtns("cat", ' data-k="' + esc(c.k) + '"') + '</div></td></tr>';
     }).join("");
-    return '<div class="tw"><table class="t"><thead><tr><th>Tool</th><th class="c">Total</th>' + HT.map(function (h) { return '<th class="c">' + h[1] + '</th>'; }).join("") + '<th class="c">Damaged / lost</th><th class="r">Price each</th><th class="r">Value</th></tr></thead><tbody>' + rows +
-      '<tr class="tot"><td>All tools</td><td class="c">' + T.n + '</td>' + HT.map(function (h) { return '<td class="c">' + (T.by[h[0]] || 0) + '</td>'; }).join("") + '<td class="c">' + T.bad + '</td><td></td><td class="r">' + money(T.val) + '</td></tr></tbody></table></div>';
+    return '<div class="tw"><table class="t"><thead><tr><th class="stk1">Tool</th><th class="c">Total</th>' + HT.map(function (h) { return '<th class="c">' + h[1] + '</th>'; }).join("") + '<th class="c">Damaged / lost</th><th class="r">Price each</th><th class="r">Value</th><th>Download</th></tr></thead><tbody>' + rows +
+      '<tr class="tot"><td class="stk1">All tools &middot; ' + C.length + '</td><td class="c">' + nbtn(T.n, "", "all") + '</td>' + HT.map(function (h) { return '<td class="c">' + nbtn(T.by[h[0]] || 0, "", h[0]) + '</td>'; }).join("") + '<td class="c">' + nbtn(T.bad, "", "bad") + '</td><td></td><td class="r">' + money(T.val) + '</td><td></td></tr></tbody></table></div>';
   }
-  function whereTxt(t) { var ty = t.hType || "unknown"; return ty === "godown" ? "Godown" : ty === "unknown" ? "Not traced" : (t.hCode ? t.hCode + " " : "") + t.hName + (t.site && ty !== "site" ? " (at " + t.site + ")" : ""); }
-  function pieceRows(list) {
+  function whereTxt(t) { var ty = t.hType || "unknown"; return ty === "godown" ? "Godown" : ty === "unknown" ? "Not traced" : holderName(t) + (t.site && ty !== "site" ? " (at " + t.site + ")" : ""); }
+  /* one row a piece: photo, code, where (coloured), with whom, site, since, days, condition, value */
+  /* with selMap: the tick box selects; the row opens the piece (rowSel: the whole row selects, as in "Select several") */
+  function pieceRows(list, selMap, selAct, rowSel) {
     return list.map(function (t) {
-      var sel = !!S.sel[t.tid];
-      return '<tr class="tap' + (sel ? ' on' : '') + '" data-act="' + (S.selMode ? 'tsel' : 'open') + '" data-id="' + esc(t.tid) + '">' + (S.selMode ? '<td class="c">' + (sel ? '&#9745;' : '&#9744;') + '</td>' : '') +
-        '<td><span class="code">' + esc(t.code) + '</span></td><td>' + esc(t.name) + '</td><td><span class="pill p-' + esc(t.hType || "unknown") + '">' + esc(TYPES[t.hType || "unknown"] || "") + '</span> ' + esc(t.hType === "godown" || !t.hType || t.hType === "unknown" ? "" : whereTxt(t)) + '</td>' +
+      var sel = selMap && !!selMap[t.tid], ty = t.hType || "unknown";
+      return '<tr class="tap' + (sel ? ' on' : '') + '" data-act="' + (selMap && rowSel ? selAct : 'open') + '" data-id="' + esc(t.tid) + '">' + (selMap ? '<td class="c" data-act="' + selAct + '" data-id="' + esc(t.tid) + '" style="font-size:24px;min-width:48px;cursor:pointer">' + (sel ? '&#9745;' : '&#9744;') + '</td>' : '') +
+        '<td class="stk1"><div class="tcell" style="min-width:170px">' + thumbHtml(t.photo, "s", t.name) + '<div><span class="code">' + esc(t.code) + '</span><div class="nm" style="font-size:13.5px">' + esc(t.name) + '</div></div></div></td>' +
+        '<td><span class="pill p-' + esc(ty) + '">' + esc(TYPES[ty] || "") + '</span></td><td><b>' + esc(ty === "godown" || ty === "unknown" ? "" : holderName(t)) + '</b></td><td>' + esc(siteOf(t)) + '</td>' +
         '<td>' + (t.since && isOut(t) ? dmy(t.since) : '') + '</td><td class="r">' + (t.since && isOut(t) ? days(t.since) + (lateBy(t) ? ' <span class="pill p-late">+' + lateBy(t) + '</span>' : '') : '') + '</td>' +
         '<td>' + (t.cond && t.cond !== "OK" ? '<span class="pill p-' + esc(t.cond) + '">' + esc(t.cond) + '</span>' : 'OK') + '</td><td class="r">' + (t.value ? money(t.value) : '') + '</td></tr>';
     }).join("");
   }
-  function pieceTable(list) {
-    return '<div class="tw"><table class="t"><thead><tr>' + (S.selMode ? '<th></th>' : '') + '<th>Code</th><th>Tool</th><th>Where / with whom</th><th>Since</th><th class="r">Days</th><th>Condition</th><th class="r">Value</th></tr></thead><tbody id="rows">' + pieceRows(list) + '</tbody></table></div>';
+  function pieceTable(list, selMap, selAct, bodyId, rowSel) {
+    return '<div class="tw"><table class="t"><thead><tr>' + (selMap ? '<th>Pick</th>' : '') + '<th class="stk1">Tool</th><th>Where</th><th>With whom</th><th>Site</th><th>Since</th><th class="r">Days</th><th>Condition</th><th class="r">Value</th></tr></thead><tbody' + (bodyId ? ' id="' + bodyId + '"' : '') + '>' + pieceRows(list, selMap, selAct, rowSel) + '</tbody></table></div>';
   }
   function shown() {
-    return live().filter(function (t) { return inF(t, S.f) && matchQ(t, S.q) && (!S.cat || (key(t.name) === S.cat.k && (S.cat.ty === "all" || (S.cat.ty === "bad" ? (t.cond === "Damaged" || t.cond === "Lost") : (t.hType || "unknown") === S.cat.ty)))); })
+    return live().filter(function (t) { return inF(t, S.f) && matchQ(t, S.q); })
       .sort(S.f === "late" ? function (a, b) { return lateBy(b) - lateBy(a); } : function (a, b) { return String(a.code).localeCompare(String(b.code)); });
   }
-  /* downloads: Excel opens a CSV straight away; the PDF is the print page (Save as PDF) */
-  function csvOut(name, head, rows) {
-    var q = function (v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-    var txt = "﻿" + [head].concat(rows).map(function (r) { return r.map(q).join(","); }).join("\r\n");
-    var b = new Blob([txt], { type: "text/csv;charset=utf-8" }), u = URL.createObjectURL(b), a = document.createElement("a");
-    a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 1500);
-    toast("Downloaded " + name);
+  function viewTools() {
+    var L = live(), n = function (f) { return L.filter(function (t) { return inF(t, f); }).length; };
+    var due = dues().reduce(function (a, e) { return a + Number(e.amount); }, 0);
+    var h = '';
+    if (boss()) h += '<button class="btn full" style="min-height:52px;margin-top:10px" data-act="add-open">+ Add tools</button>';
+    h += '<div class="stats">' + statTile("all", L.length, "All tools") + statTile("godown", n("godown"), "In godown") + statTile("out", n("out"), "Out") +
+      statTile("unknown", n("unknown"), "Not traced", 1) + statTile("late", n("late"), "Held too long", 1) + statTile("bad", n("bad"), "Damaged / lost", 1) +
+      '<button class="stat' + (due ? ' alert' : '') + '" data-act="tab" data-k="people"><b>' + money(due) + '</b><span>To recover</span></button></div>' +
+      '<div class="chips" style="margin-top:8px">' + [["all", "All"], ["partner", "With plumbers"], ["site", "At sites"], ["staff", "With staff"], ["godown", "Godown"], ["unknown", "Not traced"], ["bad", "Damaged / lost"]].map(function (c) {
+        return '<button class="chip' + (S.f === c[0] ? ' on' : '') + '" data-act="f" data-k="' + c[0] + '">' + c[1] + '</button>'; }).join("") + '</div>' +
+      (S.f === "late" ? '<div class="meta" style="margin-bottom:6px">Out longer than its "return within" days (' + LATE + ' unless set on the tool). Oldest first.</div>' : '') +
+      '<div style="display:flex;gap:8px"><input id="q" type="search" placeholder="Search tool, code, plumber or site" value="' + esc(S.q) + '" style="flex:1"/>' +
+      '<button class="btn ghost" data-act="scan" style="flex:none">Scan</button></div>';
+    if (!L.length) return h + '<div class="card empty">No tool on the list yet.' + (boss() ? '<br>Press <b>+ Add tools</b> above: a photo, the name, how many, and where they are.' : '<br>The owner or accounts makes the tool list first.') + '</div>';
+    var shw = shown(), C = cats(shw);
+    var lbl = (S.f !== "all" ? TYL[S.f] || "" : "") + (S.q ? (S.f !== "all" ? " · " : "") + "“" + S.q + "”" : "");
+    h += '<div class="dlbar"><div class="lb">' + (lbl ? esc(lbl) + ' &middot; ' : 'All tools &middot; ') + C.length + ' tool' + (C.length === 1 ? '' : 's') + ', ' + shw.length + ' piece' + (shw.length === 1 ? '' : 's') + '<div class="meta" style="font-weight:600">Tap any number to see where each piece is</div></div>' + dlBtns("all") + '</div>';
+    h += catTable(C);
+    h += '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px"><h3 style="margin:0;flex:1">Every piece &middot; ' + shw.length + '</h3>' +
+      '<button class="btn sm ghost" data-act="pieces">' + (S.showPieces || S.selMode ? 'Hide' : 'Show') + '</button>' +
+      '<button class="btn sm ghost" data-act="selmode">' + (S.selMode ? 'Done selecting' : 'Select several') + '</button>' + dlBtns("shown") + '</div>';
+    if (S.showPieces || S.selMode || S.q) h += shw.length ? pieceTable(shw, S.selMode ? S.sel : null, "tsel", "rows", true) : '<div class="card empty">Nothing matches.</div>';
+    var ns = Object.keys(S.sel).length;
+    if (S.selMode && ns) h += '<div class="bar"><div class="row"><button class="btn" style="flex:2" data-act="move-open">Hand over ' + ns + '</button>' +
+      '<button class="btn ghost" style="flex:1" data-act="stk-sel">Stickers</button>' + (admin() ? '<button class="btn warn" style="flex:1" data-act="del-open" data-from="sel">Delete ' + ns + '</button>' : '') + '</div></div>';
+    return h;
   }
-  function pieceCsv(list, title) {
-    csvOut("EW_tools_" + String(title || "all").replace(/[^A-Za-z0-9]+/g, "_") + "_" + new Date().toISOString().slice(0, 10) + ".csv",
-      ["Code", "Tool", "Make", "Model", "Maker serial", "Where", "With whom", "At site", "Since", "Days", "Condition", "Value (Rs)", "Return within (days)"],
-      list.map(function (t) { return [t.code, t.name, t.make, t.model, t.serial, TYPES[t.hType || "unknown"], t.hType === "godown" || t.hType === "unknown" ? "" : ((t.hCode ? t.hCode + " " : "") + t.hName), t.site, t.since && isOut(t) ? dmy(t.since) : "", t.since && isOut(t) ? days(t.since) : "", t.cond || "OK", Number(t.value) || 0, dueOf(t)]; }));
-  }
-  function piecePdf(list, title) {
-    var tot = 0, rows = list.map(function (t, i) { tot += Number(t.value) || 0;
-      return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(t.code) + '</b></td><td>' + esc(t.name) + (t.make ? '<br><small>' + esc(t.make) + '</small>' : '') + '</td><td>' + esc(whereTxt(t)) + '</td><td>' + (t.since && isOut(t) ? dmy(t.since) + '<br><small>' + days(t.since) + ' days</small>' : '') + '</td><td>' + esc(t.cond || "OK") + '</td><td class="r">' + (t.value ? money(t.value) : '') + '</td></tr>'; }).join("");
-    printNow('<div class="stm"><h1>Energy World &mdash; tools' + (title ? ': ' + esc(title) : '') + '</h1><div class="sub">As on ' + dmy(new Date().toISOString()) + ' &middot; ' + list.length + ' piece' + (list.length === 1 ? '' : 's') + (tot ? ' worth ' + money(tot) : '') + '</div>' +
-      '<table><thead><tr><th>#</th><th>Code</th><th>Tool</th><th>Where / with whom</th><th>Since</th><th>Condition</th><th class="r">Value</th></tr></thead><tbody>' + rows + (tot ? '<tr><td colspan="6"><b>Total</b></td><td class="r"><b>' + money(tot) + '</b></td></tr>' : '') + '</tbody></table></div>');
+  /* where is it: every piece behind a count, with its photo, holder and site; select to hand over or delete */
+  function sheetWhere() {
+    var w = S.sheet, list = piecesOf(w.k, w.ty), c = w.k ? catOf(w.k) : null;
+    var nsel = Object.keys(w.sel || {}).length;
+    var title = (c ? c.name : "All tools") + " · " + TYL[w.ty];
+    var h = '<div class="hd"><h2>' + esc(title) + '</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
+      '<div class="whead">' + (c ? thumbHtml(c.photo, "", c.name) : '') + '<div style="flex:1;min-width:0"><div style="font-size:22px;font-weight:900">' + list.length + ' piece' + (list.length === 1 ? '' : 's') + '</div>' +
+        '<div class="meta">' + (c ? esc([c.make, Object.keys(c.prices).length === 1 && Number(Object.keys(c.prices)[0]) ? money(Object.keys(c.prices)[0]) + " each" : ""].filter(Boolean).join(" · ")) : '') + '</div></div></div>';
+    /* the same tool, by where: one tap moves between them */
+    if (c) h += '<div class="chips">' + [["all", c.n]].concat(HT.map(function (x) { return [x[0], c.by[x[0]] || 0]; })).concat([["bad", c.bad]]).filter(function (x) { return x[1] || x[0] === w.ty; }).map(function (x) {
+      return '<button class="chip' + (w.ty === x[0] ? ' on' : '') + '" data-act="where-ty" data-ty="' + x[0] + '">' + esc(TYL[x[0]]) + ' ' + x[1] + '</button>'; }).join("") + '</div>';
+    h += '<div class="dl">' + dlBtns("where") + (boss() && c ? '<button class="btn xs ghost" data-act="ren-open" data-k="' + esc(c.k) + '">&#9998; Rename all ' + c.n + '</button><button class="btn xs ghost" data-act="ph-all-open" data-k="' + esc(c.k) + '">&#128247; Photo for all</button>' : '') +
+      '<button class="btn xs ghost" data-act="wsel-all">' + (nsel === list.length && nsel ? 'Clear selection' : 'Select all') + '</button></div>';
+    h += list.length ? pieceTable(list, w.sel, "wsel") : '<div class="card empty">None here now.</div>';
+    h += '<div class="meta">Tick pieces to hand them over' + (admin() ? ' or delete them' : '') + '. Tap a piece for its history.</div>';
+    if (nsel) h += '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" style="flex:2" data-act="move-open" data-from="where">Hand over ' + nsel + '</button>' +
+      (admin() ? '<button class="btn warn" style="flex:1" data-act="del-open" data-from="where">Delete ' + nsel + '</button>' : '') + '</div>';
+    return h;
   }
   function sheetPrice() {
-    var c = cats(live()).filter(function (x) { return x.k === S.sheet.k; })[0] || { name: "", n: 0, prices: {} };
+    var c = catOf(S.sheet.k) || { name: "", n: 0, prices: {} };
     var pr = Object.keys(c.prices).map(Number);
     return '<div class="hd"><h2>Price of ' + esc(c.name) + '</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
-      '<div class="meta">' + c.n + ' piece' + (c.n === 1 ? '' : 's') + ' &middot; now ' + (pr.length === 1 ? money(pr[0]) : 'mixed (' + pr.map(money).join(", ") + ')') + '. The new price goes on every piece.</div>' +
+      '<div class="whead">' + thumbHtml(c.photo, "", c.name) + '<div class="meta">' + c.n + ' piece' + (c.n === 1 ? '' : 's') + ' &middot; now ' + (pr.length === 1 ? money(pr[0]) : 'mixed (' + pr.map(money).join(", ") + ')') + '. The new price goes on every piece.</div></div>' +
       '<label for="p_val">New price of one (Rs)</label><input id="p_val" type="text" inputmode="numeric" value="' + (pr.length === 1 && pr[0] ? pr[0] : '') + '"/>' +
       '<label for="p_pin">Your PIN</label><input id="p_pin" type="password" inputmode="numeric" autocomplete="off"/>' +
       '<button class="btn full" style="margin-top:14px" data-act="price-go">Change the price</button>';
@@ -524,31 +850,35 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
   function haveNow(name) {   /* Add tools: a tool already on the list - how many, and where */
     var L = live().filter(function (t) { return key(t.name) === key(name); }); if (!L.length) return "";
     var by = {}; L.forEach(function (t) { var w = whereTxt(t); by[w] = (by[w] || 0) + 1; });
-    return '<div class="tw" style="margin-top:6px"><table class="t" style="min-width:0"><thead><tr><th>Already with us: ' + L.length + '</th><th class="r">Pieces</th></tr></thead><tbody>' +
+    return '<div class="tw" style="margin-top:6px"><table class="t"><thead><tr><th>Already with us: ' + L.length + '</th><th class="r">Pieces</th></tr></thead><tbody>' +
       Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).map(function (w) { return '<tr><td>' + esc(w) + '</td><td class="r">' + by[w] + '</td></tr>'; }).join("") + '</tbody></table></div>';
   }
-  function viewPeople() {
+  function groups() {
     var g = {}, L = live();
     L.forEach(function (t) { var ty = t.hType || "unknown", k = ty + "|" + key(ty === "godown" || ty === "unknown" ? ty : t.hName);
       var o = g[k] || (g[k] = { k: k, ty: ty, name: ty === "godown" ? "Godown" : ty === "unknown" ? "Not traced yet" : t.hName, code: t.hCode || "", tools: [], val: 0, due: 0 });
       o.tools.push(t); o.val += Number(t.value) || 0; });
-    var du = dues();
-    du.forEach(function (e) { var k = Object.keys(g).filter(function (x) { return key(g[x].name) === key(e.who); })[0];
+    dues().forEach(function (e) { var k = Object.keys(g).filter(function (x) { return key(g[x].name) === key(e.who); })[0];
       if (!k) { k = "due|" + key(e.who); g[k] = g[k] || { k: k, ty: "partner", name: e.who, code: "", tools: [], val: 0, due: 0 }; } g[k].due += Number(e.amount) || 0; });
-    S._grps = g;
+    return g;
+  }
+  function viewPeople() {
+    var g = groups(), L = live(); S._grps = g;
     var order = { partner: 0, site: 1, staff: 2, unknown: 3, godown: 4 };
     var rows = Object.keys(g).map(function (k) { return g[k]; }).sort(function (a, b) { return (order[a.ty] - order[b.ty]) || (b.tools.length - a.tools.length) || a.name.localeCompare(b.name); });
     if (!rows.length) return '<div class="card empty">No tool on the list yet.</div>';
-    var tot = du.reduce(function (a, e) { return a + Number(e.amount); }, 0);
-    /* 1.4.0 - a table: one row a holder; tap a row for his pieces (a table too), his statement as PDF or Excel */
-    return '<h2>Who has what</h2><div class="meta">' + L.length + ' tools · worth ' + money(L.reduce(function (a, t) { return a + (Number(t.value) || 0); }, 0)) + (tot ? ' · <span class="rec">' + money(tot) + ' to recover</span>' : '') + '</div>' +
-      '<div class="tw"><table class="t"><thead><tr><th>With</th><th>Type</th><th class="r">Pieces</th><th class="r">Value</th><th class="r">Held too long</th><th class="r">To recover</th><th>List</th></tr></thead><tbody>' +
+    var du = dues(), tot = du.reduce(function (a, e) { return a + Number(e.amount); }, 0);
+    return '<h2>Who has what</h2><div class="dlbar"><div class="lb">' + L.length + ' tools · worth ' + money(L.reduce(function (a, t) { return a + (Number(t.value) || 0); }, 0)) + (tot ? ' · <span class="rec">' + money(tot) + ' to recover</span>' : '') +
+        '<div class="meta" style="font-weight:600">Tap a row to see his tools with photos</div></div>' + dlBtns("people") + '</div>' +
+      '<div class="tw"><table class="t"><thead><tr><th class="stk1">With</th><th>Type</th><th class="r">Pieces</th><th>Tools</th><th class="r">Value</th><th class="r">Held too long</th><th class="r">To recover</th><th>Download</th></tr></thead><tbody>' +
       rows.map(function (o) {
-        var open = S.grp === o.k, nl = o.tools.filter(function (t) { return lateBy(t) > 0; }).length, out = o.ty !== "godown" && o.ty !== "unknown";
-        return '<tr class="tap' + (open ? ' on' : '') + '" data-act="grp" data-k="' + esc(o.k) + '"><td>' + (o.code ? '<span class="code">' + esc(o.code) + '</span>' : '') + '<b>' + esc(o.name) + '</b></td><td><span class="pill p-' + o.ty + '">' + esc(TYPES[o.ty] || o.ty) + '</span></td>' +
-          '<td class="r">' + o.tools.length + '</td><td class="r">' + (o.val ? money(o.val) : '-') + '</td><td class="r">' + (nl ? '<span class="rec">' + nl + '</span>' : '-') + '</td><td class="r">' + (o.due ? '<span class="rec">' + money(o.due) + '</span>' : '-') + '</td>' +
-          '<td>' + (out ? '<button class="btn sm ghost" style="min-height:36px" data-act="stmt" data-k="' + esc(o.k) + '">PDF</button> ' : '') + '<button class="btn sm ghost" style="min-height:36px" data-act="grp-csv" data-k="' + esc(o.k) + '">Excel</button></td></tr>' +
-          (open ? '<tr><td colspan="7" style="padding:0 6px 8px">' + pieceTable(o.tools.slice().sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); })) +
+        var open = S.grp === o.k, nl = o.tools.filter(function (t) { return lateBy(t) > 0; }).length;
+        var ph = {}; o.tools.forEach(function (t) { if (t.photo) ph[t.photo] = t.name; });
+        return '<tr class="tap' + (open ? ' on' : '') + '" data-act="grp" data-k="' + esc(o.k) + '"><td class="stk1">' + (o.code ? '<span class="code">' + esc(o.code) + '</span>' : '') + '<b>' + esc(o.name) + '</b></td><td><span class="pill p-' + o.ty + '">' + esc(TYPES[o.ty] || o.ty) + '</span></td>' +
+          '<td class="r"><b>' + o.tools.length + '</b></td><td><div style="display:flex;gap:4px">' + Object.keys(ph).slice(0, 5).map(function (id) { return thumbHtml(id, "s", ph[id]); }).join("") + '</div></td>' +
+          '<td class="r">' + (o.val ? money(o.val) : '-') + '</td><td class="r">' + (nl ? '<span class="rec">' + nl + '</span>' : '-') + '</td><td class="r">' + (o.due ? '<span class="rec">' + money(o.due) + '</span>' : '-') + '</td>' +
+          '<td><div class="dl" style="flex-wrap:nowrap;margin:0">' + dlBtns("grp", ' data-k="' + esc(o.k) + '"') + '</div></td></tr>' +
+          (open ? '<tr><td colspan="8" style="padding:4px 6px 10px">' + pieceTable(o.tools) +
             du.filter(function (e) { return key(e.who) === key(o.name); }).map(function (e) { return evLine(e, true); }).join("") + '</td></tr>' : '');
       }).join("") + '</tbody></table></div>';
   }
@@ -570,32 +900,48 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
       (due && boss() ? (e.recovered === "Y" ? '<button class="btn sm ghost" style="margin-top:4px" data-act="rec" data-id="' + esc(e.eid) + '" data-u="1">Undo</button>' :
         '<button class="btn sm ghost" style="margin-top:4px" data-act="rec" data-id="' + esc(e.eid) + '" data-v="cash">Recovered in cash</button>' +
-        (S.me && S.me.role === "admin" ? '<button class="btn sm ghost" style="margin-top:4px" data-act="rec" data-id="' + esc(e.eid) + '" data-v="waived">Waive</button>' : '')) : '') +
+        (admin() ? '<button class="btn sm ghost" style="margin-top:4px" data-act="rec" data-id="' + esc(e.eid) + '" data-v="waived">Waive</button>' : '')) : '') +
       (!e.photo && (e.kind === "Damaged" || e.kind === "Lost") && e.eid ? '<label class="btn sm ghost filebtn" style="margin:4px 0 0">Add photo<input type="file" accept="image/*" capture="environment" data-ph="' + esc(e.eid) + '"/></label>' : '') + '</div></div>';
   }
   function viewLog() {
-    var all = S.moves.map(function (m) { return { at: m.at, m: m }; }).concat(S.events.map(function (e) { return { at: e.at, e: e }; }))
-      .filter(function (x) { var r = x.m || x.e; return !S.logQ || key([r.code, r.tool, r.fName, r.tName, r.fSite, r.tSite, r.who, r.site, r.by, r.kind, r.note].join(" ")).indexOf(key(S.logQ)) >= 0; })
-      .sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
-    /* 1.4.0 - a table, newest first; a damage line keeps its photo and its recovery buttons on the tool's own page */
+    var all = logRows();
     var side = function (ty, nm, site) { return ty === "godown" ? "Godown" : (ty === "unknown" || !ty) ? "Not traced" : ty === "site" ? "Site " + nm : nm + (site ? " (at " + site + ")" : ""); };
-    return '<h2>Log</h2><input id="lq" type="search" placeholder="Search the log" value="' + esc(S.logQ) + '"/><div class="meta" style="margin-top:6px">Every hand-over and every damage, newest first. Nothing is edited or removed.</div>' +
-      (all.length ? '<div class="tw"><table class="t"><thead><tr><th>Date</th><th>Code</th><th>Tool</th><th>What</th><th>From</th><th>To / where</th><th class="r">Amount</th><th>By</th><th>Note</th></tr></thead><tbody>' +
-        all.slice(0, 300).map(function (x) { var m = x.m, e = x.e, r = m || e;
-          return '<tr class="tap" data-act="open" data-id="' + esc(r.tid) + '"><td>' + dmy(r.at) + ' ' + hm(r.at) + '</td><td><span class="code">' + esc(r.code) + '</span></td><td>' + esc(r.tool) + '</td><td><b>' + esc(r.kind) + '</b></td>' +
+    return '<h2>Log</h2><input id="lq" type="search" placeholder="Search the log" value="' + esc(S.logQ) + '"/>' +
+      '<div class="dlbar"><div class="lb">' + all.length + ' line' + (all.length === 1 ? '' : 's') + '<div class="meta" style="font-weight:600">Every hand-over and every damage, newest first. Nothing is edited or removed.</div></div>' + dlBtns("log") + '</div>' +
+      (all.length ? '<div class="tw"><table class="t"><thead><tr><th>Date</th><th class="stk1">Tool</th><th>What</th><th>From</th><th>To / where</th><th class="r">Amount</th><th>By</th><th>Note</th></tr></thead><tbody>' +
+        all.slice(0, 300).map(function (x) { var m = x.m, e = x.e, r = m || e, tt = toolOf(r.tid);
+          return '<tr class="tap" data-act="open" data-id="' + esc(r.tid) + '"><td style="white-space:nowrap">' + dmy(r.at) + '<br><small>' + hm(r.at) + '</small></td><td class="stk1"><div class="tcell" style="min-width:160px">' + thumbHtml(tt && tt.photo, "s", r.tool) + '<div><span class="code">' + esc(r.code) + '</span><div class="nm" style="font-size:13px">' + esc(r.tool) + '</div></div></div></td><td><b>' + esc(r.kind) + '</b></td>' +
             (m ? '<td>' + esc(side(m.fType, m.fName, m.fSite)) + '</td><td>' + esc(side(m.tType, (m.tCode ? m.tCode + " " : "") + m.tName, m.tSite)) + '</td><td></td>'
                : '<td>' + esc(e.who || "") + '</td><td>' + esc(e.site || "") + '</td><td class="r">' + (Number(e.amount) > 0 ? money(e.amount) + (e.recovered === "Y" ? ' <small>(' + (e.recVia === "waived" ? "waived" : "recovered") + ')</small>' : '') : '') + '</td>') +
             '<td>' + esc(r.by) + '</td><td>' + esc(r.note || "") + '</td></tr>'; }).join("") + '</tbody></table></div>' : '<div class="card empty">Nothing yet.</div>');
   }
+  function listRows() { return S.tools.filter(function (t) { return S.listF === "off" ? !!t.off : !t.off; }).sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); }); }
   function viewList() {
     if (!boss()) return '<div class="card empty">The owner and accounts keep the tool list.</div>';
-    var L = S.tools.slice().sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); });
-    return '<h2>Tool list</h2><button class="btn full" style="min-height:52px" data-act="add-open">+ Add tools</button>' +   /* 1.3.0 - one sheet */
-      
-      '<div style="display:flex;gap:8px;align-items:center;margin-top:6px"><div class="meta" style="flex:1">' + L.length + ' on the list</div>' +
-      (L.length ? '<button class="btn sm ghost" data-act="stk-all">Print stickers</button>' : '') + '</div>' +
-      (L.length ? '<div class="tw"><table class="t"><thead><tr><th>Code</th><th>Tool</th><th>Make / model</th><th>Maker serial</th><th class="r">Value</th><th class="r">Return within</th><th>Status</th></tr></thead><tbody>' + L.map(function (t) {   /* 1.4.0 - a table */
-        return '<tr class="tap" data-act="open" data-id="' + esc(t.tid) + '"><td><span class="code">' + esc(t.code) + '</span></td><td><b>' + esc(t.name) + '</b></td><td>' + esc([t.make, t.model].filter(Boolean).join(" ")) + '</td><td>' + esc(t.serial || "") + '</td><td class="r">' + (t.value ? money(t.value) : '') + '</td><td class="r">' + dueOf(t) + ' d</td><td>' + (t.off ? '<span class="pill p-off">off the list</span>' : 'on the list') + '</td></tr>'; }).join("") + '</tbody></table></div>' : '');
+    var L = listRows(), nOff = S.tools.filter(function (t) { return t.off; }).length, nsel = Object.keys(S.lsel || {}).length;
+    var h = '<h2>Tool list</h2><button class="btn full" style="min-height:52px" data-act="add-open">+ Add tools</button>' +
+      '<div class="chips" style="margin-top:8px"><button class="chip' + (S.listF !== "off" ? ' on' : '') + '" data-act="list-f" data-k="">On the list ' + (S.tools.length - nOff) + '</button>' +
+        '<button class="chip' + (S.listF === "off" ? ' on' : '') + '" data-act="list-f" data-k="off">Deleted ' + nOff + '</button></div>' +
+      '<div class="dlbar"><div class="lb">' + L.length + ' piece' + (L.length === 1 ? '' : 's') + (S.listF === "off" ? ' deleted &middot; kept in the record, can be brought back' : '') +
+        (S.listF !== "off" && admin() ? '<div class="meta" style="font-weight:600">Entered wrongly? Tick the pieces and press Delete.</div>' : '') + '</div>' + dlBtns("list") +
+        (L.length && S.listF !== "off" ? '<button class="btn xs ghost" data-act="stk-all">Print stickers</button>' : '') + '</div>';
+    if (!L.length) return h + '<div class="card empty">' + (S.listF === "off" ? 'Nothing deleted.' : 'No tool on the list yet.') + '</div>';
+    var tick = admin();
+    h += '<div class="tw"><table class="t"><thead><tr>' + (tick ? '<th>' + (S.listF === "off" ? '' : 'Pick') + '</th>' : '') + '<th class="stk1">Tool</th><th>Make / model</th><th>Maker serial</th><th class="r">Value</th><th class="r">Return within</th><th>Where now</th><th>' + (S.listF === "off" ? 'Deleted' : 'Added') + '</th>' + (S.listF === "off" && admin() ? '<th></th>' : '') + '</tr></thead><tbody>' + L.map(function (t) {
+      var sel = !!(S.lsel || {})[t.tid];
+      return '<tr class="tap' + (sel ? ' on' : '') + '" data-act="open" data-id="' + esc(t.tid) + '">' + (tick ? (S.listF === "off" ? '<td></td>' : '<td class="c" data-act="lsel" data-id="' + esc(t.tid) + '" style="font-size:24px;min-width:48px;cursor:pointer">' + (sel ? '&#9745;' : '&#9744;') + '</td>') : '') +
+        '<td class="stk1"><div class="tcell" style="min-width:170px">' + thumbHtml(t.photo, "s", t.name) + '<div><span class="code">' + esc(t.code) + '</span><div class="nm" style="font-size:13.5px">' + esc(t.name) + '</div></div></div></td>' +
+        '<td>' + esc([t.make, t.model].filter(Boolean).join(" ")) + '</td><td>' + esc(t.serial || "") + '</td><td class="r">' + (t.value ? money(t.value) : '') + '</td><td class="r">' + dueOf(t) + ' d</td>' +
+        '<td><span class="pill p-' + esc(t.hType || "unknown") + '">' + esc(whereTxt(t)) + '</span></td><td>' + esc(offWhy(t)) + '</td>' +
+        (S.listF === "off" && admin() ? '<td><button class="btn xs ghost" data-act="restore" data-id="' + esc(t.tid) + '">Bring back</button></td>' : '') + '</tr>'; }).join("") + '</tbody></table></div>';
+    if (nsel) h += '<div class="bar"><div class="row"><button class="btn ghost" style="flex:1" data-act="lsel-x">Clear</button><button class="btn red" style="flex:2" data-act="del-open" data-from="list">Delete ' + nsel + ' piece' + (nsel === 1 ? '' : 's') + '</button></div></div>';
+    return h;
+  }
+  /* why and when a piece went off the list: the last "Taken off the list" line in the log */
+  function offWhy(t) {
+    if (!t.off) return "";
+    var e = S.events.filter(function (x) { return x.tid === t.tid && x.kind === "Taken off the list"; }).sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); })[0];
+    return e ? dmy(e.at) + (e.note ? " · " + e.note : "") + (e.by ? " · " + e.by : "") : "";
   }
 
   /* ---------- sheets ---------- */
@@ -606,35 +952,40 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     if (ty === "staff") return (d.staff || []).map(function (x) { return { n: x.n, sub: x.r || "", ref: "", code: "" }; });
     return [];
   }
-  function pickHtml(ty, q, cur) {
-    var L = dirList(ty).filter(function (x) { return !q || key(x.n + " " + x.sub).indexOf(key(q)) >= 0; }).sort(function (a, b) { return a.n.localeCompare(b.n); });
-    if (!L.length) return '<div class="meta" style="padding:10px">' + (dirList(ty).length ? 'No name matches.' : 'The list is loading &mdash; wait a moment, then tap the type again.') + '</div>';
-    return L.slice(0, 40).map(function (x) { return '<button type="button" class="' + (cur && key(cur) === key(x.n) ? 'on' : '') + '" data-act="pk" data-n="' + esc(x.n) + '" data-r="' + esc(x.ref) + '" data-c="' + esc(x.code) + '">' + esc(x.n) + (x.sub ? '<small>' + esc(x.sub) + '</small>' : '') + '</button>'; }).join("") +
-      (L.length > 40 ? '<div class="meta" style="padding:8px 12px">' + (L.length - 40) + ' more &mdash; type to narrow.</div>' : '');
+  /* who it goes to (hand over, add): a name box over the CRM's partners / sites / staff, new names allowed */
+  function whoCombo(m) {
+    return comboHtml("m_who", { items: personItems(m.ty), allowNew: true, what: m.ty === "site" ? "site" : m.ty === "staff" ? "staff name" : "plumber / contractor",
+      state: function () { return m.name ? { n: m.name, isNew: m.isNew } : null; },
+      pick: function (x, isNew) { m.name = x.n; m.ref = x.ref || ""; m.code = x.code || ""; m.isNew = isNew ? 1 : 0; } }, m.name || "", m.ty === "site" ? "Type the site - pick from the list" : "Type the name - pick from the list");
   }
-  function sitesDl() { return '<datalist id="dl_sites">' + ((S.dir && S.dir.sites) || []).slice(0, 600).map(function (x) { return '<option value="' + esc(x.n) + '">'; }).join("") + '</datalist>'; }
+  function siteCombo(id, obj, fld) {
+    return comboHtml(id, { items: siteItems(), allowNew: true, what: "site",
+      state: function () { return obj[fld] ? { n: obj[fld], isNew: obj[fld + "New"] } : null; },
+      pick: function (x, isNew) { obj[fld] = x.n; obj[fld + "New"] = isNew ? 1 : 0; } }, obj[fld] || "", "Type the site - pick from the list");
+  }
   function sheetMove() {
     var m = S.sheet, tools = m.tids.map(toolOf).filter(Boolean);
-    return '<div class="hd"><h2>Hand over</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
-      '<div class="meta">' + tools.slice(0, 6).map(function (t) { return '<span class="code">' + esc(t.code) + '</span>' + esc(t.name); }).join(", ") + (tools.length > 6 ? ' and ' + (tools.length - 6) + ' more' : '') + '</div>' +
+    return '<div class="hd"><h2>Hand over ' + tools.length + ' piece' + (tools.length === 1 ? '' : 's') + '</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0">' + tools.slice(0, 8).map(function (t) { return '<div style="display:flex;gap:6px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 8px 4px 4px">' + thumbHtml(t.photo, "s", t.name) + '<div><span class="code">' + esc(t.code) + '</span><div style="font-size:12.5px;font-weight:700">' + esc(t.name) + '</div></div></div>'; }).join("") + (tools.length > 8 ? '<div class="meta">and ' + (tools.length - 8) + ' more</div>' : '') + '</div>' +
       (tools.length === 1 ? '<div class="meta">Now: ' + esc(holderTxt(tools[0])) + '</div>' : '') +
       '<label>Goes to</label><div class="chips">' + ["partner", "site", "staff", "godown"].map(function (k) { return '<button class="chip' + (m.ty === k ? ' on' : '') + '" data-act="mty" data-k="' + k + '">' + TYPES[k] + '</button>'; }).join("") + '</div>' +
-      (m.ty && m.ty !== "godown" ? '<input id="m_q" type="search" placeholder="Search the ' + (m.ty === "site" ? "site" : "name") + '" value="' + esc(m.q || "") + '"/><div class="pick" id="m_pick">' + pickHtml(m.ty, m.q, m.name) + '</div>' +
-        (m.name ? '<div class="meta" style="margin-top:6px">Picked: <b>' + esc(m.name) + '</b></div>' : '') : '') +
-      (m.ty === "partner" || m.ty === "staff" ? '<label for="m_site">Working at site (optional)</label><input id="m_site" type="text" list="dl_sites" placeholder="Type to pick the site" value="' + esc(m.site || "") + '"/>' + sitesDl() : '') +
+      (m.ty && m.ty !== "godown" ? '<label for="m_who">' + (m.ty === "site" ? "Which site" : "To whom") + '</label>' + whoCombo(m) : '') +
+      (m.ty === "partner" || m.ty === "staff" ? '<label for="m_site">Working at site (optional)</label>' + siteCombo("m_site", m, "site") : '') +
       (m.ty ? '<label for="m_note">Note (optional)</label><input id="m_note" type="text" value="' + esc(m.note || "") + '" placeholder="e.g. with blades and case"/>' +
         '<button class="btn full" style="margin-top:14px" data-act="move-go">' + (m.ty === "godown" ? "Take back into the godown" : "Hand over") + '</button>' : '');
   }
   function sheetEvent() {
     var v = S.sheet, t = toolOf(v.tid) || {};
     var kinds = ["Damaged", "Lost", "Repaired", "Found"].concat(boss() ? ["Scrapped"] : []);
-    var ppl = '<datalist id="dl_ppl">' + dirList("partner").concat(dirList("staff")).slice(0, 800).map(function (x) { return '<option value="' + esc(x.n) + '">'; }).join("") + '</datalist>';
     var bad = v.kindSel === "Damaged" || v.kindSel === "Lost";
+    if (v.site == null) v.site = t.site || (t.hType === "site" ? t.hName : "") || "";
+    if (v.who == null) v.who = t.hType === "partner" || t.hType === "staff" ? t.hName : "";
     return '<div class="hd"><h2>Damage / loss</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
-      '<div class="meta"><span class="code">' + esc(t.code) + '</span>' + esc(t.name) + ' · ' + esc(holderTxt(t)) + '</div>' +
+      '<div class="whead">' + thumbHtml(t.photo, "s", t.name) + '<div class="meta"><span class="code">' + esc(t.code) + '</span>' + esc(t.name) + ' · ' + esc(holderTxt(t)) + '</div></div>' +
       '<label>What happened</label><div class="chips">' + kinds.map(function (k) { return '<button class="chip' + (v.kindSel === k ? ' on' : '') + '" data-act="ekind" data-k="' + k + '">' + k + '</button>'; }).join("") + '</div>' +
-      (v.kindSel ? '<label for="e_site">At which site</label><input id="e_site" type="text" list="dl_sites" value="' + esc(v.site != null ? v.site : (t.site || "")) + '" placeholder="Type to pick the site"/>' + sitesDl() +
-        (bad ? '<label for="e_who">By whom / who was holding it</label><input id="e_who" type="text" list="dl_ppl" value="' + esc(v.who != null ? v.who : (t.hType === "partner" || t.hType === "staff" ? t.hName : "")) + '" placeholder="Type to pick the name"/>' + ppl : '') +
+      (v.kindSel ? '<label for="e_site">At which site</label>' + siteCombo("e_site", v, "site") +
+        (bad ? '<label for="e_who">By whom / who was holding it</label>' + comboHtml("e_who", { items: personItems("partner").concat(personItems("staff")), allowNew: true, what: "name",
+            state: function () { return v.who ? { n: v.who, isNew: v.whoNew } : null; }, pick: function (x, isNew) { v.who = x.n; v.whoRef = x.ref || ""; v.whoNew = isNew ? 1 : 0; } }, v.who || "", "Type the name - pick from the list") : '') +
         '<label for="e_note">What happened' + (bad ? ' *' : ' (optional)') + '</label><textarea id="e_note" placeholder="e.g. motor burnt, dropped from the first floor">' + esc(v.note || "") + '</textarea>' +
         (bad ? '<label for="e_amt">Amount to recover from him (Rs) &mdash; leave blank if none</label><input id="e_amt" type="text" inputmode="numeric" value="' + esc(v.amt || "") + '"/>' +
           '<div class="meta" style="margin-top:4px">From a plumber, it is cut from his incentive in the CRM.</div>' +
@@ -643,67 +994,92 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
         '<button class="btn full" style="margin-top:14px" data-act="ev-go">Save to the log</button>' : '');
   }
 
-  /* ---------- 1.3.0 - ADD TOOLS, ONE SHEET ---------- */
+  /* ---------- ADD TOOLS, ONE SHEET ---------- */
   var TOOL_PRESETS = ["Pipe threading machine", "PPR welding machine", "Pressure testing pump", "Drill machine", "Hammer drill", "Angle grinder", "Core cutter",
     "Pipe wrench", "Pipe cutter", "Chasing machine", "Ladder", "Extension board", "Spirit level", "Tool box"];
-  function toolNames() {
-    var seen = {}, out = [];
-    S.tools.concat(TOOL_PRESETS.map(function (n) { return { name: n }; })).forEach(function (t) { var k = key(t.name); if (k && !seen[k]) { seen[k] = 1; out.push(String(t.name)); } });
-    return out;
-  }
   function nextCodes(n) {
     var max = 0; S.tools.forEach(function (t) { var m = /^EWT-(\d+)$/.exec(String(t.code || "")); if (m) max = Math.max(max, Number(m[1])); });
     var f = function (x) { return "EWT-" + (x < 1000 ? ("000" + x).slice(-3) : String(x)); };
     return n <= 1 ? f(max + 1) : f(max + 1) + " to " + f(max + n);
   }
-  function addNewHtml() {
-    var a = S.sheet; if (!a || a.kind !== "add" || !a.ty || a.ty === "godown") return "";
-    var q = String(a.q || "").trim();
-    if (q.length < 2 || dirList(a.ty).some(function (x) { return key(x.n) === key(q); })) return "";
-    return '<button type="button" class="btn ghost full" style="margin-top:6px" data-act="a-new">+ Use &ldquo;' + esc(q) + '&rdquo; &mdash; a new name</button>';
-  }
   function sheetAdd() {
     var a = S.sheet, n = Math.max(1, Math.min(50, Math.round(Number(a.count) || 1)));
     var first = S.tools.filter(function (t) { return key(t.name) === key(a.name0); })[0];
     return '<div class="hd"><h2>Add tools</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
-      '<label>1. Photo of the tool</label>' +
-      (a.photo ? '<div style="display:flex;gap:10px;align-items:center"><img src="' + a.photo + '" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid #e2e8f0"/><button class="btn sm ghost" data-act="ph-x">Remove</button></div>'
-               : (first && first.photo ? '<div class="meta">Same photo as ' + esc(first.code) + ' will be used unless you take a new one.</div>' : '') +
-                 '<label class="btn ghost full" style="display:flex;align-items:center;justify-content:center;min-height:48px;cursor:pointer">&#128247; Take / pick a photo<input id="a_ph" type="file" accept="image/*" capture="environment" style="display:none"/></label>') +
-      '<label for="a_name">2. Tool name *</label><input id="a_name" type="text" list="dl_tnames" autocomplete="off" placeholder="Pick from the list or type a new one" value="' + esc(a.name0 || "") + '"/>' +
-      '<datalist id="dl_tnames">' + toolNames().map(function (x) { return '<option value="' + esc(x) + '">'; }).join("") + '</datalist>' +
-      '<div id="a_have">' + haveNow(a.name0 || "") + '</div>' +   /* 1.4.0 */
+      '<label for="a_name">1. Tool name *</label>' + comboHtml("a_name", { items: toolNameItems(), allowNew: true, what: "tool",
+        state: function () { return a.name0 ? { n: a.name0, isNew: a.nameNew } : null; },
+        pick: function (x, isNew) { a.name0 = x.n; a.nameNew = isNew ? 1 : 0; } }, a.name0 || "", "Type the tool - pick from the list") +
+      '<div id="a_have">' + haveNow(a.name0 || "") + '</div>' +
+      '<label>2. Photo of the tool</label>' +
+      (a.photo ? '<div style="display:flex;gap:10px;align-items:center"><img src="' + a.photo + '" alt="" style="width:110px;height:110px;object-fit:cover;border-radius:12px;border:1px solid #e2e8f0"/><button class="btn sm ghost" data-act="ph-x">Remove</button></div>'
+               : (first && first.photo ? '<div class="whead">' + thumbHtml(first.photo, "", first.name) + '<div class="meta">The same photo as ' + esc(first.code) + ' is used unless you take a new one.</div></div>' : '') +
+                 '<label class="btn ghost full filebtn" style="min-height:52px">&#128247; Take / pick a photo<input id="a_ph" type="file" accept="image/*"/></label>') +
       '<label>3. How many pieces</label><div style="display:flex;gap:8px;align-items:center">' +
         '<button type="button" class="btn ghost" style="min-width:52px;font-size:22px" data-act="a-cnt" data-k="-1">&minus;</button>' +
         '<input id="a_count" type="text" inputmode="numeric" value="' + n + '" style="width:80px;text-align:center;font-size:18px;font-weight:700"/>' +
         '<button type="button" class="btn ghost" style="min-width:52px;font-size:22px" data-act="a-cnt" data-k="1">+</button></div>' +
       '<div class="meta" style="margin-top:6px">Each piece gets its own number: <b>' + esc(nextCodes(n)) + '</b></div>' +
       '<label>4. Where are they now?</label><div class="chips">' + ["godown", "partner", "site", "staff"].map(function (k) { return '<button class="chip' + (a.ty === k ? ' on' : '') + '" data-act="mty" data-k="' + k + '">' + TYPES[k] + '</button>'; }).join("") + '</div>' +
-      (a.ty && a.ty !== "godown" ? '<input id="m_q" type="search" placeholder="Search or type a new ' + (a.ty === "site" ? "site" : "name") + '" value="' + esc(a.q || "") + '"/><div class="pick" id="m_pick">' + pickHtml(a.ty, a.q, a.name) + '</div>' +
-        '<div id="m_new">' + addNewHtml() + '</div>' +
-        (a.name ? '<div class="meta" style="margin-top:6px">Picked: <b>' + esc(a.name) + '</b>' + (a.isNew ? ' (new)' : '') + '</div>' : '') : '') +
+      (a.ty && a.ty !== "godown" ? whoCombo(a) : '') +
       '<details style="margin-top:12px"' + (a.more ? ' open' : '') + '><summary style="min-height:40px;cursor:pointer;font-weight:700;color:#0f766e">More details (optional)</summary>' +
-        '<div class="two"><div><label for="a_make">Make</label><input id="a_make" type="text" value="' + esc(a.make || (first && first.make) || "") + '"/></div><div><label for="a_model">Model</label><input id="a_model" type="text" value="' + esc(a.model || (first && first.model) || "") + '"/></div></div>' +
+        '<div class="two"><div><label for="a_make">Make</label>' + comboHtml("a_make", { items: makeItems(), allowNew: true, what: "make", pick: function (x) { a.make = x.n; } }, a.make || (first && first.make) || "", "Pick or type") + '</div>' +
+          '<div><label for="a_model">Model</label><input id="a_model" type="text" value="' + esc(a.model || (first && first.model) || "") + '"/></div></div>' +
         '<div class="two"><div><label for="a_value">Value of one (Rs)</label><input id="a_value" type="text" inputmode="numeric" value="' + esc(a.value || (first && first.value) || "") + '"/></div><div><label for="a_due">Return within (days)</label><input id="a_due" type="text" inputmode="numeric" placeholder="' + LATE + '" value="' + esc(a.due || (first && first.dueDays) || "") + '"/></div></div>' +
         (n === 1 ? '<label for="a_serial">Maker&rsquo;s serial no</label><input id="a_serial" type="text" value="' + esc(a.serial || "") + '"/>' : '') + '</details>' +
       '<button class="btn full" style="margin-top:14px;min-height:52px" data-act="add-go">Add ' + n + ' piece' + (n === 1 ? '' : 's') + '</button>';
   }
   function keepAdd() {
     var a = S.sheet; if (!a || a.kind !== "add") return;
-    if ($("a_name")) a.name0 = val("a_name"); if ($("a_count")) a.count = val("a_count");
-    ["make", "model", "value", "due", "serial"].forEach(function (k) { if ($("a_" + k)) a[k] = val("a_" + k); });
+    if ($("a_name")) { var v = val("a_name"); if (key(v) !== key(a.name0)) { a.name0 = v; a.nameNew = 0; } }
+    if ($("a_count")) a.count = val("a_count");
+    if ($("a_make")) a.make = val("a_make");
+    if ($("m_who") && key(val("m_who")) !== key(a.name)) { a.name = val("m_who"); a.isNew = 0; a.ref = ""; a.code = ""; a._typed = 1; }
+    ["model", "value", "due", "serial"].forEach(function (k) { if ($("a_" + k)) a[k] = val("a_" + k); });
     var d = document.querySelector(".sheet details"); if (d) a.more = d.open;
   }
   function sheetEdit() {
-    var t = toolOf(S.sheet.tid) || {};
+    var t = toolOf(S.sheet.tid) || {}, e = S.sheet;
+    if (e.name == null) { e.name = t.name; e.make = t.make; }
+    var same = live().filter(function (x) { return key(x.name) === key(t.name); }).length;
     return '<div class="hd"><h2>Edit ' + esc(t.code) + '</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
-      '<label for="x_name">Tool name *</label><input id="x_name" type="text" value="' + esc(t.name) + '"/>' +
-      '<div class="two"><div><label for="x_make">Make</label><input id="x_make" type="text" value="' + esc(t.make) + '"/></div><div><label for="x_model">Model</label><input id="x_model" type="text" value="' + esc(t.model) + '"/></div></div>' +
+      '<label>Photo</label><div class="whead">' + (e.photo ? '<img src="' + e.photo + '" class="thumb" alt=""/>' : thumbHtml(t.photo, "", t.name)) +
+        '<div style="display:flex;flex-direction:column;gap:6px"><label class="btn sm ghost filebtn" style="margin:0">&#128247; ' + (t.photo || e.photo ? 'Change photo' : 'Add photo') + '<input id="x_ph" type="file" accept="image/*"/></label>' +
+        (e.photo && same > 1 ? '<label style="display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)"><input type="checkbox" id="x_phall"' + (e.phAll !== false ? ' checked' : '') + ' style="width:22px;height:22px"/> Use it for all ' + same + ' pieces</label>' : '') + '</div></div>' +
+      '<label for="x_name">Tool name *</label>' + comboHtml("x_name", { items: toolNameItems(), allowNew: true, what: "tool name", pick: function (x) { e.name = x.n; } }, e.name || "", "Type the tool - pick from the list") +
+      '<div class="two"><div><label for="x_make">Make</label>' + comboHtml("x_make", { items: makeItems(), allowNew: true, what: "make", pick: function (x) { e.make = x.n; } }, e.make || "", "Pick or type") + '</div><div><label for="x_model">Model</label><input id="x_model" type="text" value="' + esc(t.model) + '"/></div></div>' +
       '<div class="two"><div><label for="x_serial">Serial no</label><input id="x_serial" type="text" value="' + esc(t.serial) + '"/></div><div><label for="x_value">Value (Rs)</label><input id="x_value" type="text" inputmode="numeric" value="' + esc(t.value || "") + '"/></div></div>' +
       '<div class="two"><div><label for="x_due">Return within (days)</label><input id="x_due" type="text" inputmode="numeric" placeholder="' + LATE + '" value="' + esc(t.dueDays || "") + '"/></div><div></div></div>' +
       '<label for="x_notes">Notes</label><input id="x_notes" type="text" value="' + esc(t.notes) + '"/>' +
       '<button class="btn full" style="margin-top:14px" data-act="edit-go">Save</button>' +
-      (S.me && S.me.role === "admin" ? '<button class="btn full warn" style="margin-top:8px" data-act="off" data-b="' + (t.off ? 1 : 0) + '">' + (t.off ? 'Put it back on the list' : 'Take it off the list (kept in the record)') + '</button>' : '');
+      (admin() && !t.off ? '<button class="btn full warn" style="margin-top:8px" data-act="del-open" data-from="one" data-id="' + esc(t.tid) + '">&#128465; Delete - entered wrongly</button>' : '') +
+      (admin() && t.off ? '<button class="btn full ghost" style="margin-top:8px" data-act="restore" data-id="' + esc(t.tid) + '">Bring it back on the list</button>' : '');
+  }
+  /* rename every piece of a tool (a name entered wrongly), or one photo for all of them */
+  function sheetRename() {
+    var c = catOf(S.sheet.k) || { name: "", n: 0 }, r = S.sheet;
+    if (r.name == null) r.name = c.name;
+    return '<div class="hd"><h2>Rename all ' + c.n + ' pieces</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
+      '<div class="whead">' + thumbHtml(c.photo, "", c.name) + '<div class="meta">Now: <b>' + esc(c.name) + '</b>. Pick the right name from the list (the pieces join that tool), or type the correct one.</div></div>' +
+      '<label for="r_name">Right name</label>' + comboHtml("r_name", { items: toolNameItems().filter(function (x) { return key(x.n) !== c.k; }), allowNew: true, what: "tool name", pick: function (x) { r.name = x.n; } }, r.name, "Type the tool - pick from the list") +
+      '<button class="btn full" style="margin-top:14px" data-act="ren-go">Rename ' + c.n + ' piece' + (c.n === 1 ? '' : 's') + '</button>';
+  }
+  function sheetPhAll() {
+    var c = catOf(S.sheet.k) || { name: "", n: 0 }, p = S.sheet;
+    return '<div class="hd"><h2>Photo for all ' + c.n + ' pieces</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
+      '<div class="whead">' + (p.photo ? '<img src="' + p.photo + '" class="thumb" alt=""/>' : thumbHtml(c.photo, "", c.name)) + '<div class="meta"><b>' + esc(c.name) + '</b> - the new photo goes on every piece.</div></div>' +
+      '<label class="btn ghost full filebtn" style="min-height:52px">&#128247; Take / pick a photo<input id="pa_ph" type="file" accept="image/*"/></label>' +
+      (p.photo ? '<button class="btn full" style="margin-top:12px" data-act="ph-all-go">Use this photo for all ' + c.n + '</button>' : '');
+  }
+  /* delete: a wrongly entered piece leaves every list, with the reason; kept in the record, can be brought back */
+  function sheetDel() {
+    var d = S.sheet, tools = d.tids.map(toolOf).filter(Boolean), out = tools.filter(function (t) { return isOut(t); });
+    return '<div class="hd"><h2>Delete ' + tools.length + ' piece' + (tools.length === 1 ? '' : 's') + '</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
+      '<div class="meta">For a tool entered wrongly. It goes off every list and every count; the record and its history stay, and it can be brought back from <b>Tool list &rsaquo; Deleted</b>.</div>' +
+      pieceTable(tools) +
+      (out.length ? '<div class="warnbox">&#9888; ' + out.length + ' of these ' + (out.length === 1 ? 'is' : 'are') + ' out: ' + esc(out.slice(0, 4).map(function (t) { return t.code + " with " + whereTxt(t); }).join("; ")) + (out.length > 4 ? '…' : '') + '. Deleting takes ' + (out.length === 1 ? 'it' : 'them') + ' off his list too.</div>' : '') +
+      '<label>Why</label><div class="reasons">' + REASONS.map(function (r) { return '<button class="chip' + (d.why === r ? ' on' : '') + '" data-act="del-why" data-k="' + esc(r) + '">' + esc(r) + '</button>'; }).join("") + '</div>' +
+      '<label for="d_note">Note' + (d.why === "Other" ? ' *' : ' (optional)') + '</label><input id="d_note" type="text" value="' + esc(d.note || "") + '" placeholder="e.g. added 5, only 3 bought"/>' +
+      '<button class="btn full red" style="margin-top:14px" data-act="del-go">Delete ' + tools.length + ' piece' + (tools.length === 1 ? '' : 's') + '</button>';
   }
   function sheetTool() {
     var t = toolOf(S.open); if (!t) return '';
@@ -711,23 +1087,25 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       .concat(S.events.filter(function (e) { return e.tid === t.tid; }).map(function (e) { return { at: e.at, h: evLine(e) }; }))
       .sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); });
     return '<div class="hd"><h2><span class="code">' + esc(t.code) + '</span>' + esc(t.name) + '</h2><button class="btn sm ghost" data-act="close">Close</button></div>' +
-      (t.photo ? '<a href="' + esc(phOpen(t.photo)) + '" target="_blank" rel="noopener"><img src="' + esc(phThumb(t.photo)) + '" alt="" style="width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:#f1f5f9;margin-bottom:8px"/></a>' : '') +   /* 1.3.0 */
-      '<div class="card"><dl class="kv"><dt>Now with</dt><dd><b>' + esc(holderTxt(t)) + '</b>' + (t.hType !== "godown" && t.hType !== "unknown" && t.since ? '<div class="meta">since ' + dmy(t.since) + ' · ' + days(t.since) + ' days</div>' : '') +
+      (t.photo ? '<img src="' + esc(phThumb(t.photo, 900)) + '" alt="" data-act="zoom" data-ph="' + esc(t.photo) + '" data-t="' + esc(t.name) + '" style="width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#fff;border:1px solid var(--line);margin:8px 0;cursor:zoom-in"/>' : '<div class="card empty">No photo yet' + (boss() ? ' - Edit details to add one' : '') + '</div>') +
+      '<div class="card"><dl class="kv"><dt>Now with</dt><dd><b>' + esc(holderTxt(t)) + '</b>' + (isOut(t) && t.since ? '<div class="meta">since ' + dmy(t.since) + ' · ' + days(t.since) + ' days</div>' : '') +
         (lateBy(t) ? '<div><span class="pill p-late">Held too long &middot; over by ' + lateBy(t) + ' days</span></div>' : '') + '</dd>' +
         '<dt>Return within</dt><dd>' + dueOf(t) + ' days' + (t.dueDays ? '' : ' <span class="meta">(the usual)</span>') + '</dd>' +
-        '<dt>Condition</dt><dd>' + (t.cond === "OK" || !t.cond ? 'OK' : '<span class="pill p-' + esc(t.cond) + '">' + esc(t.cond) + '</span>') + (t.off ? ' <span class="pill p-off">off the list</span>' : '') + '</dd>' +
+        '<dt>Condition</dt><dd>' + (t.cond === "OK" || !t.cond ? 'OK' : '<span class="pill p-' + esc(t.cond) + '">' + esc(t.cond) + '</span>') + (t.off ? ' <span class="pill p-off">deleted</span>' : '') + '</dd>' +
         (t.make || t.model ? '<dt>Make</dt><dd>' + esc([t.make, t.model].filter(Boolean).join(" · ")) + '</dd>' : '') +
         (t.serial ? '<dt>Serial no</dt><dd>' + esc(t.serial) + '</dd>' : '') + (t.value ? '<dt>Value</dt><dd>' + money(t.value) + '</dd>' : '') + (t.notes ? '<dt>Notes</dt><dd>' + esc(t.notes) + '</dd>' : '') + '</dl></div>' +
-      (t.off ? '' : '<button class="btn full" data-act="move-one" data-id="' + esc(t.tid) + '">' + (t.hType === "unknown" || !t.hType ? "Mark where it is now" : "Hand over to someone else") + '</button>' +
+      (t.off ? (admin() ? '<button class="btn full ghost" data-act="restore" data-id="' + esc(t.tid) + '">Bring it back on the list</button>' : '') :
+        '<button class="btn full" data-act="move-one" data-id="' + esc(t.tid) + '">' + (t.hType === "unknown" || !t.hType ? "Mark where it is now" : "Hand over to someone else") + '</button>' +
         '<div class="two" style="margin-top:8px">' + (t.hType !== "godown" ? '<button class="btn ghost" data-act="back" data-id="' + esc(t.tid) + '">Back to godown</button>' : '<span></span>') +
         '<button class="btn warn" data-act="ev-open" data-id="' + esc(t.tid) + '">Damage / loss</button></div>') +
-      '<div class="two" style="margin-top:8px">' + (boss() ? '<button class="btn ghost" data-act="edit-open" data-id="' + esc(t.tid) + '">Edit details</button>' : '<span></span>') +
+      '<div class="two" style="margin-top:8px">' + (boss() ? '<button class="btn ghost" data-act="edit-open" data-id="' + esc(t.tid) + '">Edit details / photo</button>' : '<span></span>') +
         '<button class="btn ghost" data-act="stk-one" data-id="' + esc(t.tid) + '">Print sticker</button></div>' +
-      '<h3>History</h3>' + (hist.length ? hist.map(function (x) { return x.h; }).join("") : '<div class="meta">No movement recorded yet.</div>');
+      (admin() && !t.off ? '<button class="btn full warn" style="margin-top:8px" data-act="del-open" data-from="one" data-id="' + esc(t.tid) + '">&#128465; Delete - entered wrongly</button>' : '') +
+      '<div style="display:flex;align-items:center;gap:8px;margin-top:12px"><h3 style="flex:1;margin:0">History</h3>' + dlBtns("one", ' data-id="' + esc(t.tid) + '"') + '</div>' +
+      (hist.length ? hist.map(function (x) { return x.h; }).join("") : '<div class="meta">No movement recorded yet.</div>');
   }
 
-  /* ---------- Scan: the phone's camera reads a sticker and opens its tool. Where the browser has no reader (iPhone),
-     the phone's own camera opens the sticker's link, which opens the same tool here. ---------- */
+  /* ---------- Scan: the phone's camera reads a sticker and opens its tool ---------- */
   function sheetScan() {
     return '<div class="hd"><h2>Scan a sticker</h2><button class="btn sm ghost" data-act="scan-x">Close</button></div>' +
       '<video id="scanv" playsinline muted autoplay></video><div class="meta" style="margin-top:6px">Hold the sticker inside the picture.</div>';
@@ -759,38 +1137,81 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       tick();
     }).catch(function () { toast("The camera was not allowed."); });
   }
+  var SHEETS = { move: sheetMove, event: sheetEvent, scan: sheetScan, add: sheetAdd, price: sheetPrice, edit: sheetEdit, where: sheetWhere, del: sheetDel, ren: sheetRename, phall: sheetPhAll };
   function render() {
     var app = $("app");
     if (!S.user) { app.innerHTML = viewLogin(); return; }
     var y = window.scrollY, sh = document.querySelector(".sheet .in"), sy = sh ? sh.scrollTop : 0;
     var body = S.tab === "people" ? viewPeople() : S.tab === "log" ? viewLog() : S.tab === "list" ? viewList() : viewTools();
-    var sheet = S.sheet ? (S.sheet.kind === "move" ? sheetMove() : S.sheet.kind === "event" ? sheetEvent() : S.sheet.kind === "scan" ? sheetScan() : S.sheet.kind === "add" ? sheetAdd() : S.sheet.kind === "price" ? sheetPrice() : sheetEdit()) : (S.open ? sheetTool() : "");
+    /* the piece's own page opens over a where-list and goes back to it */
+    var sheet = S.open ? sheetTool() : S.sheet ? (SHEETS[S.sheet.kind] || sheetEdit)() : "";
     if (S.sheet && S.sheet.kind === "scan" && S._scanStream) { setTimeout(scanAttach, 0); }
     var tabs = [["tools", "Tools"], ["people", "Who has what"], ["log", "Log"]].concat(boss() ? [["list", "Tool list"]] : []);
     app.innerHTML = '<header><div class="row"><div class="t"><b>Tool Tracking</b><small>' + esc(S.user) + (S.me && S.me.role ? ' · ' + esc(S.me.role) : '') + ' · v' + APP_VERSION + (S.busy ? ' · updating…' : '') + '</small></div>' +
       '<button class="hb" data-act="refresh" aria-label="Refresh">&#8635;</button><button class="hb" data-act="out">Sign out</button></div></header>' +
       '<div class="wrap">' + body + '</div>' +
       '<nav class="tabs"><div class="row">' + tabs.map(function (t) { return '<button class="' + (S.tab === t[0] ? 'on' : '') + '" data-act="tab" data-k="' + t[0] + '">' + t[1] + '</button>'; }).join("") + '</div></nav>' +
-      (sheet ? '<div class="sheet" data-act="sh-bg"><div class="in">' + sheet + '</div></div>' : '');
+      (sheet ? '<div class="sheet" data-act="sh-bg"><div class="in">' + sheet + '</div></div>' : '') +
+      (S.zoom ? '<div class="zoom" data-act="zoom-x"><img src="' + esc(phThumb(S.zoom.id, 1400)) + '" alt=""/><div style="color:#fff;font-weight:800;margin-top:8px">' + esc(S.zoom.t || "") + '</div><div class="zb"><a class="btn ghost" href="' + esc(phOpen(S.zoom.id)) + '" target="_blank" rel="noopener">Open full size</a><button class="btn" data-act="zoom-x">Close</button></div></div>' : '');
     window.scrollTo(0, y); var sh2 = document.querySelector(".sheet .in"); if (sh2 && sy) sh2.scrollTop = sy;
   }
   function busyBtn(b, txt) { if (b) { b.disabled = true; b.textContent = txt || "Saving…"; } }
-  function mergeTools(list) { (list || []).forEach(function (t) { var i = -1; S.tools.forEach(function (x, k) { if (x.tid === t.tid) i = k; }); if (i >= 0) S.tools[i] = t; else S.tools.push(t); }); }
+  function mergeTools(list) { (list || []).forEach(function (t) { var i = -1; S.tools.forEach(function (x, k) { if (x.tid === t.tid) i = k; }); if (i >= 0) S.tools[i] = t; else S.tools.push(t); }); lsPut(BOOK, { user: S.user, me: S.me, tools: S.tools, moves: S.moves, events: S.events, dues: S.dues, at: Date.now() }); }
   function val(id) { var e = $(id); return e ? String(e.value || "").trim() : ""; }
-  function inSites(n) { return !n || ((S.dir && S.dir.sites) || []).some(function (x) { return key(x.n) === key(n); }); }
-  function keepSheet() { var m = S.sheet; if (!m) return; if (m.kind === "add") { keepAdd(); return; } if (m.kind === "move") { if ($("m_site")) m.site = val("m_site"); if ($("m_note")) m.note = val("m_note"); }
-    if (m.kind === "event") { if ($("e_site")) m.site = val("e_site"); if ($("e_who")) m.who = val("e_who"); if ($("e_note")) m.note = val("e_note"); if ($("e_amt")) m.amt = val("e_amt"); } }
+  /* a name box read on save: picked, typed exactly as on the list, confirmed new - or nothing */
+  function cbRead(id) {
+    if (!$(id) || !val(id)) return true;
+    var r = cbResolve(id); if (r) { CB[id].pick(r.item, false); return true; }
+    return false;
+  }
+  function keepSheet() { var m = S.sheet; if (!m) return; if (m.kind === "add") { keepAdd(); return; }
+    if (m.kind === "move") { if ($("m_note")) m.note = val("m_note"); if ($("m_who") && key(val("m_who")) !== key(m.name)) { m.name = val("m_who"); m.isNew = 0; m.ref = ""; m.code = ""; m._typed = 1; } if ($("m_site") && key(val("m_site")) !== key(m.site)) { m.site = val("m_site"); m.siteNew = 0; m._stTyped = 1; } }
+    if (m.kind === "event") { if ($("e_site") && key(val("e_site")) !== key(m.site)) { m.site = val("e_site"); m.siteNew = 0; m._stTyped = 1; } if ($("e_who") && key(val("e_who")) !== key(m.who)) { m.who = val("e_who"); m.whoNew = 0; m.whoRef = ""; m._whoTyped = 1; } if ($("e_note")) m.note = val("e_note"); if ($("e_amt")) m.amt = val("e_amt"); }
+    if (m.kind === "edit") { if ($("x_name")) m.name = val("x_name"); if ($("x_make")) m.make = val("x_make"); var pa = $("x_phall"); if (pa) m.phAll = pa.checked; }
+    if (m.kind === "ren") { if ($("r_name")) m.name = val("r_name"); }
+    if (m.kind === "del") { if ($("d_note")) m.note = val("d_note"); } }
+  /* a typed name must be on the list, or added as new with its button */
+  function onList(items, v) { return items.some(function (x) { return key(x.n) === key(v); }); }
+  function runSeq(list, fn, btn, label) {
+    var i = 0, done = [];
+    var step = function () {
+      if (i >= list.length) return Promise.resolve(done);
+      var x = list[i++]; if (btn) btn.textContent = label + " " + i + " of " + list.length + "…";
+      return fn(x).then(function (r) { done.push(r); return step(); });
+    };
+    return step();
+  }
+  function selIds(from) {
+    if (from === "where") return Object.keys((S.sheet && S.sheet.sel) || {});
+    if (from === "list") return Object.keys(S.lsel || {});
+    return Object.keys(S.sel || {});
+  }
 
   document.addEventListener("click", function (ev) {
-    var t = ev.target.closest("[data-act]"); if (!t) return;
+    var t = ev.target.closest("[data-act]");
+    if (!ev.target.closest(".cb")) cbClose("");
+    if (!t) return;
     var act = t.getAttribute("data-act"), id = t.getAttribute("data-id");
-    if (act === "sh-bg") { if (ev.target === t) { if (S.sheet && S.sheet.kind === "scan") scanStop(); S.sheet ? (S.sheet = null) : (S.open = null); render(); } return; }
+    if (act === "zoom") { ev.stopPropagation(); S.zoom = { id: t.getAttribute("data-ph"), t: t.getAttribute("data-t") }; render(); return; }
+    if (act === "zoom-x") { if (ev.target === t || t.tagName === "BUTTON") { S.zoom = null; render(); } return; }
+    if (act === "cb-all") { var ci = t.getAttribute("data-cb"); var bx = $(ci + "_l"); if (bx && bx.classList.contains("open")) bx.classList.remove("open"); else { cbClose(ci); cbOpen(ci, true); } return; }
+    if (act === "cb-pick" || act === "cb-new") {
+      var cid = t.getAttribute("data-cb"), c = CB[cid], inp = $(cid); if (!c || !inp) return;
+      keepSheet();
+      var item = act === "cb-new" ? { n: String(inp.value).trim().replace(/\s+/g, " ") } : c.items[Number(t.getAttribute("data-i"))];
+      if (!item) return;
+      c.pick(item, act === "cb-new");
+      if (S.sheet) { S.sheet._typed = 0; S.sheet._stTyped = 0; S.sheet._whoTyped = 0; }
+      cbClose(""); render();
+      if (cid === "a_name") { var hv = $("a_have"); if (hv) hv.innerHTML = haveNow(item.n); }
+      return;
+    }
+    if (act === "sh-bg") { if (ev.target === t) { if (S.sheet && S.sheet.kind === "scan") scanStop(); if (S.open) S.open = null; else S.sheet = null; render(); } return; }
     if (act === "scan") { scanStart(); return; }
     if (act === "scan-x") { scanStop(); S.sheet = null; render(); return; }
     if (act === "stk-one") { var t1 = toolOf(id); if (t1) printNow(stickersHtml([t1])); return; }
     if (act === "stk-sel") { var ls = Object.keys(S.sel).map(toolOf).filter(Boolean); if (ls.length) printNow(stickersHtml(ls)); return; }
     if (act === "stk-all") { printNow(stickersHtml(S.tools.filter(function (x) { return !x.off; }).sort(function (a, b) { return String(a.code).localeCompare(String(b.code)); }))); return; }
-    if (act === "stmt") { ev.stopPropagation(); var g0 = (S._grps || {})[t.getAttribute("data-k")]; if (g0) printNow(statementHtml(g0, dues().filter(function (e) { return key(e.who) === key(g0.name); }))); return; }
     if (act === "ph-x") { keepSheet(); if (S.sheet) S.sheet.photo = ""; render(); return; }
     if (act === "login") {
       var u = val("l_user"), p = val("l_pin"); if (!u || !p) { toast("Type your name and PIN."); return; }
@@ -801,50 +1222,87 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     }
     if (act === "out") { signOut(false); return; }
     if (act === "refresh") { pull(true).then(function () { toast("Up to date."); }); return; }
-    if (act === "tab") { S.tab = t.getAttribute("data-k"); S.selMode = false; S.sel = {}; window.scrollTo(0, 0); render(); return; }
+    if (act === "tab") { S.tab = t.getAttribute("data-k"); S.selMode = false; S.sel = {}; S.lsel = {}; window.scrollTo(0, 0); render(); return; }
     if (act === "f") { S.f = t.getAttribute("data-k"); render(); return; }
-    if (act === "selmode") { S.selMode = !S.selMode; S.sel = {}; render(); return; }
+    if (act === "pieces") { S.showPieces = !(S.showPieces || S.selMode); if (!S.showPieces) { S.selMode = false; S.sel = {}; } render(); return; }
+    if (act === "selmode") { S.selMode = !S.selMode; S.sel = {}; if (S.selMode) S.showPieces = true; render(); return; }
     if (act === "tsel") { if (S.sel[id]) delete S.sel[id]; else S.sel[id] = 1; render(); return; }
+    if (act === "lsel") { S.lsel = S.lsel || {}; if (S.lsel[id]) delete S.lsel[id]; else S.lsel[id] = 1; render(); return; }
+    if (act === "lsel-x") { S.lsel = {}; render(); return; }
+    if (act === "list-f") { S.listF = t.getAttribute("data-k"); S.lsel = {}; render(); return; }
     if (act === "grp") { var gk = t.getAttribute("data-k"); S.grp = S.grp === gk ? null : gk; render(); return; }
-    if (act === "open") { ev.stopPropagation(); S.open = id; S.sheet = null; render(); return; }
+    if (act === "open") { ev.stopPropagation(); S.open = id; render(); return; }
     if (act === "close") { S.open = null; render(); return; }
     if (act === "sh-close") { S.sheet = null; render(); return; }
-    if (act === "move-open") { S.sheet = { kind: "move", tids: Object.keys(S.sel), ty: "", q: "", name: "" }; dirLoad(false); render(); return; }
-    if (act === "move-one") { S.sheet = { kind: "move", tids: [id], ty: "", q: "", name: "" }; dirLoad(false); render(); return; }
-    if (act === "mty") { keepSheet(); S.sheet.ty = t.getAttribute("data-k"); S.sheet.q = ""; S.sheet.name = ""; S.sheet.ref = ""; S.sheet.code = ""; render(); return; }
-    if (act === "pk") { keepSheet(); S.sheet.isNew = 0; S.sheet.name = t.getAttribute("data-n"); S.sheet.ref = t.getAttribute("data-r") || ""; S.sheet.code = t.getAttribute("data-c") || ""; render(); return; }
+    /* 2.0.0 - every number: where is each piece */
+    if (act === "where") { ev.stopPropagation(); S.open = null; S.sheet = { kind: "where", k: t.getAttribute("data-k") || "", ty: t.getAttribute("data-ty") || "all", sel: {} }; render(); return; }
+    if (act === "where-ty") { S.sheet.ty = t.getAttribute("data-ty"); S.sheet.sel = {}; render(); return; }
+    if (act === "wsel") { var ws = S.sheet.sel; if (ws[id]) delete ws[id]; else ws[id] = 1; render(); return; }
+    if (act === "wsel-all") { var wl = piecesOf(S.sheet.k, S.sheet.ty); if (Object.keys(S.sheet.sel).length === wl.length) S.sheet.sel = {}; else { S.sheet.sel = {}; wl.forEach(function (x) { S.sheet.sel[x.tid] = 1; }); } render(); return; }
+    /* downloads, every level */
+    if (act === "dl") {
+      ev.stopPropagation();
+      var fmt = t.getAttribute("data-f"), sc = t.getAttribute("data-s"), dk = t.getAttribute("data-k"), D = "EW_tools_" + stamp();
+      if (sc === "all") { var sw = shown(); return dlReport(fmt, D + (S.f !== "all" ? "_" + fname(TYL[S.f]) : "") + (S.q ? "_" + fname(S.q) : ""), [catPart(sw, S.f !== "all" ? TYL[S.f] : "all tools"), piecePart(sw, "every piece")].concat(S.f === "all" && !S.q ? [duesPart(dues())] : [])); }
+      if (sc === "shown") return dlReport(fmt, D + "_pieces", [piecePart(shown(), "every piece" + (S.f !== "all" ? " - " + TYL[S.f] : ""))]);
+      if (sc === "cat") { var cc = catOf(dk); if (cc) dlReport(fmt, "EW_tool_" + fname(cc.name) + "_" + stamp(), [piecePart(piecesOf(dk, "all"), cc.name, cc.make)]); return; }
+      if (sc === "where") { var wc = S.sheet.k ? catOf(S.sheet.k) : null, wt = (wc ? wc.name : "all tools") + " - " + TYL[S.sheet.ty]; dlReport(fmt, "EW_tools_" + fname(wt) + "_" + stamp(), [piecePart(piecesOf(S.sheet.k, S.sheet.ty), wt)]); return; }
+      if (sc === "people") { var G = groups(), gl = Object.keys(G).map(function (x) { return G[x]; }).filter(function (o) { return o.tools.length; });
+        var sumP = { title: "who has what", sheet: "Who has what", sub: "As on " + dmy(new Date().toISOString()), rows: gl,
+          cols: [{ h: "With", w: 60, x: 30, b: 1, get: function (o) { return (o.code ? o.code + " " : "") + o.name; } }, { h: "Type", w: 30, x: 16, get: function (o) { return TYPES[o.ty] || o.ty; } },
+            { h: "Pieces", w: 18, x: 9, r: 1, num: 1, get: function (o) { return o.tools.length; } }, { h: "Tools", w: 90, x: 50, get: function (o) { var m = {}; o.tools.forEach(function (x) { m[x.name] = (m[x.name] || 0) + 1; }); return Object.keys(m).map(function (n) { return n + " x" + m[n]; }).join(", "); } },
+            { h: "Value", w: 24, x: 12, r: 1, num: 1, money: 1, get: function (o) { return o.val; } }, { h: "To recover", w: 24, x: 12, r: 1, num: 1, money: 1, get: function (o) { return o.due; } }] };
+        return dlReport(fmt, D + "_who_has_what", [sumP].concat(gl.filter(function (o) { return o.ty !== "godown"; }).map(holderPart)).concat([duesPart(dues())])); }
+      if (sc === "grp") { var g1 = groups()[dk]; if (g1) dlReport(fmt, "EW_tools_with_" + fname(g1.name) + "_" + stamp(), [holderPart(g1), duesPart(dues().filter(function (e) { return key(e.who) === key(g1.name); }), "to recover from " + g1.name)]); return; }
+      if (sc === "log") return dlReport(fmt, D + "_log", [logPart(logRows())]);
+      if (sc === "list") { var LL = listRows(); return dlReport(fmt, D + (S.listF === "off" ? "_deleted" : "_tool_list"), [Object.assign(piecePart(LL, S.listF === "off" ? "deleted tools" : "tool list"), { cols: PIECE_COLS.concat([{ h: S.listF === "off" ? "Deleted" : "Return within", w: 40, x: 22, get: function (x) { return x.off ? offWhy(x) : dueOf(x) + " days"; } }]), total: null })]); }
+      if (sc === "one") { var t9 = toolOf(id); if (!t9) return;
+        var hl = logRows().filter(function (x) { return (x.m || x.e).tid === t9.tid; });
+        return dlReport(fmt, "EW_" + fname(t9.code) + "_" + stamp(), [piecePart([t9], t9.code + " " + t9.name), Object.assign(logPart(hl, "history of " + t9.code), { photo: null })]); }
+      return;
+    }
+    if (act === "move-open") {
+      var mids = selIds(t.getAttribute("data-from")); if (!mids.length) { toast("Tick the pieces first."); return; }
+      S.open = null; S.sheet = { kind: "move", tids: mids, ty: "", name: "" }; dirLoad(false); render(); return;
+    }
+    if (act === "move-one") { S.open = null; S.sheet = { kind: "move", tids: [id], ty: "", name: "" }; dirLoad(false); render(); return; }
+    if (act === "mty") { keepSheet(); S.sheet.ty = t.getAttribute("data-k"); S.sheet.name = ""; S.sheet.ref = ""; S.sheet.code = ""; S.sheet.isNew = 0; S.sheet._typed = 0; render(); return; }
     if (act === "back" || act === "move-go") {
       var m = S.sheet || {}, body;
       if (act === "back") body = { tids: [id], tType: "godown" };
       else {
         keepSheet();
         if (!m.ty) { toast("Pick who it goes to."); return; }
-        if (m.ty !== "godown" && !m.name) { toast("Pick the name from the list."); return; }
-        if (!inSites(m.site)) { toast("Pick the site from the list, or leave it blank."); return; }
-        body = { tids: m.tids, tType: m.ty, tName: m.name, tRef: m.ref || "", tCode: m.code || "", tSite: m.site || "", note: m.note || "" };
+        if (m.ty !== "godown") {
+          if (m._typed && !cbRead("m_who")) { toast("Pick “" + m.name + "” from the list, or tap “+ Add as new”."); cbOpen("m_who"); return; }
+          if (!m.name) { toast("Pick the name from the list."); return; }
+        }
+        if (m.site && m._stTyped && !onList(siteItems(), m.site)) { toast("Pick the site from the list, or tap “+ Add as new”."); cbOpen("m_site"); return; }
+        body = { tids: m.tids, tType: m.ty, tName: m.name, tRef: m.ref || "", tCode: m.code || "", tSite: m.site || "", note: [m.note || "", m.isNew ? "new name, not in the CRM yet" : "", m.siteNew ? "new site, not in the CRM yet" : ""].filter(Boolean).join(" · ") };
       }
       busyBtn(t);
       tk("move", body).then(function (r) {
-        mergeTools(r.tools); S.sheet = null; S.sel = {}; S.selMode = false; render();
+        mergeTools(r.tools); S.sheet = null; S.open = null; S.sel = {}; S.selMode = false; render();
         toast(r.tools.length + " tool" + (r.tools.length === 1 ? "" : "s") + (body.tType === "godown" ? " back in the godown." : " handed over to " + body.tName + ".") + (r.skipped && r.skipped.length ? " " + r.skipped.length + " already there." : ""));
         pull(false);
       }).catch(function (e) { toast(e.message); render(); });
       return;
     }
-    if (act === "ev-open") { S.sheet = { kind: "event", tid: id, kindSel: "" }; dirLoad(false); render(); return; }
+    if (act === "ev-open") { S.open = null; S.sheet = { kind: "event", tid: id, kindSel: "" }; dirLoad(false); render(); return; }
     if (act === "ekind") { keepSheet(); S.sheet.kindSel = t.getAttribute("data-k"); render(); return; }
     if (act === "ev-go") {
       keepSheet(); var v = S.sheet, kd = v.kindSel, bad = kd === "Damaged" || kd === "Lost";
       if (!kd) { toast("Pick what happened."); return; }
       if (bad && String(v.note || "").length < 4) { toast("Write what happened, in a line."); return; }
-      if (!inSites(v.site)) { toast("Pick the site from the list, or leave it blank."); return; }
+      if (v.site && v._stTyped && !onList(siteItems(), v.site)) { toast("Pick the site from the list, or tap “+ Add as new”."); cbOpen("e_site"); return; }
       var amt = Math.round(Number(String(v.amt || "").replace(/[^0-9.]/g, "")) || 0);
-      var who = bad ? String(v.who || "") : "", ppl = dirList("partner").concat(dirList("staff")), hit = ppl.filter(function (x) { return key(x.n) === key(who); })[0];
-      if (bad && who && !hit) { toast("Pick the name from the list."); return; }
+      var who = bad ? String(v.who || "") : "";
+      if (bad && who && v._whoTyped && !onList(personItems("partner").concat(personItems("staff")), who)) { toast("Pick the name from the list, or tap “+ Add as new”."); cbOpen("e_who"); return; }
+      var hit = personItems("partner").concat(personItems("staff")).filter(function (x) { return key(x.n) === key(who); })[0];
       if (amt > 0 && !who) { toast("Pick who it is to be recovered from."); return; }
       busyBtn(t);
       var t5 = toolOf(v.tid) || {};
-      tk("event", { tid: v.tid, code: t5.code || "", kind: kd, site: v.site || "", who: hit ? hit.n : "", whoRef: hit ? hit.ref : "", note: v.note || "", amount: amt, photo: bad && v.photo ? v.photo : undefined }).then(function (r) {
+      tk("event", { tid: v.tid, code: t5.code || "", kind: kd, site: v.site || "", who: hit ? hit.n : who, whoRef: hit ? hit.ref : "", note: v.note || "", amount: amt, photo: bad && v.photo ? v.photo : undefined }).then(function (r) {
         mergeTools([r.tool]); S.events.push(r.event); if (S.dues && Number(r.event.amount) > 0) S.dues.push(r.event); S.sheet = null; render(); toast(kd + " — saved to the log.");
       }).catch(function (e) { toast(e.message); render(); });
       return;
@@ -854,21 +1312,6 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       tk("recover", { eid: id, undo: t.getAttribute("data-u") === "1" ? 1 : 0, via: t.getAttribute("data-v") || "cash" }).then(function () { return pull(false); }).catch(function (e) { toast(e.message); render(); });
       return;
     }
-    if (act === "add") {
-      var nm = val("a_name"), cnt = Math.round(Number(val("a_count")) || 1);
-      if (nm.length < 2) { toast("Write the tool's name."); return; }
-      if (cnt < 1 || cnt > 50) { toast("1 to 50 pieces at a time."); return; }
-      busyBtn(t, "Adding…");
-      tk("toolAdd", { name: nm, make: val("a_make"), model: val("a_model"), value: Number(String(val("a_value")).replace(/[^0-9.]/g, "")) || 0, count: cnt, serial: val("a_serial"), dueDays: Math.round(Number(val("a_due")) || 0), inGodown: val("a_where") === "g" ? 1 : 0 }).then(function (r) {
-        mergeTools(r.tools); render(); toast(r.tools.length + " added: " + r.tools[0].code + (r.tools.length > 1 ? " to " + r.tools[r.tools.length - 1].code : "") + ".");
-      }).catch(function (e) { toast(e.message); render(); });
-      return;
-    }
-    if (act === "cat") { ev.stopPropagation(); var ck = t.getAttribute("data-k"), cty = t.getAttribute("data-ty"); S.cat = (S.cat && S.cat.k === ck && S.cat.ty === cty) ? null : { k: ck, ty: cty }; render(); return; }   /* 1.4.0 */
-    if (act === "cat-x") { S.cat = null; render(); return; }
-    if (act === "dl-csv") { var dl = shown(); pieceCsv(dl, S.cat ? (cats(live()).filter(function (c) { return c.k === S.cat.k; })[0] || {}).name : "all"); return; }
-    if (act === "dl-pdf") { piecePdf(shown(), S.cat ? (cats(live()).filter(function (c) { return c.k === S.cat.k; })[0] || {}).name : ""); return; }
-    if (act === "grp-csv") { ev.stopPropagation(); var gc = (S._grps || {})[t.getAttribute("data-k")]; if (gc) pieceCsv(gc.tools, gc.name); return; }
     if (act === "cat-price") { ev.stopPropagation(); if (!boss()) return; S.sheet = { kind: "price", k: t.getAttribute("data-k") }; render(); return; }
     if (act === "price-go") {
       var pv = Math.round(Number(String(val("p_val")).replace(/[^0-9.]/g, "")) || 0), pp = val("p_pin");
@@ -879,61 +1322,115 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       /* the PIN is checked by the same sign-in the app uses; it is sent once, never kept */
       post(CO_GAS, { action: "tkLogin", user: S.user, pin: pp, app: "Tools " + APP_VERSION + " price" }, 60000).then(function (r) {
         if (!r || !r.ok) throw new Error("Wrong PIN - the price was not changed.");
-        var i = 0, step = function () {
-          if (i >= pl.length) { S.sheet = null; render(); toast("Price " + money(pv) + " on " + pl.length + " piece" + (pl.length === 1 ? "" : "s") + "."); return; }
-          var x = pl[i++]; t.textContent = "Saving " + i + " of " + pl.length + "…";
-          return tk("toolEdit", { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: pv, notes: x.notes || "", dueDays: Number(x.dueDays) || 0 }).then(function (r2) { mergeTools([r2.tool]); return step(); });
-        };
-        return step();
-      }).catch(function (e) { toast(e.message); render(); });
+        return runSeq(pl, function (x) { return tk("toolEdit", { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: pv, notes: x.notes || "", dueDays: Number(x.dueDays) || 0 }).then(function (r2) { mergeTools([r2.tool]); }); }, t, "Saving");
+      }).then(function () { S.sheet = null; render(); toast("Price " + money(pv) + " on " + pl.length + " piece" + (pl.length === 1 ? "" : "s") + "."); })
+        .catch(function (e) { toast(e.message); render(); });
       return;
     }
-    if (act === "add-open") { S.open = null; S.sheet = { kind: "add", ty: "godown", q: "", name: "", count: 1, photo: "" }; dirLoad(false); render(); return; }   /* 1.3.0 */
+    if (act === "add-open") { S.open = null; S.sheet = { kind: "add", ty: "godown", name: "", count: 1, photo: "" }; dirLoad(false); render(); return; }
     if (act === "a-cnt") { keepAdd(); S.sheet.count = Math.max(1, Math.min(50, (Math.round(Number(S.sheet.count) || 1)) + Number(t.getAttribute("data-k")))); render(); return; }
-    if (act === "a-new") { keepAdd(); S.sheet.name = String(S.sheet.q || "").trim(); S.sheet.ref = ""; S.sheet.code = ""; S.sheet.isNew = 1; render(); return; }
     if (act === "add-go") {
-      keepAdd(); var A = S.sheet, nm = String(A.name0 || "").trim(), cnt = Math.round(Number(A.count) || 1);
+      keepAdd(); var A = S.sheet, nm = String(A.name0 || "").trim().replace(/\s+/g, " "), cnt = Math.round(Number(A.count) || 1);
       if (nm.length < 2) { toast("Pick or write the tool's name."); return; }
+      /* a typed name that is not on the list: one tap to say it is new (stops "Drill machine" and "Drill mchine" side by side) */
+      if (!A.nameNew && !onList(toolNameItems(), nm)) { toast("“" + nm + "” is not on the list - pick it, or tap “+ Add as new”."); cbOpen("a_name"); return; }
+      var hitN = toolNameItems().filter(function (x) { return key(x.n) === key(nm); })[0]; if (hitN) nm = hitN.n;
       if (cnt < 1 || cnt > 50) { toast("1 to 50 pieces at a time."); return; }
       if (!A.ty) { toast("Pick where they are now."); return; }
-      if (A.ty !== "godown" && !A.name) { toast("Pick the name from the list, or press + Use for a new one."); return; }
+      if (A.ty !== "godown") {
+        if (A._typed && !cbRead("m_who")) { toast("Pick “" + A.name + "” from the list, or tap “+ Add as new”."); cbOpen("m_who"); return; }
+        if (!A.name) { toast("Pick the name from the list, or tap + Add as new."); return; } }
       var same = S.tools.filter(function (x) { return key(x.name) === key(nm) && x.photo; })[0];
       busyBtn(t, "Adding…");
       tk("toolAdd", { name: nm, make: A.make || "", model: A.model || "", value: Number(String(A.value || "").replace(/[^0-9.]/g, "")) || 0, count: cnt, serial: cnt === 1 ? (A.serial || "") : "",
                       dueDays: Math.round(Number(A.due) || 0), inGodown: A.ty === "godown" ? 1 : 0, photo: A.photo || "", photoId: A.photo ? "" : (same ? same.photo : "") }).then(function (r) {
         mergeTools(r.tools);
         var made = r.tools || [], say = made.length + " added: " + made[0].code + (made.length > 1 ? " to " + made[made.length - 1].code : "");
-        if (A.photo && !made[0].photo) say += ". The photo will be kept once the tool server is updated (TK4)";
         if (A.ty === "godown") { S.sheet = null; render(); toast(say + " — in the godown."); return; }
         return tk("move", { tids: made.map(function (x) { return x.tid; }), tType: A.ty, tName: A.name, tRef: A.ref || "", tCode: A.code || "", tSite: "", opening: 1, note: A.isNew ? "new name, not in the CRM yet" : "" })
           .then(function (r2) { mergeTools(r2.tools); S.sheet = null; render(); toast(say + " — with " + A.name + "."); pull(false); });
       }).catch(function (e) { toast(e.message); render(); });
       return;
     }
-    if (act === "edit-open") { S.sheet = { kind: "edit", tid: id }; render(); return; }
+    if (act === "edit-open") { S.open = null; S.sheet = { kind: "edit", tid: id }; render(); return; }
     if (act === "edit-go") {
-      if (val("x_name").length < 2) { toast("Write the tool's name."); return; }
+      keepSheet(); var E = S.sheet, te = toolOf(E.tid) || {}, nmE = String(E.name || "").trim().replace(/\s+/g, " ");
+      if (nmE.length < 2) { toast("Write the tool's name."); return; }
+      var hitE = toolNameItems().filter(function (x) { return key(x.n) === key(nmE); })[0]; if (hitE) nmE = hitE.n;
+      var bodyE = { tid: E.tid, name: nmE, make: E.make || "", model: val("x_model"), serial: val("x_serial"), value: Number(String(val("x_value")).replace(/[^0-9.]/g, "")) || 0, dueDays: Math.round(Number(val("x_due")) || 0), notes: val("x_notes"), photo: E.photo || undefined };
       busyBtn(t);
-      tk("toolEdit", { tid: S.sheet.tid, name: val("x_name"), make: val("x_make"), model: val("x_model"), serial: val("x_serial"), value: Number(String(val("x_value")).replace(/[^0-9.]/g, "")) || 0, dueDays: Math.round(Number(val("x_due")) || 0), notes: val("x_notes") }).then(function (r) {
-        mergeTools([r.tool]); S.sheet = null; render(); toast("Saved.");
+      tk("toolEdit", bodyE).then(function (r) {
+        mergeTools([r.tool]);
+        var others = E.photo && E.phAll !== false && r.tool.photo ? live().filter(function (x) { return key(x.name) === key(te.name) && x.tid !== E.tid; }) : [];
+        return runSeq(others, function (x) { return tk("toolEdit", { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: Number(x.value) || 0, notes: x.notes || "", dueDays: Number(x.dueDays) || 0, photoId: r.tool.photo }).then(function (r2) { mergeTools([r2.tool]); }); }, t, "Photo on")
+          .then(function () { S.sheet = null; render(); toast("Saved." + (others.length ? " The photo is on all " + (others.length + 1) + " pieces." : "")); });
       }).catch(function (e) { toast(e.message); render(); });
       return;
     }
-    if (act === "off") {
-      busyBtn(t);
-      tk("toolOff", { tid: S.sheet.tid, back: t.getAttribute("data-b") === "1" ? 1 : 0 }).then(function (r) { mergeTools([r.tool]); S.sheet = null; render(); toast(r.tool.off ? "Taken off the list. It stays in the record." : "Back on the list."); return pull(false); }).catch(function (e) { toast(e.message); render(); });
+    if (act === "ren-open") { ev.stopPropagation(); S.sheet = { kind: "ren", k: t.getAttribute("data-k"), back: S.sheet }; render(); return; }
+    if (act === "ren-go") {
+      keepSheet(); var R = S.sheet, rn = String(R.name || "").trim().replace(/\s+/g, " "), rc = catOf(R.k);
+      if (!rc) { S.sheet = null; render(); return; }
+      if (rn.length < 2) { toast("Write the right name."); return; }
+      /* another tool's name joins it (its exact spelling); the same name with only spelling marks or capitals changed is kept as typed */
+      var hitR = toolNameItems().filter(function (x) { return key(x.n) === key(rn) && key(x.n) !== rc.k; })[0]; if (hitR) rn = hitR.n;
+      if (rn === rc.name) { toast("That is the same name."); return; }
+      var rl = live().filter(function (x) { return key(x.name) === rc.k; });
+      runSeq(rl, function (x) { return tk("toolEdit", { tid: x.tid, name: rn, make: x.make || "", model: x.model || "", serial: x.serial || "", value: Number(x.value) || 0, notes: x.notes || "", dueDays: Number(x.dueDays) || 0 }).then(function (r2) { mergeTools([r2.tool]); }); }, t, "Renaming")
+        .then(function () { S.sheet = null; render(); toast(rl.length + " piece" + (rl.length === 1 ? "" : "s") + " renamed to " + rn + "."); })
+        .catch(function (e) { toast(e.message); render(); });
       return;
     }
+    if (act === "ph-all-open") { ev.stopPropagation(); S.sheet = { kind: "phall", k: t.getAttribute("data-k"), photo: "" }; render(); return; }
+    if (act === "ph-all-go") {
+      var P = S.sheet, pc = catOf(P.k); if (!pc || !P.photo) return;
+      var pList = live().filter(function (x) { return key(x.name) === pc.k; }), f0 = pList[0];
+      busyBtn(t, "Sending the photo…");
+      tk("toolEdit", { tid: f0.tid, name: f0.name, make: f0.make || "", model: f0.model || "", serial: f0.serial || "", value: Number(f0.value) || 0, notes: f0.notes || "", dueDays: Number(f0.dueDays) || 0, photo: P.photo }).then(function (r) {
+        mergeTools([r.tool]); if (!r.tool.photo) throw new Error("The tool server did not keep the photo (needs TK4).");
+        return runSeq(pList.slice(1), function (x) { return tk("toolEdit", { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: Number(x.value) || 0, notes: x.notes || "", dueDays: Number(x.dueDays) || 0, photoId: r.tool.photo }).then(function (r2) { mergeTools([r2.tool]); }); }, t, "Photo on");
+      }).then(function () { S.sheet = null; render(); toast("New photo on all " + pList.length + " pieces."); }).catch(function (e) { toast(e.message); render(); });
+      return;
+    }
+    /* 2.0.0 - delete a wrongly entered piece: the owner only (the tool server says so too), with a reason */
+    if (act === "del-open") {
+      ev.stopPropagation(); if (!admin()) { toast("Only the owner deletes a tool."); return; }
+      var from = t.getAttribute("data-from"), dids = from === "one" ? [id] : selIds(from);
+      if (!dids.length) { toast("Tick the pieces first."); return; }
+      S.open = null; S.sheet = { kind: "del", tids: dids, why: "", note: "", from: from }; render(); return;
+    }
+    if (act === "del-why") { keepSheet(); S.sheet.why = t.getAttribute("data-k"); render(); return; }
+    if (act === "del-go") {
+      keepSheet(); var Dd = S.sheet;
+      if (!Dd.why) { toast("Pick why it is being deleted."); return; }
+      if (Dd.why === "Other" && String(Dd.note || "").length < 3) { toast("Write why, in a line."); return; }
+      var dl2 = Dd.tids.map(toolOf).filter(function (x) { return x && !x.off; }), why = "Deleted - " + Dd.why + (Dd.note ? ": " + Dd.note : "");
+      runSeq(dl2, function (x) { return tk("toolOff", { tid: x.tid, back: 0, note: why }).then(function (r) { mergeTools([r.tool]); }); }, t, "Deleting")
+        .then(function () { S.sheet = null; S.sel = {}; S.lsel = {}; S.selMode = false; render(); toast(dl2.length + " piece" + (dl2.length === 1 ? "" : "s") + " deleted. Kept in the record - Tool list › Deleted brings back."); return pull(false); })
+        .catch(function (e) { toast(e.message); render(); });
+      return;
+    }
+    if (act === "restore") {
+      ev.stopPropagation(); if (!admin()) return; busyBtn(t, "…");
+      tk("toolOff", { tid: id, back: 1, note: "Brought back on the list" }).then(function (r) { mergeTools([r.tool]); S.open = null; render(); toast(r.tool.code + " is back on the list."); return pull(false); }).catch(function (e) { toast(e.message); render(); });
+      return;
+    }
+  });
+  document.addEventListener("focusin", function (ev) { var t = ev.target; if (t && t.tagName === "INPUT" && t.getAttribute("data-cb")) {   /* the list's own buttons carry data-cb too: focusing one must not close it */ cbClose(t.id); cbOpen(t.id, !t.value); } });
+  document.addEventListener("keydown", function (ev) {
+    var t = ev.target; if (!t || t.tagName !== "INPUT" || !t.getAttribute("data-cb")) return;
+    var box = $(t.id + "_l"); if (!box || !box.classList.contains("open")) return;
+    var bs = box.querySelectorAll("button"); if (!bs.length) return;
+    var i = -1; Array.prototype.forEach.call(bs, function (b, k) { if (b.classList.contains("hi")) i = k; });
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") { ev.preventDefault(); if (i >= 0) bs[i].classList.remove("hi"); i = ev.key === "ArrowDown" ? Math.min(bs.length - 1, i + 1) : Math.max(0, i - 1); bs[i].classList.add("hi"); bs[i].scrollIntoView({ block: "nearest" }); }
+    else if (ev.key === "Enter") { ev.preventDefault(); (bs[i >= 0 ? i : 0]).click(); }
+    else if (ev.key === "Escape") box.classList.remove("open");
   });
   document.addEventListener("change", function (ev) {
     var t = ev.target; if (!t || t.type !== "file" || !t.files || !t.files[0]) return;
     var f = t.files[0];
-    if (t.id === "a_ph" && S.sheet && S.sheet.kind === "add") {   /* 1.3.0 */
-      keepAdd(); toast("Getting the photo ready…");
-      shrink(f).then(function (d) { if (S.sheet) { S.sheet.photo = d; render(); } }).catch(function (e) { toast(e.message); });
-      return;
-    }
-    if (t.id === "e_ph" && S.sheet && S.sheet.kind === "event") {
+    var into = { a_ph: "add", e_ph: "event", x_ph: "edit", pa_ph: "phall" }[t.id];
+    if (into && S.sheet && S.sheet.kind === into) {
       keepSheet(); toast("Getting the photo ready…");
       shrink(f).then(function (d) { if (S.sheet) { S.sheet.photo = d; render(); } }).catch(function (e) { toast(e.message); });
       return;
@@ -950,10 +1447,13 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
   });
   document.addEventListener("input", function (ev) {
     var t = ev.target;
-    if (t.id === "q") { S.q = t.value; var r = $("rows"); if (r) r.innerHTML = pieceRows(shown()); else render(); return; }   /* 1.4.0 - the table body */
+    if (t.tagName === "INPUT" && t.getAttribute("data-cb")) {
+      cbOpen(t.id);
+      if (t.id === "a_name") { var hv = $("a_have"); if (hv) hv.innerHTML = haveNow(t.value); }
+      return;
+    }
+    if (t.id === "q") { S.q = t.value; clearTimeout(t._t); t._t = setTimeout(function () { var had = document.activeElement === $("q"); render(); var n = $("q"); if (n && had) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); return; }
     if (t.id === "lq") { S.logQ = t.value; clearTimeout(t._t); t._t = setTimeout(function () { var had = document.activeElement === $("lq"); render(); var n = $("lq"); if (n && had) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } }, 250); return; }
-    if (t.id === "a_name" && S.sheet && S.sheet.kind === "add") { var hv = $("a_have"); if (hv) hv.innerHTML = haveNow(t.value); return; }   /* 1.4.0 */
-    if (t.id === "m_q" && S.sheet) { S.sheet.q = t.value; var p = $("m_pick"); if (p) p.innerHTML = pickHtml(S.sheet.ty, S.sheet.q, S.sheet.name); var nw = $("m_new"); if (nw) nw.innerHTML = addNewHtml(); return; }
   });
 
   /* ---------- start ---------- */
@@ -968,7 +1468,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       if (c) openCode(c);
     });
   } else render();
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && S.user && !S.busy && !S.sheet) pull(false); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && S.user && !S.busy && !S.sheet && !S.open) pull(false); });
   try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function () { }).catch(function () { }); } catch (e) { }
 })();
 </script>
