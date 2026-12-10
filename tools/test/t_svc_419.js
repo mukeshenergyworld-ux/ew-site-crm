@@ -11,4 +11,9 @@ H.ok("every finished job with spares writes spare:used with the godown code", /a
 H.ok("Finish: godown stock beside each spare, + A spare not on the list, back to the job after saving", /data-act="sp-newfin"/.test(bare) && /if \(_back && S\.fin\)/.test(bare));
 H.ok("the receipt lists the visit charge, each spare and the total", /parts\.forEach\(function \(p\) \{ L\.push\(p\.name \+ " x" \+ p\.q/.test(bare));
 H.ok("service calls over 6 months late are folded away", /n !== null && n < -180/.test(bare) && /Over 6 months late/.test(bare));
+/* 4.20.0 */
+H.ok("4.20.0: each spare has its own stock with service - spare:in rows, in hand = in - used", /action: "spare:in"/.test(bare) && /function spInHand\(id\)/.test(bare) && /\(spIn\(\)\[id\] \|\| 0\) - u\.all/.test(bare) && /data-act="spi-open"/.test(bare));
+H.ok("4.20.0: a minus only as a Count correction", /A minus is only for a Count correction/.test(bare));
+H.ok("4.20.0: a sheet kept over an update is rebuilt by the new version", /if \(S\.fin && S\.fin\.id && typeof sv2FinSheet === "function"\) S\.sheet = sv2FinSheet\(\)/.test(bare));
+H.ok("4.20.0: the commissioning list says Delivered, not yet commissioned", /Delivered, not yet commissioned &mdash; /.test(bare) && !/'<h3 class="sec warn">Installed, not commissioned/.test(bare));
 H.done();
