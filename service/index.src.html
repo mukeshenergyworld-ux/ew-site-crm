@@ -464,7 +464,7 @@ function ewmBuild(n, pre) {
    Nothing here deletes anything, ever. A visit is a row added.
    ========================================================================== */
 
-  var APP_VERSION = "4.21.0";   /* 4.21.0 (10 Dec 2026) - HIS WORDS: "delete all these, will choose from master catalog and make provision to add to spare list from product list, or add new if not there in list". Spares: "+ From the catalogue" (search the master price list, + Add: code, name, unit and price from it, linked to its godown stock); "+ New spare (not in catalogue)"; Remove one (Edit) or Remove all shown (two taps) - kept in the record as spare:off, with a Removed list and Bring back. */  /* before: */   /* 4.20.0 (10 Dec 2026) - HIS WORDS: "ok do all". SEEN on his book: 27 spares, none in the godown catalogue - so each spare has its own stock with the service team: Stock in (from the godown / purchased / returned / correction) less Used on finished jobs = In hand, red when more was used than came in; the Finish sheet shows it beside each spare; Edit opens the godown search with the spare's name. A sheet kept over an update is rebuilt by the new version (the old Finish html came back after 4.17 -> 4.19). The commissioning list says "Delivered, not yet commissioned" (it said Installed under a "To install" tile). */  /* before: */   /* 4.19.0 (10 Dec 2026) - HIS WORDS: "make provision to add spares, added spares with link to godown stock so that we can match with stock". Engineers add spares (the price stays the owner's); each spare is linked to its godown catalogue product; the Spares list shows godown stock (free / in hand), used this month / in all, and the price (own, else catalogue); the Finish sheet shows the godown stock beside each spare and "+ A spare not on the list"; every finished job writes spare:used. Service calls due: over 6 months overdue folded away. */  /* before: */   /* 4.18.0 (10 Dec 2026) - HIS SCREENS: My jobs as cards with "Customer pays Rs 0", and Finish saying "No service charge is set for this kind of job" (then Save refused: "Did the customer pay?" with no choice shown). HIS WORDS: "show all in table like format with color coding, on top new complaint, pending complaint, pending commissioning, spares list ... show better option". One charge rule for card, sheet and save (rate card, never under Rs 600) plus the spares used at the list price; in warranty free. Four coloured tiles on top; My jobs, waiting, money to collect, service calls due as colour-coded tables. */  /* before: */   /* 4.17.0 (10 Dec 2026) - SEEN: the app opened as v4.7.1 on his Chrome with v4.16.0 live. Now the live version is asked on every open and a newer one is put in at once (once per version) unless someone is already typing; then the Update bar shows. */  /* before: */   /* 4.16.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 4.15.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 4.14.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 4.13.0 - 4.13.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 4.12.0 - 4.12.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 4.11.0 - 4.11.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 4.10.0 - 4.10.0 (6 Dec 2026) - HIS WORDS: "click to enter commissioning date along with installed product pic ... show products installed but yet to commissioned list in service app, list of spares and its price to be entered in service app by admin with product pic ... if service engg registering complaint from his side then auto assigned to him". (1) Install tab opens with a table "Installed, not commissioned" - one row a machine, a Commission button: one date, the photos of the installed product / final handover, a tick for handed over the same day. Engineers can mark it now (was only Manoj and the owner). (2) Spares & prices: a table with the photo of each spare; admin adds and edits name, category, unit, price and the photo. (3) A complaint an engineer registers is assigned to him. 4.9.0 - 4.9.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Machine, job and UPI / cash photos are shrunk to 1100px at 0.6 on the phone (was 1400 at 0.7) - about half the bytes on the same signal. 4.8.0 - 4.8.0 (6 Dec 2026) - "Ask for a Google review" on the job-done / complaint-closed WhatsApp sheet (not on payment receipts). 4.7.1 - 4.7.1 (1 Dec 2026) - a complaint from a number that is a CRM client now carries that client\u2019s name and area, even when he has no machine on file (9812083516 = Ramesh Chug - Sec 11 came in under the typed name). 4.7.0 - 4.7.0 (1 Dec 2026) - HIS WORDS: a professional service management system. A client picked on New complaint now shows: a red "Service account blocked" when anything he owes is over 6 months old (only admin / accounts can register then), an amber warning over 3 months, his complaints as a table (date, ref, what, status, engineer, charge, map), and "Navigate there" to the place his last job was finished. The engineer sees the same warning on his Finish sheet. Service charge never under Rs 600. UPI payment screenshot upload. An old machine is entered by month and year only. The location taken at completion is kept on the complaint. 4.6.0 - 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "4.22.0";   /* 4.22.0 (10 Dec 2026) - MEASURED on his book: the server sends the service role only rec:cancel and cmp:* audit rows, so every spare:* row (link, stock in, used, removed, photo) was saved but never came back - the 27 removed spares returned on the next refresh. Every spare:* row this phone writes is now also kept on the phone and merged in until the server sends them (server paste prepared: add spare:* to the service whitelist). A spare added from the catalogue carries the product code, so it is linked to its godown stock with no extra row. */  /* before: */   /* 4.21.0 (10 Dec 2026) - HIS WORDS: "delete all these, will choose from master catalog and make provision to add to spare list from product list, or add new if not there in list". Spares: "+ From the catalogue" (search the master price list, + Add: code, name, unit and price from it, linked to its godown stock); "+ New spare (not in catalogue)"; Remove one (Edit) or Remove all shown (two taps) - kept in the record as spare:off, with a Removed list and Bring back. */  /* before: */   /* 4.20.0 (10 Dec 2026) - HIS WORDS: "ok do all". SEEN on his book: 27 spares, none in the godown catalogue - so each spare has its own stock with the service team: Stock in (from the godown / purchased / returned / correction) less Used on finished jobs = In hand, red when more was used than came in; the Finish sheet shows it beside each spare; Edit opens the godown search with the spare's name. A sheet kept over an update is rebuilt by the new version (the old Finish html came back after 4.17 -> 4.19). The commissioning list says "Delivered, not yet commissioned" (it said Installed under a "To install" tile). */  /* before: */   /* 4.19.0 (10 Dec 2026) - HIS WORDS: "make provision to add spares, added spares with link to godown stock so that we can match with stock". Engineers add spares (the price stays the owner's); each spare is linked to its godown catalogue product; the Spares list shows godown stock (free / in hand), used this month / in all, and the price (own, else catalogue); the Finish sheet shows the godown stock beside each spare and "+ A spare not on the list"; every finished job writes spare:used. Service calls due: over 6 months overdue folded away. */  /* before: */   /* 4.18.0 (10 Dec 2026) - HIS SCREENS: My jobs as cards with "Customer pays Rs 0", and Finish saying "No service charge is set for this kind of job" (then Save refused: "Did the customer pay?" with no choice shown). HIS WORDS: "show all in table like format with color coding, on top new complaint, pending complaint, pending commissioning, spares list ... show better option". One charge rule for card, sheet and save (rate card, never under Rs 600) plus the spares used at the list price; in warranty free. Four coloured tiles on top; My jobs, waiting, money to collect, service calls due as colour-coded tables. */  /* before: */   /* 4.17.0 (10 Dec 2026) - SEEN: the app opened as v4.7.1 on his Chrome with v4.16.0 live. Now the live version is asked on every open and a newer one is put in at once (once per version) unless someone is already typing; then the Update bar shows. */  /* before: */   /* 4.16.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 4.15.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 4.14.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 4.13.0 - 4.13.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 4.12.0 - 4.12.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 4.11.0 - 4.11.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 4.10.0 - 4.10.0 (6 Dec 2026) - HIS WORDS: "click to enter commissioning date along with installed product pic ... show products installed but yet to commissioned list in service app, list of spares and its price to be entered in service app by admin with product pic ... if service engg registering complaint from his side then auto assigned to him". (1) Install tab opens with a table "Installed, not commissioned" - one row a machine, a Commission button: one date, the photos of the installed product / final handover, a tick for handed over the same day. Engineers can mark it now (was only Manoj and the owner). (2) Spares & prices: a table with the photo of each spare; admin adds and edits name, category, unit, price and the photo. (3) A complaint an engineer registers is assigned to him. 4.9.0 - 4.9.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Machine, job and UPI / cash photos are shrunk to 1100px at 0.6 on the phone (was 1400 at 0.7) - about half the bytes on the same signal. 4.8.0 - 4.8.0 (6 Dec 2026) - "Ask for a Google review" on the job-done / complaint-closed WhatsApp sheet (not on payment receipts). 4.7.1 - 4.7.1 (1 Dec 2026) - a complaint from a number that is a CRM client now carries that client\u2019s name and area, even when he has no machine on file (9812083516 = Ramesh Chug - Sec 11 came in under the typed name). 4.7.0 - 4.7.0 (1 Dec 2026) - HIS WORDS: a professional service management system. A client picked on New complaint now shows: a red "Service account blocked" when anything he owes is over 6 months old (only admin / accounts can register then), an amber warning over 3 months, his complaints as a table (date, ref, what, status, engineer, charge, map), and "Navigate there" to the place his last job was finished. The engineer sees the same warning on his Finish sheet. Service charge never under Rs 600. UPI payment screenshot upload. An old machine is entered by month and year only. The location taken at completion is kept on the complaint. 4.6.0 - 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -2599,9 +2599,27 @@ function ewmBuild(n, pre) {
      make provision to add to spare list from product list, or add new if not there in list". Nothing is deleted: a removed
      spare is an audit row "spare:off" {spareId} (newest wins; "Bring back" writes undo), kept in the record and in the
      "Removed" list, and gone from every list, picker and count. */
+  /* 4.22.0 - MEASURED on his book 10 Dec: the server sends the service role only rec:cancel and cmp:* audit rows (124 rows:
+     rec:cancel 103, cmp:open 4, cmp:move 15) - every spare:* row (photo, stock link, stock in, used, removed) is SAVED on the
+     server but never comes back, so 27 "removed" spares came back after the next refresh. Until the server sends spare:*
+     rows, every spare:* row this phone writes is also kept on this phone and merged in; the server's copy wins when it
+     arrives (same id). */
+  var SP_LOCAL = "ew_service_spare_rows";
+  function spLocal() { try { var v = JSON.parse(localStorage.getItem(SP_LOCAL) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function spPut(a) {
+    (S.data.audit = S.data.audit || []).push(a); saveRow("audit", a);
+    try { var l = spLocal(); l.push(a); if (l.length > 3000) l = l.slice(-3000); localStorage.setItem(SP_LOCAL, JSON.stringify(l)); } catch (e) { }
+    _spOffC = null;
+  }
+  function spAudit() {
+    var a = (S.data && S.data.audit) || [], seen = {}, out = [];
+    a.forEach(function (r) { if (r && /^spare:/.test(String(r.action || ""))) { seen[r.id] = 1; out.push(r); } });
+    spLocal().forEach(function (r) { if (r && !seen[r.id]) { seen[r.id] = 1; out.push(r); } });
+    return out;
+  }
   var _spOffC = null, _spOffK = -1;
   function spOffMap() {
-    var a = (S.data && S.data.audit) || [];
+    var a = spAudit();
     if (_spOffC && _spOffK === a.length) return _spOffC;
     var m = {};
     a.forEach(function (r) { if (!r || String(r.action || "") !== "spare:off") return; var d = {}; try { d = JSON.parse(r.detail || "{}") || {}; } catch (e) { return; }
@@ -3186,14 +3204,18 @@ function ewmBuild(n, pre) {
      lines, so the count is exact. Engineers (service) may add a spare and link it; the price is the owner's. */
   function spStockMap() {
     var m = {};
-    ((S.data && S.data.audit) || []).forEach(function (a) {
+    spAudit().forEach(function (a) {
       if (!a || String(a.action || "") !== "spare:stock") return;
       var d = sv2J(a.detail); if (!d.spareId) return;
       var at = String(a.createdAt || ""); if (!m[d.spareId] || m[d.spareId].at < at) m[d.spareId] = { code: String(d.code || ""), desc: String(d.desc || ""), at: at };
     });
     return m;
   }
-  function spStockOf(x) { var l = spStockMap()[x && x.id]; return l && l.code ? l : null; }
+  function spStockOf(x) {
+    var l = spStockMap()[x && x.id]; if (l && l.code) return l;
+    var c = x && x.code ? spCatOf(x.code) : null;   /* 4.22.0 - added from the catalogue: its own code IS the product code */
+    return c ? { code: String(c.code), desc: String(c.desc || ""), at: "" } : null;
+  }
   function spCatOf(code) { var k = String(code || "").toUpperCase(); return PRODUCTS.filter(function (p) { return String(p.code || "").toUpperCase() === k; })[0] || null; }
   function spPrice(x) { var p = num(x && x.price); if (p) return p; var l = spStockOf(x), c = l ? spCatOf(l.code) : null; return c ? num(c.price) : 0; }
   var _spStkC = null;
@@ -3218,7 +3240,7 @@ function ewmBuild(n, pre) {
      or one returned) less Used on finished jobs = In hand. Kept as audit rows "spare:in" {spareId, q, from, note}. */
   function spIn() {
     var m = {};
-    ((S.data && S.data.audit) || []).forEach(function (a) {
+    spAudit().forEach(function (a) {
       if (!a || String(a.action || "") !== "spare:in") return;
       var d = sv2J(a.detail); if (!d.spareId || d.removed) return;
       m[d.spareId] = (m[d.spareId] || 0) + (Number(d.q) || 0);
@@ -3245,12 +3267,12 @@ function ewmBuild(n, pre) {
     var x = spares().filter(function (y) { return y.id === F.id; })[0]; if (!x) return;
     var a = { id: mintId("SPI"), createdAt: new Date().toISOString(), actor: S.user || "", action: "spare:in", target: x.code + " " + x.name,
       detail: JSON.stringify({ spareId: x.id, code: x.code, q: q, from: F.from || "From the godown", note: String(F.note || "").trim() }), ip: "" };
-    (S.data.audit = S.data.audit || []).push(a); saveRow("audit", a);
+    spPut(a);
     S.spIn = null; S.sheet = null; render(); toast(q + " " + (x.unit || "") + " of " + x.name + " in. In hand now " + spInHand(x.id) + ".");
   }
   function spUsed() {   /* {spareId: {m: this month, all: ever}} from the "spare:used" rows */
     var m = {}, mon = today().slice(0, 7);
-    ((S.data && S.data.audit) || []).forEach(function (a) {
+    spAudit().forEach(function (a) {
       if (!a || String(a.action || "") !== "spare:used") return;
       var d = sv2J(a.detail); (d.lines || []).forEach(function (l) {
         if (!l || !l.spareId) return; var o = m[l.spareId] || (m[l.spareId] = { m: 0, all: 0 });
@@ -3265,7 +3287,7 @@ function ewmBuild(n, pre) {
      headers, so a photo column it does not have would be dropped silently. The latest photo wins. */
   function spPhotos() {
     var m = {};
-    ((S.data && S.data.audit) || []).forEach(function (a) {
+    spAudit().forEach(function (a) {
       if (!a || String(a.action || "") !== "spare:photo") return;
       var d = sv2J(a.detail); if (!d.spareId || !d.url) return;
       var at = String(a.createdAt || ""); if (!m[d.spareId] || m[d.spareId].at < at) m[d.spareId] = { url: d.url, thumb: d.thumb || "", at: at };
@@ -3275,6 +3297,7 @@ function ewmBuild(n, pre) {
   function spCanEdit() { return canRecord(); }   /* 4.19.0 - engineers add spares and link them to the godown stock */
   function spCanPrice() { return roleIs("admin"); }   /* the price stays the owner's */
   function viewSpares() {
+    catReady();   /* 4.22.0 - a spare from the catalogue is linked by its code */
     var ph = spPhotos(), q = sv2Key(S.spQ || ""), all = spares().slice().sort(function (a, b) { return alpha(String(a.category || ""), String(b.category || "")) || alpha(String(a.name || ""), String(b.name || "")); });
     var list = all.filter(function (x) { return !q || sv2Key([x.code, x.name, x.category].join(" ")).indexOf(q) >= 0; });
     var noPrice = all.filter(function (x) { return !spPrice(x); }).length;   /* 4.19.0 - a linked spare has its catalogue price */
@@ -3326,7 +3349,7 @@ function ewmBuild(n, pre) {
       var x = sparesAll().filter(function (y) { return y.id === id; })[0]; if (!x) return;
       var a = { id: mintId("SPX") + "-" + i, createdAt: now, actor: S.user || "", action: "spare:off", target: String(x.code || "") + " " + String(x.name || ""),
         detail: JSON.stringify({ spareId: id, code: x.code, name: x.name, undo: undo ? 1 : 0, why: why || "" }), ip: "" };
-      (S.data.audit = S.data.audit || []).push(a); saveRow("audit", a);
+      spPut(a);
     });
     _spOffC = null;
   }
@@ -3367,7 +3390,7 @@ function ewmBuild(n, pre) {
     (S.data.spares = S.data.spares || []).push(row); saveRow("spares", row);
     var la = { id: mintId("SPS"), createdAt: new Date().toISOString(), actor: S.user || "", action: "spare:stock", target: row.code + " " + row.name,
       detail: JSON.stringify({ spareId: row.id, code: row.code, desc: String(p.desc || ""), from: "catalogue" }), ip: "" };
-    (S.data.audit = S.data.audit || []).push(la); saveRow("audit", la);
+    spPut(la);
     S.sheet = spCatSheet(); render(); toast(row.name.slice(0, 40) + " added" + (row.price ? " at " + money(row.price) : "") + ".");
     setTimeout(function () { var e = el("sp_catq"); if (e) { try { e.focus({ preventScroll: true }); } catch (x) { } } }, 30);
   }
@@ -3419,7 +3442,7 @@ function ewmBuild(n, pre) {
     if (String(F.stk || "") !== String(_lk0.code || "")) {
       var _c = spCatOf(F.stk), la = { id: mintId("SPS"), createdAt: new Date().toISOString(), actor: S.user || "", action: "spare:stock", target: row.code + " " + row.name,
         detail: JSON.stringify({ spareId: row.id, code: String(F.stk || ""), desc: String((_c && _c.desc) || F.stkDesc || "") }), ip: "" };
-      (S.data.audit = S.data.audit || []).push(la); saveRow("audit", la);
+      spPut(la);
     }
     var pic = F.pic, _back = F.fromFin; S.sp = null; S.sheet = null;
     if (_back && S.fin) { S.fin.parts = S.fin.parts || {}; S.fin.parts[row.id] = (Number(S.fin.parts[row.id]) || 0) + 1; S.fin.pq = ""; S.sheet = sv2FinSheet(); }   /* back to the Finish sheet, the new spare on it */
@@ -3430,7 +3453,7 @@ function ewmBuild(n, pre) {
         if (!r || !r.ok || !r.url) { toast("The spare is saved; the photo did not go up. Edit it and try again."); return; }
         var a = { id: mintId("SPP"), createdAt: new Date().toISOString(), actor: S.user || "", action: "spare:photo", target: row.code + " " + row.name,
           detail: JSON.stringify({ spareId: row.id, code: row.code, url: r.url, thumb: pic.thumb || "" }), ip: "" };
-        (S.data.audit = S.data.audit || []).push(a); saveRow("audit", a); render(); toast("Photo of " + row.name + " filed.");
+        spPut(a); render(); toast("Photo of " + row.name + " filed.");
       }).catch(function () { toast("The spare is saved; the photo did not go up."); });
   }
   function spareByCode(code) {
@@ -3942,11 +3965,12 @@ function ewmBuild(n, pre) {
   }
   function svPartsAmt(F) { return svPartsOf(F).reduce(function (a, p) { return a + p.amt; }, 0); }
   function svPartsPicker(F, charged) {
+    catReady();
     var P = F.parts || {}, q = sv2Key(F.pq || ""), used = svPartsOf(F), all = spares();
     var h = '<div class="card" style="padding:10px;margin-top:8px"><div style="font-weight:800">Spares used' + (used.length ? ' &middot; ' + used.length : '') + '</div>';
     if (!all.length) return h + '<div class="meta">The spares list is empty - the owner adds spares and prices in Spares &amp; prices.</div></div>';
     if (used.length) h += '<table class="ewt" style="width:100%;border-collapse:collapse;margin-top:6px"><tr><th style="text-align:left">Spare</th><th style="text-align:center">Qty</th><th style="text-align:right">' + (charged ? 'Amount' : 'Price') + '</th></tr>' +
-      used.map(function (p) { return '<tr><td><b>' + esc(p.name) + '</b>' + (p.price ? '' : '<div class="meta" style="color:#b45309">no price on the list</div>') + '<div class="meta" style="font-size:12px">with service: <b>' + spInHand(p.id) + '</b> in hand' + (spStockOf({ id: p.id }) ? ' &middot; godown: ' + spStockCell({ id: p.id }, p.q) : '') + '</div></td>' +
+      used.map(function (p) { return '<tr><td><b>' + esc(p.name) + '</b>' + (p.price ? '' : '<div class="meta" style="color:#b45309">no price on the list</div>') + '<div class="meta" style="font-size:12px">with service: <b>' + spInHand(p.id) + '</b> in hand' + (p.stk ? ' &middot; godown: ' + spStockCell({ id: p.id, code: p.stk }, p.q) : '') + '</div></td>' +
         '<td style="white-space:nowrap;text-align:center"><button class="btn gry sm" data-act="sv-pq" data-id="' + esc(p.id) + '" data-k="-1" style="min-width:44px;min-height:44px">&minus;</button> <b>' + p.q + '</b> <button class="btn gry sm" data-act="sv-pq" data-id="' + esc(p.id) + '" data-k="1" style="min-width:44px;min-height:44px">+</button></td>' +
         '<td style="text-align:right;white-space:nowrap">' + (charged ? esc(money(p.amt)) : '<span class="meta">free</span>') + '</td></tr>'; }).join("") + '</table>';
     h += '<input id="sv_pq" placeholder="Find a spare - name or code" value="' + esc(F.pq || "") + '" autocomplete="off" style="margin-top:8px"/>';
@@ -4950,7 +4974,7 @@ function ewmBuild(n, pre) {
       if (_parts.length) {   /* 4.19.0 - the spares used, line by line, for matching against the godown stock */
         var _su = { id: mintId("SPU"), createdAt: new Date().toISOString(), actor: S.user || "", action: "spare:used", target: String(t.ref || t.id || ""),
           detail: JSON.stringify({ visitId: row.id, ref: t.ref || "", client: row.client, charged: _charged ? 1 : 0, lines: _parts.map(function (p) { return { spareId: p.id, code: p.code, stock: p.stk, name: p.name, q: p.q, price: _charged ? p.price : 0 }; }) }), ip: "" };
-        (S.data.audit = S.data.audit || []).push(_su); saveRow("audit", _su);
+        spPut(_su);
       }
       var tk = tkAll().filter(function (x) { return x.id === t.id; })[0] || t;
       var outW = chg > 0 ? "Service charge" : (cv.ok ? (cv.amc ? "Free under AMC" : "Free under warranty") : "Other");
