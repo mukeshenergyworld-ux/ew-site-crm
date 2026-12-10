@@ -54,8 +54,8 @@ H.ok("server: owner list refused without the owner's sign-in", GS.wlTry_({ postD
 var qs = H.fnOf(src, "quotePdf0").replace(/\/\*[\s\S]*?\*\//g, " ");
 H.ok("quote: list and dist. price no longer have GST baked in", /price: i\.price, disc: d,/.test(qs) && /net: net, gnet: _gi \? Math\.round\(net \* 1\.18\) : 0/.test(qs));
 H.ok("quote: GST mode headers LIST PRICE / DIST % / DIST. PRICE / GST + PRICE / TOTAL AMOUNT", /_h2\("LIST", "PRICE"/.test(qs) && /_h2\("GST \+", "PRICE", X\.gp\)/.test(qs) && /_h2\("TOTAL", "AMOUNT"/.test(qs));
-H.ok("quote: other brands print + GST in that column", /doc\.text\("\+ GST", X\.gp, mid/.test(qs));
+H.ok("quote (6.9.1113): a brand not ticked prints GST Incl. in that column", /doc\.text\("GST Incl\.", X\.gp, mid/.test(qs));
 H.ok("quote: room copies keep the GST-in total", /total: Math\.round\(\(r\.gnet \|\| r\.net\) \* n\)/.test(qs));
-H.ok("quote: no rooms + GST brand among several = one band per brand", /rates \+ GST 18%" : "   -   GST extra"/.test(qs) && /brandBand: 1/.test(qs));
+H.ok("quote: no rooms + GST brand among several = one band per brand", /GST 18% added" : "   -   prices incl\. GST"/.test(qs) && /brandBand: 1/.test(qs));
 H.ok("quote: summary shows each group's value before GST, GST, total", /x\.gst = x\.amt - x\.mrp;/.test(qs) && /"DIST\. VALUE"/.test(qs));
 H.done();
