@@ -123,6 +123,11 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
 .ph{display:block;margin-top:6px;max-width:220px}.ph img{width:100%;max-height:200px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .phprev{display:flex;gap:10px;align-items:center;margin-top:6px}.phprev img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .filebtn{position:relative;overflow:hidden}.filebtn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.obar{position:sticky;top:calc(env(safe-area-inset-top) + 64px);z-index:19;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#ecfdf5;border-bottom:1px solid #a7f3d0;color:#065f46;font-size:13px;padding:6px 14px}
+.obar.warn{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
+.spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;display:inline-block;animation:spn .8s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
+.pend{display:inline-block;font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
 .zoom{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
 .zoom img{max-width:100%;max-height:78vh;border-radius:12px;background:#fff}
 .zoom .zb{display:flex;gap:8px;margin-top:12px}
@@ -149,7 +154,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "2.1.0";   /* 2.1.0 (10 Dec 2026) - HIS WORDS: "apply all suggestions" (after 2.0.0): a "Needs you" card at the top of Tools for the owner and accounts - Not traced N (Find them), Held too long N (See them), and in the first week of a month the signed statements (Who has what PDF in one tap). Each can be put away for the month. */   /* before: */   /* 2.0.0 (10 Dec 2026) - redesign: every count opens where each piece is; Excel (.xlsx) and PDF with the tool photo at every level; delete a wrongly entered piece (kept in the record); every name box a drop-down that suggests, with + Add as new; big photos everywhere. See the note above LIB_PDF. */   /* before: */   /* 1.4.0   /* 1.4.0 (6 Dec 2026) - HIS RULE: "show all in table format, make it a standard rule for every data display", and "show in table format total tools how many of a category, issued to plumber how many (click to view), issued at site how many (click to view), its price (click and edit with PIN); download complete tool data in PDF or Excel, and the list with a plumber or a site to present to them". Tools: one row a tool (Total / Godown / Plumbers / Sites / Staff / Not traced / Damaged / Price / Value) - every number opens its pieces as a table; the price is changed for every piece of that tool after the PIN is typed again. Every piece, Who has what and the Log are tables. Excel (CSV) and PDF of everything, of a tool, of a holder. Picking a tool already on the list in Add tools shows how many we have and with whom. 1.3.0 - 1.3.0 (6 Dec 2026) - HIS WORDS: "simple tool tracking: tool picture, how many pieces, tool name, unique serial for EACH piece, where is the tool (godown / plumber / client site), everything drop-down with add new". One "Add tools" sheet: photo first, the name picked from the tools already on the list (or typed new), - / + for the pieces with the numbers each piece will get shown before saving (EWT-006 to EWT-010), and where they are now - Godown, a plumber, a site or staff picked from the CRM lists, or a new name typed. The photo needs the tool server TK4; on TK3 the tools are added without it. 1.2.0 - 1.2.0 (18 Nov 2026) - HIS WORDS: "do all" (the extras): a photo with a damage / loss line (or added afterwards); a "return within" number of days per tool, and a "Held too long" tile; QR stickers to print, and a Scan button that opens the tool; a printable tool statement for each holder; an amount due from a plumber is cut from his incentive in the CRM, and the owner or accounts mark one recovered in cash (or the owner waives it). Needs the tool server TK3. */   /* 1.1.1 (18 Nov 2026) - its own icon (a toolbox) */   /* 1.1.0 (17 Nov 2026) - signs in on the tool server itself with the CRM name + PIN, once, and keeps that server's token (60 days). 1.0.0 passed the CRM's saved token on, and the tool server's check of it against the CRM hung for 6 minutes, three times in three. The pick lists come from the tool server only (the owner's CRM sends them every 2 hours). */     /* 1.0.0 (17 Nov 2026) - first: the tool list, where each tool is, hand-over, back to godown, damage / loss with recovery, who has what, the log */
+  var APP_VERSION = "2.2.0";   /* 2.2.0 (10 Dec 2026) - HIS SCREEN: "Deleting 1 of 1..." on EWT-036; HIS WORDS: "make this app more responsive, it's taking long time in adding or deleting a thing, that's why that not traced thing happened". MEASURED from his Chrome: tkPing 1.5 s, but a book (the whole list) 40 s to over 120 s; every save waited for its own answer AND then a whole book; Chrome lets one site have 6 calls at a time, so piled-up books blocked the next save (a ping in another tab waited 40 s until the Tool Tracking tab was closed). And "Add tools" with a plumber was TWO calls - add, then hand over - so when the second one was slow or the screen was left, the pieces stayed "Not traced". NOW: every add, hand-over, delete, bring-back, edit, rename, price and photo-for-all is saved on this phone at once and shown at once (an hourglass on the row), and goes up from an OUTBOX one call at a time, in order, kept in the phone so a closed app or no signal loses nothing; a failure is retried by itself (3 s, 6 s, 12 s ... 1 min). An add carries its hand-over as the next step of the SAME job, so the pieces cannot be stranded Not traced, and a retried add first looks for its own reference on the list, so a slow first try never makes a second set. The whole list is read only when nothing is waiting, one read at a time, 2 minutes allowed, silently. */   /* before: */   /* 2.1.0 (10 Dec 2026) - HIS WORDS: "apply all suggestions" (after 2.0.0): a "Needs you" card at the top of Tools for the owner and accounts - Not traced N (Find them), Held too long N (See them), and in the first week of a month the signed statements (Who has what PDF in one tap). Each can be put away for the month. */   /* before: */   /* 2.0.0 (10 Dec 2026) - redesign: every count opens where each piece is; Excel (.xlsx) and PDF with the tool photo at every level; delete a wrongly entered piece (kept in the record); every name box a drop-down that suggests, with + Add as new; big photos everywhere. See the note above LIB_PDF. */   /* before: */   /* 1.4.0   /* 1.4.0 (6 Dec 2026) - HIS RULE: "show all in table format, make it a standard rule for every data display", and "show in table format total tools how many of a category, issued to plumber how many (click to view), issued at site how many (click to view), its price (click and edit with PIN); download complete tool data in PDF or Excel, and the list with a plumber or a site to present to them". Tools: one row a tool (Total / Godown / Plumbers / Sites / Staff / Not traced / Damaged / Price / Value) - every number opens its pieces as a table; the price is changed for every piece of that tool after the PIN is typed again. Every piece, Who has what and the Log are tables. Excel (CSV) and PDF of everything, of a tool, of a holder. Picking a tool already on the list in Add tools shows how many we have and with whom. 1.3.0 - 1.3.0 (6 Dec 2026) - HIS WORDS: "simple tool tracking: tool picture, how many pieces, tool name, unique serial for EACH piece, where is the tool (godown / plumber / client site), everything drop-down with add new". One "Add tools" sheet: photo first, the name picked from the tools already on the list (or typed new), - / + for the pieces with the numbers each piece will get shown before saving (EWT-006 to EWT-010), and where they are now - Godown, a plumber, a site or staff picked from the CRM lists, or a new name typed. The photo needs the tool server TK4; on TK3 the tools are added without it. 1.2.0 - 1.2.0 (18 Nov 2026) - HIS WORDS: "do all" (the extras): a photo with a damage / loss line (or added afterwards); a "return within" number of days per tool, and a "Held too long" tile; QR stickers to print, and a Scan button that opens the tool; a printable tool statement for each holder; an amount due from a plumber is cut from his incentive in the CRM, and the owner or accounts mark one recovered in cash (or the owner waives it). Needs the tool server TK3. */   /* 1.1.1 (18 Nov 2026) - its own icon (a toolbox) */   /* 1.1.0 (17 Nov 2026) - signs in on the tool server itself with the CRM name + PIN, once, and keeps that server's token (60 days). 1.0.0 passed the CRM's saved token on, and the tool server's check of it against the CRM hung for 6 minutes, three times in three. The pick lists come from the tool server only (the owner's CRM sends them every 2 hours). */     /* 1.0.0 (17 Nov 2026) - first: the tool list, where each tool is, hand-over, back to godown, damage / loss with recovery, who has what, the log */
   var CO_GAS = "https://script.google.com/macros/s/AKfycbxXTOOJNJL3uQyuf7z81sSkFCVVXvt8MPuWHb5H8G09PFsCt-I-7esIDJ-tvuT1AP0A/exec";
   var STORE = "ew_tools_session", BOOK = "ew_tools_book", DIRK = "ew_tools_dir";
   /* the other Energy World apps on this phone: the name signed in there is filled in, so only the PIN is typed */
@@ -359,8 +364,8 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       .then(function (r) { return r.json(); }).finally(function () { clearTimeout(timer); });
   }
   function cred() { return { tkTok: S.tok }; }
-  function tk(op, extra) {
-    return post(CO_GAS, Object.assign({ action: "tkStaff", op: op, app: "Tools " + APP_VERSION }, cred(), extra || {})).then(function (r) {
+  function tk(op, extra, ms) {
+    return post(CO_GAS, Object.assign({ action: "tkStaff", op: op, app: "Tools " + APP_VERSION }, cred(), extra || {}), ms || 120000).then(function (r) {
       if (r && r.out) { signOut(true); throw new Error("Sign in again."); }
       if (!r || !r.ok) throw new Error(String((r && (r.err || r.error)) || "The server did not answer."));
       return r;
@@ -392,13 +397,21 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     S.me = r.me || S.me; S.tools = r.tools || []; S.moves = r.moves || []; S.events = r.events || []; S.dues = r.dues || null;
     lsPut(BOOK, { user: S.user, me: S.me, tools: S.tools, moves: S.moves, events: S.events, dues: S.dues, at: Date.now() });
   }
-  function pull(wantDir) {
+  /* 2.2.0 - ONE read of the whole list at a time (it measured 40 s to 2 min on his Chrome); never while changes are
+     still going up (it would show the old state over what he just did); a failed read is said on the header, not in a toast */
+  var _pulling = null;
+  function pull(wantDir, loud) {
+    if (_pulling) return _pulling;
+    if (OUT.jobs.length) { drain(); return Promise.resolve(null); }
     S.busy = true; render();
-    return tk("book", wantDir ? { wantDir: 1 } : null).then(function (r) {
-      takeBook(r); S.busy = false;
+    _pulling = tk("book", wantDir ? { wantDir: 1 } : null, 150000).then(function (r) {
+      _pulling = null; S.busy = false; S.pullErr = "";
+      if (OUT.jobs.length) { render(); return r; }   /* something was saved while it read: keep what is on the screen */
+      takeBook(r); outLocal();
       if (r.dir) dirMerge(r.dir);
       render(); return r;
-    }).catch(function (e) { S.busy = false; render(); if (S.user) toast(e.message || "No signal."); });
+    }).catch(function (e) { _pulling = null; S.busy = false; S.pullErr = (e && e.name === "AbortError") ? "The server is slow - showing what this phone has" : ((e && e.message) || "No signal"); render(); if (loud) toast(S.pullErr); return null; });
+    return _pulling;
   }
   /* the pick lists: partners, sites, staff - the tool server's copy, sent by the owner's CRM (set-aside and merged
      partners already left out, never a phone). Asked for again when this phone's copy is over two hours old. */
@@ -411,7 +424,101 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
   function dirLoad(force) {
     var d = lsGet(DIRK); if (d) S.dir = d;
     if (!force && !dirStale()) return;
-    tk("book", { wantDir: 1 }).then(function (r) { takeBook(r); if (r.dir) dirMerge(r.dir); if (S.sheet) render(); }).catch(function () { });
+    if (!OUT.jobs.length) { pull(true); return; }   /* 2.2.0 - the same single read, not a second one beside it */
+    if (S._dirLoading) return; S._dirLoading = 1;   /* changes waiting: fetch only the name lists, leave the tools on screen as they are */
+    tk("book", { wantDir: 1 }, 150000).then(function (r) { S._dirLoading = 0; if (r.dir) { dirMerge(r.dir); if (S.sheet) render(); } }, function () { S._dirLoading = 0; });
+  }
+
+  /* ===== 2.2.0 - THE OUTBOX: saved here at once, sent from here one at a time ===== */
+  var OUTK = "ew_tools_outbox", OUT = { jobs: [], map: {} }, _draining = false, _drainT = null;
+  function outLoad() { var o = lsGet(OUTK); OUT = (o && o.user === S.user && Array.isArray(o.jobs)) ? o : { user: S.user, jobs: [], map: {} }; OUT.map = OUT.map || {}; }
+  function outSave() { OUT.user = S.user; lsPut(OUTK, OUT); }
+  function realTid(tid) { return OUT.map[tid] || tid; }
+  function jobId() { return "J" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  /* put a job in line, show it on this phone straight away, and start sending */
+  function enqueue(job) { job.id = job.id || jobId(); job.tries = 0; job.at = Date.now(); OUT.jobs.push(job); outSave(); outApply(job); render(); drain(); return job; }
+  /* what a job does to the list on this phone, before the server has it (an hourglass shows it is still going) */
+  function outApply(j) {
+    var now = new Date().toISOString(), each = function (tids, f) { (tids || []).forEach(function (tid) { var t = toolOf(realTid(tid)) || toolOf(tid); if (t) { f(t); t._p = 1; } }); };
+    if (j.kind === "add" && !j.made) {
+      var max = 0; S.tools.forEach(function (t) { var m = /^EWT-(\d+)$/.exec(String(t.code || "")); if (m) max = Math.max(max, Number(m[1])); });
+      for (var i = 0; i < j.body.count; i++) {
+        var tid = "TMP-" + j.id + "-" + i, n = max + 1 + i;
+        if (toolOf(tid)) continue;
+        S.tools.push({ tid: tid, code: "EWT-" + (n < 1000 ? ("000" + n).slice(-3) : String(n)), name: j.body.name, make: j.body.make, model: j.body.model, serial: j.body.serial, value: j.body.value, notes: "", cond: "OK",
+          hType: j.move ? j.move.tType : "godown", hName: j.move ? j.move.tName : "Godown", hRef: j.move ? j.move.tRef : "", hCode: j.move ? j.move.tCode : "", site: "", since: now, off: 0, dueDays: j.body.dueDays, photo: j.body.photoId || j.localPhoto || "", _p: 1, _tmp: 1 });
+      }
+    }
+    if (j.kind === "move") each(j.body.tids, function (t) { t.hType = j.body.tType; t.hName = j.body.tType === "godown" ? "Godown" : j.body.tName; t.hRef = j.body.tRef || ""; t.hCode = j.body.tCode || ""; t.site = j.body.tType === "site" ? j.body.tName : (j.body.tSite || ""); t.since = now; });
+    if (j.kind === "off") each([j.body.tid], function (t) { t.off = j.body.back ? 0 : 1; });
+    if (j.kind === "edit") each([j.body.tid], function (t) { ["name", "make", "model", "serial", "value", "notes", "dueDays"].forEach(function (k) { if (j.body[k] !== undefined) t[k] = j.body[k]; }); if (j.body.photoId) t.photo = j.body.photoId; });
+  }
+  /* after a whole read of the list: what is still waiting is laid over it again */
+  function outLocal() { OUT.jobs.forEach(outApply); }
+  function tidsReal(list) { return (list || []).map(realTid).filter(function (x) { return !/^TMP-/.test(x); }); }
+  /* one job against the server; an add is two steps of one job, and each step is written down as it is done */
+  function runJob(j) {
+    if (j.kind === "add") {
+      var step1 = j.made ? Promise.resolve(j.made) : (j.tries ? findMade(j) : Promise.resolve(null)).then(function (found) {
+        if (found) return found;
+        return tk("toolAdd", Object.assign({}, j.body, { notes: "[ref " + j.id + "]" })).then(function (r) { return r.tools || []; });
+      }).then(function (made) {
+        j.made = made.map(function (x) { return x.tid; });
+        made.forEach(function (x, i) { OUT.map["TMP-" + j.id + "-" + i] = x.tid; });
+        S.tools = S.tools.filter(function (t) { return !(t._tmp && t.tid.indexOf("TMP-" + j.id + "-") === 0); });
+        mergeTools(made.map(function (x) { return j.move ? Object.assign({}, x, { hType: j.move.tType, hName: j.move.tName, _p: 1 }) : x; }));
+        outSave(); return j.made;
+      });
+      return step1.then(function (tids) {
+        if (!j.move) return;
+        return tk("move", Object.assign({}, j.move, { tids: tids })).then(function (r) { mergeTools(r.tools); }, function (e) { if (/already there/i.test(String(e && e.message))) return; throw e; });
+      });
+    }
+    if (j.kind === "move") {
+      var ids = tidsReal(j.body.tids); if (!ids.length) return Promise.resolve();
+      return tk("move", Object.assign({}, j.body, { tids: ids })).then(function (r) { mergeTools(r.tools); }, function (e) { if (/already there/i.test(String(e && e.message))) return; throw e; });
+    }
+    if (j.kind === "off") { var oid = realTid(j.body.tid); if (/^TMP-/.test(oid)) return Promise.resolve(); return tk("toolOff", Object.assign({}, j.body, { tid: oid })).then(function (r) { mergeTools([r.tool]); }); }
+    if (j.kind === "edit") { var eid = realTid(j.body.tid); if (/^TMP-/.test(eid)) return Promise.resolve(); return tk("toolEdit", Object.assign({}, j.body, { tid: eid })).then(function (r) { mergeTools([r.tool]); }); }
+    return Promise.resolve();
+  }
+  /* a retried add: did the first try land after all? (its reference is in the pieces' notes) */
+  function findMade(j) {
+    return tk("book", null, 150000).then(function (r) {
+      var got = (r.tools || []).filter(function (t) { return String(t.notes || "").indexOf("[ref " + j.id + "]") >= 0; });
+      return got.length ? got : null;
+    });
+  }
+  function drain() {
+    if (_draining || !OUT.jobs.length || !S.tok) return;
+    _draining = true; clearTimeout(_drainT); render();
+    var j = OUT.jobs[0];
+    runJob(j).then(function () {
+      OUT.jobs.shift(); j.err = ""; outSave();
+      S.tools.forEach(function (t) { if (t._p && !OUT.jobs.length) delete t._p; });
+      _draining = false; render();
+      if (OUT.jobs.length) drain(); else { S.lastSync = Date.now(); setTimeout(function () { pull(false); }, 1500); }
+    }, function (e) {
+      _draining = false; j.tries = (j.tries || 0) + 1; j.err = String((e && e.name === "AbortError") ? "the server took too long" : ((e && e.message) || "no signal")); outSave(); render();
+      /* a refusal the server means (not the owner, not on the list) will not change by trying again: it waits for him */
+      if (/only the owner|not on the list|write the|pick /i.test(j.err)) { j.stuck = 1; outSave(); render(); return; }
+      _drainT = setTimeout(drain, Math.min(60000, 3000 * Math.pow(2, j.tries - 1)));
+    });
+  }
+  function jobSay(j) {
+    var n = j.kind === "add" ? "Add " + j.body.count + " x " + j.body.name + (j.move ? " to " + j.move.tName : "") + (j.made && j.move ? " (added; handing over)" : "")
+      : j.kind === "move" ? "Hand over " + j.body.tids.length + " to " + (j.body.tType === "godown" ? "the godown" : j.body.tName)
+      : j.kind === "off" ? (j.body.back ? "Bring back " : "Delete ") + ((toolOf(realTid(j.body.tid)) || {}).code || "")
+      : "Change " + ((toolOf(realTid(j.body.tid)) || {}).code || "");
+    return n;
+  }
+  /* the strip under the header: what is still going up, and what could not */
+  function outBar() {
+    if (!OUT.jobs.length) return S.pullErr ? '<div class="obar warn">' + esc(S.pullErr) + ' <button class="btn xs ghost" data-act="refresh">Try again</button></div>' : '';
+    var j = OUT.jobs[0], bad = j.err && (j.tries || 0) > 0;
+    return '<div class="obar' + (bad ? ' warn' : '') + '"><span class="spin"></span><b>' + OUT.jobs.length + ' change' + (OUT.jobs.length === 1 ? '' : 's') + ' going up</b> &middot; ' + esc(jobSay(j)) +
+      (bad ? ' &middot; ' + esc(j.err) + (j.stuck ? '' : ' - trying again by itself') : '') + ' <button class="btn xs ghost" data-act="out-now">Send now</button>' +
+      (j.stuck ? ' <button class="btn xs warn" data-act="out-skip">Drop this one</button>' : '') + '</div>';
   }
 
   /* ---------- reading the book ---------- */
@@ -779,7 +886,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     return list.map(function (t) {
       var sel = selMap && !!selMap[t.tid], ty = t.hType || "unknown";
       return '<tr class="tap' + (sel ? ' on' : '') + '" data-act="' + (selMap && rowSel ? selAct : 'open') + '" data-id="' + esc(t.tid) + '">' + (selMap ? '<td class="c" data-act="' + selAct + '" data-id="' + esc(t.tid) + '" style="font-size:24px;min-width:48px;cursor:pointer">' + (sel ? '&#9745;' : '&#9744;') + '</td>' : '') +
-        '<td class="stk1"><div class="tcell" style="min-width:170px">' + thumbHtml(t.photo, "s", t.name) + '<div><span class="code">' + esc(t.code) + '</span><div class="nm" style="font-size:13.5px">' + esc(t.name) + '</div></div></div></td>' +
+        '<td class="stk1"><div class="tcell" style="min-width:170px">' + thumbHtml(t.photo, "s", t.name) + '<div><span class="code">' + esc(t.code) + '</span>' + (t._p ? '<span class="pend" title="Saved on this phone, going up">&#8987; saving</span>' : '') + '<div class="nm" style="font-size:13.5px">' + esc(t.name) + '</div></div></div></td>' +
         '<td><span class="pill p-' + esc(ty) + '">' + esc(TYPES[ty] || "") + '</span></td><td><b>' + esc(ty === "godown" || ty === "unknown" ? "" : holderName(t)) + '</b></td><td>' + esc(siteOf(t)) + '</td>' +
         '<td>' + (t.since && isOut(t) ? dmy(t.since) : '') + '</td><td class="r">' + (t.since && isOut(t) ? days(t.since) + (lateBy(t) ? ' <span class="pill p-late">+' + lateBy(t) + '</span>' : '') : '') + '</td>' +
         '<td>' + (t.cond && t.cond !== "OK" ? '<span class="pill p-' + esc(t.cond) + '">' + esc(t.cond) + '</span>' : 'OK') + '</td><td class="r">' + (t.value ? money(t.value) : '') + '</td></tr>';
@@ -1064,7 +1171,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       '<div class="two"><div><label for="x_make">Make</label>' + comboHtml("x_make", { items: makeItems(), allowNew: true, what: "make", pick: function (x) { e.make = x.n; } }, e.make || "", "Pick or type") + '</div><div><label for="x_model">Model</label><input id="x_model" type="text" value="' + esc(t.model) + '"/></div></div>' +
       '<div class="two"><div><label for="x_serial">Serial no</label><input id="x_serial" type="text" value="' + esc(t.serial) + '"/></div><div><label for="x_value">Value (Rs)</label><input id="x_value" type="text" inputmode="numeric" value="' + esc(t.value || "") + '"/></div></div>' +
       '<div class="two"><div><label for="x_due">Return within (days)</label><input id="x_due" type="text" inputmode="numeric" placeholder="' + LATE + '" value="' + esc(t.dueDays || "") + '"/></div><div></div></div>' +
-      '<label for="x_notes">Notes</label><input id="x_notes" type="text" value="' + esc(t.notes) + '"/>' +
+      '<label for="x_notes">Notes</label><input id="x_notes" type="text" value="' + esc(String(t.notes || "").replace(/\[ref J\w+\]/g, "").trim()) + '"/>' +
       '<button class="btn full" style="margin-top:14px" data-act="edit-go">Save</button>' +
       (admin() && !t.off ? '<button class="btn full warn" style="margin-top:8px" data-act="del-open" data-from="one" data-id="' + esc(t.tid) + '">&#128465; Delete - entered wrongly</button>' : '') +
       (admin() && t.off ? '<button class="btn full ghost" style="margin-top:8px" data-act="restore" data-id="' + esc(t.tid) + '">Bring it back on the list</button>' : '');
@@ -1108,7 +1215,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
         '<dt>Return within</dt><dd>' + dueOf(t) + ' days' + (t.dueDays ? '' : ' <span class="meta">(the usual)</span>') + '</dd>' +
         '<dt>Condition</dt><dd>' + (t.cond === "OK" || !t.cond ? 'OK' : '<span class="pill p-' + esc(t.cond) + '">' + esc(t.cond) + '</span>') + (t.off ? ' <span class="pill p-off">deleted</span>' : '') + '</dd>' +
         (t.make || t.model ? '<dt>Make</dt><dd>' + esc([t.make, t.model].filter(Boolean).join(" · ")) + '</dd>' : '') +
-        (t.serial ? '<dt>Serial no</dt><dd>' + esc(t.serial) + '</dd>' : '') + (t.value ? '<dt>Value</dt><dd>' + money(t.value) + '</dd>' : '') + (t.notes ? '<dt>Notes</dt><dd>' + esc(t.notes) + '</dd>' : '') + '</dl></div>' +
+        (t.serial ? '<dt>Serial no</dt><dd>' + esc(t.serial) + '</dd>' : '') + (t.value ? '<dt>Value</dt><dd>' + money(t.value) + '</dd>' : '') + (String(t.notes || "").replace(/\[ref J\w+\]/g, "").trim() ? '<dt>Notes</dt><dd>' + esc(String(t.notes).replace(/\[ref J\w+\]/g, "").trim()) + '</dd>' : '') + '</dl></div>' +
       (t.off ? (admin() ? '<button class="btn full ghost" data-act="restore" data-id="' + esc(t.tid) + '">Bring it back on the list</button>' : '') :
         '<button class="btn full" data-act="move-one" data-id="' + esc(t.tid) + '">' + (t.hType === "unknown" || !t.hType ? "Mark where it is now" : "Hand over to someone else") + '</button>' +
         '<div class="two" style="margin-top:8px">' + (t.hType !== "godown" ? '<button class="btn ghost" data-act="back" data-id="' + esc(t.tid) + '">Back to godown</button>' : '<span></span>') +
@@ -1164,7 +1271,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     var tabs = [["tools", "Tools"], ["people", "Who has what"], ["log", "Log"]].concat(boss() ? [["list", "Tool list"]] : []);
     app.innerHTML = '<header><div class="row"><div class="t"><b>Tool Tracking</b><small>' + esc(S.user) + (S.me && S.me.role ? ' · ' + esc(S.me.role) : '') + ' · v' + APP_VERSION + (S.busy ? ' · updating…' : '') + '</small></div>' +
       '<button class="hb" data-act="refresh" aria-label="Refresh">&#8635;</button><button class="hb" data-act="out">Sign out</button></div></header>' +
-      '<div class="wrap">' + body + '</div>' +
+      outBar() + '<div class="wrap">' + body + '</div>' +
       '<nav class="tabs"><div class="row">' + tabs.map(function (t) { return '<button class="' + (S.tab === t[0] ? 'on' : '') + '" data-act="tab" data-k="' + t[0] + '">' + t[1] + '</button>'; }).join("") + '</div></nav>' +
       (sheet ? '<div class="sheet" data-act="sh-bg"><div class="in">' + sheet + '</div></div>' : '') +
       (S.zoom ? '<div class="zoom" data-act="zoom-x"><img src="' + esc(phThumb(S.zoom.id, 1400)) + '" alt=""/><div style="color:#fff;font-weight:800;margin-top:8px">' + esc(S.zoom.t || "") + '</div><div class="zb"><a class="btn ghost" href="' + esc(phOpen(S.zoom.id)) + '" target="_blank" rel="noopener">Open full size</a><button class="btn" data-act="zoom-x">Close</button></div></div>' : '');
@@ -1232,11 +1339,11 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       var u = val("l_user"), p = val("l_pin"); if (!u || !p) { toast("Type your name and PIN."); return; }
       busyBtn(t, "Signing in…");
       S.loginName = u;
-      signIn(u, p).then(function () { S.msg = ""; render(); return pull(true); }).then(function () { var c = codeFrom(location.search); if (c) openCode(c); }).catch(function (e) { S.msg = e.message || "Could not sign in."; S.user = ""; render(); });
+      signIn(u, p).then(function () { S.msg = ""; outLoad(); render(); drain(); return pull(true); }).then(function () { var c = codeFrom(location.search); if (c) openCode(c); }).catch(function (e) { S.msg = e.message || "Could not sign in."; S.user = ""; render(); });
       return;
     }
     if (act === "out") { signOut(false); return; }
-    if (act === "refresh") { pull(true).then(function () { toast("Up to date."); }); return; }
+    if (act === "refresh") { if (OUT.jobs.length) { clearTimeout(_drainT); drain(); toast("Sending what is waiting first."); return; } pull(true, true).then(function (r) { if (r) toast("Up to date."); }); return; }
     if (act === "tab") { S.tab = t.getAttribute("data-k"); S.selMode = false; S.sel = {}; S.lsel = {}; window.scrollTo(0, 0); render(); return; }
     if (act === "f") { S.f = t.getAttribute("data-k"); render(); return; }
     if (act === "pieces") { S.showPieces = !(S.showPieces || S.selMode); if (!S.showPieces) { S.selMode = false; S.sel = {}; } render(); return; }
@@ -1296,12 +1403,10 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
         if (m.site && m._stTyped && !onList(siteItems(), m.site)) { toast("Pick the site from the list, or tap “+ Add as new”."); cbOpen("m_site"); return; }
         body = { tids: m.tids, tType: m.ty, tName: m.name, tRef: m.ref || "", tCode: m.code || "", tSite: m.site || "", note: [m.note || "", m.isNew ? "new name, not in the CRM yet" : "", m.siteNew ? "new site, not in the CRM yet" : ""].filter(Boolean).join(" · ") };
       }
-      busyBtn(t);
-      tk("move", body).then(function (r) {
-        mergeTools(r.tools); S.sheet = null; S.open = null; S.sel = {}; S.selMode = false; render();
-        toast(r.tools.length + " tool" + (r.tools.length === 1 ? "" : "s") + (body.tType === "godown" ? " back in the godown." : " handed over to " + body.tName + ".") + (r.skipped && r.skipped.length ? " " + r.skipped.length + " already there." : ""));
-        pull(false);
-      }).catch(function (e) { toast(e.message); render(); });
+      /* 2.2.0 - shown at once, sent from the outbox */
+      S.sheet = null; S.open = null; S.sel = {}; S.selMode = false;
+      enqueue({ kind: "move", body: body });
+      toast(body.tids.length + " tool" + (body.tids.length === 1 ? "" : "s") + (body.tType === "godown" ? " back in the godown." : " with " + body.tName + ".") + " Saved - going up.");
       return;
     }
     if (act === "ev-open") { S.open = null; S.sheet = { kind: "event", tid: id, kindSel: "" }; dirLoad(false); render(); return; }
@@ -1335,12 +1440,12 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       if (!pp) { toast("Type your PIN."); return; }
       var pl = live().filter(function (x) { return key(x.name) === S.sheet.k; });
       busyBtn(t, "Checking your PIN…");
-      /* the PIN is checked by the same sign-in the app uses; it is sent once, never kept */
+      /* the PIN is checked by the same sign-in the app uses; it is sent once, never kept. Then the pieces go in the outbox. */
       post(CO_GAS, { action: "tkLogin", user: S.user, pin: pp, app: "Tools " + APP_VERSION + " price" }, 60000).then(function (r) {
         if (!r || !r.ok) throw new Error("Wrong PIN - the price was not changed.");
-        return runSeq(pl, function (x) { return tk("toolEdit", { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: pv, notes: x.notes || "", dueDays: Number(x.dueDays) || 0 }).then(function (r2) { mergeTools([r2.tool]); }); }, t, "Saving");
-      }).then(function () { S.sheet = null; render(); toast("Price " + money(pv) + " on " + pl.length + " piece" + (pl.length === 1 ? "" : "s") + "."); })
-        .catch(function (e) { toast(e.message); render(); });
+        pl.forEach(function (x) { enqueue({ kind: "edit", body: { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: pv, notes: x.notes || "", dueDays: Number(x.dueDays) || 0 } }); });
+        S.sheet = null; render(); toast("Price " + money(pv) + " on " + pl.length + " piece" + (pl.length === 1 ? "" : "s") + ". Saved - going up.");
+      }).catch(function (e) { toast(e.message); render(); });
       return;
     }
     if (act === "add-open") { S.open = null; S.sheet = { kind: "add", ty: "godown", name: "", count: 1, photo: "" }; dirLoad(false); render(); return; }
@@ -1356,16 +1461,16 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       if (A.ty !== "godown") {
         if (A._typed && !cbRead("m_who")) { toast("Pick “" + A.name + "” from the list, or tap “+ Add as new”."); cbOpen("m_who"); return; }
         if (!A.name) { toast("Pick the name from the list, or tap + Add as new."); return; } }
-      var same = S.tools.filter(function (x) { return key(x.name) === key(nm) && x.photo; })[0];
-      busyBtn(t, "Adding…");
-      tk("toolAdd", { name: nm, make: A.make || "", model: A.model || "", value: Number(String(A.value || "").replace(/[^0-9.]/g, "")) || 0, count: cnt, serial: cnt === 1 ? (A.serial || "") : "",
-                      dueDays: Math.round(Number(A.due) || 0), inGodown: A.ty === "godown" ? 1 : 0, photo: A.photo || "", photoId: A.photo ? "" : (same ? same.photo : "") }).then(function (r) {
-        mergeTools(r.tools);
-        var made = r.tools || [], say = made.length + " added: " + made[0].code + (made.length > 1 ? " to " + made[made.length - 1].code : "");
-        if (A.ty === "godown") { S.sheet = null; render(); toast(say + " — in the godown."); return; }
-        return tk("move", { tids: made.map(function (x) { return x.tid; }), tType: A.ty, tName: A.name, tRef: A.ref || "", tCode: A.code || "", tSite: "", opening: 1, note: A.isNew ? "new name, not in the CRM yet" : "" })
-          .then(function (r2) { mergeTools(r2.tools); S.sheet = null; render(); toast(say + " — with " + A.name + "."); pull(false); });
-      }).catch(function (e) { toast(e.message); render(); });
+      var same = S.tools.filter(function (x) { return key(x.name) === key(nm) && x.photo && !x._tmp; })[0];
+      /* 2.2.0 - ONE job: add, then hand over, both from the outbox. In the godown the add itself says so (inGodown), so
+         nothing is ever left "Not traced" half way. Shown on the list at once with an hourglass. */
+      var job = { kind: "add", body: { name: nm, make: A.make || "", model: A.model || "", value: Number(String(A.value || "").replace(/[^0-9.]/g, "")) || 0, count: cnt, serial: cnt === 1 ? (A.serial || "") : "",
+          dueDays: Math.round(Number(A.due) || 0), inGodown: A.ty === "godown" ? 1 : 0, photo: A.photo || "", photoId: A.photo ? "" : (same ? same.photo : "") },
+        move: A.ty === "godown" ? null : { tType: A.ty, tName: A.name, tRef: A.ref || "", tCode: A.code || "", tSite: "", opening: 1, note: A.isNew ? "new name, not in the CRM yet" : "" },
+        localPhoto: A.photo ? "" : "" };
+      S.sheet = null;
+      enqueue(job);
+      toast(cnt + " x " + nm + (A.ty === "godown" ? " in the godown" : " with " + A.name) + ". Saved - going up.");
       return;
     }
     if (act === "edit-open") { S.open = null; S.sheet = { kind: "edit", tid: id }; render(); return; }
@@ -1374,12 +1479,13 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       if (nmE.length < 2) { toast("Write the tool's name."); return; }
       var hitE = toolNameItems().filter(function (x) { return key(x.n) === key(nmE); })[0]; if (hitE) nmE = hitE.n;
       var bodyE = { tid: E.tid, name: nmE, make: E.make || "", model: val("x_model"), serial: val("x_serial"), value: Number(String(val("x_value")).replace(/[^0-9.]/g, "")) || 0, dueDays: Math.round(Number(val("x_due")) || 0), notes: val("x_notes"), photo: E.photo || undefined };
-      busyBtn(t);
+      if (!E.photo) { S.sheet = null; enqueue({ kind: "edit", body: bodyE }); toast("Saved - going up."); return; }   /* 2.2.0 - no photo: at once, from the outbox */
+      busyBtn(t, "Sending the photo…");   /* a new photo must reach Drive first (its id goes on the other pieces) */
       tk("toolEdit", bodyE).then(function (r) {
         mergeTools([r.tool]);
-        var others = E.photo && E.phAll !== false && r.tool.photo ? live().filter(function (x) { return key(x.name) === key(te.name) && x.tid !== E.tid; }) : [];
-        return runSeq(others, function (x) { return tk("toolEdit", { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: Number(x.value) || 0, notes: x.notes || "", dueDays: Number(x.dueDays) || 0, photoId: r.tool.photo }).then(function (r2) { mergeTools([r2.tool]); }); }, t, "Photo on")
-          .then(function () { S.sheet = null; render(); toast("Saved." + (others.length ? " The photo is on all " + (others.length + 1) + " pieces." : "")); });
+        var others = E.phAll !== false && r.tool.photo ? live().filter(function (x) { return key(x.name) === key(te.name) && x.tid !== E.tid; }) : [];
+        others.forEach(function (x) { enqueue({ kind: "edit", body: { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: Number(x.value) || 0, notes: x.notes || "", dueDays: Number(x.dueDays) || 0, photoId: r.tool.photo } }); });
+        S.sheet = null; render(); toast("Saved." + (others.length ? " The photo goes on all " + (others.length + 1) + " pieces." : ""));
       }).catch(function (e) { toast(e.message); render(); });
       return;
     }
@@ -1392,9 +1498,9 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       var hitR = toolNameItems().filter(function (x) { return key(x.n) === key(rn) && key(x.n) !== rc.k; })[0]; if (hitR) rn = hitR.n;
       if (rn === rc.name) { toast("That is the same name."); return; }
       var rl = live().filter(function (x) { return key(x.name) === rc.k; });
-      runSeq(rl, function (x) { return tk("toolEdit", { tid: x.tid, name: rn, make: x.make || "", model: x.model || "", serial: x.serial || "", value: Number(x.value) || 0, notes: x.notes || "", dueDays: Number(x.dueDays) || 0 }).then(function (r2) { mergeTools([r2.tool]); }); }, t, "Renaming")
-        .then(function () { S.sheet = null; render(); toast(rl.length + " piece" + (rl.length === 1 ? "" : "s") + " renamed to " + rn + "."); })
-        .catch(function (e) { toast(e.message); render(); });
+      S.sheet = null;
+      rl.forEach(function (x) { enqueue({ kind: "edit", body: { tid: x.tid, name: rn, make: x.make || "", model: x.model || "", serial: x.serial || "", value: Number(x.value) || 0, notes: x.notes || "", dueDays: Number(x.dueDays) || 0 } }); });
+      toast(rl.length + " piece" + (rl.length === 1 ? "" : "s") + " renamed to " + rn + ". Saved - going up.");
       return;
     }
     if (act === "ph-all-open") { ev.stopPropagation(); S.sheet = { kind: "phall", k: t.getAttribute("data-k"), photo: "" }; render(); return; }
@@ -1404,8 +1510,8 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       busyBtn(t, "Sending the photo…");
       tk("toolEdit", { tid: f0.tid, name: f0.name, make: f0.make || "", model: f0.model || "", serial: f0.serial || "", value: Number(f0.value) || 0, notes: f0.notes || "", dueDays: Number(f0.dueDays) || 0, photo: P.photo }).then(function (r) {
         mergeTools([r.tool]); if (!r.tool.photo) throw new Error("The tool server did not keep the photo (needs TK4).");
-        return runSeq(pList.slice(1), function (x) { return tk("toolEdit", { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: Number(x.value) || 0, notes: x.notes || "", dueDays: Number(x.dueDays) || 0, photoId: r.tool.photo }).then(function (r2) { mergeTools([r2.tool]); }); }, t, "Photo on");
-      }).then(function () { S.sheet = null; render(); toast("New photo on all " + pList.length + " pieces."); }).catch(function (e) { toast(e.message); render(); });
+        pList.slice(1).forEach(function (x) { enqueue({ kind: "edit", body: { tid: x.tid, name: x.name, make: x.make || "", model: x.model || "", serial: x.serial || "", value: Number(x.value) || 0, notes: x.notes || "", dueDays: Number(x.dueDays) || 0, photoId: r.tool.photo } }); });
+      }).then(function () { S.sheet = null; render(); toast("New photo on all " + pList.length + " pieces. Saved - going up."); }).catch(function (e) { toast(e.message); render(); });
       return;
     }
     /* 2.0.0 - delete a wrongly entered piece: the owner only (the tool server says so too), with a reason */
@@ -1421,15 +1527,22 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       if (!Dd.why) { toast("Pick why it is being deleted."); return; }
       if (Dd.why === "Other" && String(Dd.note || "").length < 3) { toast("Write why, in a line."); return; }
       var dl2 = Dd.tids.map(toolOf).filter(function (x) { return x && !x.off; }), why = "Deleted - " + Dd.why + (Dd.note ? ": " + Dd.note : "");
-      runSeq(dl2, function (x) { return tk("toolOff", { tid: x.tid, back: 0, note: why }).then(function (r) { mergeTools([r.tool]); }); }, t, "Deleting")
-        .then(function () { S.sheet = null; S.sel = {}; S.lsel = {}; S.selMode = false; render(); toast(dl2.length + " piece" + (dl2.length === 1 ? "" : "s") + " deleted. Kept in the record - Tool list › Deleted brings back."); return pull(false); })
-        .catch(function (e) { toast(e.message); render(); });
+      /* 2.2.0 - gone from the lists at once; the outbox tells the server */
+      S.sheet = null; S.sel = {}; S.lsel = {}; S.selMode = false;
+      dl2.forEach(function (x) { enqueue({ kind: "off", body: { tid: x.tid, back: 0, note: why } }); S.events.push({ eid: "", at: new Date().toISOString(), tid: x.tid, code: x.code, tool: x.name, kind: "Taken off the list", note: why, by: S.user }); });
+      toast(dl2.length + " piece" + (dl2.length === 1 ? "" : "s") + " deleted. Kept in the record - Tool list › Deleted brings back.");
       return;
     }
     if (act === "restore") {
-      ev.stopPropagation(); if (!admin()) return; busyBtn(t, "…");
-      tk("toolOff", { tid: id, back: 1, note: "Brought back on the list" }).then(function (r) { mergeTools([r.tool]); S.open = null; render(); toast(r.tool.code + " is back on the list."); return pull(false); }).catch(function (e) { toast(e.message); render(); });
+      ev.stopPropagation(); if (!admin()) return;
+      S.open = null; enqueue({ kind: "off", body: { tid: id, back: 1, note: "Brought back on the list" } }); toast(((toolOf(id) || {}).code || "") + " is back on the list. Saved - going up.");
       return;
+    }
+    if (act === "out-now") { clearTimeout(_drainT); OUT.jobs.forEach(function (j) { j.stuck = 0; }); outSave(); drain(); return; }
+    if (act === "out-skip") {
+      var sj = OUT.jobs[0]; if (!sj) return;
+      if (!confirm("Drop this change? " + jobSay(sj) + " - it was not saved on the server.")) return;
+      OUT.jobs.shift(); outSave(); toast("Dropped. Refreshing the list."); pull(false, true);
     }
   });
   document.addEventListener("focusin", function (ev) { var t = ev.target; if (t && t.tagName === "INPUT" && t.getAttribute("data-cb")) {   /* the list's own buttons carry data-cb too: focusing one must not close it */ cbClose(t.id); cbOpen(t.id, !t.value); } });
@@ -1478,13 +1591,16 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     S.user = String(ses.user); S.tok = String(ses.tok);
     var bk = lsGet(BOOK); if (bk && bk.user === S.user) { S.me = bk.me; S.tools = bk.tools || []; S.moves = bk.moves || []; S.events = bk.events || []; S.dues = bk.dues || null; }
     var d0 = lsGet(DIRK); if (d0) S.dir = d0;
+    outLoad(); outLocal();   /* 2.2.0 - what was saved here but not yet sent, laid over the list, and sent first */
     render();
+    if (OUT.jobs.length) drain();
     pull(dirStale()).then(function () {
       var c = codeFrom(location.search);   /* a sticker's link opens its tool: ?t=EWT-001 */
       if (c) openCode(c);
     });
   } else render();
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && S.user && !S.busy && !S.sheet && !S.open) pull(false); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden || !S.user) return; if (OUT.jobs.length) drain(); else if (!S.sheet && !S.open && Date.now() - (S.lastPull || 0) > 60000) { S.lastPull = Date.now(); pull(false); } });
+  window.addEventListener("online", function () { if (S.user && OUT.jobs.length) { clearTimeout(_drainT); drain(); } });
   try { if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) navigator.serviceWorker.getRegistrations().then(function () { }).catch(function () { }); } catch (e) { }
 })();
 </script>
