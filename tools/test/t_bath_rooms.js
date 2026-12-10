@@ -21,6 +21,6 @@ H.ok("rename moves the room and its pieces", z2.rooms[0] === "B1 - First Floor (
 var s2 = src.replace(/\/\*[\s\S]*?\*\//g, " ");
 H.ok("Review: a 'Rates incl. GST' button on every brand row", /data-act="qz-gstin" data-b=/.test(s2));
 H.ok("Save keeps it on each line (gstIn) and an edit reads it back", /if \(z\.gstIn && z\.gstIn\[b\]\) o\.gstIn = 1;/.test(s2) && /gstIn: \(function \(\) \{ var m = \{\}; its\.forEach/.test(s2));
-H.ok("PDF: price, disc. price and amount are x 1.18 for a ticked brand", /price: _gi \? Math\.round\(Number\(i\.price \|\| 0\) \* 1\.18\) : i\.price/.test(s2) && /net: _gi \? Math\.round\(net \* 1\.18\) : net/.test(s2));
+H.ok("PDF (6.9.1112): a ticked brand keeps list / dist. price before GST and adds GST + Price; its amount is x 1.18", /price: i\.price, disc: d,/.test(s2) && /gnet: _gi \? Math\.round\(net \* 1\.18\) : 0, total: Math\.round\(\(_gi \? Math\.round\(net \* 1\.18\) : net\) \* i\.qty\)/.test(s2));
 H.ok("PDF: one GRAND TOTAL, 'Inclusive of all taxes', no GST line when rates include it", /doc\.text\("GRAND TOTAL", 110, y \+ 0\.6\)/.test(s2) && /"Inclusive of all taxes"/.test(s2));
 H.done();

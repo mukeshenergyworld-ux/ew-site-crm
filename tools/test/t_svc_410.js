@@ -5,6 +5,8 @@ var H = require("./harness.js");
 var src = H.read("service"), nc = function (n) { return H.fnOf(src, n).replace(/\/\*[\s\S]*?\*\//g, " "); };
 
 /* 1. the table: one row a machine not commissioned, longest waiting first */
+/* 6.9.1112 - the clock is pinned to 06:00 UTC: svNcRows rounds days from a date, so after 12:00 UTC every count read one more */
+var _t0 = Date.parse(new Date().toISOString().slice(0, 10) + "T06:00:00Z"); Date.now = function () { return _t0; };
 var day = function (n) { return new Date(Date.now() - n * 86400000).toISOString().slice(0, 10); };
 var all = [
   { c: { id: "CH1", customerName: "Bhavuk Matta", challanNo: "425", createdAt: day(16) + "T10:00:00Z" },
