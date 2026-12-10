@@ -209,7 +209,7 @@ table.ct td.wd{white-space:nowrap}
      Anyone else is refused at the door.
      ========================================================================== */
 
-  var APP_VERSION = "1.83.0";   /* 1.83.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.82.0 - 1.82.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app". The Tools button: every tool (where it is, counted, value, condition, make, serial, photo, full hand-over and damage history), Take / Give, damage / loss with photo, WhatsApp reminder for a tool held too long. 1.81.1 - 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "1.84.0";   /* 1.84.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 1.83.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.82.0 - 1.82.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app". The Tools button: every tool (where it is, counted, value, condition, make, serial, photo, full hand-over and damage history), Take / Give, damage / loss with photo, WhatsApp reminder for a tool held too long. 1.81.1 - 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* ===== MOBILE FIRST, ONE SEARCH  (CRM 6.9.1084 / Service 4.6.0 / Challan 1.172.0 / Collect 1.81.0, 1 Dec 2026) =====
      HIS WORDS: "make a standard rule that while registering anything or selecting anything it must be mobile no first to
      check duplicate entry strictly; can it be possible to take access of device contacts to select mobile no from them;
@@ -7038,12 +7038,45 @@ function cancelMap() {
       return h;
     }
     var fab, ov;
+    /* 10 Dec 2026 - where the round button goes: half over the bottom edge of the app's own header (whatever is fixed or
+       sticky at the very top, at the right edge), so it is in the corner of every app without covering its buttons */
+    function ewtFabPlace() {
+      if (!fab || fab.style.display === "none") return;
+      var x = Math.max(0, window.innerWidth - 34), bot = 0;
+      try {
+        var els = document.elementsFromPoint ? document.elementsFromPoint(x, 6) : [];
+        for (var i = 0; i < els.length && !bot; i++) {
+          var e = els[i]; if (e === fab || fab.contains(e) || (ov && ov.contains(e)) || e.id === "stkdot_tip") continue;
+          for (var a = e; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+            var p = getComputedStyle(a).position;
+            if (p === "fixed" || p === "sticky") { var r = a.getBoundingClientRect(); if (r.top <= 8 && r.height < window.innerHeight * 0.4) bot = r.bottom; break; }
+          }
+        }
+      } catch (er) { bot = 0; }
+      fab.style.top = bot ? Math.max(6, Math.round(bot - 23)) + "px" : "calc(env(safe-area-inset-top) + 8px)";
+    }
     function draw() {
       var s = me();
       if (!fab) {
         fab = document.createElement("button"); fab.type = "button"; fab.id = "ewtFab"; fab.setAttribute("data-ewt", "open");
-        fab.style.cssText = "position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #0d5c56;background:#fff;color:#0d5c56;font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(15,23,42,.18)";
+        /* 10 Dec 2026 - HIS SCREEN: the "Tools" pill sat bottom left ON the product list (HR ELBOW 16/3/4"); HIS WORDS: "this tool icon
+           also to be shown on top right, highlighted in smart way". A round button at the top right, half over the bottom edge of the
+           app's own header (so it covers no button and hardly any of the list), with the count of tools WITH YOU on it; teal when all
+           is well, a red pulsing ring when one of them is held too long. */
+        fab.style.cssText = "position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:40;width:46px;height:46px;padding:0;border-radius:50%;border:2px solid #fff;" +
+          "background:linear-gradient(145deg,#14857c,#0d5c56);color:#fff;font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(13,92,86,.45);cursor:pointer";
+        fab.setAttribute("aria-label", "Tools"); fab.title = "Tools - who has which tool";
+        if (!document.getElementById("ewtFabCss")) {
+          var cs = document.createElement("style"); cs.id = "ewtFabCss";
+          cs.textContent = "@keyframes ewtPulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.55),0 4px 14px rgba(13,92,86,.45)}70%{box-shadow:0 0 0 12px rgba(220,38,38,0),0 4px 14px rgba(13,92,86,.45)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0),0 4px 14px rgba(13,92,86,.45)}}" +
+            "#ewtFab.late{animation:ewtPulse 1.8s infinite}#ewtFab:active{transform:scale(.94)}" +
+            "#ewtFab .n{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;border:2px solid #fff;font:800 11px/16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-align:center}" +
+            "#ewtFab .l{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);font:800 9.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#0d5c56;background:#fff;border-radius:6px;padding:2px 4px;box-shadow:0 1px 3px rgba(15,23,42,.25)}";
+          document.head.appendChild(cs);
+        }
         document.body.appendChild(fab);
+        var plc = 0; window.addEventListener("scroll", function () { if (!plc) plc = setTimeout(function () { plc = 0; ewtFabPlace(); }, 120); }, { passive: true });
+        window.addEventListener("resize", function () { ewtFabPlace(); });
         ov = document.createElement("div"); ov.id = "ewtOv"; ov.style.cssText = "position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.5);display:none;align-items:flex-end;justify-content:center";
         ov.innerHTML = '<div id="ewtIn" style="background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:inherit;color:#0f172a"></div>';
         document.body.appendChild(ov);
@@ -7059,7 +7092,10 @@ function cancelMap() {
       if (fab && !fab.isConnected) { document.body.appendChild(fab); document.body.appendChild(ov); }   /* an app that repaints the whole body (the CRM) took them with it */
       var M = s ? mine() : [], lt = M.filter(late).length;
       fab.style.display = s && !document.getElementById("ln") ? "" : "none";
-      fab.innerHTML = "&#128295; Tools" + (M.length ? ' <span style="background:' + (lt ? '#b91c1c' : '#0d5c56') + ';color:#fff;border-radius:10px;padding:1px 7px;font-size:12px">' + M.length + '</span>' : '');
+      fab.className = lt ? "late" : "";
+      fab.title = "Tools" + (M.length ? " - " + M.length + " with you" + (lt ? ", " + lt + " held too long" : "") : "");
+      ewtFabPlace();
+      fab.innerHTML = "&#128295;" + '<span class="l">Tools</span>' + (M.length ? '<span class="n" style="background:' + (lt ? '#dc2626' : '#f59e0b') + ';color:' + (lt ? '#fff' : '#1f2937') + '">' + M.length + '</span>' : '');
       ov.style.display = T.open ? "flex" : "none";
       if (T.open) document.getElementById("ewtIn").innerHTML = sheet();
     }
