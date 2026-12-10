@@ -16,4 +16,8 @@ H.ok("4.20.0: each spare has its own stock with service - spare:in rows, in hand
 H.ok("4.20.0: a minus only as a Count correction", /A minus is only for a Count correction/.test(bare));
 H.ok("4.20.0: a sheet kept over an update is rebuilt by the new version", /if \(S\.fin && S\.fin\.id && typeof sv2FinSheet === "function"\) S\.sheet = sv2FinSheet\(\)/.test(bare));
 H.ok("4.20.0: the commissioning list says Delivered, not yet commissioned", /Delivered, not yet commissioned &mdash; /.test(bare) && !/'<h3 class="sec warn">Installed, not commissioned/.test(bare));
+/* 4.21.0 */
+H.ok("4.21.0: spares come from the master catalogue - code, name, unit, price - linked to their godown stock", /function spCatAdd\(code\)/.test(bare) && /code: String\(p\.code\), name: String\(p\.desc \|\| p\.code\)/.test(bare) && /from: "catalogue"/.test(bare) && /data-act="sp-cat"/.test(bare));
+H.ok("4.21.0: + New spare stays for one not in the catalogue", /\+ New spare \(not in catalogue\)/.test(bare));
+H.ok("4.21.0: removing is a spare:off row (kept), remove-all asks twice, a Removed list with Bring back", /action: "spare:off"/.test(bare) && /Tap again: remove all/.test(bare) && /data-act="sp-back"/.test(bare) && /function spares\(\)   \{ return sparesAll\(\)\.filter\(function \(x\) \{ return !spOff\(x\.id\); \}\); \}/.test(bare));
 H.done();
