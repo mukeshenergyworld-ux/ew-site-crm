@@ -464,7 +464,7 @@ function ewmBuild(n, pre) {
    Nothing here deletes anything, ever. A visit is a row added.
    ========================================================================== */
 
-  var APP_VERSION = "4.17.0";   /* 4.17.0 (10 Dec 2026) - SEEN: the app opened as v4.7.1 on his Chrome with v4.16.0 live. Now the live version is asked on every open and a newer one is put in at once (once per version) unless someone is already typing; then the Update bar shows. */  /* before: */   /* 4.16.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 4.15.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 4.14.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 4.13.0 - 4.13.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 4.12.0 - 4.12.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 4.11.0 - 4.11.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 4.10.0 - 4.10.0 (6 Dec 2026) - HIS WORDS: "click to enter commissioning date along with installed product pic ... show products installed but yet to commissioned list in service app, list of spares and its price to be entered in service app by admin with product pic ... if service engg registering complaint from his side then auto assigned to him". (1) Install tab opens with a table "Installed, not commissioned" - one row a machine, a Commission button: one date, the photos of the installed product / final handover, a tick for handed over the same day. Engineers can mark it now (was only Manoj and the owner). (2) Spares & prices: a table with the photo of each spare; admin adds and edits name, category, unit, price and the photo. (3) A complaint an engineer registers is assigned to him. 4.9.0 - 4.9.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Machine, job and UPI / cash photos are shrunk to 1100px at 0.6 on the phone (was 1400 at 0.7) - about half the bytes on the same signal. 4.8.0 - 4.8.0 (6 Dec 2026) - "Ask for a Google review" on the job-done / complaint-closed WhatsApp sheet (not on payment receipts). 4.7.1 - 4.7.1 (1 Dec 2026) - a complaint from a number that is a CRM client now carries that client\u2019s name and area, even when he has no machine on file (9812083516 = Ramesh Chug - Sec 11 came in under the typed name). 4.7.0 - 4.7.0 (1 Dec 2026) - HIS WORDS: a professional service management system. A client picked on New complaint now shows: a red "Service account blocked" when anything he owes is over 6 months old (only admin / accounts can register then), an amber warning over 3 months, his complaints as a table (date, ref, what, status, engineer, charge, map), and "Navigate there" to the place his last job was finished. The engineer sees the same warning on his Finish sheet. Service charge never under Rs 600. UPI payment screenshot upload. An old machine is entered by month and year only. The location taken at completion is kept on the complaint. 4.6.0 - 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "4.18.0";   /* 4.18.0 (10 Dec 2026) - HIS SCREENS: My jobs as cards with "Customer pays Rs 0", and Finish saying "No service charge is set for this kind of job" (then Save refused: "Did the customer pay?" with no choice shown). HIS WORDS: "show all in table like format with color coding, on top new complaint, pending complaint, pending commissioning, spares list ... show better option". One charge rule for card, sheet and save (rate card, never under Rs 600) plus the spares used at the list price; in warranty free. Four coloured tiles on top; My jobs, waiting, money to collect, service calls due as colour-coded tables. */  /* before: */   /* 4.17.0 (10 Dec 2026) - SEEN: the app opened as v4.7.1 on his Chrome with v4.16.0 live. Now the live version is asked on every open and a newer one is put in at once (once per version) unless someone is already typing; then the Update bar shows. */  /* before: */   /* 4.16.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 4.15.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 4.14.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 4.13.0 - 4.13.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 4.12.0 - 4.12.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 4.11.0 - 4.11.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 4.10.0 - 4.10.0 (6 Dec 2026) - HIS WORDS: "click to enter commissioning date along with installed product pic ... show products installed but yet to commissioned list in service app, list of spares and its price to be entered in service app by admin with product pic ... if service engg registering complaint from his side then auto assigned to him". (1) Install tab opens with a table "Installed, not commissioned" - one row a machine, a Commission button: one date, the photos of the installed product / final handover, a tick for handed over the same day. Engineers can mark it now (was only Manoj and the owner). (2) Spares & prices: a table with the photo of each spare; admin adds and edits name, category, unit, price and the photo. (3) A complaint an engineer registers is assigned to him. 4.9.0 - 4.9.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Machine, job and UPI / cash photos are shrunk to 1100px at 0.6 on the phone (was 1400 at 0.7) - about half the bytes on the same signal. 4.8.0 - 4.8.0 (6 Dec 2026) - "Ask for a Google review" on the job-done / complaint-closed WhatsApp sheet (not on payment receipts). 4.7.1 - 4.7.1 (1 Dec 2026) - a complaint from a number that is a CRM client now carries that client\u2019s name and area, even when he has no machine on file (9812083516 = Ramesh Chug - Sec 11 came in under the typed name). 4.7.0 - 4.7.0 (1 Dec 2026) - HIS WORDS: a professional service management system. A client picked on New complaint now shows: a red "Service account blocked" when anything he owes is over 6 months old (only admin / accounts can register then), an amber warning over 3 months, his complaints as a table (date, ref, what, status, engineer, charge, map), and "Navigate there" to the place his last job was finished. The engineer sees the same warning on his Finish sheet. Service charge never under Rs 600. UPI payment screenshot upload. An old machine is entered by month and year only. The location taken at completion is kept on the complaint. 4.6.0 - 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -3513,6 +3513,34 @@ function ewmBuild(n, pre) {
     ((S.data && S.data.audit) || []).forEach(function (a) { if (a.action === "cmp:rates" && (!best || String(a.createdAt) > String(best.createdAt))) best = a; });
     return best ? (tkJ(best.detail).rates || {}) : {};
   }
+  /* 4.18.0 - HIS SCREEN: Finish on Sanjeeb Khanna Ji - MT said "No service charge is set for this kind of job. Finish it;
+     the office will bill if needed." - and then Save refused with "Did the customer pay? Pick one." and no choice on the
+     screen: the SHEET read the rate card (empty - never set in the CRM), the SAVE read it with his Rs 600 minimum (4.7.0).
+     A job out of warranty could not be finished at all. And every job card said "Customer pays Rs 0". ONE rule now, used
+     by the card, the sheet and the save: the owner's rate card if set, never under Rs 600; plus the spares he used, at
+     the spares-list price. In warranty / AMC: free, spares too (they are recorded, not charged). */
+  function svVisitCharge(t) { return Math.max(SV_MIN_CHARGE, num(tkRateFor(tkInstall(t) ? "Repair" : "Labour job"))); }
+  function svPartsOf(F) {
+    var out = [], P = (F && F.parts) || {};
+    spares().forEach(function (x) { var q = Number(P[x.id]) || 0; if (q > 0) out.push({ id: x.id, name: String(x.name || ""), code: String(x.code || ""), unit: String(x.unit || ""), q: q, price: num(x.price), amt: q * num(x.price) }); });
+    return out;
+  }
+  function svPartsAmt(F) { return svPartsOf(F).reduce(function (a, p) { return a + p.amt; }, 0); }
+  function svPartsPicker(F, charged) {
+    var P = F.parts || {}, q = sv2Key(F.pq || ""), used = svPartsOf(F), all = spares();
+    var h = '<div class="card" style="padding:10px;margin-top:8px"><div style="font-weight:800">Spares used' + (used.length ? ' &middot; ' + used.length : '') + '</div>';
+    if (!all.length) return h + '<div class="meta">The spares list is empty - the owner adds spares and prices in Spares &amp; prices.</div></div>';
+    if (used.length) h += '<table class="ewt" style="width:100%;border-collapse:collapse;margin-top:6px"><tr><th style="text-align:left">Spare</th><th style="text-align:center">Qty</th><th style="text-align:right">' + (charged ? 'Amount' : 'Price') + '</th></tr>' +
+      used.map(function (p) { return '<tr><td><b>' + esc(p.name) + '</b>' + (p.price ? '' : '<div class="meta" style="color:#b45309">no price on the list</div>') + '</td>' +
+        '<td style="white-space:nowrap;text-align:center"><button class="btn gry sm" data-act="sv-pq" data-id="' + esc(p.id) + '" data-k="-1" style="min-width:44px;min-height:44px">&minus;</button> <b>' + p.q + '</b> <button class="btn gry sm" data-act="sv-pq" data-id="' + esc(p.id) + '" data-k="1" style="min-width:44px;min-height:44px">+</button></td>' +
+        '<td style="text-align:right;white-space:nowrap">' + (charged ? esc(money(p.amt)) : '<span class="meta">free</span>') + '</td></tr>'; }).join("") + '</table>';
+    h += '<input id="sv_pq" placeholder="Find a spare - name or code" value="' + esc(F.pq || "") + '" autocomplete="off" style="margin-top:8px"/>';
+    var hits = all.filter(function (x) { return !P[x.id] && (!q || sv2Key([x.code, x.name, x.category].join(" ")).indexOf(q) >= 0); }).slice(0, q ? 12 : 6);
+    h += '<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">' + hits.map(function (x) {
+      return '<button class="btn gry" data-act="sv-pq" data-id="' + esc(x.id) + '" data-k="1" style="min-height:48px;justify-content:space-between;display:flex;text-align:left"><span>+ ' + esc(x.name || "") + '</span><span class="meta">' + (num(x.price) ? esc(money(num(x.price))) : 'no price') + '</span></button>';
+    }).join("") + '</div></div>';
+    return h;
+  }
   function tkRateFor(type) { var r = tkRates()[TK_JOB[type] || "Repair"]; return r != null && r !== "" ? String(Number(r) || 0) : ""; }
   function tkInstall(t) {
     var k = lower(t.client || t.name), m = cxMob(t.mobile);
@@ -3798,12 +3826,11 @@ function ewmBuild(n, pre) {
     var mon = sv2Month(today()), doneM = tk.filter(function (t) { return sv2Bucket(t) === "done" && t.doneAt && sv2Month(localDay(t.doneAt)) === mon; }).length;   /* 3.2.0 - local day */
     var _ewa = ewiAll(), _ewn = ewiCounts(_ewa), cp = _ewa.filter(function (x) { return x.open > 0; }), over = installs().filter(function (x) { return dueBand(x) === "over"; }).length, soon = installs().filter(function (x) { return dueBand(x) === "soon"; }).length;
     var web = openComplaints().filter(function (c) { return !tkRefs()[String(c.Ref || "")]; });
-    var h = '<div class="sv2bar">' +
-      '<button class="btn" data-act="sv2-new">+ New complaint</button>' +
+    var h = svTop4(pend.length, late.length, _ewn.open) + '<div class="sv2bar" style="margin-top:8px">' +   /* 4.18.0 - the four tiles on top */
       (canRecord() ? '<button class="btn ghost" data-act="tab" data-k="labour">Labour job</button>' : '') +
       '<button class="btn ghost" data-act="tab" data-k="history">My work</button>' +
       '<button class="btn ghost" data-act="tab" data-k="complaints">All complaints' + (pend.length ? ' <b>' + pend.length + '</b>' : '') + '</button>' +
-      '<button class="btn ghost" data-act="tab" data-k="spares">Spares &amp; prices</button></div>';   /* 4.10.0 */   /* 3.2.0 - the tab, as a button */
+      '</div>';   /* 4.10.0 */   /* 3.2.0 - the tab, as a button; 4.18.0 - New complaint and Spares are tiles now */
     h += '<div class="stats sv2g">' +
       sv2Tile(pend.length, 'Pending complaints', pend.length ? 'bad' : 'good', 'sv2-go', 'pending', late.length ? late.length + ' past the promise' : '') +
       sv2Tile(money(payAmt), 'Payment pending', pay.length ? 'warn' : 'good', 'sv2-go', 'payment', pay.length ? pay.length + ' customer' + (pay.length === 1 ? '' : 's') : '') +
@@ -3871,7 +3898,7 @@ function ewmBuild(n, pre) {
     var pay = b === "payment";
     var money1 = pay ? '<span class="pill amb">' + esc(money(sv2Due(t))) + ' to collect</span>'
       : cv.ok ? '<span class="pill grn">FREE &middot; ' + esc(cv.amc ? "AMC" : "warranty") + '</span>'
-      : '<span class="pill amb">Customer pays ' + esc(money(num(tkRateFor(tkInstall(t) ? "Repair" : "Labour job")) || 0)) + '</span>';
+      : '<span class="pill amb">Customer pays ' + esc(money(svVisitCharge(t))) + '+</span>';   /* 4.18.0 - was Rs 0 */
     var btn = pay ? '<button class="btn" data-act="sv2-pay" data-id="' + esc(t.id) + '" style="min-height:52px;font-size:16px">Collect payment</button>'
       : started && mine ? '<button class="btn" data-act="sv2-fin" data-id="' + esc(t.id) + '" style="min-height:52px;font-size:16px">Finish job</button>'
       : (free || mine) ? '<button class="btn" data-act="eng-start" data-id="' + esc(t.id) + '" style="min-height:52px;font-size:16px">Start job</button>'
@@ -3887,6 +3914,49 @@ function ewmBuild(n, pre) {
       '<div class="row" style="margin-top:8px;gap:8px">' + (mob.length === 10 ? '<a class="btn gry" href="tel:' + mob + '" style="min-height:52px;flex:0 0 auto;display:inline-flex;align-items:center">Call</a>' : '') +
         '<div class="grow">' + btn + '</div></div></div>';
   }
+  var SV_TBL_CSS = '<style>.svj{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}' +
+    '.svj th{background:#1e3a5f;color:#fff;font-size:12px;font-weight:700;text-align:left;padding:8px 8px}.svj td{padding:8px;border-top:1px solid #eef2f7;vertical-align:top}' +
+    '.svj tr.r td{background:#fef2f2}.svj tr.r td:first-child{box-shadow:inset 5px 0 0 #dc2626}.svj tr.a td{background:#fffbeb}.svj tr.a td:first-child{box-shadow:inset 5px 0 0 #f59e0b}' +
+    '.svj tr.g td:first-child{box-shadow:inset 5px 0 0 #16a34a}.svj tr.b td:first-child{box-shadow:inset 5px 0 0 #2563eb}.svj .nm{font-weight:800;font-size:15px;color:#0f172a}' +
+    '.svj .say{font-style:italic;color:#334155;margin-top:2px}.svj .act{white-space:nowrap;text-align:right}.svj .act .btn{min-height:46px;margin:2px 0 2px 4px}' +
+    '.svt4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}@media(max-width:620px){.svt4{grid-template-columns:repeat(2,1fr)}}' +
+    '.svt4 button{border:0;border-radius:14px;padding:12px 10px;min-height:86px;text-align:left;color:#fff;font-family:inherit;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,.15)}' +
+    '.svt4 .n{font-size:26px;font-weight:900;line-height:1.1}.svt4 .l{font-size:13px;font-weight:700;margin-top:2px}.svt4 .s{font-size:12px;opacity:.9;margin-top:2px}' +
+    '@media(max-width:480px){.svj{font-size:13px}.svj td,.svj th{padding:7px 5px}.svj .act{white-space:normal}.svj .act .btn{width:100%;margin:3px 0}}</style>';
+  function svTop4(nPend, nLate, nComm) {
+    return SV_TBL_CSS + '<div class="svt4">' +
+      '<button data-act="sv2-new" style="background:#1e3a5f"><div class="n">+</div><div class="l">New complaint</div><div class="s">mobile first</div></button>' +
+      '<button data-act="sv2-go" data-k="pending" style="background:' + (nLate ? '#dc2626' : nPend ? '#ea580c' : '#16a34a') + '"><div class="n">' + nPend + '</div><div class="l">Pending complaints</div><div class="s">' + (nLate ? nLate + ' past the promise' : nPend ? 'none late' : 'all clear') + '</div></button>' +
+      '<button data-act="sv2-go" data-k="commission" style="background:' + (nComm ? '#d97706' : '#16a34a') + '"><div class="n">' + nComm + '</div><div class="l">Pending commissioning</div><div class="s">install &middot; commission &middot; hand over</div></button>' +
+      '<button data-act="tab" data-k="spares" style="background:#0f766e"><div class="n">' + spares().length + '</div><div class="l">Spares list</div><div class="s">with prices &amp; photos</div></button></div>';
+  }
+  function svLegend() {
+    return '<div class="meta" style="margin:10px 2px 20px;display:flex;gap:12px;flex-wrap:wrap"><span><b style="color:#dc2626">&#9632;</b> past the promise / overdue</span><span><b style="color:#f59e0b">&#9632;</b> high priority / money to collect / due this week</span><span><b style="color:#16a34a">&#9632;</b> free (warranty / AMC)</span><span><b style="color:#2563eb">&#9632;</b> customer pays</span></div>';
+  }
+  function svJobTable(list) {
+    return '<div style="overflow-x:auto"><table class="svj"><tr><th>Customer &middot; machine &middot; problem</th><th>Money</th><th style="text-align:right">Do</th></tr>' + list.map(function (t) {
+      var p = svFaultOf(t)[0] || (t.products || [])[0], cv = tkCover(t), a = tkAge(t), b = sv2Bucket(t), pay = b === "payment", late = a && a.late && b === "pending";
+      var started = t.status === "Visited", mine = tkMine(t), free = !t.eng, mob = cxMob(t.mobile);
+      var cls = late ? "r" : (pay || t.pri === "High") ? "a" : cv.ok ? "g" : "b";
+      var money1 = pay ? '<span class="pill amb">' + esc(money(sv2Due(t))) + ' to collect</span>' : cv.ok ? '<span class="pill grn">FREE &middot; ' + esc(cv.amc ? "AMC" : "warranty") + '</span>' : '<span class="pill blu">Pays ' + esc(money(svVisitCharge(t))) + '+</span>';
+      var btn = pay ? '<button class="btn" data-act="sv2-pay" data-id="' + esc(t.id) + '">Collect</button>'
+        : started && mine ? '<button class="btn" data-act="sv2-fin" data-id="' + esc(t.id) + '">Finish</button>'
+        : (free || mine) ? '<button class="btn" data-act="eng-start" data-id="' + esc(t.id) + '">Start</button>' : '<span class="meta">' + esc(t.eng) + '</span>';
+      return '<tr class="' + cls + '"><td data-act="sv2-open" data-id="' + esc(t.id) + '" style="cursor:pointer"><div class="nm">' + esc(t.client || t.name || "(no name)") + '</div>' +
+        '<div class="meta">' + esc(t.area || "") + (a && b === "pending" ? ' &middot; <b style="color:' + (late ? '#b91c1c' : '#334155') + '">' + esc(a.txt) + (late ? ' - late' : '') + '</b>' : '') + (t.pri === "High" ? ' &middot; <b style="color:#c2410c">HIGH</b>' : '') + '</div>' +
+        (p ? '<div class="meta"><b>' + esc(p.desc || "") + '</b></div>' : '') + (t.desc ? '<div class="say">&ldquo;' + esc(String(t.desc).slice(0, 100)) + '&rdquo;</div>' : '') + '</td>' +
+        '<td>' + money1 + '</td><td class="act">' + (mob.length === 10 ? '<a class="btn gry" href="tel:' + mob + '" style="display:inline-flex;align-items:center">Call</a>' : '') + btn + '</td></tr>';
+    }).join("") + '</table></div>';
+  }
+  function svDueTable(list) {
+    return '<div style="overflow-x:auto"><table class="svj"><tr><th>Customer &middot; machine</th><th>Due</th><th style="text-align:right">Call</th></tr>' + list.map(function (ins) {
+      var band = dueBand(ins), am = amcState(ins), mob = cxMob(ins.mobile), cov = am.live ? "AMC" : svWarrCover(ins) ? "Warranty" : "Charged";
+      return '<tr class="' + (band === "over" ? "r" : "a") + '"><td data-act="job" data-id="' + esc(ins.id) + '" style="cursor:pointer"><div class="nm">' + esc(ins.client || "(no name)") + '</div>' +
+        '<div class="meta">' + esc([ins.product, ins.model].filter(Boolean).join(" · ") || "machine not named") + (ins.serial ? ' &middot; #' + esc(ins.serial) : '') + '</div><div class="meta">' + esc(ins.area || NO_AREA) + '</div></td>' +
+        '<td><b style="color:' + (band === "over" ? '#b91c1c' : '#b45309') + '">' + esc(dueSay(ins)) + '</b><div style="margin-top:4px"><span class="pill ' + (cov === "Charged" ? 'amb' : 'grn') + '">' + cov + '</span></div></td>' +
+        '<td class="act">' + (mob.length === 10 ? '<a class="btn gry" href="tel:' + mob + '" style="display:inline-flex;align-items:center">Call</a>' : '') + '</td></tr>';
+    }).join("") + '</table></div>';
+  }
   function viewEngJobs() {
     /* 4.0.3 - whatever the phone could not send last time goes out as soon as he has a line */
     try { if (Date.now() - _svTgAt > 120000) { _svTgAt = Date.now(); setTimeout(svTgFlush, 400); } } catch (e) { }
@@ -3897,16 +3967,19 @@ function ewmBuild(n, pre) {
       return ta - tb || String(a.at).localeCompare(String(b.at));
     });
     var myPay = pay.filter(tkMine), others = pend.filter(function (t) { return t.eng && !tkMine(t); });
-    var h = '<div class="sv2bar"><button class="btn" data-act="sv2-new" style="min-height:52px;font-size:16px">+ New complaint</button>' +
-      '<button class="btn ghost" data-act="tab" data-k="history" style="min-height:52px">My work</button>' +
-      '<button class="btn ghost" data-act="tab" data-k="spares" style="min-height:52px">Spares</button></div>';   /* 4.10.0 */
-    h += '<h3 class="sec">My jobs &mdash; ' + mine.length + '</h3>' + (mine.length ? mine.map(svEngCard).join("") : '<div class="empty">No job on you. Take one from the list below.</div>');
-    if (myPay.length) h += '<h3 class="sec warn">Money to collect &mdash; ' + myPay.length + '</h3>' + myPay.map(svEngCard).join("");
-    if (free.length) h += '<h3 class="sec warn">Waiting for an engineer &mdash; ' + free.length + (town ? ' <span class="meta">(' + esc(town.charAt(0).toUpperCase() + town.slice(1)) + ' first)</span>' : '') + '</h3>' + free.slice(0, 12).map(svEngCard).join("");
-    var due = dueList();
-    if (due.length) h += '<h3 class="sec">Service calls due &mdash; ' + due.length + '</h3>' + due.slice(0, 8).map(insRow).join("");
-    if (others.length) h += '<h3 class="sec">With the other engineer &mdash; ' + others.length + '</h3>' + others.slice(0, 6).map(svEngCard).join("");
-    return h;
+    /* 4.18.0 - HIS WORDS: "show all in table like format with color coding, on top new complaint, pending complaint,
+       pending commissioning, spares list". Four tiles, then every list a table: red = past the promise, amber = high
+       priority or money to collect, green = free under warranty / AMC. */
+    var _ec = ewiCounts(ewiAll()), due = dueList();
+    var h = svTop4(pend.length, pend.filter(function (x) { var a = tkAge(x); return a && a.late; }).length, _ec.open) +
+      '<div class="sv2bar" style="margin-top:8px"><button class="btn ghost" data-act="tab" data-k="history" style="min-height:48px">My work</button>' +
+      (myPay.length ? '<button class="btn ghost" data-act="tab" data-k="emoney" style="min-height:48px">Money I hold</button>' : '') + '</div>';
+    h += '<h3 class="sec">My jobs &mdash; ' + mine.length + '</h3>' + (mine.length ? svJobTable(mine) : '<div class="empty">No job on you. Take one from the list below.</div>');
+    if (myPay.length) h += '<h3 class="sec warn">Money to collect &mdash; ' + myPay.length + '</h3>' + svJobTable(myPay);
+    if (free.length) h += '<h3 class="sec warn">Waiting for an engineer &mdash; ' + free.length + (town ? ' <span class="meta">(' + esc(town.charAt(0).toUpperCase() + town.slice(1)) + ' first)</span>' : '') + '</h3>' + svJobTable(free.slice(0, 15));
+    if (due.length) h += '<h3 class="sec">Service calls due &mdash; ' + due.length + '</h3>' + svDueTable(due.slice(0, 12)) + (due.length > 12 ? '<button class="btn gry full" data-act="sv2-go" data-k="over" style="min-height:48px">See all ' + due.length + '</button>' : '');
+    if (others.length) h += '<h3 class="sec">With the other engineer &mdash; ' + others.length + '</h3>' + svJobTable(others.slice(0, 10));
+    return h + svLegend();
   }
   /* ---- 4.0.0 - MY MONEY: the cash he holds for the office ---- */
   function svCashRows(eng) {
@@ -4335,10 +4408,10 @@ function ewmBuild(n, pre) {
      4. TYPING IS THE ENEMY. The note was a free-text box. The four things he actually writes
         are taps now; the box stays for anything else. */
   var SV_OUT_FEW = ["Repaired", "Part replaced", "Advice / settings"];
-  var SV_NOTE_TAGS = ["Parts used", "Customer not at home", "Needs another visit", "Customer will call"];
+  var SV_NOTE_TAGS = ["Customer not at home", "Needs another visit", "Customer will call"];   /* 4.18.0 - "Parts used" is the spares picker now */
   function svFinSheetEng(F, t, cv) {
-    var ins = tkInstall(t), rate = num(tkRateFor(ins ? "Repair" : "Labour job"));
-    var misuse = F.out === "Not a fault / misuse", chg = (cv.ok && !misuse) ? 0 : rate;
+    var ins = tkInstall(t), rate = svVisitCharge(t);
+    var misuse = F.out === "Not a fault / misuse", charged = !(cv.ok && !misuse), chg = charged ? rate + svPartsAmt(F) : 0;
     var needMark = svNeedsMark(t), noProd = !(t.products || []).length && !t.noProd;
     var h = '<h2>Finish &mdash; ' + esc(t.client || t.name || "") + '</h2><div class="muted">' + esc(t.ref || "") + '</div>';
     if (noProd || needMark) {
@@ -4360,9 +4433,12 @@ function ewmBuild(n, pre) {
         'Marking it misuse makes the customer pay ' + esc(money(rate)) + '. Say why, in a few words - the owner reads it.' +
         '<input id="sv_why2" value="' + esc(F.why2 || "") + '" placeholder="why it is not a warranty fault" autocomplete="off" style="margin-top:8px"/></div>';
     }
-    if (chg > 0) h += '<div class="card" style="padding:12px;text-align:center"><div class="meta">Service charge (fixed by the owner)</div><div style="font-size:26px;font-weight:800">' + esc(money(chg)) + '</div>' + (cv.ok ? '<div class="meta">' + esc(cv.txt) + ', but marked misuse - so it is charged.</div>' : '') + '</div>' + svPayChips(F, chg);
-    else if (cv.ok) h += '<div class="card" style="padding:12px;text-align:center;background:#f0fdf4"><div style="font-size:20px;font-weight:800;color:#166534">FREE &mdash; ' + esc(cv.amc ? "under AMC" : "in warranty") + '</div><div class="meta">The customer pays nothing. Do not take any money.</div></div>';
-    else h += '<div class="note warn-t">No service charge is set for this kind of job. Finish it; the office will bill if needed.</div>';
+    var _pa = charged ? svPartsAmt(F) : 0, _rc = num(tkRateFor(ins ? "Repair" : "Labour job"));
+    if (chg > 0) h += '<div class="card" style="padding:10px 12px;background:#fffbeb;border-color:#fcd34d"><table class="ewt" style="margin:0;width:100%;border-collapse:collapse"><tr><td>Visit charge <span class="meta">(' + (_rc >= SV_MIN_CHARGE ? 'owner’s rate card' : 'owner’s minimum') + ')</span></td><td style="text-align:right;white-space:nowrap">' + esc(money(rate)) + '</td></tr>' +
+      (_pa ? '<tr><td>Spares used</td><td style="text-align:right;white-space:nowrap">' + esc(money(_pa)) + '</td></tr>' : '') +
+      '<tr><td style="font-weight:800;font-size:16px">Customer pays</td><td style="text-align:right;font-weight:800;font-size:22px;white-space:nowrap">' + esc(money(chg)) + '</td></tr></table>' +
+      '<div class="meta" style="margin-top:4px">' + esc(cv.ok ? cv.txt + ', but marked misuse - so it is charged.' : (cv.txt || 'Out of warranty') + ' - so it is charged.') + '</div></div>' + svPartsPicker(F, true) + svPayChips(F, chg);
+    else h += '<div class="card" style="padding:12px;text-align:center;background:#f0fdf4;border-color:#86efac"><div style="font-size:20px;font-weight:800;color:#166534">FREE &mdash; ' + esc(cv.amc ? "under AMC" : "in warranty") + '</div><div class="meta">The customer pays nothing, spares too. Do not take any money.</div></div>' + svPartsPicker(F, false);
     F.tags = F.tags || {};
     h += '<label>Anything to add?</label><div class="chips">' +
       SV_NOTE_TAGS.map(function (g) { return '<button class="chip bchip' + (F.tags[g] ? ' on' : '') + '" data-act="sv-ftag" data-k="' + esc(g) + '" style="min-height:52px;font-size:15px">' + esc(g) + '</button>'; }).join("") + '</div>' +
@@ -4414,6 +4490,7 @@ function ewmBuild(n, pre) {
     if (el("sv2_fnote")) F.note = val("sv2_fnote");
     if (el("sv_why2")) F.why2 = val("sv_why2");   /* 4.0.3 */
     if (el("sv2_pamt")) F.pamt = val("sv2_pamt");
+    if (el("sv_pq")) F.pq = val("sv_pq");   /* 4.18.0 */
   }
   function svFinSaveEng() {
     sv2FinKeep();
@@ -4421,7 +4498,8 @@ function ewmBuild(n, pre) {
     if (!(t.products || []).length && !t.noProd) { toast("Tap the button at the top and put his machines in first."); return; }
     if (svNeedsMark(t)) { toast("Tap the button at the top and say which machine went wrong."); return; }
     if (!F.out) { toast("Say what you did."); return; }
-    var cv = tkCover(t), ins = tkInstall(t), rate = Math.max(SV_MIN_CHARGE, num(tkRateFor(ins ? "Repair" : "Labour job")));   /* 4.7.0 - never under Rs 600 */
+    var cv = tkCover(t), ins = tkInstall(t), rate = svVisitCharge(t);   /* 4.7.0 - never under Rs 600; 4.18.0 - the same rule as the sheet */
+    var _parts = svPartsOf(F), _charged = !(cv.ok && F.out !== "Not a fault / misuse"), _pAmt = _charged ? svPartsAmt(F) : 0;
     /* 4.0.3 - the chip that moves money gives its reason */
     if (F.out === "Not a fault / misuse" && cv.ok && String(F.why2 || "").trim().length < 4) {
       toast("Say why it is not a warranty fault - the customer is being charged " + money(rate) + ".");
@@ -4431,7 +4509,7 @@ function ewmBuild(n, pre) {
     var _tagTxt = Object.keys(F.tags || {}).filter(function (k) { return F.tags[k]; }).join(", ");
     var _note = [_tagTxt, String(F.note || "").trim()].filter(Boolean).join(" - ");
     if (F.out === "Not a fault / misuse" && cv.ok) _note = ["misuse: " + String(F.why2).trim(), _note].filter(Boolean).join(" - ");
-    var chg = (cv.ok && F.out !== "Not a fault / misuse") ? 0 : rate, got = 0, mode = "";
+    var chg = _charged ? rate + _pAmt : 0, got = 0, mode = "";
     if (chg > 0) {
       if (!F.got) { toast("Did the customer pay? Pick one."); return; }
       if (F.got === "upi") { got = chg; mode = "UPI"; }
@@ -4443,7 +4521,8 @@ function ewmBuild(n, pre) {
     gps(6000).then(function (g) {
       var row = { id: mintId("SV"), createdAt: new Date().toISOString(), createdBy: S.user, installId: ins ? String(ins.id) : "",
         client: ins ? String(ins.client || "") : String(t.client || t.name || ""), area: ins ? String(ins.area || "") : String(t.area || ""),
-        date: today(), engineer: S.user, type: ins ? "Repair" : "Labour job", visitCharge: chg, saltBags: 0, saltAmt: 0, partsUsed: "", partsAmt: 0,
+        date: today(), engineer: S.user, type: ins ? "Repair" : "Labour job", visitCharge: _charged ? rate : 0, saltBags: 0, saltAmt: 0,
+        partsUsed: _parts.map(function (p) { return p.name + " x" + p.q; }).join(", "), partsAmt: _pAmt,
         total: chg, collected: got, balance: chg - got, notes: "Complaint " + (t.ref || "") + ": " + F.out + (_note ? " - " + _note : "") + (cv.ok && !chg ? " (" + cv.txt + ")" : "") + (g.lat ? " [gps " + g.lat + "," + g.lng + "]" : ""), updatedAt: new Date().toISOString() };
       saveRow("visits", row); try { applyJournal(); } catch (e) { }
       var tk = tkAll().filter(function (x) { return x.id === t.id; })[0] || t;
@@ -6725,6 +6804,11 @@ function ewmBuild(n, pre) {
       spKeep(); var f = spi.files && spi.files[0]; if (!f) return;
       picRead(f, "spare").then(function (p) { if (!S.sp) return; S.sp.pic = p; S.sheet = spSheet(); render(); }).catch(function () { toast("Could not read that photo."); });
     });
+    var svpq = el("sv_pq");   /* 4.18.0 - the spares search on the Finish sheet filters as he types */
+    if (svpq) svpq.addEventListener("input", function () {
+      if (!S.fin) return; sv2FinKeep(); S.sheet = sv2FinSheet(); render();
+      var q4 = el("sv_pq"); if (q4) { try { q4.focus({ preventScroll: true }); q4.setSelectionRange(q4.value.length, q4.value.length); } catch (e) { } }
+    });
     var spq = el("sp_q");
     if (spq) spq.addEventListener("input", function () {
       S.spQ = spq.value; render();
@@ -6911,6 +6995,14 @@ function ewmBuild(n, pre) {
       svMPaint(); setTimeout(function () { var e = document.querySelector('input.sv-fault[data-k="' + _fk + '"]'); if (e && !e.value) e.focus(); }, 30); return;
     }
     if (act === "sv-outmore") { if (S.fin) { sv2FinKeep(); S.fin.outMore = 1; S.sheet = sv2FinSheet(); render(); } return; }   /* 4.0.3 */
+    if (act === "sv-pq") {   /* 4.18.0 - spares used on the Finish sheet */
+      if (!S.fin) return;
+      sv2FinKeep(); S.fin.parts = S.fin.parts || {};
+      var _pid = t.getAttribute("data-id"), _pd = Number(t.getAttribute("data-k")) || 0;
+      var _nq = Math.max(0, (Number(S.fin.parts[_pid]) || 0) + _pd); if (_nq) S.fin.parts[_pid] = _nq; else delete S.fin.parts[_pid];
+      if (_pd > 0) S.fin.pq = "";
+      S.sheet = sv2FinSheet(); render(); return;
+    }
     if (act === "sv-ftag") {   /* 4.0.3 */
       if (!S.fin) return;
       sv2FinKeep(); S.fin.tags = S.fin.tags || {};
