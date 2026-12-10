@@ -58,4 +58,8 @@ H.ok("quote (6.9.1113): a brand not ticked prints GST Incl. in that column", /do
 H.ok("quote: room copies keep the GST-in total", /total: Math\.round\(\(r\.gnet \|\| r\.net\) \* n\)/.test(qs));
 H.ok("quote: no rooms + GST brand among several = one band per brand", /GST 18% added" : "   -   prices incl\. GST"/.test(qs) && /brandBand: 1/.test(qs));
 H.ok("quote: summary shows each group's value before GST, GST, total", /x\.gst = x\.amt - x\.mrp;/.test(qs) && /"DIST\. VALUE"/.test(qs));
+/* 6.9.1114 - TOTO / Oyster / FIMA warn when not ticked GST extra */
+var gx = H.lift("team", ["gstExtraBrand"], {});
+H.ok("GST-extra brands: TOTO, Oyster Lifestyle, FIMA Carlo Frattini warn; Jaquar does not", gx.gstExtraBrand("TOTO") && gx.gstExtraBrand("Oyster Lifestyle") && gx.gstExtraBrand("fima") && !gx.gstExtraBrand("Jaquar") && !gx.gstExtraBrand(""));
+H.ok("builder shows the amber warning and the PDF toasts it", /_gw = !_gi && gstExtraBrand\(b\)/.test(src) && /not ticked GST extra - this quote shows their prices as GST Incl\./.test(src));
 H.done();
