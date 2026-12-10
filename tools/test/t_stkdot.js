@@ -30,4 +30,15 @@ H.ok("Challan app picker carries it (not on a return)", /S\.pick && S\.pick\.int
 H.ok("Visit & Quote: Find a product and In the quote carry it", (vq.match(/stkDotWrap\((p\.code, 0|i\.code, i\.qty), /g) || []).length === 2);
 var T = blk(ch, "/* ==EW-TOOLS== ", "</script>");
 H.ok("Tools: a round button top right, on the header's edge, red pulse when one is held too long", /right:10px;top:calc\(env\(safe-area-inset-top\) \+ 8px\)/.test(T) && /function ewtFabPlace\(\)/.test(T) && /fab\.className = lt \? "late" : ""/.test(T) && /@keyframes ewtPulse/.test(T) && !/left:12px;bottom:calc\(84px/.test(T));
+/* "apply suggestion 3" - the office copy: the real stkOfficeDoc on a real jsPDF */
+var jsPDF = require("../../assets/jspdf/jspdf.umd.min.js").jsPDF;
+var off = new Function("STOCK_LOADED", "S", "chStkMap", "ensureStock", fnOf(D(crm), "stkOfficeDoc") + "\nreturn stkOfficeDoc;")(true, { ch: null },
+  function () { return { A: { onhand: 12, free: 10 }, B: { onhand: 3, free: 0 }, C: { onhand: 5, free: 5 } }; }, function () { });
+var doc = new jsPDF({ unit: "mm", format: "a4" }); doc.text("QUOTE", 20, 20);
+off(doc, [{ code: "A", desc: "HR ELBOW PLAIN 16", qty: 4 }, { code: "B", desc: "HR ELBOW PLAIN 20", qty: 2 }, { code: "C", desc: "HR ELBOW PLAIN 25", qty: 8 }, { code: "Z", desc: "Never counted", qty: 1 }], "Q/TEST/001");
+var raw = doc.output();
+H.ok("office copy: one more page, the stamp on every page", doc.getNumberOfPages() === 2 && (raw.match(/OFFICE COPY - STOCK CHECK - NOT FOR THE CLIENT/g) || []).length === 2);
+H.ok("office copy: the counts line (1 enough, 1 short, 1 none free, 1 never counted)", /1 enough, 1 short, 1 none free, 1 never counted/.test(raw));
+H.ok("the office copy is never on the client's way (WhatsApp / Telegram / Download PDF)", !/waShareDoc\(stkOfficeDoc|tgSend[^;]*stkOfficeDoc/.test(crm) && /data-act="q-pdf-office"/.test(crm) && /data-act="q-pdf-office"/.test(vq) && /_OFFICE_STOCK\.pdf/.test(crm));
+if (process.env.OFFICE_PDF) require("fs").writeFileSync(process.env.OFFICE_PDF, Buffer.from(doc.output("arraybuffer")));
 H.done();
