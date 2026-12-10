@@ -284,7 +284,7 @@ body{background:#F4F6F9}
      an approval is a row added, not a row changed.
      ========================================================================== */
 
-  var APP_VERSION = "1.178.0";   /* 1.178.0 (10 Dec 2026) - stock in a small circle on every product picture of the picker (the free stock, ==EW-STKDOT==, the CRM's own); the Tools button round, top right, red pulse when a tool is held too long. */  /* before: */   /* 1.177.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row, the tool page, the challan line and the Excel show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.176.0 - 1.176.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". (1) A challan still to be delivered shows our tools at that client / site, so the driver brings them back on the same trip. (2) Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.175.0 - 1.175.0 (7 Dec 2026) - HIS WORDS: "apply all suggestion". The Tools sheet now does Take / Give itself: take it (it is with me), back to godown, or give it to a plumber (and site), a site or a staff member picked from the Tool Tracking names - the same move record the Tool Tracking app writes. 1.174.0 - 1.174.0 (7 Dec 2026) - HIS WORDS: "when Ashish is making a challan or entering a return on his mobile and a call comes in between, the pending challan goes blank - fix this permanently for Android and iOS". The screen was kept only in sessionStorage and only on pagehide; a phone call sends the app to the background, and iOS / Android may then kill it without pagehide, and a home-screen app loses sessionStorage with it. Now: the box being typed in is committed, and the whole screen (the challan or the return, every typed box) is written to localStorage the moment the app is hidden, on pagehide and freeze, and every second while he types; it comes back on the next open. A return now has its own saved draft and Continue / Discard banner, like a challan. HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.173.1 - 1.173.1 (6 Dec 2026) - a document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.173.0 - 1.173.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Every open challan shows the SITE LOCATION with a Navigate button for the godown and the driver (amber "No site location yet" with a pasted-Maps-link box and an "I am at the site" button when nobody has set it). The signed-receipt PDF is 1280px (was 1600), the receipt photo goes up at the same time as the PDF instead of after it, and big uploads use four lanes on a good line (was three). 1.172.0 - 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
+  var APP_VERSION = "1.178.1";   /* 1.178.1 (10 Dec 2026) - the shared stock block carries the office-copy page (used by the quote apps; nothing changes here). */  /* before: */   /* 1.178.0 (10 Dec 2026) - stock in a small circle on every product picture of the picker (the free stock, ==EW-STKDOT==, the CRM's own); the Tools button round, top right, red pulse when a tool is held too long. */  /* before: */   /* 1.177.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row, the tool page, the challan line and the Excel show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.176.0 - 1.176.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". (1) A challan still to be delivered shows our tools at that client / site, so the driver brings them back on the same trip. (2) Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.175.0 - 1.175.0 (7 Dec 2026) - HIS WORDS: "apply all suggestion". The Tools sheet now does Take / Give itself: take it (it is with me), back to godown, or give it to a plumber (and site), a site or a staff member picked from the Tool Tracking names - the same move record the Tool Tracking app writes. 1.174.0 - 1.174.0 (7 Dec 2026) - HIS WORDS: "when Ashish is making a challan or entering a return on his mobile and a call comes in between, the pending challan goes blank - fix this permanently for Android and iOS". The screen was kept only in sessionStorage and only on pagehide; a phone call sends the app to the background, and iOS / Android may then kill it without pagehide, and a home-screen app loses sessionStorage with it. Now: the box being typed in is committed, and the whole screen (the challan or the return, every typed box) is written to localStorage the moment the app is hidden, on pagehide and freeze, and every second while he types; it comes back on the next open. A return now has its own saved draft and Continue / Discard banner, like a challan. HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.173.1 - 1.173.1 (6 Dec 2026) - a document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.173.0 - 1.173.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Every open challan shows the SITE LOCATION with a Navigate button for the godown and the driver (amber "No site location yet" with a pasted-Maps-link box and an "I am at the site" button when nobody has set it). The signed-receipt PDF is 1280px (was 1600), the receipt photo goes up at the same time as the PDF instead of after it, and big uploads use four lanes on a good line (was three). 1.172.0 - 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -5721,6 +5721,72 @@ function rnLines(r) {
       setTimeout(function () { if (tip.parentNode) tip.remove(); }, 4500);
     }, true);
   })();
+  /* 10 Dec 2026 - HIS WORDS: "apply suggestion 3" - the stock on the quote PDF, for our own copy only, never the client's.
+     "Office copy (stock)" makes the same quote PDF, stamps every page OFFICE COPY - NOT FOR THE CLIENT, and adds a last page:
+     each line with the quantity quoted, the free stock in the same coloured circle, in hand, held on challans and short.
+     The WhatsApp / Telegram / client PDF never goes through here. */
+  function stkWhenLoaded(fn) {
+    var t0 = Date.now();
+    try { ensureStock(); } catch (e) { }
+    (function wait() { if (STOCK_LOADED || Date.now() - t0 > 30000) { fn(!!STOCK_LOADED); return; } setTimeout(wait, 300); })();
+  }
+  function stkOfficeDoc(doc, items, title) {
+    var map = STOCK_LOADED ? chStkMap(String((S.ch && S.ch.id) || "")) : null;
+    var W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), n = doc.getNumberOfPages(), M = 12;
+    var stamp = function () {
+      doc.setFillColor(220, 38, 38); doc.rect(0, 0, W, 6.5, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255);
+      doc.text("OFFICE COPY - STOCK CHECK - NOT FOR THE CLIENT", W / 2, 4.5, { align: "center" });
+    };
+    for (var p = 1; p <= n; p++) { doc.setPage(p); stamp(); }
+    doc.addPage(); stamp();
+    var y = 16, lines = [], short = 0, none = 0, unk = 0;
+    (items || []).forEach(function (i) {
+      var k = String((i && i.code) || "").trim(); if (!k) return;
+      var x = map ? map[k] : null, w = Number(i.qty) || 0, fr = x ? (x.free > 0 ? Math.round(x.free * 10) / 10 : 0) : null;
+      if (!x) unk++; else if (fr <= 0) none++; else if (w > fr + 1e-9) short++;
+      lines.push({ code: k, desc: String(i.desc || ""), qty: w, x: x, fr: fr });
+    });
+    doc.setTextColor(13, 35, 64); doc.setFont("helvetica", "bold"); doc.setFontSize(14);
+    doc.text("Stock check - " + String(title || "quote"), M, y);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(94, 104, 117);
+    doc.text(map ? "Free stock on " + new Date().toLocaleDateString("en-GB") + " = on hand less what challans not yet dispatched hold." : "Stock could not be read (no signal) - check on the Stock screen.", M, y + 5.5);
+    if (map) { doc.setFont("helvetica", "bold"); doc.setTextColor(13, 35, 64); doc.text(lines.length + " lines: " + (lines.length - short - none - unk) + " enough, " + short + " short, " + none + " none free, " + unk + " never counted", M, y + 10.5); doc.setFont("helvetica", "normal"); }
+    y += 16;
+    var cols = [["#", 8], ["Product", 72], ["Code", 24], ["Quoted", 16], ["Free", 16], ["In hand", 16], ["Held", 14], ["Short", 14]], X = [];   /* 180 mm of the 186 between the margins */
+    var xx = M; cols.forEach(function (c) { X.push(xx); xx += c[1]; });
+    var head = function () {
+      doc.setFillColor(31, 58, 95); doc.rect(M, y, W - 2 * M, 7.5, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255);
+      cols.forEach(function (c, i) { doc.text(c[0], i >= 3 ? X[i] + c[1] - 1.5 : X[i] + 1.5, y + 5, { align: i >= 3 ? "right" : "left" }); });
+      y += 7.5; doc.setFont("helvetica", "normal"); doc.setTextColor(13, 35, 64);
+    };
+    head();
+    lines.forEach(function (l, r) {
+      var d = doc.splitTextToSize(l.desc.replace(/[^\x00-\xFF]/g, ""), cols[1][1] - 3), h = Math.max(9, d.length * 3.8 + 3);
+      if (y + h > H - 14) { doc.addPage(); stamp(); y = 14; head(); }
+      if (r % 2) { doc.setFillColor(248, 250, 252); doc.rect(M, y, W - 2 * M, h, "F"); }
+      doc.setFontSize(8.5); doc.setTextColor(13, 35, 64);
+      doc.text(String(r + 1), X[0] + 1.5, y + 5.5); doc.text(d, X[1] + 1.5, y + 5.5); doc.text(l.code, X[2] + 1.5, y + 5.5);
+      doc.text(String(l.qty), X[4] - 1.5, y + 5.5, { align: "right" });
+      /* the circle: the same colours as on the screen */
+      var c = !l.x ? [226, 232, 240, 71, 85, 105] : l.fr <= 0 ? [220, 38, 38, 255, 255, 255] : (l.qty > l.fr + 1e-9 ? [245, 158, 11, 31, 41, 55] : [22, 163, 74, 255, 255, 255]);
+      var cx = X[4] + cols[4][1] - 6, cy = y + h / 2 - 0.4;
+      doc.setFillColor(c[0], c[1], c[2]); doc.circle(cx, cy, 3.6, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(l.x && String(l.fr).length > 3 ? 6 : 7.5); doc.setTextColor(c[3], c[4], c[5]);
+      doc.text(l.x ? String(l.fr) : "?", cx, cy + 1.2, { align: "center" });
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(13, 35, 64);
+      if (l.x) {
+        doc.text(String(l.x.onhand), X[5] + cols[5][1] - 1.5, y + 5.5, { align: "right" });
+        var held = Math.round((l.x.onhand - l.x.free) * 10) / 10; doc.text(held > 0 ? String(held) : "-", X[6] + cols[6][1] - 1.5, y + 5.5, { align: "right" });
+        var sh = Math.round((l.qty - l.fr) * 10) / 10; if (sh > 0) { doc.setTextColor(185, 28, 28); doc.setFont("helvetica", "bold"); }
+        doc.text(sh > 0 ? String(sh) : "-", X[7] + cols[7][1] - 1.5, y + 5.5, { align: "right" });
+        doc.setTextColor(13, 35, 64); doc.setFont("helvetica", "normal");
+      } else doc.text("never counted", X[5] + 1.5, y + 5.5);
+      doc.setDrawColor(226, 232, 240); doc.line(M, y + h, W - M, y + h);
+      y += h;
+    });
+    return doc;
+  }
   /* ==EW-STKDOT:END== */
   function stkOverLines(lines, skipId) {
     if (!S.stock || !S.stock.length) return [];
