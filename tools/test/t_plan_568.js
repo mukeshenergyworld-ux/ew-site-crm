@@ -54,9 +54,9 @@ H.ok("server: owner list refused without the owner's sign-in", GS.wlTry_({ postD
 var qs = H.fnOf(src, "quotePdf0").replace(/\/\*[\s\S]*?\*\//g, " ");
 H.ok("quote: list and dist. price no longer have GST baked in", /price: i\.price, disc: d,/.test(qs) && /net: net, gnet: _gi \? Math\.round\(net \* 1\.18\) : 0/.test(qs));
 H.ok("quote: GST mode headers LIST PRICE / DIST % / DIST. PRICE / GST + PRICE / TOTAL AMOUNT", /_h2\("LIST", "PRICE"/.test(qs) && /_h2\("GST \+", "PRICE", X\.gp\)/.test(qs) && /_h2\("TOTAL", "AMOUNT"/.test(qs));
-H.ok("quote (6.9.1113): a brand not ticked prints GST Incl. in that column", /doc\.text\("GST Incl\.", X\.gp, mid/.test(qs));
+H.ok("quote (6.9.1113): a brand not ticked prints GST Incl. in that column", /doc\.text\(_oldQ \? "\+ GST" : "GST Incl\.", X\.gp, mid/.test(qs));
 H.ok("quote: room copies keep the GST-in total", /total: Math\.round\(\(r\.gnet \|\| r\.net\) \* n\)/.test(qs));
-H.ok("quote: no rooms + GST brand among several = one band per brand", /GST 18% added" : "   -   prices incl\. GST"/.test(qs) && /brandBand: 1/.test(qs));
+H.ok("quote: no rooms + GST brand among several = one band per brand", /GST 18% added" : \(_oldQ \? "   -   GST extra" : "   -   prices incl\. GST"\)/.test(qs) && /brandBand: 1/.test(qs));
 H.ok("quote: summary shows each group's value before GST, GST, total", /x\.gst = x\.amt - x\.mrp;/.test(qs) && /"DIST\. VALUE"/.test(qs));
 /* 6.9.1114 - TOTO / Oyster / FIMA warn when not ticked GST extra */
 var gx = H.lift("team", ["gstExtraBrand"], {});
@@ -65,6 +65,21 @@ H.ok("builder shows the amber warning and the PDF toasts it", /_gw = !_gi && gst
 /* 6.9.1115 - the review line under the builder table follows the same GST rule as the PDF */
 H.ok("review line: 18% only on the ticked brands, others named GST Incl., grand total incl. all taxes", /if \(_gb\[i\.brand\]\) \{ _gOn \+= /.test(src) && /Grand total incl\. all taxes ' \+ money\(tt\.net \+ _gOn\)/.test(src));
 /* 6.9.1116 - no brand ticked: the quote is inclusive of all taxes */
-H.ok("no tick: GRAND TOTAL - Inclusive of all taxes (no more { GST as Actual })", /doc\.text\("Inclusive of all taxes", 110, y \+ 5\.4\);/.test(qs) && !/\{ GST as Actual \}", 110/.test(qs));
-H.ok("no tick: PRICES & GST term says inclusive; Show 18% GST keeps 'charged additionally'", /\(!anyGin && showGst\)\) return tx;/.test(qs) && /if \(!anyGin\) return "PRICES & GST - All prices are inclusive of GST/.test(qs));
+H.ok("no tick: GRAND TOTAL - Inclusive of all taxes (no more { GST as Actual })", /doc\.text\(_oldQ \? "\{ GST as Actual \}" : "Inclusive of all taxes", 110, y \+ 5\.4\);/.test(qs));
+H.ok("no tick: PRICES & GST term says inclusive; Show 18% GST keeps 'charged additionally'", /\(!anyGin && \(showGst \|\| _oldQ\)\)\) return tx;/.test(qs) && /if \(!anyGin\) return "PRICES & GST - All prices are inclusive of GST/.test(qs));
+/* 6.9.1117 - hisab: GST extra ticked per challan + brand, nothing moves by itself; old quotes keep their wording */
+var gxA = [];
+var GX = H.lift("team", ["gstxMap", "gstxOn", "chGstx"], {
+  S: { data: { audit: gxA } },
+  pricedLines: function (c) { return [{ brand: "TOTO", amt: 10000 }, { brand: "Jaquar", amt: 5000 }, { brand: "Labour", amt: 700, job: true }]; }
+}, ["_gxCache", "_gxN"]);
+var ch1 = { id: "CH1", customerName: "X" };
+H.ok("hisab: nothing ticked - no GST added to any challan (old hisab unchanged)", GX.chGstx(ch1) === 0);
+gxA.push({ action: "hisab:gstx", createdAt: "2026-12-10T10:00:00Z", detail: JSON.stringify({ chId: "CH1", brand: "TOTO", on: 1 }) });
+H.ok("hisab: TOTO ticked on CH1 - 18% of TOTO lines only (1,800), not Jaquar, not labour", GX.chGstx(ch1) === 1800);
+H.ok("hisab: another challan of the same client is untouched", GX.chGstx({ id: "CH2", customerName: "X" }) === 0);
+gxA.push({ action: "hisab:gstx", createdAt: "2026-12-10T11:00:00Z", detail: JSON.stringify({ chId: "CH1", brand: "TOTO", on: 0 }) });
+H.ok("hisab: untick (latest row wins) - back to 0", GX.chGstx(ch1) === 0);
+H.ok("challanNet carries the ticked GST", /\) \+ chGstx\(c\);   \/\* 6\.9\.1117/.test(src));
+H.ok("old quote (before 10 Dec): SUB-TOTAL { GST as Actual } and '+ GST' kept", /_oldQ = !!q\.createdAt && String\(q\.createdAt\)\.slice\(0, 10\) < "2026-12-10"/.test(src) && /_oldQ \? "SUB-TOTAL" : "GRAND TOTAL"/.test(src) && /_oldQ \? "\+ GST" : "GST Incl\."/.test(src));
 H.done();
