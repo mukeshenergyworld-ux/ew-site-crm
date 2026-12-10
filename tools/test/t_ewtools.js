@@ -16,7 +16,9 @@ H.ok("a challan still to be delivered shows our tools at that site", /function c
 H.ok("each app's own sign-in is used", ["ew_challan_session", "ew_service_session", "ew_vq_session", "ew_team_session", "ew_collect_session"].every(function (k) { return c.indexOf('"' + k + '"') > 0; }));
 H.ok("a row opens Take / Give, and the tool page is one link away", /data-ewt="mv"/.test(c) && /\.\.\/tooltrack\/\?t=/.test(c));
 H.ok("the sheet is never repainted under a typed PIN", /if \(!T\.open\) draw\(\)/.test(c));
-H.ok("Take / Give uses the server move with the picked name", /op: "move", tkTok: t, tids: \[x\.i\]/.test(c) && /data-ewt="take"/.test(c) && /data-ewt="give"/.test(c) && /is not on the list/.test(c));
+H.ok("10 Dec: Take / Give is shown at once and goes from an outbox kept in the phone, retried by itself", /function ewtMove\(x, to\) \{[\s\S]{0,900}q\.jobs\.push\(j\); qPut\(q\);[\s\S]{0,80}qApply\(j\); qSave\(\);[\s\S]{0,600}draw\(\); drain\(\);/.test(c) && /QK = "ew_tools_q"/.test(c) && /Math\.min\(60000, 3000 \* Math\.pow\(2/.test(c) && !/T\.mvSay = "Saving…"; draw\(\);\s*post\(\{ action: "tkStaff", op: "move"/.test(c));
+H.ok("10 Dec: the whole list is not read at every app start (30 min), never while saves wait, a hung call given up", /pull\(false, FRESH_START\)/.test(c) && /FRESH_START = 30 \* 60000/.test(c) && /if \(qJobs\(\)\.length\) \{ drain\(\); return Promise\.resolve\(\); \}/.test(c) && /ms \|\| 150000/.test(c));
+H.ok("Take / Give uses the server move with the picked name", /op: "move", tkTok: t, tids: \[j\.tid\]/.test(c) && /data-ewt="take"/.test(c) && /data-ewt="give"/.test(c) && /is not on the list/.test(c));
 H.ok("the block stays out of the brand quote PDF kit (indented inside its IIFE)", !/^  function ewtMove/m.test(c) && /^    function ewtMove/m.test(c));
 ["visit", "service"].forEach(function (a) { var t = raw(a); H.ok(a + " keeps an open form in localStorage when the app goes behind", /localStorage\.setItem\(KEY \+ "_L"/.test(t) && /if \(document\.hidden\) flush\(\)/.test(t) && /localStorage\.getItem\(KEY \+ "_L"\)/.test(t)); });
 var ch = raw("challan");

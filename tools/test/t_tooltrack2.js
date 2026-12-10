@@ -27,4 +27,9 @@ H.ok("saves go through the outbox (shown at once, sent one at a time, kept in th
 H.ok("add + hand over is ONE job, so nothing is left Not traced half way", /var job = \{ kind: "add", body: \{/.test(bare) && /move: A\.ty === "godown" \? null : \{ tType: A\.ty/.test(bare) && /tk\("move", Object\.assign\(\{\}, j\.move, \{ tids: tids \}\)\)/.test(bare));
 H.ok("a retried add looks for its own reference first (never a second set)", /notes: "\[ref " \+ j\.id \+ "\]"/.test(bare) && /function findMade\(j\)/.test(bare) && /j\.made \? Promise\.resolve\(j\.made\) : \(j\.tries \? findMade\(j\)/.test(bare));
 H.ok("one read of the whole list at a time, never over waiting changes", /if \(_pulling\) return _pulling;/.test(bare) && /if \(OUT\.jobs\.length\) \{ drain\(\); return Promise\.resolve\(null\); \}/.test(bare));
+/* 2.3.0 - HIS WORDS: "Clicking plumber name here will show total list of tools with him" */
+H.ok("2.3.0: the name in With whom and in Site is a button in every piece table", /hnBtn\(ty, t\.hName, holderName\(t\)\)/.test(bare) && /hnBtn\("site", siteOf\(t\), siteOf\(t\)\)/.test(bare) && /data-act="holder" data-hty="/.test(bare));
+H.ok("2.3.0: the holder sheet - every tool with him (or at the site, also with plumbers there), Excel / PDF, select all to hand back", /function sheetHolder\(\)/.test(bare) && /ty === "site" \? key\(siteOf\(t\)\) === k : \(t\.hType \|\| "unknown"\) === ty && key\(t\.hName\) === k/.test(bare) && /if \(sc === "where" && S\.sheet\.hty\)/.test(bare) && /var wl = wList\(S\.sheet\)/.test(bare));
+H.ok("2.3.0: the tool page has All tools with him / at the site", /All tools with ' \+ esc\(t\.hName\)/.test(bare) && /All tools at ' \+ esc\(siteOf\(t\)\)/.test(bare));
+H.ok("2.3.0: the name button is a 44px tap target", /\.hn\{[^}]*min-height:44px/.test(T));
 H.done();
