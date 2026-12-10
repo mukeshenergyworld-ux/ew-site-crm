@@ -60,6 +60,7 @@ node tools/test/t_tooltrack.js || fail=1
 node tools/test/t_tools_held_mps.js || fail=1
 node tools/test/t_tool_extras.js || fail=1
 node tools/test/t_tooltrack2.js || fail=1
+node tools/test/t_stkdot.js || fail=1
 node tools/test/t_site_family.js || fail=1
 node tools/test/t_site_override.js || fail=1
 node tools/test/t_bath_rooms.js || fail=1
