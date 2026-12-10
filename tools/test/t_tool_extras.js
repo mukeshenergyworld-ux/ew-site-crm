@@ -42,6 +42,6 @@ H.eq("Tool app: the sticker's link gives the code", A.codeFrom("https://x/tooltr
 H.eq("Tool app: a bare code too", A.codeFrom("EWT-003"), "EWT-003");
 H.ok("Tool app: a sticker's QR is drawn here, no web service", /^<svg/.test(A.qrSvg("https://mukeshenergyworld-ux.github.io/ew-site-crm/tooltrack/?t=EWT-001")) && !/api\.qrserver|chart\.googleapis/.test(T));
 H.ok("Tool app: the photo is made small on the phone and sent with the line, or added later", /function shrink\(file\)/.test(T) && /photo: bad && v\.photo \? v\.photo : undefined/.test(T) && /tk\("photo", \{ eid: eid, photo: d \}\)/.test(T));
-H.ok("Tool app: Held too long tile, stickers, statement, scan", /"Held too long", 1\)/.test(T) && /data-act="stk-all"/.test(T) && /data-act="stmt"/.test(T) && /BarcodeDetector/.test(T));
+H.ok("Tool app: Held too long tile, stickers, statement (PDF with signature lines, 2.0.0), scan", /"Held too long", 1\)/.test(T) && /data-act="stk-all"/.test(T) && /dlBtns\("grp"/.test(T) && /p\.sign = o\.name/.test(T) && /BarcodeDetector/.test(T));
 H.ok("Tool app: recovered in cash, or waived (owner)", /data-v="cash">Recovered in cash/.test(T) && /data-v="waived">Waive/.test(T));
 H.done();
