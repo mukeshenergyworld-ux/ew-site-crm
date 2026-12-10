@@ -64,6 +64,7 @@ node tools/test/t_drv_vehicle.js || fail=1
 node tools/test/t_svc_418.js || fail=1
 node tools/test/t_svc_419.js || fail=1
 node tools/test/t_partner_twins.js || fail=1
+node tools/test/t_spec_feats.js || fail=1
 node tools/test/t_stkdot.js || fail=1
 node tools/test/t_site_family.js || fail=1
 node tools/test/t_site_override.js || fail=1
