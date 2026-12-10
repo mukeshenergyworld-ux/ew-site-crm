@@ -28,5 +28,13 @@ H.ok("pickers leave merged and set-aside partners out", /if \(partnerGone\(a\)\)
 H.ok("a name twin merge folds only the no-mobile copy", /if \(_pg\.name\) \{ var _nm0 = _pg\.recs\[_pg\.recs\.length - 1\]; _others = _pmain\.id === _nm0\.id \? \[\] : \[_nm0\]; \}/.test(src));
 H.ok("CRM: a typed twin is not auto-added", /if \(partnerNear\(name, role\)\.length\) \{ try \{ toast/.test(src));
 var vis = require("fs").readFileSync(require("path").join(__dirname, "..", "..", "visit", "index.src.html"), "utf8");
-H.ok("Visit: merged partners left out, a typed twin stops the save, and is not auto-added", /partnerMerged\(\)\[String\(a\.id \|\| ""\)\]\) return;   \/\* 1\.39\.0/.test(vis) && (vis.match(/partnerTypedCheck\(/g) || []).length >= 7 && /if \(!hit && m\.length !== 10 && partnerNear\(name, role\)\.length\) return Promise\.resolve\(null\);/.test(vis));
+H.ok("Visit: merged partners left out, a typed twin stops the save, and is not auto-added", /partnerMerged\(\)\[String\(a\.id \|\| ""\)\]\) return;   \/\* 1\.39\.0/.test(vis) && (vis.match(/partnerTypedCheck\(/g) || []).length >= 7 && /if \(!hit && m\.length !== 10\) return Promise\.resolve\(null\);/.test(vis));
+/* 6.9.1110 - HIS WORDS: "Remove all partners with no mobile no, make mobile no compulsory for all partner adding, partner with same mobile no will be duplicate" */
+var C2 = H.lift("team", ["partnerMergeMap", "partnerGone", "partnerNoMobile", "partnerDupGroups", "pnToks", "pnEd1", "partnerNear"], stubs, ["PN_STOP", "_pmCache", "_pmKey"]);
+H.eq("the no-mobile list: every live partner without a 10-digit mobile (merged / set-aside left out)", C2.partnerNoMobile().map(function (a) { return a.code; }).sort().join(","), "AR130,PL007,PL189,PL225,PL226,PL228");
+S.data.associates.push(P("B1", "BL001", "Aseem Chugh", "Builder", "9000004567"), P("B2", "AR114", "Sagar Ghalyan", "Architect", "9000009999", { mobile2: "9000004567" }));
+H.ok("the same mobile in a SECOND number field is a duplicate too", C2.partnerDupGroups().some(function (g) { return g.mob === "9000004567" && g.recs.length === 2; }));
+H.ok("Remove all: owner only, two taps, set aside with a reason (kept)", /if \(act === "pnm-off"\) \{[\s\S]{0,260}if \(!S\.pnmAsk\)[\s\S]{0,200}cxWriteQuiet\("associates", a\.id, a, "No mobile number"/.test(src));
+H.ok("no partner is auto-added without a mobile (client form, brand executive's site)", /6\.9\.1110 - HIS RULE: mobile compulsory for every partner[\s\S]{0,700}return Promise\.resolve\(null\);/.test(src) && /if \(mob\.length !== 10\) return Promise\.resolve\(nmTitle\(name\)\);/.test(src));
+H.ok("Visit: no partner auto-added without a mobile; an unknown typed partner stops the save", /if \(!hit && m\.length !== 10\) return Promise\.resolve\(null\);/.test(vis) && /is not a " \+ String\(role \|\| "partner"\)\.toLowerCase\(\) \+ " on the list/.test(vis));
 H.done();
