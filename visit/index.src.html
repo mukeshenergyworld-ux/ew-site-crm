@@ -273,7 +273,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       button: function () { return '<button type="button" class="ewthm" onclick="ewTheme.next(this)">' + ewtLabel() + '</button>'; }
     };
   })();
-  var APP_VERSION = "1.35.0";   /* 1.35.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.34.0 - 1.34.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.33.0 - 1.33.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 1.32.0 - 1.32.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.31.0 - 1.31.0 (6 Dec 2026) - HIS WORDS: "executive will enter location of each site before material starts to dispatch". Every site sheet shows its location with a Navigate button, or an amber "No site location yet" with two ways to set it: paste the Google Maps link, or "I am at the site - use my location". The godown sees it on the challan. 1.30.1 - 1.30.1 (1 Dec 2026) - a quote whose brand is set to "net rate only" in the CRM prints that brand with no list price and no discount % here too. 1.30.0 - 1.30.0 (1 Dec 2026) - HIS EIGHT STAGES: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Old names read as one of them, and a site moves forward by itself from what his challans supplied, never back (CRM 6.9.1090). 1.29.0 - 1.29.0 (1 Dec 2026) - HIS RULE: one mobile, one person, his sites under him (CRM 6.9.1085). New client: a number that is a client's offers Quote him or "+ New site for <him>" (his name then the site, his district and partners carried over); a partner's or staff number cannot become a client. "Another site - save him" with any name is gone. 1.28.0 - 1.28.0 (27 Nov 2026) - HIS WORDS: "executive can see their daily visit log with site pic and site location, can see area wise site details and visit log, provide to enter site location at the time of visit entry, in future he can see nearby sites for that location, if executive type model town then he can see how many sites he has visited and entered for that area, clicking a site will show how many times that site visited and which brands are quoted, which brands we won at site, which brands still to quote, executive can see at top of app - sale this month, collection this month, total pending - in attractive table format ... type initial name or initial phone no will show drop down to select" and "show executive score to him ... salary X 4 time or something that we have designed for executives, also include that incentive for timely payment collection". My day opens with the month table (sale, collection, pending), his Scorecard, the plan slabs as multiples of salary and the payment-speed slabs. A Visit log by day with photos and the map. An Areas tab. The first visit with GPS fixes a site's location; Near me looks 1 km round and says how far. Plumber / architect boxes drop down by name, code or the first digits of the mobile. */
+  var APP_VERSION = "1.36.0";   /* 1.36.0 (10 Dec 2026) - HIS WORDS: "while making quote ... show in a small circle qty of item in stock": every product in Find a product and In the quote carries the free stock in a circle (==EW-STOCKREAD== + ==EW-STKDOT==, the Challan app's own arithmetic); the Tools button round, top right. */  /* before: */   /* 1.35.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.34.0 - 1.34.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.33.0 - 1.33.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 1.32.0 - 1.32.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.31.0 - 1.31.0 (6 Dec 2026) - HIS WORDS: "executive will enter location of each site before material starts to dispatch". Every site sheet shows its location with a Navigate button, or an amber "No site location yet" with two ways to set it: paste the Google Maps link, or "I am at the site - use my location". The godown sees it on the challan. 1.30.1 - 1.30.1 (1 Dec 2026) - a quote whose brand is set to "net rate only" in the CRM prints that brand with no list price and no discount % here too. 1.30.0 - 1.30.0 (1 Dec 2026) - HIS EIGHT STAGES: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Old names read as one of them, and a site moves forward by itself from what his challans supplied, never back (CRM 6.9.1090). 1.29.0 - 1.29.0 (1 Dec 2026) - HIS RULE: one mobile, one person, his sites under him (CRM 6.9.1085). New client: a number that is a client's offers Quote him or "+ New site for <him>" (his name then the site, his district and partners carried over); a partner's or staff number cannot become a client. "Another site - save him" with any name is gone. 1.28.0 - 1.28.0 (27 Nov 2026) - HIS WORDS: "executive can see their daily visit log with site pic and site location, can see area wise site details and visit log, provide to enter site location at the time of visit entry, in future he can see nearby sites for that location, if executive type model town then he can see how many sites he has visited and entered for that area, clicking a site will show how many times that site visited and which brands are quoted, which brands we won at site, which brands still to quote, executive can see at top of app - sale this month, collection this month, total pending - in attractive table format ... type initial name or initial phone no will show drop down to select" and "show executive score to him ... salary X 4 time or something that we have designed for executives, also include that incentive for timely payment collection". My day opens with the month table (sale, collection, pending), his Scorecard, the plan slabs as multiples of salary and the payment-speed slabs. A Visit log by day with photos and the map. An Areas tab. The first visit with GPS fixes a site's location; Near me looks 1 km round and says how far. Plumber / architect boxes drop down by name, code or the first digits of the mobile. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -4678,7 +4678,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       '<label for="qz_pq">Find a product</label><input id="qz_pq" value="' + esc(z.pq || "") + '" placeholder="Code, name or family" autocomplete="off"/>' +
       '<div id="qz_pres" class="card" style="padding:4px 12px">' + qzProdHits() + '</div>';
     h += '<h3 class="sec">In the quote &mdash; ' + z.items.length + '</h3>' + (z.items.length ? '<div class="card" style="padding:4px 12px">' + z.items.map(function (i, k) {
-      return '<div class="prod">' + (i.pic ? fimaPicWrap(i.code, '<img src="' + esc(i.pic) + '" alt="" loading="lazy"/>') : '<div class="ph"></div>') +
+      return '<div class="prod">' + stkDotWrap(i.code, i.qty, i.pic ? fimaPicWrap(i.code, '<img src="' + esc(i.pic) + '" alt="" loading="lazy"/>') : '<div class="ph"></div>') +   /* 10 Dec 2026 - free stock */
         '<div class="grow"><div class="ttl2" style="font-size:14px">' + esc(i.desc) + '</div><div class="meta">' + esc(i.code) + ' &middot; ' + esc(money(i.price)) + (i.unit ? ' / ' + esc(i.unit) : '') + '</div></div>' +
         '<div class="qty"><button data-act="qz-q" data-i="' + k + '" data-k="-1" aria-label="less">&minus;</button><input class="qz-qty" data-i="' + k + '" inputmode="decimal" value="' + esc(i.qty) + '"/><button data-act="qz-q" data-i="' + k + '" data-k="1" aria-label="more">+</button></div></div>';
     }).join("") + '</div>' : '<div class="empty">Nothing added yet.</div>');
@@ -4703,11 +4703,279 @@ table.att td.ok,table.att td.no{font-size:16px}
     }
     if (!list.length) return '<div class="meta" style="padding:8px 0">Nothing matches.</div>';
     return list.slice(0, 20).map(function (p) {
-      return '<div class="prod">' + (p.pic ? fimaPicWrap(p.code, '<img src="' + esc(p.pic) + '" alt="" loading="lazy"/>') : '<div class="ph"></div>') +
+      return '<div class="prod">' + stkDotWrap(p.code, 0, p.pic ? fimaPicWrap(p.code, '<img src="' + esc(p.pic) + '" alt="" loading="lazy"/>') : '<div class="ph"></div>') +   /* 10 Dec 2026 - free stock */
         '<div class="grow"><div style="font-size:14px;font-weight:600">' + esc(p.desc) + '</div><div class="meta">' + esc(p.code) + ' &middot; ' + esc(realBrand(p)) + ' &middot; ' + esc(money(p.price)) + '</div></div>' +
         (have[p.code] ? '<span class="pill grn">added</span>' : '<button class="btn sm" data-act="qz-add" data-k="' + esc(p.code) + '">Add</button>') + '</div>';
     }).join("") + (list.length > 20 ? '<div class="meta" style="padding:8px 0">' + (list.length - 20) + ' more &mdash; type more of the name.</div>' : '');
   }
+  /* ==EW-STOCKREAD== 10 Dec 2026 - THE STOCK, READ ON THIS PHONE (for the circle on each product while a quote is made).
+     Lifted function by function from the Challan app, byte for byte (t_stkdot.js holds them to it): the CRM's TeamStock rows
+     (stockList, read once when the quote picker opens) and the challans / returns this app already holds. */
+  var GD_SINCE = "2026-11-01", _gdStaffC = null, _gdStaffK = "", STOCK_LOADED = false, _stkLoading = false;
+  var FR_DONE = ["Dispatched", "Received", "Billed"];
+  function codesIn() { }   /* the Challan app re-reads its product codes here; this app has nothing to re-read */
+  function gdStaffMap() {
+    var team = (S.data && S.data.team) || [];
+    var k = ((S.stock || []).length) + "|" + team.length + "|" + (S.user || "");
+    if (_gdStaffC && _gdStaffK === k) return _gdStaffC;
+    var m = {}, best = null;
+    (S.stock || []).forEach(function (r) {
+      if (String(r && r.type) !== "gdstaff") return;
+      if (!best || String(r.asOn || "") + String(r.id || "") > String(best.asOn || "") + String(best.id || "")) best = r;
+    });
+    if (best) { try { (JSON.parse(best.desc || "{}").MPS || []).forEach(function (n) { m[String(n).trim().toLowerCase()] = "MPS"; }); } catch (e) { } }
+    team.forEach(function (t) { if (t && t.name) m[String(t.name).trim().toLowerCase()] = /sonipat/i.test(String(t.office || "")) ? "MPS" : "EW"; });
+    _gdStaffC = m; _gdStaffK = k;
+    return m;
+  }
+  function gdOfName(n) {
+    var k = String(n || "").trim().toLowerCase(), m = gdStaffMap()[k];
+    if (m) return m;
+    if (k && k === String(S.user || "").trim().toLowerCase() && /sonipat/i.test(String(S.office || ""))) return "MPS";   /* before the stock rows arrive */
+    return "EW";
+  }
+  function gdOfRow(r) { return (/^\s*MPS\b/i.test(String((r && r.ref) || "")) || /\[GD:MPS\]/.test(String((r && r.notes) || ""))) ? "MPS" : "EW"; }
+  function gdOfDoc(c) { return String((c && c.createdAt) || "").slice(0, 10) >= GD_SINCE ? gdOfName(c && c.createdBy) : "EW"; }
+  function gdMine() { return gdOfName(S.user); }
+  function gdCanSwitch() { return roleIs("admin") || roleIs("accounts"); }
+  function gdCur() { return (gdCanSwitch() && (S.stkGd === "EW" || S.stkGd === "MPS")) ? S.stkGd : gdMine(); }
+  function gdIsMpsClient(name) { return /modern\s*plumbing/i.test(String(name || "")); }
+  function gdXfers() {
+    var out = [], rcv = {};
+    (S.stock || []).forEach(function (r) {
+      if (String(r && r.type) !== "xferrcv") return;
+      var d = {}; try { d = JSON.parse(r.desc || "{}") || {}; } catch (e) { return; }
+      if (d.xfer && !rcv[d.xfer]) rcv[d.xfer] = { asOn: String(r.asOn || "").slice(0, 10), by: d.by || "", lines: (d.lines || []).filter(function (l) { return l && l.code; }) };
+    });
+    (S.stock || []).forEach(function (r) {
+      if (String(r && r.type) !== "xfer") return;
+      var d = {}; try { d = JSON.parse(r.desc || "{}") || {}; } catch (e) { return; }
+      if (d.cancel) return;
+      out.push({ id: r.id, from: d.from === "MPS" ? "MPS" : "EW", to: d.to === "EW" ? "EW" : "MPS", asOn: String(r.asOn || "").slice(0, 10),
+        lines: (d.lines || []).filter(function (l) { return l && l.code && Number(l.q) > 0; }), by: d.by || "", ref: r.ref || "", note: r.notes || "",
+        rcv: rcv[r.id] || null });
+    });
+    return out;
+  }
+  function gdXferGot(x) { var m = {}; ((x && x.rcv && x.rcv.lines) || []).forEach(function (l) { var k = String(l.code || "").trim(); if (k) m[k] = (m[k] || 0) + (Number(l.q) || 0); }); return m; }
+  function gdChTo(c) { var n = String((c && (c.customerName || c.client)) || ""); return gdIsMpsClient(n) ? "MPS" : (/^\s*energy\s*world\b/i.test(n) ? "EW" : ""); }
+  function gdMpsStart() {   /* the day MPS was first counted by hand; "" = not yet counted */
+    var d = "";
+    (S.stock || []).forEach(function (r) { if (String(r && r.type) !== "opening" || gdOfRow(r) !== "MPS") return; var x = String(r.asOn || "").slice(0, 10); if (x && (!d || x < d)) d = x; });
+    return d;
+  }
+  function gdChInLines(cut) {   /* what challans from the other godown brought INTO the godown on screen */
+    var g = gdCur(), out = [], bom = stkBom(), start = g === "MPS" ? gdMpsStart() : GD_SINCE;
+    if (!start) return out;
+    (S.data && S.data.challans || []).forEach(function (c) {
+      if (gdChTo(c) !== g || gdOfDoc(c) === g || !stkChOut(c) || (typeof stkChDead === "function" && stkChDead(c))) return;
+      var d = String(c.createdAt || "").slice(0, 10);
+      if (g === "MPS" ? !(d > start) : !(d >= start)) return;
+      stkExpand(chItems(c), bom).forEach(function (i) {
+        var k = String(i.code || "").trim(), q = Number(i.qty) || 0; if (!k || !q) return;
+        if (cut && cut[k] && !(d > cut[k])) return;
+        out.push({ code: k, q: q, d: d, desc: i.desc || "" });
+      });
+    });
+    return out;
+  }
+  function stkCutoff() {
+    var m = {}, z = "";
+    (S.stock || []).forEach(function (r) {
+      if (String(r.type) !== "opening" || gdOfRow(r) !== gdCur()) return;   /* two godowns: each counts its own floor */
+      var k = String(r.code || "").trim(), d = String(r.asOn || "").slice(0, 10);
+      if (k && d && (!m[k] || d > m[k])) m[k] = d;
+      if (k && d && (!z || d < z)) z = d;
+    });
+    var zs = {};
+    if (z) {
+      var add = function (k) { k = String(k || "").trim(); if (k && k !== "*" && !m[k]) { m[k] = z; zs[k] = 1; } };
+      (PRODUCTS || []).forEach(function (p) { add(p && p.code); });
+      (S.stock || []).forEach(function (r) { add(r && r.code); });
+    }
+    try { Object.defineProperty(m, "_zero", { value: zs, enumerable: false }); Object.defineProperty(m, "_day", { value: z, enumerable: false }); } catch (e) { }
+    return m;
+  }
+  function stkCounts(code, ymd, cut) { var c = cut[code]; return !c || String(ymd || "").slice(0, 10) >= c; }
+  function stkOpenLast() {
+    var cut = stkCutoff(), m = {};
+    (S.stock || []).forEach(function (r) {
+      if (String(r.type) !== "opening" || gdOfRow(r) !== gdCur()) return;
+      var k = String(r.code || "").trim();
+      if (k && cut[k] && String(r.asOn || "").slice(0, 10) === cut[k]) m[k] = r;
+    });
+    return m;
+  }
+  function stkChDead(c) {
+    if (!c || String(c.returnNo || "").trim()) return true;
+    if (String(c.status || "") === "Cancelled") return true;
+    try { if (typeof isCancelled === "function" && isCancelled("challans", c.id)) return true; } catch (e) { }
+    return false;
+  }
+  function stkChOut(c) {
+    if (stkChDead(c)) return false;
+    return FR_DONE.indexOf(String(c.status || "")) >= 0 || String(c.receiptReceived || "").toUpperCase() === "Y";
+  }
+  function stkBillLines() {
+    var seen = {}, out = [];
+    (S.stock || []).forEach(function (r) {
+      if (String(r.type) !== "bill") return;
+      var ref = String(r.ref || "").trim().toLowerCase();
+      if (!ref) return;
+      if (String(r.code) !== "*BILLPART") { if (seen[ref]) return; seen[ref] = 1; }   /* 1.144.0 - a whole bill once; each PART of a bill is its own lines */
+      var ls = []; try { ls = JSON.parse(r.desc || "[]") || []; } catch (e) { ls = []; }
+      ls.forEach(function (l) {
+        var k = String((l && l.c) || "").trim(), q = Number(l && l.q) || 0;
+        if (k && q) out.push({ code: k, qty: q, asOn: String(r.asOn || "").slice(0, 10), ref: String(r.ref || ""), supplier: String(r.notes || "") });
+      });
+    });
+    return out;
+  }
+  function stkBom() {
+    var m = {};
+    ((S && S.stock) || []).forEach(function (r) {
+      if (String(r.type) !== "bom") return;
+      var k = String(r.code || "").trim(); if (!k) return;
+      var o = {}; try { o = JSON.parse(r.notes || "{}") || {}; } catch (e) { o = {}; }
+      var parts = (o.parts || []).map(function (p) { return { code: String((p && p.c) || "").trim(), qty: Number(p && p.q) || 0, desc: String((p && p.d) || "") }; })
+        .filter(function (p) { return p.code && p.qty > 0 && p.code !== k; });
+      if (parts.length) m[k] = { parts: parts, show: !!o.show }; else delete m[k];
+    });
+    return m;
+  }
+  function stkExpand(items, bom, depth) {
+    bom = bom || stkBom(); depth = depth || 0;
+    var out = [];
+    (items || []).forEach(function (i) {
+      var k = String((i && i.code) || "").trim(), b = k && bom[k];
+      if (!b || depth > 2) { out.push(i); return; }
+      var q = Number(i.qty) || 0;
+      stkExpand(b.parts.map(function (p) { return { code: p.code, qty: q * p.qty, desc: p.desc, kit: k }; }), bom, depth + 1)
+        .forEach(function (x) { out.push(x); });
+    });
+    return out;
+  }
+  function stockDeliveredByCode() {
+    var m = {}, cut = stkCutoff(), _bom = stkBom();
+    (S.data.challans || []).forEach(function (c) {
+      if (!stkChOut(c) || gdOfDoc(c) !== gdCur()) return;   /* 6.9.607 - out when dispatched, not when the receipt comes back; two godowns: from the godown that made it */
+      stkExpand(chItems(c), _bom).forEach(function (i) { var k = String(i.code || "").trim(); if (k && stkCounts(k, c.createdAt, cut)) m[k] = (m[k] || 0) + (Number(i.qty) || 0); });
+    });
+    return m;
+  }
+  function stockReturnedByCode() {
+    var m = {}, _cutR = stkCutoff(), _bomR = stkBom();
+    (S.data.returns || []).forEach(function (r) {
+      if (String(r.status || "").trim().toLowerCase() !== "received" || gdOfDoc(r) !== gdCur()) return;
+      var items = []; try { items = JSON.parse(r.itemsJson || "[]"); } catch (e) {}
+      stkExpand(items, _bomR).forEach(function (i) { var k = String(i.code || "").trim(); if (k && stkCounts(k, r.createdAt, _cutR)) m[k] = (m[k] || 0) + (Number(i.qty) || 0); });
+    });
+    return m;
+  }
+  function stockMovementByCode() {
+    var m = {}, desc = {}, cut = stkCutoff(), _bref = {}, _olast = stkOpenLast();
+    (S.stock || []).forEach(function (r) { if (String(r.type) === "bill" && r.ref) _bref[String(r.ref).trim().toLowerCase()] = 1; });
+    (S.stock || []).forEach(function (row) {
+      var ty = String(row.type || "");
+      if (ty === "xfer" || ty === "xferrcv" || ty === "gdstaff") return;   /* two godowns: transfers are added below, line by line */
+      if (gdOfRow(row) !== gdCur()) return;
+      if (ty === "bill") return;   /* 6.9.607 - counted below, line by line, from stkBillLines */
+      if (ty === "billread" || ty === "billskip" || ty === "lorry") return;   /* 1.144.0 - the night read, set-aside files and lorry checks are not stock */
+      if (ty === "in" && _bref[String(row.ref || "").trim().toLowerCase()]) return;   /* that bill is already counted from Tally */
+      var _k0 = String(row.code || "").trim();
+      if (ty === "opening" && _olast[_k0] !== row) return;   /* only the latest count - 6.9.608: and only its last save */
+      if (ty !== "opening" && ty !== "reorder" && ty !== "rate" && ty !== "landing" && ty !== "register" && ty !== "alias" && ty !== "plan" && ty !== "bom" && ty !== "billwait" && !stkCounts(_k0, row.asOn, cut)) return;
+      if (ty === "reorder" || ty === "rate" || ty === "landing" || ty === "register" || ty === "alias" || ty === "plan" || ty === "bom" || ty === "billwait") return;   /* bom: a kit's parts list (6.9.633 / 1.112.0) */   /* settings rows, not movements (register/alias: v6.9.605; plan: 6.9.621) */
+      var k = String(row.code || "").trim(); if (!k) return;
+      m[k] = (m[k] || 0) + (Number(row.qty) || 0);
+      if (row.desc && !desc[k]) desc[k] = row.desc;
+    });
+    if (gdCur() === "EW") stkBillLines().forEach(function (l) { if (stkCounts(l.code, l.asOn, cut)) m[l.code] = (m[l.code] || 0) + l.qty; });   /* two godowns: every purchase bill lands at the EW godown */
+    gdXfers().forEach(function (x) {   /* two godowns: a transfer leaves one the day it is sent, and lands in the other the day it is RECEIVED */
+      if (x.from === gdCur()) x.lines.forEach(function (l) { var k = String(l.code || "").trim(); if (k && stkCounts(k, x.asOn, cut)) { m[k] = (m[k] || 0) - (Number(l.q) || 0); if (l.desc && !desc[k]) desc[k] = l.desc; } });
+      else if (x.to === gdCur() && x.rcv) { var got = gdXferGot(x); Object.keys(got).forEach(function (k) { if (stkCounts(k, x.rcv.asOn, cut)) m[k] = (m[k] || 0) + got[k]; }); }
+    });   /* 6.9.607 - IN is the Tally bill */
+    gdChInLines(cut).forEach(function (l) { m[l.code] = (m[l.code] || 0) + l.q; if (l.desc && !desc[l.code]) desc[l.code] = l.desc; });   /* 6.9.917 / 1.150.0 - a challan from the other godown adds here */
+    return { m: m, desc: desc };
+  }
+  function stkReserved(skipId) {
+    var cut = stkCutoff(), m = {}, _bomV = stkBom();
+    ((S.data && S.data.challans) || []).forEach(function (c) {
+      if (!c || (skipId && c.id === skipId)) return;
+      if (stkChDead(c) || stkChOut(c) || gdOfDoc(c) !== gdCur()) return;   /* 6.9.607 - held = made, not yet dispatched */
+      stkExpand(chItems(c), _bomV).forEach(function (i) {
+        var k = String(i.code || "").trim();
+        if (k && cut[k] && stkCounts(k, c.createdAt, cut)) m[k] = (m[k] || 0) + (Number(i.qty) || 0);
+      });
+    });
+    return m;
+  }
+  function chStkMap(skipId) {
+    var cut = stkCutoff(), mv = stockMovementByCode().m, del = stockDeliveredByCode(), ret = stockReturnedByCode(), res = stkReserved(skipId), m = {};
+    Object.keys(cut).forEach(function (k) {
+      var onh = Math.round(((mv[k] || 0) - (del[k] || 0) + (ret[k] || 0)) * 100) / 100;
+      m[k] = { onhand: onh, free: Math.round((onh - (res[k] || 0)) * 100) / 100 };
+    });
+    return m;
+  }
+  function chItems(ch) { try { return JSON.parse(ch.itemsJson || "[]"); } catch (e) { return []; } }
+  function ensureStock(then) {
+    if (STOCK_LOADED || _stkLoading) { if (then && STOCK_LOADED) then(); return; }
+    _stkLoading = true;
+    api("stockList", {}, 30000).then(function (r) {
+      _stkLoading = false;
+      if (r && r.ok && Array.isArray(r.rows)) { S.stock = r.rows; try { codesIn(); } catch (e) { } STOCK_LOADED = true; if (then) then(); render(); }
+    }).catch(function () { _stkLoading = false; });
+  }
+  /* ==EW-STOCKREAD:END== */
+  /* ==EW-STKDOT== 10 Dec 2026 - STOCK IN A SMALL CIRCLE ON EVERY PRODUCT PICTURE, WHILE A QUOTE OR A CHALLAN IS MADE.
+     HIS WORDS (screen: the quote's "Set quantities", HR ELBOW 16 ... 40): "while making quote or challan in all apps, it must
+     show smartly in a small circle qty of item in stock, so that to be careful while quoting or making challan".
+     One block, byte-identical in the CRM, the Challan app and the Visit & Quote app (t_stkdot.js holds them to it).
+     The number is FREE stock - on hand less what challans not yet dispatched already hold - the Stock screen's own figure
+     (chStkMap), for the godown on screen. Green: enough; amber: less than the quantity typed; red: none free;
+     grey "?": never counted (a guess would be worse than nothing). A tap on the circle says it in words. */
+  var _stkDotC = null, _stkDotTry = 0;
+  function stkDot(code, want) {
+    code = String(code || "").trim();
+    if (!code) return "";
+    var css = "position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 5px;box-sizing:border-box;border-radius:12px;border:2px solid #fff;" +
+      "box-shadow:0 1px 4px rgba(15,23,42,.35);display:inline-flex;align-items:center;justify-content:center;font:800 11.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;" +
+      "font-variant-numeric:tabular-nums;z-index:2;cursor:help;white-space:nowrap;";
+    var dot = function (txt, bg, ink, tip) { return '<span class="stkdot" role="note" title="' + esc(tip) + '" aria-label="' + esc(tip) + '" style="' + css + 'background:' + bg + ';color:' + ink + '">' + txt + '</span>'; };
+    if (!STOCK_LOADED) {
+      if (Date.now() - _stkDotTry > 60000) { _stkDotTry = Date.now(); try { ensureStock(); } catch (e) { } }
+      return dot("&hellip;", "#e2e8f0", "#64748b", "Stock is loading");
+    }
+    var skip = String((S.ch && S.ch.id) || ""), gd = gdCur();
+    if (!_stkDotC || _stkDotC.skip !== skip || _stkDotC.gd !== gd || Date.now() - _stkDotC.at > 4000) _stkDotC = { at: Date.now(), skip: skip, gd: gd, m: chStkMap(skip) };
+    var x = _stkDotC.m[code];
+    if (!x) return dot("?", "#e2e8f0", "#475569", code + ": stock never counted - check with the godown");
+    var fr = x.free > 0 ? Math.round(x.free * 10) / 10 : 0, w = Number(want) || 0, held = Math.round((x.onhand - x.free) * 10) / 10;
+    var say = code + ": " + fr + " free in stock" + (held > 0 ? " (in hand " + x.onhand + ", " + held + " held on challans not yet dispatched)" : "") + (w > fr ? " - you have " + w + " on this, " + Math.round((w - fr) * 10) / 10 + " short" : "");
+    var c = fr <= 0 ? ["#dc2626", "#fff"] : (w > fr + 1e-9 ? ["#f59e0b", "#1f2937"] : ["#16a34a", "#fff"]);
+    return dot(fr >= 1000 ? "999+" : String(fr), c[0], c[1], say);
+  }
+  /* the product's picture with its circle in the top right corner */
+  function stkDotWrap(code, want, picHtml) { return '<span style="position:relative;display:inline-flex;flex:0 0 auto">' + picHtml + stkDot(code, want) + '</span>'; }
+  /* a tap on a circle: the sentence, for a few seconds, next to it (a phone has no hover) */
+  (function () {
+    if (typeof document === "undefined" || window.__stkDotTap) return;
+    window.__stkDotTap = 1;
+    document.addEventListener("click", function (e) {
+      var d = e.target && e.target.closest ? e.target.closest(".stkdot") : null;
+      var old = document.getElementById("stkdot_tip"); if (old) old.remove();
+      if (!d) return;
+      e.preventDefault(); e.stopPropagation();
+      var r = d.getBoundingClientRect(), tip = document.createElement("div");
+      tip.id = "stkdot_tip"; tip.textContent = d.getAttribute("title") || "";
+      tip.style.cssText = "position:fixed;z-index:99999;max-width:min(320px,86vw);background:#0f172a;color:#fff;font-size:13px;line-height:1.35;padding:8px 10px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);" +
+        "left:" + Math.max(8, Math.min(window.innerWidth - 330, r.left - 10)) + "px;top:" + (r.bottom + 6) + "px";
+      document.body.appendChild(tip);
+      setTimeout(function () { if (tip.parentNode) tip.remove(); }, 4500);
+    }, true);
+  })();
+  /* ==EW-STKDOT:END== */
   function qzBrandsOf(z) { var m = {}, o = []; z.items.forEach(function (i) { var b = i.brand || ""; if (!m[b]) { m[b] = 1; o.push(b); } }); return o; }
   function qzTot() {
     var z = S.qz, gross = 0, net = 0;
@@ -6716,12 +6984,45 @@ table.att td.ok,table.att td.no{font-size:16px}
       return h;
     }
     var fab, ov;
+    /* 10 Dec 2026 - where the round button goes: half over the bottom edge of the app's own header (whatever is fixed or
+       sticky at the very top, at the right edge), so it is in the corner of every app without covering its buttons */
+    function ewtFabPlace() {
+      if (!fab || fab.style.display === "none") return;
+      var x = Math.max(0, window.innerWidth - 34), bot = 0;
+      try {
+        var els = document.elementsFromPoint ? document.elementsFromPoint(x, 6) : [];
+        for (var i = 0; i < els.length && !bot; i++) {
+          var e = els[i]; if (e === fab || fab.contains(e) || (ov && ov.contains(e)) || e.id === "stkdot_tip") continue;
+          for (var a = e; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+            var p = getComputedStyle(a).position;
+            if (p === "fixed" || p === "sticky") { var r = a.getBoundingClientRect(); if (r.top <= 8 && r.height < window.innerHeight * 0.4) bot = r.bottom; break; }
+          }
+        }
+      } catch (er) { bot = 0; }
+      fab.style.top = bot ? Math.max(6, Math.round(bot - 23)) + "px" : "calc(env(safe-area-inset-top) + 8px)";
+    }
     function draw() {
       var s = me();
       if (!fab) {
         fab = document.createElement("button"); fab.type = "button"; fab.id = "ewtFab"; fab.setAttribute("data-ewt", "open");
-        fab.style.cssText = "position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #0d5c56;background:#fff;color:#0d5c56;font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(15,23,42,.18)";
+        /* 10 Dec 2026 - HIS SCREEN: the "Tools" pill sat bottom left ON the product list (HR ELBOW 16/3/4"); HIS WORDS: "this tool icon
+           also to be shown on top right, highlighted in smart way". A round button at the top right, half over the bottom edge of the
+           app's own header (so it covers no button and hardly any of the list), with the count of tools WITH YOU on it; teal when all
+           is well, a red pulsing ring when one of them is held too long. */
+        fab.style.cssText = "position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:40;width:46px;height:46px;padding:0;border-radius:50%;border:2px solid #fff;" +
+          "background:linear-gradient(145deg,#14857c,#0d5c56);color:#fff;font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(13,92,86,.45);cursor:pointer";
+        fab.setAttribute("aria-label", "Tools"); fab.title = "Tools - who has which tool";
+        if (!document.getElementById("ewtFabCss")) {
+          var cs = document.createElement("style"); cs.id = "ewtFabCss";
+          cs.textContent = "@keyframes ewtPulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.55),0 4px 14px rgba(13,92,86,.45)}70%{box-shadow:0 0 0 12px rgba(220,38,38,0),0 4px 14px rgba(13,92,86,.45)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0),0 4px 14px rgba(13,92,86,.45)}}" +
+            "#ewtFab.late{animation:ewtPulse 1.8s infinite}#ewtFab:active{transform:scale(.94)}" +
+            "#ewtFab .n{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;border:2px solid #fff;font:800 11px/16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-align:center}" +
+            "#ewtFab .l{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);font:800 9.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#0d5c56;background:#fff;border-radius:6px;padding:2px 4px;box-shadow:0 1px 3px rgba(15,23,42,.25)}";
+          document.head.appendChild(cs);
+        }
         document.body.appendChild(fab);
+        var plc = 0; window.addEventListener("scroll", function () { if (!plc) plc = setTimeout(function () { plc = 0; ewtFabPlace(); }, 120); }, { passive: true });
+        window.addEventListener("resize", function () { ewtFabPlace(); });
         ov = document.createElement("div"); ov.id = "ewtOv"; ov.style.cssText = "position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.5);display:none;align-items:flex-end;justify-content:center";
         ov.innerHTML = '<div id="ewtIn" style="background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:inherit;color:#0f172a"></div>';
         document.body.appendChild(ov);
@@ -6737,7 +7038,10 @@ table.att td.ok,table.att td.no{font-size:16px}
       if (fab && !fab.isConnected) { document.body.appendChild(fab); document.body.appendChild(ov); }   /* an app that repaints the whole body (the CRM) took them with it */
       var M = s ? mine() : [], lt = M.filter(late).length;
       fab.style.display = s && !document.getElementById("ln") ? "" : "none";
-      fab.innerHTML = "&#128295; Tools" + (M.length ? ' <span style="background:' + (lt ? '#b91c1c' : '#0d5c56') + ';color:#fff;border-radius:10px;padding:1px 7px;font-size:12px">' + M.length + '</span>' : '');
+      fab.className = lt ? "late" : "";
+      fab.title = "Tools" + (M.length ? " - " + M.length + " with you" + (lt ? ", " + lt + " held too long" : "") : "");
+      ewtFabPlace();
+      fab.innerHTML = "&#128295;" + '<span class="l">Tools</span>' + (M.length ? '<span class="n" style="background:' + (lt ? '#dc2626' : '#f59e0b') + ';color:' + (lt ? '#fff' : '#1f2937') + '">' + M.length + '</span>' : '');
       ov.style.display = T.open ? "flex" : "none";
       if (T.open) document.getElementById("ewtIn").innerHTML = sheet();
     }
