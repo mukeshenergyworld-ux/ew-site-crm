@@ -64,4 +64,7 @@ H.ok("GST-extra brands: TOTO, Oyster Lifestyle, FIMA Carlo Frattini warn; Jaquar
 H.ok("builder shows the amber warning and the PDF toasts it", /_gw = !_gi && gstExtraBrand\(b\)/.test(src) && /not ticked GST extra - this quote shows their prices as GST Incl\./.test(src));
 /* 6.9.1115 - the review line under the builder table follows the same GST rule as the PDF */
 H.ok("review line: 18% only on the ticked brands, others named GST Incl., grand total incl. all taxes", /if \(_gb\[i\.brand\]\) \{ _gOn \+= /.test(src) && /Grand total incl\. all taxes ' \+ money\(tt\.net \+ _gOn\)/.test(src));
+/* 6.9.1116 - no brand ticked: the quote is inclusive of all taxes */
+H.ok("no tick: GRAND TOTAL - Inclusive of all taxes (no more { GST as Actual })", /doc\.text\("Inclusive of all taxes", 110, y \+ 5\.4\);/.test(qs) && !/\{ GST as Actual \}", 110/.test(qs));
+H.ok("no tick: PRICES & GST term says inclusive; Show 18% GST keeps 'charged additionally'", /\(!anyGin && showGst\)\) return tx;/.test(qs) && /if \(!anyGin\) return "PRICES & GST - All prices are inclusive of GST/.test(qs));
 H.done();
