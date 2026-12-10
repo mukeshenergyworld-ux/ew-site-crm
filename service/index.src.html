@@ -464,7 +464,7 @@ function ewmBuild(n, pre) {
    Nothing here deletes anything, ever. A visit is a row added.
    ========================================================================== */
 
-  var APP_VERSION = "4.18.0";   /* 4.18.0 (10 Dec 2026) - HIS SCREENS: My jobs as cards with "Customer pays Rs 0", and Finish saying "No service charge is set for this kind of job" (then Save refused: "Did the customer pay?" with no choice shown). HIS WORDS: "show all in table like format with color coding, on top new complaint, pending complaint, pending commissioning, spares list ... show better option". One charge rule for card, sheet and save (rate card, never under Rs 600) plus the spares used at the list price; in warranty free. Four coloured tiles on top; My jobs, waiting, money to collect, service calls due as colour-coded tables. */  /* before: */   /* 4.17.0 (10 Dec 2026) - SEEN: the app opened as v4.7.1 on his Chrome with v4.16.0 live. Now the live version is asked on every open and a newer one is put in at once (once per version) unless someone is already typing; then the Update bar shows. */  /* before: */   /* 4.16.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 4.15.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 4.14.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 4.13.0 - 4.13.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 4.12.0 - 4.12.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 4.11.0 - 4.11.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 4.10.0 - 4.10.0 (6 Dec 2026) - HIS WORDS: "click to enter commissioning date along with installed product pic ... show products installed but yet to commissioned list in service app, list of spares and its price to be entered in service app by admin with product pic ... if service engg registering complaint from his side then auto assigned to him". (1) Install tab opens with a table "Installed, not commissioned" - one row a machine, a Commission button: one date, the photos of the installed product / final handover, a tick for handed over the same day. Engineers can mark it now (was only Manoj and the owner). (2) Spares & prices: a table with the photo of each spare; admin adds and edits name, category, unit, price and the photo. (3) A complaint an engineer registers is assigned to him. 4.9.0 - 4.9.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Machine, job and UPI / cash photos are shrunk to 1100px at 0.6 on the phone (was 1400 at 0.7) - about half the bytes on the same signal. 4.8.0 - 4.8.0 (6 Dec 2026) - "Ask for a Google review" on the job-done / complaint-closed WhatsApp sheet (not on payment receipts). 4.7.1 - 4.7.1 (1 Dec 2026) - a complaint from a number that is a CRM client now carries that client\u2019s name and area, even when he has no machine on file (9812083516 = Ramesh Chug - Sec 11 came in under the typed name). 4.7.0 - 4.7.0 (1 Dec 2026) - HIS WORDS: a professional service management system. A client picked on New complaint now shows: a red "Service account blocked" when anything he owes is over 6 months old (only admin / accounts can register then), an amber warning over 3 months, his complaints as a table (date, ref, what, status, engineer, charge, map), and "Navigate there" to the place his last job was finished. The engineer sees the same warning on his Finish sheet. Service charge never under Rs 600. UPI payment screenshot upload. An old machine is entered by month and year only. The location taken at completion is kept on the complaint. 4.6.0 - 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "4.19.0";   /* 4.19.0 (10 Dec 2026) - HIS WORDS: "make provision to add spares, added spares with link to godown stock so that we can match with stock". Engineers add spares (the price stays the owner's); each spare is linked to its godown catalogue product; the Spares list shows godown stock (free / in hand), used this month / in all, and the price (own, else catalogue); the Finish sheet shows the godown stock beside each spare and "+ A spare not on the list"; every finished job writes spare:used. Service calls due: over 6 months overdue folded away. */  /* before: */   /* 4.18.0 (10 Dec 2026) - HIS SCREENS: My jobs as cards with "Customer pays Rs 0", and Finish saying "No service charge is set for this kind of job" (then Save refused: "Did the customer pay?" with no choice shown). HIS WORDS: "show all in table like format with color coding, on top new complaint, pending complaint, pending commissioning, spares list ... show better option". One charge rule for card, sheet and save (rate card, never under Rs 600) plus the spares used at the list price; in warranty free. Four coloured tiles on top; My jobs, waiting, money to collect, service calls due as colour-coded tables. */  /* before: */   /* 4.17.0 (10 Dec 2026) - SEEN: the app opened as v4.7.1 on his Chrome with v4.16.0 live. Now the live version is asked on every open and a newer one is put in at once (once per version) unless someone is already typing; then the Update bar shows. */  /* before: */   /* 4.16.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 4.15.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 4.14.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 4.13.0 - 4.13.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 4.12.0 - 4.12.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 4.11.0 - 4.11.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 4.10.0 - 4.10.0 (6 Dec 2026) - HIS WORDS: "click to enter commissioning date along with installed product pic ... show products installed but yet to commissioned list in service app, list of spares and its price to be entered in service app by admin with product pic ... if service engg registering complaint from his side then auto assigned to him". (1) Install tab opens with a table "Installed, not commissioned" - one row a machine, a Commission button: one date, the photos of the installed product / final handover, a tick for handed over the same day. Engineers can mark it now (was only Manoj and the owner). (2) Spares & prices: a table with the photo of each spare; admin adds and edits name, category, unit, price and the photo. (3) A complaint an engineer registers is assigned to him. 4.9.0 - 4.9.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Machine, job and UPI / cash photos are shrunk to 1100px at 0.6 on the phone (was 1400 at 0.7) - about half the bytes on the same signal. 4.8.0 - 4.8.0 (6 Dec 2026) - "Ask for a Google review" on the job-done / complaint-closed WhatsApp sheet (not on payment receipts). 4.7.1 - 4.7.1 (1 Dec 2026) - a complaint from a number that is a CRM client now carries that client\u2019s name and area, even when he has no machine on file (9812083516 = Ramesh Chug - Sec 11 came in under the typed name). 4.7.0 - 4.7.0 (1 Dec 2026) - HIS WORDS: a professional service management system. A client picked on New complaint now shows: a red "Service account blocked" when anything he owes is over 6 months old (only admin / accounts can register then), an amber warning over 3 months, his complaints as a table (date, ref, what, status, engineer, charge, map), and "Navigate there" to the place his last job was finished. The engineer sees the same warning on his Finish sheet. Service charge never under Rs 600. UPI payment screenshot upload. An old machine is entered by month and year only. The location taken at completion is kept on the complaint. 4.6.0 - 4.6.0 (1 Dec 2026) - HIS WORDS: "while registering service first enter mobile no ... that search will be master one, if typing name initials will suggest names". New complaint opens with one box: the caller's mobile (or name, initials too); every client, machine on file, earlier caller, partner and staff member is searched as he types, each hit saying what it is. A 10-digit number nobody has offers "Register a new caller" with the number filled; a number that is a client's is that client - a new caller with a client's number is put on the client's card instead. A Contacts button picks the number from the phone (Android). District / area lists folded under it. 4.5.2 - 4.5.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -2943,6 +2943,272 @@ function ewmBuild(n, pre) {
     return tkRateFor(type) || "";
   }
 
+  /* ==EW-STOCKREAD== 10 Dec 2026 - THE STOCK, READ ON THIS PHONE (4.19.0 here: the godown stock of each spare - the Service app reads it to match spares used against stock).
+     Lifted function by function from the Challan app, byte for byte (t_stkdot.js holds them to it): the CRM's TeamStock rows
+     (stockList, read once when the quote picker opens) and the challans / returns this app already holds. */
+  var GD_SINCE = "2026-11-01", _gdStaffC = null, _gdStaffK = "", STOCK_LOADED = false, _stkLoading = false;
+  var FR_DONE = ["Dispatched", "Received", "Billed"];
+  function codesIn() { }   /* the Challan app re-reads its product codes here; this app has nothing to re-read */
+  function gdStaffMap() {
+    var team = (S.data && S.data.team) || [];
+    var k = ((S.stock || []).length) + "|" + team.length + "|" + (S.user || "");
+    if (_gdStaffC && _gdStaffK === k) return _gdStaffC;
+    var m = {}, best = null;
+    (S.stock || []).forEach(function (r) {
+      if (String(r && r.type) !== "gdstaff") return;
+      if (!best || String(r.asOn || "") + String(r.id || "") > String(best.asOn || "") + String(best.id || "")) best = r;
+    });
+    if (best) { try { (JSON.parse(best.desc || "{}").MPS || []).forEach(function (n) { m[String(n).trim().toLowerCase()] = "MPS"; }); } catch (e) { } }
+    team.forEach(function (t) { if (t && t.name) m[String(t.name).trim().toLowerCase()] = /sonipat/i.test(String(t.office || "")) ? "MPS" : "EW"; });
+    _gdStaffC = m; _gdStaffK = k;
+    return m;
+  }
+  function gdOfName(n) {
+    var k = String(n || "").trim().toLowerCase(), m = gdStaffMap()[k];
+    if (m) return m;
+    if (k && k === String(S.user || "").trim().toLowerCase() && /sonipat/i.test(String(S.office || ""))) return "MPS";   /* before the stock rows arrive */
+    return "EW";
+  }
+  function gdOfRow(r) { return (/^\s*MPS\b/i.test(String((r && r.ref) || "")) || /\[GD:MPS\]/.test(String((r && r.notes) || ""))) ? "MPS" : "EW"; }
+  function gdOfDoc(c) { return String((c && c.createdAt) || "").slice(0, 10) >= GD_SINCE ? gdOfName(c && c.createdBy) : "EW"; }
+  function gdMine() { return gdOfName(S.user); }
+  function gdCanSwitch() { return roleIs("admin") || roleIs("accounts"); }
+  function gdCur() { return (gdCanSwitch() && (S.stkGd === "EW" || S.stkGd === "MPS")) ? S.stkGd : gdMine(); }
+  function gdIsMpsClient(name) { return /modern\s*plumbing/i.test(String(name || "")); }
+  function gdXfers() {
+    var out = [], rcv = {};
+    (S.stock || []).forEach(function (r) {
+      if (String(r && r.type) !== "xferrcv") return;
+      var d = {}; try { d = JSON.parse(r.desc || "{}") || {}; } catch (e) { return; }
+      if (d.xfer && !rcv[d.xfer]) rcv[d.xfer] = { asOn: String(r.asOn || "").slice(0, 10), by: d.by || "", lines: (d.lines || []).filter(function (l) { return l && l.code; }) };
+    });
+    (S.stock || []).forEach(function (r) {
+      if (String(r && r.type) !== "xfer") return;
+      var d = {}; try { d = JSON.parse(r.desc || "{}") || {}; } catch (e) { return; }
+      if (d.cancel) return;
+      out.push({ id: r.id, from: d.from === "MPS" ? "MPS" : "EW", to: d.to === "EW" ? "EW" : "MPS", asOn: String(r.asOn || "").slice(0, 10),
+        lines: (d.lines || []).filter(function (l) { return l && l.code && Number(l.q) > 0; }), by: d.by || "", ref: r.ref || "", note: r.notes || "",
+        rcv: rcv[r.id] || null });
+    });
+    return out;
+  }
+  function gdXferGot(x) { var m = {}; ((x && x.rcv && x.rcv.lines) || []).forEach(function (l) { var k = String(l.code || "").trim(); if (k) m[k] = (m[k] || 0) + (Number(l.q) || 0); }); return m; }
+  function gdChTo(c) { var n = String((c && (c.customerName || c.client)) || ""); return gdIsMpsClient(n) ? "MPS" : (/^\s*energy\s*world\b/i.test(n) ? "EW" : ""); }
+  function gdMpsStart() {   /* the day MPS was first counted by hand; "" = not yet counted */
+    var d = "";
+    (S.stock || []).forEach(function (r) { if (String(r && r.type) !== "opening" || gdOfRow(r) !== "MPS") return; var x = String(r.asOn || "").slice(0, 10); if (x && (!d || x < d)) d = x; });
+    return d;
+  }
+  function gdChInLines(cut) {   /* what challans from the other godown brought INTO the godown on screen */
+    var g = gdCur(), out = [], bom = stkBom(), start = g === "MPS" ? gdMpsStart() : GD_SINCE;
+    if (!start) return out;
+    (S.data && S.data.challans || []).forEach(function (c) {
+      if (gdChTo(c) !== g || gdOfDoc(c) === g || !stkChOut(c) || (typeof stkChDead === "function" && stkChDead(c))) return;
+      var d = String(c.createdAt || "").slice(0, 10);
+      if (g === "MPS" ? !(d > start) : !(d >= start)) return;
+      stkExpand(chItems(c), bom).forEach(function (i) {
+        var k = String(i.code || "").trim(), q = Number(i.qty) || 0; if (!k || !q) return;
+        if (cut && cut[k] && !(d > cut[k])) return;
+        out.push({ code: k, q: q, d: d, desc: i.desc || "" });
+      });
+    });
+    return out;
+  }
+  function stkCutoff() {
+    var m = {}, z = "";
+    (S.stock || []).forEach(function (r) {
+      if (String(r.type) !== "opening" || gdOfRow(r) !== gdCur()) return;   /* two godowns: each counts its own floor */
+      var k = String(r.code || "").trim(), d = String(r.asOn || "").slice(0, 10);
+      if (k && d && (!m[k] || d > m[k])) m[k] = d;
+      if (k && d && (!z || d < z)) z = d;
+    });
+    var zs = {};
+    if (z) {
+      var add = function (k) { k = String(k || "").trim(); if (k && k !== "*" && !m[k]) { m[k] = z; zs[k] = 1; } };
+      (PRODUCTS || []).forEach(function (p) { add(p && p.code); });
+      (S.stock || []).forEach(function (r) { add(r && r.code); });
+    }
+    try { Object.defineProperty(m, "_zero", { value: zs, enumerable: false }); Object.defineProperty(m, "_day", { value: z, enumerable: false }); } catch (e) { }
+    return m;
+  }
+  function stkCounts(code, ymd, cut) { var c = cut[code]; return !c || String(ymd || "").slice(0, 10) >= c; }
+  function stkOpenLast() {
+    var cut = stkCutoff(), m = {};
+    (S.stock || []).forEach(function (r) {
+      if (String(r.type) !== "opening" || gdOfRow(r) !== gdCur()) return;
+      var k = String(r.code || "").trim();
+      if (k && cut[k] && String(r.asOn || "").slice(0, 10) === cut[k]) m[k] = r;
+    });
+    return m;
+  }
+  function stkChDead(c) {
+    if (!c || String(c.returnNo || "").trim()) return true;
+    if (String(c.status || "") === "Cancelled") return true;
+    try { if (typeof isCancelled === "function" && isCancelled("challans", c.id)) return true; } catch (e) { }
+    return false;
+  }
+  function stkChOut(c) {
+    if (stkChDead(c)) return false;
+    return FR_DONE.indexOf(String(c.status || "")) >= 0 || String(c.receiptReceived || "").toUpperCase() === "Y";
+  }
+  function stkBillLines() {
+    var seen = {}, out = [];
+    (S.stock || []).forEach(function (r) {
+      if (String(r.type) !== "bill") return;
+      var ref = String(r.ref || "").trim().toLowerCase();
+      if (!ref) return;
+      if (String(r.code) !== "*BILLPART") { if (seen[ref]) return; seen[ref] = 1; }   /* 1.144.0 - a whole bill once; each PART of a bill is its own lines */
+      var ls = []; try { ls = JSON.parse(r.desc || "[]") || []; } catch (e) { ls = []; }
+      ls.forEach(function (l) {
+        var k = String((l && l.c) || "").trim(), q = Number(l && l.q) || 0;
+        if (k && q) out.push({ code: k, qty: q, asOn: String(r.asOn || "").slice(0, 10), ref: String(r.ref || ""), supplier: String(r.notes || "") });
+      });
+    });
+    return out;
+  }
+  function stkBom() {
+    var m = {};
+    ((S && S.stock) || []).forEach(function (r) {
+      if (String(r.type) !== "bom") return;
+      var k = String(r.code || "").trim(); if (!k) return;
+      var o = {}; try { o = JSON.parse(r.notes || "{}") || {}; } catch (e) { o = {}; }
+      var parts = (o.parts || []).map(function (p) { return { code: String((p && p.c) || "").trim(), qty: Number(p && p.q) || 0, desc: String((p && p.d) || "") }; })
+        .filter(function (p) { return p.code && p.qty > 0 && p.code !== k; });
+      if (parts.length) m[k] = { parts: parts, show: !!o.show }; else delete m[k];
+    });
+    return m;
+  }
+  function stkExpand(items, bom, depth) {
+    bom = bom || stkBom(); depth = depth || 0;
+    var out = [];
+    (items || []).forEach(function (i) {
+      var k = String((i && i.code) || "").trim(), b = k && bom[k];
+      if (!b || depth > 2) { out.push(i); return; }
+      var q = Number(i.qty) || 0;
+      stkExpand(b.parts.map(function (p) { return { code: p.code, qty: q * p.qty, desc: p.desc, kit: k }; }), bom, depth + 1)
+        .forEach(function (x) { out.push(x); });
+    });
+    return out;
+  }
+  function stockDeliveredByCode() {
+    var m = {}, cut = stkCutoff(), _bom = stkBom();
+    (S.data.challans || []).forEach(function (c) {
+      if (!stkChOut(c) || gdOfDoc(c) !== gdCur()) return;   /* 6.9.607 - out when dispatched, not when the receipt comes back; two godowns: from the godown that made it */
+      stkExpand(chItems(c), _bom).forEach(function (i) { var k = String(i.code || "").trim(); if (k && stkCounts(k, c.createdAt, cut)) m[k] = (m[k] || 0) + (Number(i.qty) || 0); });
+    });
+    return m;
+  }
+  function stockReturnedByCode() {
+    var m = {}, _cutR = stkCutoff(), _bomR = stkBom();
+    (S.data.returns || []).forEach(function (r) {
+      if (String(r.status || "").trim().toLowerCase() !== "received" || gdOfDoc(r) !== gdCur()) return;
+      var items = []; try { items = JSON.parse(r.itemsJson || "[]"); } catch (e) {}
+      stkExpand(items, _bomR).forEach(function (i) { var k = String(i.code || "").trim(); if (k && stkCounts(k, r.createdAt, _cutR)) m[k] = (m[k] || 0) + (Number(i.qty) || 0); });
+    });
+    return m;
+  }
+  function stockMovementByCode() {
+    var m = {}, desc = {}, cut = stkCutoff(), _bref = {}, _olast = stkOpenLast();
+    (S.stock || []).forEach(function (r) { if (String(r.type) === "bill" && r.ref) _bref[String(r.ref).trim().toLowerCase()] = 1; });
+    (S.stock || []).forEach(function (row) {
+      var ty = String(row.type || "");
+      if (ty === "xfer" || ty === "xferrcv" || ty === "gdstaff") return;   /* two godowns: transfers are added below, line by line */
+      if (gdOfRow(row) !== gdCur()) return;
+      if (ty === "bill") return;   /* 6.9.607 - counted below, line by line, from stkBillLines */
+      if (ty === "billread" || ty === "billskip" || ty === "lorry") return;   /* 1.144.0 - the night read, set-aside files and lorry checks are not stock */
+      if (ty === "in" && _bref[String(row.ref || "").trim().toLowerCase()]) return;   /* that bill is already counted from Tally */
+      var _k0 = String(row.code || "").trim();
+      if (ty === "opening" && _olast[_k0] !== row) return;   /* only the latest count - 6.9.608: and only its last save */
+      if (ty !== "opening" && ty !== "reorder" && ty !== "rate" && ty !== "landing" && ty !== "register" && ty !== "alias" && ty !== "plan" && ty !== "bom" && ty !== "billwait" && !stkCounts(_k0, row.asOn, cut)) return;
+      if (ty === "reorder" || ty === "rate" || ty === "landing" || ty === "register" || ty === "alias" || ty === "plan" || ty === "bom" || ty === "billwait") return;   /* bom: a kit's parts list (6.9.633 / 1.112.0) */   /* settings rows, not movements (register/alias: v6.9.605; plan: 6.9.621) */
+      var k = String(row.code || "").trim(); if (!k) return;
+      m[k] = (m[k] || 0) + (Number(row.qty) || 0);
+      if (row.desc && !desc[k]) desc[k] = row.desc;
+    });
+    if (gdCur() === "EW") stkBillLines().forEach(function (l) { if (stkCounts(l.code, l.asOn, cut)) m[l.code] = (m[l.code] || 0) + l.qty; });   /* two godowns: every purchase bill lands at the EW godown */
+    gdXfers().forEach(function (x) {   /* two godowns: a transfer leaves one the day it is sent, and lands in the other the day it is RECEIVED */
+      if (x.from === gdCur()) x.lines.forEach(function (l) { var k = String(l.code || "").trim(); if (k && stkCounts(k, x.asOn, cut)) { m[k] = (m[k] || 0) - (Number(l.q) || 0); if (l.desc && !desc[k]) desc[k] = l.desc; } });
+      else if (x.to === gdCur() && x.rcv) { var got = gdXferGot(x); Object.keys(got).forEach(function (k) { if (stkCounts(k, x.rcv.asOn, cut)) m[k] = (m[k] || 0) + got[k]; }); }
+    });   /* 6.9.607 - IN is the Tally bill */
+    gdChInLines(cut).forEach(function (l) { m[l.code] = (m[l.code] || 0) + l.q; if (l.desc && !desc[l.code]) desc[l.code] = l.desc; });   /* 6.9.917 / 1.150.0 - a challan from the other godown adds here */
+    return { m: m, desc: desc };
+  }
+  function stkReserved(skipId) {
+    var cut = stkCutoff(), m = {}, _bomV = stkBom();
+    ((S.data && S.data.challans) || []).forEach(function (c) {
+      if (!c || (skipId && c.id === skipId)) return;
+      if (stkChDead(c) || stkChOut(c) || gdOfDoc(c) !== gdCur()) return;   /* 6.9.607 - held = made, not yet dispatched */
+      stkExpand(chItems(c), _bomV).forEach(function (i) {
+        var k = String(i.code || "").trim();
+        if (k && cut[k] && stkCounts(k, c.createdAt, cut)) m[k] = (m[k] || 0) + (Number(i.qty) || 0);
+      });
+    });
+    return m;
+  }
+  function chStkMap(skipId) {
+    var cut = stkCutoff(), mv = stockMovementByCode().m, del = stockDeliveredByCode(), ret = stockReturnedByCode(), res = stkReserved(skipId), m = {};
+    Object.keys(cut).forEach(function (k) {
+      var onh = Math.round(((mv[k] || 0) - (del[k] || 0) + (ret[k] || 0)) * 100) / 100;
+      m[k] = { onhand: onh, free: Math.round((onh - (res[k] || 0)) * 100) / 100 };
+    });
+    return m;
+  }
+  function chItems(ch) { try { return JSON.parse(ch.itemsJson || "[]"); } catch (e) { return []; } }
+  function ensureStock(then) {
+    if (STOCK_LOADED || _stkLoading) { if (then && STOCK_LOADED) then(); return; }
+    _stkLoading = true;
+    api("stockList", {}, 30000).then(function (r) {
+      _stkLoading = false;
+      if (r && r.ok && Array.isArray(r.rows)) { S.stock = r.rows; try { codesIn(); } catch (e) { } STOCK_LOADED = true; if (then) then(); render(); }
+    }).catch(function () { _stkLoading = false; });
+  }
+  /* ==EW-STOCKREAD:END== */
+  /* 4.19.0 - HIS WORDS: "make provision to add spares, added spares with link to godown stock so that we can match with stock".
+     A spare is linked to its product in the godown catalogue (the code the stock is counted under) - kept as an audit row
+     "spare:stock" {spareId, code}, like its photo, because the spares tab has six fixed columns. The Spares list then shows,
+     for each spare: the godown stock (free / in hand, the Stock screen's own arithmetic), how many the engineers used this
+     month and in all, and the price (the spare's own, else the catalogue's). Every finished job writes "spare:used" with the
+     lines, so the count is exact. Engineers (service) may add a spare and link it; the price is the owner's. */
+  function spStockMap() {
+    var m = {};
+    ((S.data && S.data.audit) || []).forEach(function (a) {
+      if (!a || String(a.action || "") !== "spare:stock") return;
+      var d = sv2J(a.detail); if (!d.spareId) return;
+      var at = String(a.createdAt || ""); if (!m[d.spareId] || m[d.spareId].at < at) m[d.spareId] = { code: String(d.code || ""), desc: String(d.desc || ""), at: at };
+    });
+    return m;
+  }
+  function spStockOf(x) { var l = spStockMap()[x && x.id]; return l && l.code ? l : null; }
+  function spCatOf(code) { var k = String(code || "").toUpperCase(); return PRODUCTS.filter(function (p) { return String(p.code || "").toUpperCase() === k; })[0] || null; }
+  function spPrice(x) { var p = num(x && x.price); if (p) return p; var l = spStockOf(x), c = l ? spCatOf(l.code) : null; return c ? num(c.price) : 0; }
+  var _spStkC = null;
+  function spStock(code) {   /* {onhand, free} in the godown on screen, or null when never counted / not loaded */
+    if (!code) return null;
+    if (!STOCK_LOADED) { try { ensureStock(); } catch (e) { } return null; }
+    if (!_spStkC || Date.now() - _spStkC.at > 5000) _spStkC = { at: Date.now(), m: chStkMap("") };
+    return _spStkC.m[code] || _spStkC.m[String(code).toUpperCase()] || null;
+  }
+  function spStockCell(x, want) {
+    var l = spStockOf(x);
+    if (!l) return '<span class="meta" style="color:#b45309">not linked</span>';
+    if (!STOCK_LOADED) { try { ensureStock(); } catch (e) { } return '<span class="meta">loading&hellip;</span>'; }
+    var st = spStock(l.code);
+    if (!st) return '<span class="pill">never counted</span>';
+    var fr = Math.max(0, Math.round(st.free * 10) / 10), w = Number(want) || 0;
+    var col = fr <= 0 ? '#dc2626' : (w > fr ? '#d97706' : '#16a34a');
+    return '<b style="color:' + col + ';font-size:15px">' + fr + '</b> <span class="meta">free' + (st.onhand !== st.free ? ' &middot; ' + st.onhand + ' in hand' : '') + '</span>';
+  }
+  function spUsed() {   /* {spareId: {m: this month, all: ever}} from the "spare:used" rows */
+    var m = {}, mon = today().slice(0, 7);
+    ((S.data && S.data.audit) || []).forEach(function (a) {
+      if (!a || String(a.action || "") !== "spare:used") return;
+      var d = sv2J(a.detail); (d.lines || []).forEach(function (l) {
+        if (!l || !l.spareId) return; var o = m[l.spareId] || (m[l.spareId] = { m: 0, all: 0 });
+        o.all += Number(l.q) || 0; if (String(a.createdAt || "").slice(0, 7) === mon) o.m += Number(l.q) || 0;
+      });
+    });
+    return m;
+  }
   /* 4.10.0 - SPARES & PRICES, WITH THE PICTURE. The spares tab keeps its six columns (id, code,
      name, category, unit, price); the photo goes up like every other photo here and is kept as an
      audit row "spare:photo" {spareId, url, thumb} - the server writes a sheet row from its fixed
@@ -2956,24 +3222,30 @@ function ewmBuild(n, pre) {
     });
     return m;
   }
-  function spCanEdit() { return roleIs("admin"); }
+  function spCanEdit() { return canRecord(); }   /* 4.19.0 - engineers add spares and link them to the godown stock */
+  function spCanPrice() { return roleIs("admin"); }   /* the price stays the owner's */
   function viewSpares() {
     var ph = spPhotos(), q = sv2Key(S.spQ || ""), all = spares().slice().sort(function (a, b) { return alpha(String(a.category || ""), String(b.category || "")) || alpha(String(a.name || ""), String(b.name || "")); });
     var list = all.filter(function (x) { return !q || sv2Key([x.code, x.name, x.category].join(" ")).indexOf(q) >= 0; });
-    var noPrice = all.filter(function (x) { return !num(x.price); }).length;
+    var noPrice = all.filter(function (x) { return !spPrice(x); }).length;   /* 4.19.0 - a linked spare has its catalogue price */
     var h = EWI_CSS + '<div class="sv2bar"><button class="btn ghost" data-act="tab" data-k="' + (svEng() ? 'ejobs' : 'home') + '">&lsaquo; Back</button>' + (spCanEdit() ? '<button class="btn" data-act="sp-new">+ Add a spare</button>' : '') + '</div>' +
       '<h3 class="sec">Spares &amp; prices &mdash; ' + all.length + '</h3>' +
-      (noPrice ? '<div class="note warn">' + noPrice + ' spare' + (noPrice === 1 ? ' has' : 's have') + ' no price yet' + (spCanEdit() ? ' &mdash; tap Edit to set it.' : '.') + '</div>' : '') +
+      (noPrice ? '<div class="note warn">' + noPrice + ' spare' + (noPrice === 1 ? ' has' : 's have') + ' no price yet' + (spCanPrice() ? ' &mdash; tap Edit to set it.' : ' &mdash; the owner sets prices; until then a linked spare takes its catalogue price.') + '</div>' : '') +
       '<input id="sp_q" placeholder="Find a spare - name, code or category" value="' + esc(S.spQ || "") + '" autocomplete="off" style="margin-bottom:8px"/>';
     if (!list.length) return h + '<div class="empty">' + (all.length ? 'No spare matches.' : 'No spares yet.' + (spCanEdit() ? ' Add the first one.' : '')) + '</div>';
-    h += '<table class="ewt"><tr><th>Photo</th><th>Spare</th><th style="text-align:right">Price</th>' + (spCanEdit() ? '<th></th>' : '') + '</tr>' +
+    var U = spUsed(), nLink = all.filter(function (x) { return !spStockOf(x); }).length;
+    if (nLink) h += '<div class="note warn">' + nLink + ' spare' + (nLink === 1 ? ' is' : 's are') + ' not linked to the godown stock' + (spCanEdit() ? ' &mdash; Edit, then pick its product in the catalogue.' : '.') + '</div>';
+    h += '<div class="meta" style="margin:-2px 0 6px;font-size:12.5px">Godown stock = free in the godown (in hand less what undispatched challans hold). Used = fitted by the engineers on finished jobs.</div>';
+    h += '<div style="overflow-x:auto"><table class="ewt" style="width:100%;border-collapse:collapse"><tr><th>Photo</th><th>Spare &middot; godown product</th><th>Godown stock</th><th style="text-align:right">Used<br><span style="font-weight:400">month / all</span></th><th style="text-align:right">Price</th>' + (spCanEdit() ? '<th></th>' : '') + '</tr>' +
       list.map(function (x) {
-        var p = ph[x.id];
+        var p = ph[x.id], lk = spStockOf(x), cp = lk ? spCatOf(lk.code) : null, u = U[x.id] || { m: 0, all: 0 }, pr = spPrice(x);
         var img = p ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + (p.thumb ? 'data:image/jpeg;base64,' + esc(p.thumb) : esc(p.url)) + '" alt="" style="width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid #e2e8f0"/></a>' : '<span class="meta">&mdash;</span>';
-        return '<tr><td style="width:56px">' + img + '</td><td><b>' + esc(x.name || "") + '</b><div class="meta" style="font-size:12px">' + esc([x.code, x.category, x.unit ? "per " + x.unit : ""].filter(Boolean).join(" · ")) + '</div></td>' +
-          '<td class="q">' + (num(x.price) ? money(num(x.price)) : '<span style="color:#b45309">not set</span>') + '</td>' +
+        return '<tr><td style="width:56px">' + img + '</td><td><b>' + esc(x.name || "") + '</b><div class="meta" style="font-size:12px">' + esc([x.code, x.category, x.unit ? "per " + x.unit : ""].filter(Boolean).join(" · ")) + '</div>' +
+          (lk ? '<div class="meta" style="font-size:12px;color:#0f766e">&#128279; ' + esc(lk.code) + (cp || lk.desc ? ' &middot; ' + esc(String((cp && cp.desc) || lk.desc).slice(0, 60)) : '') + '</div>' : '') + '</td>' +
+          '<td>' + spStockCell(x, u.m) + '</td><td class="q">' + (u.m || u.all ? '<b>' + u.m + '</b> / ' + u.all : '-') + '</td>' +
+          '<td class="q">' + (pr ? money(pr) + (num(x.price) ? '' : '<div class="meta" style="font-size:11px">catalogue</div>') : '<span style="color:#b45309">not set</span>') + '</td>' +
           (spCanEdit() ? '<td><button class="btn gry sm" data-act="sp-edit" data-id="' + esc(x.id) + '" style="min-height:44px">Edit</button></td>' : '') + '</tr>';
-      }).join("") + '</table>';
+      }).join("") + '</table></div>';
     return h;
   }
   function spSheet() {
@@ -2983,19 +3255,44 @@ function ewmBuild(n, pre) {
       '<div class="grid2"><div><label>Code</label><input id="sp_code" value="' + esc(F.code || "") + '" placeholder="made for you if empty"/></div>' +
       '<div><label>Category</label><input id="sp_cat" list="sp_cats" value="' + esc(F.category || "") + '" placeholder="Softener, Filter, Pump..."/><datalist id="sp_cats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + '</datalist></div></div>' +
       '<div class="grid2"><div><label>Unit</label><input id="sp_unit" value="' + esc(F.unit || "Nos") + '"/></div>' +
-      '<div><label>Price (Rs)</label><input id="sp_price" inputmode="decimal" value="' + esc(F.price == null ? "" : String(F.price)) + '"/></div></div>' +
+      (spCanPrice() ? '<div><label>Price (Rs)</label><input id="sp_price" inputmode="decimal" value="' + esc(F.price == null ? "" : String(F.price)) + '"/></div></div>'
+        : '<div><label>Price (Rs)</label><div class="meta" style="padding-top:10px">' + (num(F.price) ? esc(money(num(F.price))) : 'the catalogue price of the linked product, until the owner sets one') + '</div></div></div>') +
+      spLinkHtml(F) +
       '<label>Photo of the spare</label><input type="file" accept="image/*" capture="environment" id="sp_pic"/>' +
       (F.pic ? '<div class="note ok">New photo ready &mdash; it goes up when you save.</div>' : (F.id && spPhotos()[F.id] ? '<div class="meta">A photo is on file; a new one replaces it.</div>' : '')) +
       '<div class="acts"><button class="btn gry" data-act="close">Cancel</button><button class="btn grow" data-act="sp-save">Save</button></div>';
   }
+  function spLinkHtml(F) {
+    catReady();
+    var h = '<label>Godown product (so its stock is matched)</label>';
+    if (F.stk) {
+      var c = spCatOf(F.stk), st = spStock(F.stk);
+      h += '<div class="card" style="padding:8px 10px;display:flex;align-items:center;gap:8px;border-color:#5eead4;background:#f0fdfa"><div style="flex:1;min-width:0"><b>&#128279; ' + esc(F.stk) + '</b><div class="meta">' + esc((c && c.desc) || F.stkDesc || "") + (c && num(c.price) ? ' &middot; ' + esc(money(num(c.price))) : '') + '</div>' +
+        '<div class="meta">' + (st ? 'Godown: <b>' + Math.max(0, st.free) + '</b> free, ' + st.onhand + ' in hand' : STOCK_LOADED ? 'never counted in the godown' : 'stock loading&hellip;') + '</div></div>' +
+        '<button class="btn gry sm" data-act="sp-unlink" style="min-height:44px">Change</button></div>';
+      return h;
+    }
+    h += '<input id="sp_stq" placeholder="Type the product name or code from the catalogue" value="' + esc(F.stq || "") + '" autocomplete="off"/>';
+    var q = sv2Key(F.stq || "");
+    if (!PRODUCTS.length) return h + '<div class="meta">The catalogue is loading&hellip;</div>';
+    if (q.length < 2) return h + '<div class="meta">Two letters or more, then pick it. A spare that is not in the godown can stay unlinked.</div>';
+    var hits = PRODUCTS.filter(function (p) { return sv2Key([p.code, p.desc, p.brand].join(" ")).indexOf(q) >= 0; }).slice(0, 8);
+    return h + (hits.length ? '<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">' + hits.map(function (p) {
+      var st = spStock(p.code);
+      return '<button class="btn gry" data-act="sp-link" data-k="' + esc(p.code) + '" style="min-height:48px;display:flex;justify-content:space-between;text-align:left;gap:8px"><span><b>' + esc(p.code) + '</b> ' + esc(String(p.desc || "").slice(0, 70)) + '</span>' +
+        '<span class="meta" style="white-space:nowrap">' + (st ? Math.max(0, st.free) + ' free' : '') + (num(p.price) ? ' &middot; ' + esc(money(num(p.price))) : '') + '</span></button>';
+    }).join("") + '</div>' : '<div class="meta">No product matches.</div>');
+  }
   function spKeep() {
     var F = S.sp; if (!F) return;
-    if (el("sp_name")) { F.name = val("sp_name"); F.code = val("sp_code"); F.category = val("sp_cat"); F.unit = val("sp_unit"); F.price = val("sp_price"); }
+    if (el("sp_name")) { F.name = val("sp_name"); F.code = val("sp_code"); F.category = val("sp_cat"); F.unit = val("sp_unit"); if (el("sp_price")) F.price = val("sp_price"); }
+    if (el("sp_stq")) F.stq = val("sp_stq");
   }
   function spSave(btn) {
     spKeep();
     var F = S.sp || {};
-    if (!spCanEdit()) { toast("Only the owner sets spare prices."); return; }
+    if (!spCanEdit()) { toast("Adding spares is for the service team and the owner."); return; }
+    if (!spCanPrice()) { var _o = F.id ? spares().filter(function (x) { return x.id === F.id; })[0] : null; F.price = _o ? _o.price : ""; }   /* 4.19.0 - the price stays the owner's */
     if (String(F.name || "").trim().length < 2) { toast("Type the name of the spare."); return; }
     var pr = String(F.price || "").replace(/,/g, "").trim();
     if (pr !== "" && !(num(pr) >= 0)) { toast("The price is a number in rupees."); return; }
@@ -3008,7 +3305,16 @@ function ewmBuild(n, pre) {
     if (btn) { btn.disabled = true; btn.textContent = "Saving…"; }
     var arr = (S.data.spares = S.data.spares || []), i = arr.indexOf(old); if (i >= 0) arr[i] = row; else arr.push(row);
     saveRow("spares", row);
-    var pic = F.pic; S.sp = null; S.sheet = null; render();
+    /* 4.19.0 - the godown link, when it changed */
+    var _lk0 = spStockOf(row) || {};
+    if (String(F.stk || "") !== String(_lk0.code || "")) {
+      var _c = spCatOf(F.stk), la = { id: mintId("SPS"), createdAt: new Date().toISOString(), actor: S.user || "", action: "spare:stock", target: row.code + " " + row.name,
+        detail: JSON.stringify({ spareId: row.id, code: String(F.stk || ""), desc: String((_c && _c.desc) || F.stkDesc || "") }), ip: "" };
+      (S.data.audit = S.data.audit || []).push(la); saveRow("audit", la);
+    }
+    var pic = F.pic, _back = F.fromFin; S.sp = null; S.sheet = null;
+    if (_back && S.fin) { S.fin.parts = S.fin.parts || {}; S.fin.parts[row.id] = (Number(S.fin.parts[row.id]) || 0) + 1; S.fin.pq = ""; S.sheet = sv2FinSheet(); }   /* back to the Finish sheet, the new spare on it */
+    render();
     toast(row.name + " saved" + (row.price !== "" ? " at " + money(row.price) : "") + (pic ? " — the photo is going up." : "."));
     if (pic) api("pdfHost", { pdfBase64: pic.b64, filename: ("spare-" + row.code + "-" + Date.now() + ".jpg").replace(/[^\w.-]+/g, "_"), mime: "image/jpeg" }, 240000)
       .then(function (r) {
@@ -3522,7 +3828,7 @@ function ewmBuild(n, pre) {
   function svVisitCharge(t) { return Math.max(SV_MIN_CHARGE, num(tkRateFor(tkInstall(t) ? "Repair" : "Labour job"))); }
   function svPartsOf(F) {
     var out = [], P = (F && F.parts) || {};
-    spares().forEach(function (x) { var q = Number(P[x.id]) || 0; if (q > 0) out.push({ id: x.id, name: String(x.name || ""), code: String(x.code || ""), unit: String(x.unit || ""), q: q, price: num(x.price), amt: q * num(x.price) }); });
+    spares().forEach(function (x) { var q = Number(P[x.id]) || 0, pr = spPrice(x), lk = spStockOf(x); if (q > 0) out.push({ id: x.id, name: String(x.name || ""), code: String(x.code || ""), stk: lk ? lk.code : "", unit: String(x.unit || ""), q: q, price: pr, amt: q * pr }); });
     return out;
   }
   function svPartsAmt(F) { return svPartsOf(F).reduce(function (a, p) { return a + p.amt; }, 0); }
@@ -3531,14 +3837,15 @@ function ewmBuild(n, pre) {
     var h = '<div class="card" style="padding:10px;margin-top:8px"><div style="font-weight:800">Spares used' + (used.length ? ' &middot; ' + used.length : '') + '</div>';
     if (!all.length) return h + '<div class="meta">The spares list is empty - the owner adds spares and prices in Spares &amp; prices.</div></div>';
     if (used.length) h += '<table class="ewt" style="width:100%;border-collapse:collapse;margin-top:6px"><tr><th style="text-align:left">Spare</th><th style="text-align:center">Qty</th><th style="text-align:right">' + (charged ? 'Amount' : 'Price') + '</th></tr>' +
-      used.map(function (p) { return '<tr><td><b>' + esc(p.name) + '</b>' + (p.price ? '' : '<div class="meta" style="color:#b45309">no price on the list</div>') + '</td>' +
+      used.map(function (p) { return '<tr><td><b>' + esc(p.name) + '</b>' + (p.price ? '' : '<div class="meta" style="color:#b45309">no price on the list</div>') + '<div class="meta" style="font-size:12px">godown: ' + spStockCell({ id: p.id }, p.q) + '</div></td>' +
         '<td style="white-space:nowrap;text-align:center"><button class="btn gry sm" data-act="sv-pq" data-id="' + esc(p.id) + '" data-k="-1" style="min-width:44px;min-height:44px">&minus;</button> <b>' + p.q + '</b> <button class="btn gry sm" data-act="sv-pq" data-id="' + esc(p.id) + '" data-k="1" style="min-width:44px;min-height:44px">+</button></td>' +
         '<td style="text-align:right;white-space:nowrap">' + (charged ? esc(money(p.amt)) : '<span class="meta">free</span>') + '</td></tr>'; }).join("") + '</table>';
     h += '<input id="sv_pq" placeholder="Find a spare - name or code" value="' + esc(F.pq || "") + '" autocomplete="off" style="margin-top:8px"/>';
     var hits = all.filter(function (x) { return !P[x.id] && (!q || sv2Key([x.code, x.name, x.category].join(" ")).indexOf(q) >= 0); }).slice(0, q ? 12 : 6);
     h += '<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">' + hits.map(function (x) {
-      return '<button class="btn gry" data-act="sv-pq" data-id="' + esc(x.id) + '" data-k="1" style="min-height:48px;justify-content:space-between;display:flex;text-align:left"><span>+ ' + esc(x.name || "") + '</span><span class="meta">' + (num(x.price) ? esc(money(num(x.price))) : 'no price') + '</span></button>';
-    }).join("") + '</div></div>';
+      var _st = spStockOf(x) ? spStock(spStockOf(x).code) : null;
+      return '<button class="btn gry" data-act="sv-pq" data-id="' + esc(x.id) + '" data-k="1" style="min-height:48px;justify-content:space-between;display:flex;text-align:left"><span>+ ' + esc(x.name || "") + '</span><span class="meta">' + (_st ? Math.max(0, _st.free) + ' in godown &middot; ' : '') + (spPrice(x) ? esc(money(spPrice(x))) : 'no price') + '</span></button>';
+    }).join("") + '</div>' + (spCanEdit() ? '<button class="btn ghost full" data-act="sp-newfin" style="min-height:48px;margin-top:6px">+ A spare not on the list</button>' : '') + '</div>';
     return h;
   }
   function tkRateFor(type) { var r = tkRates()[TK_JOB[type] || "Repair"]; return r != null && r !== "" ? String(Number(r) || 0) : ""; }
@@ -3977,7 +4284,12 @@ function ewmBuild(n, pre) {
     h += '<h3 class="sec">My jobs &mdash; ' + mine.length + '</h3>' + (mine.length ? svJobTable(mine) : '<div class="empty">No job on you. Take one from the list below.</div>');
     if (myPay.length) h += '<h3 class="sec warn">Money to collect &mdash; ' + myPay.length + '</h3>' + svJobTable(myPay);
     if (free.length) h += '<h3 class="sec warn">Waiting for an engineer &mdash; ' + free.length + (town ? ' <span class="meta">(' + esc(town.charAt(0).toUpperCase() + town.slice(1)) + ' first)</span>' : '') + '</h3>' + svJobTable(free.slice(0, 15));
-    if (due.length) h += '<h3 class="sec">Service calls due &mdash; ' + due.length + '</h3>' + svDueTable(due.slice(0, 12)) + (due.length > 12 ? '<button class="btn gry full" data-act="sv2-go" data-k="over" style="min-height:48px">See all ' + due.length + '</button>' : '');
+    /* 4.19.0 - "1014 days overdue" on top of the list: a machine never marked serviced since it was put in. Those over 6
+       months late are folded under one line (a call to ask if he still wants service, or the office closes it); the list
+       starts with the ones that can still be saved. */
+    var dueNow = due.filter(function (x) { var n = dueDays(x); return n === null || n >= -180; }), dueOld = due.filter(function (x) { var n = dueDays(x); return n !== null && n < -180; });
+    if (dueNow.length) h += '<h3 class="sec">Service calls due &mdash; ' + dueNow.length + '</h3>' + svDueTable(dueNow.slice(0, 12)) + (dueNow.length > 12 ? '<button class="btn gry full" data-act="sv2-go" data-k="over" style="min-height:48px">See all ' + due.length + '</button>' : '');
+    if (dueOld.length) h += '<details style="margin-top:10px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:#475569">Over 6 months late &mdash; ' + dueOld.length + ' <span class="meta" style="margin-left:6px">(never marked serviced - call once: still want service? else the office closes it)</span></summary>' + svDueTable(dueOld.slice(0, 30)) + '</details>';
     if (others.length) h += '<h3 class="sec">With the other engineer &mdash; ' + others.length + '</h3>' + svJobTable(others.slice(0, 10));
     return h + svLegend();
   }
@@ -4059,9 +4371,10 @@ function ewmBuild(n, pre) {
               function () { svTgHold(text); });
     } catch (e) { svTgHold(text); }
   }
-  function svReceiptText(t, chg, got, mode, out, cv) {
+  function svReceiptText(t, chg, got, mode, out, cv, parts, visit) {
     var L = ["Namaste " + String(t.client || t.name || "") + ",", "Energy World service visit today (" + dstr(today()) + ")" + (t.ref ? " - " + t.ref : "") + ".", "Work done: " + String(out || "")];
-    if (chg > 0) { L.push("Service charge: " + money(chg)); L.push(got > 0 ? "Received: " + money(got) + " by " + mode + (got + 0.5 < chg ? " (balance " + money(chg - got) + ")" : "") : "Payment pending: " + money(chg)); }
+    if (chg > 0 && parts && parts.length) { L.push("Visit charge: " + money(visit)); parts.forEach(function (p) { L.push(p.name + " x" + p.q + ": " + money(p.amt)); }); L.push("Total: " + money(chg)); L.push(got > 0 ? "Received: " + money(got) + " by " + mode + (got + 0.5 < chg ? " (balance " + money(chg - got) + ")" : "") : "Payment pending: " + money(chg)); }   /* 4.19.0 - the spares, line by line */
+    else if (chg > 0) { L.push("Service charge: " + money(chg)); L.push(got > 0 ? "Received: " + money(got) + " by " + mode + (got + 0.5 < chg ? " (balance " + money(chg - got) + ")" : "") : "Payment pending: " + money(chg)); }
     else L.push("No charge - " + String((cv && cv.txt) || "covered") + ".");
     L.push("If the amount paid is different from this message, please call Energy World, Panipat at once.");
     L.push("Thank you.");
@@ -4525,6 +4838,11 @@ function ewmBuild(n, pre) {
         partsUsed: _parts.map(function (p) { return p.name + " x" + p.q; }).join(", "), partsAmt: _pAmt,
         total: chg, collected: got, balance: chg - got, notes: "Complaint " + (t.ref || "") + ": " + F.out + (_note ? " - " + _note : "") + (cv.ok && !chg ? " (" + cv.txt + ")" : "") + (g.lat ? " [gps " + g.lat + "," + g.lng + "]" : ""), updatedAt: new Date().toISOString() };
       saveRow("visits", row); try { applyJournal(); } catch (e) { }
+      if (_parts.length) {   /* 4.19.0 - the spares used, line by line, for matching against the godown stock */
+        var _su = { id: mintId("SPU"), createdAt: new Date().toISOString(), actor: S.user || "", action: "spare:used", target: String(t.ref || t.id || ""),
+          detail: JSON.stringify({ visitId: row.id, ref: t.ref || "", client: row.client, charged: _charged ? 1 : 0, lines: _parts.map(function (p) { return { spareId: p.id, code: p.code, stock: p.stk, name: p.name, q: p.q, price: _charged ? p.price : 0 }; }) }), ip: "" };
+        (S.data.audit = S.data.audit || []).push(_su); saveRow("audit", _su);
+      }
       var tk = tkAll().filter(function (x) { return x.id === t.id; })[0] || t;
       var outW = chg > 0 ? "Service charge" : (cv.ok ? (cv.amc ? "Free under AMC" : "Free under warranty") : "Other");
       tkMove(tk, { to: "Resolved", outcome: outW, job: F.out, charge: chg, visitId: row.id, eng: S.user, gps: g.lat ? g : undefined, note: F.out + (_note ? " - " + _note : "") + (F.got === "no" ? " - not paid: " + F.why : "") });
@@ -4537,7 +4855,7 @@ function ewmBuild(n, pre) {
         svTellOwner(line);
         var mob = cxMob(t.mobile);
         S.fin = null; S.sheet = null; bust(); sv2Bust();
-        S.cxTell = { ref: t.ref, name: who, mobile: mob.length === 10 ? mob : "", text: svReceiptText(t, chg, got, mode, F.out, cv) };
+        S.cxTell = { ref: t.ref, name: who, mobile: mob.length === 10 ? mob : "", text: svReceiptText(t, chg, got, mode, F.out, cv, _charged ? _parts : [], rate) };
         S.sheet = sheetCxTell(); render();
       };
       var _pic = mode === "Cash" ? F.cashPic : mode === "UPI" ? F.upiPic : null;   /* 4.7.0 - the UPI screenshot goes up the same way */
@@ -6804,6 +7122,11 @@ function ewmBuild(n, pre) {
       spKeep(); var f = spi.files && spi.files[0]; if (!f) return;
       picRead(f, "spare").then(function (p) { if (!S.sp) return; S.sp.pic = p; S.sheet = spSheet(); render(); }).catch(function () { toast("Could not read that photo."); });
     });
+    var spst = el("sp_stq");   /* 4.19.0 */
+    if (spst) spst.addEventListener("input", function () {
+      spKeep(); S.sheet = spSheet(); render();
+      var q5 = el("sp_stq"); if (q5) { try { q5.focus({ preventScroll: true }); q5.setSelectionRange(q5.value.length, q5.value.length); } catch (e) { } }
+    });
     var svpq = el("sv_pq");   /* 4.18.0 - the spares search on the Finish sheet filters as he types */
     if (svpq) svpq.addEventListener("input", function () {
       if (!S.fin) return; sv2FinKeep(); S.sheet = sv2FinSheet(); render();
@@ -7101,8 +7424,11 @@ function ewmBuild(n, pre) {
     if (act === "ewi-qsave") { ewiQuickSave(); return; }
     if (act === "nc-more") { S.ncLim = (S.ncLim || 30) + 30; render(); return; }
     if (act === "sp-new") { S.sp = { unit: "Nos" }; S.sheet = spSheet(); render(); return; }
-    if (act === "sp-edit") { var _sx = spares().filter(function (x) { return x.id === id; })[0]; if (!_sx) return; S.sp = { id: _sx.id, code: _sx.code, name: _sx.name, category: _sx.category, unit: _sx.unit, price: _sx.price }; S.sheet = spSheet(); render(); return; }
+    if (act === "sp-edit") { var _sx = spares().filter(function (x) { return x.id === id; })[0]; if (!_sx) return; S.sp = { id: _sx.id, code: _sx.code, name: _sx.name, category: _sx.category, unit: _sx.unit, price: _sx.price, stk: (spStockOf(_sx) || {}).code || "", stkDesc: (spStockOf(_sx) || {}).desc || "" }; S.sheet = spSheet(); render(); return; }
     if (act === "sp-save") { spSave(t); return; }
+    if (act === "sp-link") { spKeep(); if (S.sp) { S.sp.stk = t.getAttribute("data-k"); var _lc = spCatOf(S.sp.stk); S.sp.stkDesc = (_lc && _lc.desc) || ""; if (!String(S.sp.name || "").trim() && _lc) S.sp.name = _lc.desc; S.sp.stq = ""; S.sheet = spSheet(); render(); } return; }
+    if (act === "sp-unlink") { spKeep(); if (S.sp) { S.sp.stk = ""; S.sheet = spSheet(); render(); } return; }
+    if (act === "sp-newfin") { sv2FinKeep(); S.sp = { unit: "Nos", fromFin: 1, name: S.fin ? String(S.fin.pq || "") : "" }; S.sheet = spSheet(); render(); return; }
     if (act === "ewi-f") { S.ewiF = t.getAttribute("data-k"); S.ewiLim = 40; render(); return; }
     if (act === "ewi-more") { S.ewiLim = (S.ewiLim || 40) + 40; render(); return; }
     if (act === "ewi-save") { ewiSave(); return; }
