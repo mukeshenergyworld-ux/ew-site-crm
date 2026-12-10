@@ -11,7 +11,8 @@ var ctx = {
   el: function () { return sel; }, esc: function (s) { return String(s); },
   alpha: function (a, b) { return a < b ? -1 : a > b ? 1 : 0; }
 };
-var F = H.lift("team", ["ppkTrade", "ppkHit", "ewNameHit", "ppkSugHtml"], ctx, []);
+if (!ctx.isCancelled) ctx.isCancelled = function () { return false; };   /* 6.9.1109 - pickers leave merged / set-aside partners out (partnerGone) */
+var F = H.lift("team", ["ppkTrade", "ppkHit", "ewNameHit", "ppkSugHtml", "partnerGone", "partnerMergeMap"], ctx, ["_pmCache", "_pmKey"]);
 var a = ctx.S.data.associates;
 H.eq("digits typed whole find a mobile saved with a space", F.ppkHit(a[0], "7864044000"), true);
 H.eq("...and with +91 and a dash", F.ppkHit(a[1], "9812011111"), true);
