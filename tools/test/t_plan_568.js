@@ -62,4 +62,6 @@ H.ok("quote: summary shows each group's value before GST, GST, total", /x\.gst =
 var gx = H.lift("team", ["gstExtraBrand"], {});
 H.ok("GST-extra brands: TOTO, Oyster Lifestyle, FIMA Carlo Frattini warn; Jaquar does not", gx.gstExtraBrand("TOTO") && gx.gstExtraBrand("Oyster Lifestyle") && gx.gstExtraBrand("fima") && !gx.gstExtraBrand("Jaquar") && !gx.gstExtraBrand(""));
 H.ok("builder shows the amber warning and the PDF toasts it", /_gw = !_gi && gstExtraBrand\(b\)/.test(src) && /not ticked GST extra - this quote shows their prices as GST Incl\./.test(src));
+/* 6.9.1115 - the review line under the builder table follows the same GST rule as the PDF */
+H.ok("review line: 18% only on the ticked brands, others named GST Incl., grand total incl. all taxes", /if \(_gb\[i\.brand\]\) \{ _gOn \+= /.test(src) && /Grand total incl\. all taxes ' \+ money\(tt\.net \+ _gOn\)/.test(src));
 H.done();
