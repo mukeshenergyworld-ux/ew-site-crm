@@ -273,7 +273,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       button: function () { return '<button type="button" class="ewthm" onclick="ewTheme.next(this)">' + ewtLabel() + '</button>'; }
     };
   })();
-  var APP_VERSION = "1.37.0";   /* 1.37.0 (10 Dec 2026) - "Office copy (stock)" on a quote: the same PDF stamped OFFICE COPY - NOT FOR THE CLIENT, with a last page of each line's free stock in the coloured circle (stkOfficeDoc). WhatsApp never sends it. */  /* before: */   /* 1.36.0 (10 Dec 2026) - HIS WORDS: "while making quote ... show in a small circle qty of item in stock": every product in Find a product and In the quote carries the free stock in a circle (==EW-STOCKREAD== + ==EW-STKDOT==, the Challan app's own arithmetic); the Tools button round, top right. */  /* before: */   /* 1.35.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.34.0 - 1.34.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.33.0 - 1.33.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 1.32.0 - 1.32.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.31.0 - 1.31.0 (6 Dec 2026) - HIS WORDS: "executive will enter location of each site before material starts to dispatch". Every site sheet shows its location with a Navigate button, or an amber "No site location yet" with two ways to set it: paste the Google Maps link, or "I am at the site - use my location". The godown sees it on the challan. 1.30.1 - 1.30.1 (1 Dec 2026) - a quote whose brand is set to "net rate only" in the CRM prints that brand with no list price and no discount % here too. 1.30.0 - 1.30.0 (1 Dec 2026) - HIS EIGHT STAGES: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Old names read as one of them, and a site moves forward by itself from what his challans supplied, never back (CRM 6.9.1090). 1.29.0 - 1.29.0 (1 Dec 2026) - HIS RULE: one mobile, one person, his sites under him (CRM 6.9.1085). New client: a number that is a client's offers Quote him or "+ New site for <him>" (his name then the site, his district and partners carried over); a partner's or staff number cannot become a client. "Another site - save him" with any name is gone. 1.28.0 - 1.28.0 (27 Nov 2026) - HIS WORDS: "executive can see their daily visit log with site pic and site location, can see area wise site details and visit log, provide to enter site location at the time of visit entry, in future he can see nearby sites for that location, if executive type model town then he can see how many sites he has visited and entered for that area, clicking a site will show how many times that site visited and which brands are quoted, which brands we won at site, which brands still to quote, executive can see at top of app - sale this month, collection this month, total pending - in attractive table format ... type initial name or initial phone no will show drop down to select" and "show executive score to him ... salary X 4 time or something that we have designed for executives, also include that incentive for timely payment collection". My day opens with the month table (sale, collection, pending), his Scorecard, the plan slabs as multiples of salary and the payment-speed slabs. A Visit log by day with photos and the map. An Areas tab. The first visit with GPS fixes a site's location; Near me looks 1 km round and says how far. Plumber / architect boxes drop down by name, code or the first digits of the mobile. */
+  var APP_VERSION = "1.38.0";   /* 1.38.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.37.0 (10 Dec 2026) - "Office copy (stock)" on a quote: the same PDF stamped OFFICE COPY - NOT FOR THE CLIENT, with a last page of each line's free stock in the coloured circle (stkOfficeDoc). WhatsApp never sends it. */  /* before: */   /* 1.36.0 (10 Dec 2026) - HIS WORDS: "while making quote ... show in a small circle qty of item in stock": every product in Find a product and In the quote carries the free stock in a circle (==EW-STOCKREAD== + ==EW-STKDOT==, the Challan app's own arithmetic); the Tools button round, top right. */  /* before: */   /* 1.35.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.34.0 - 1.34.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.33.0 - 1.33.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 1.32.0 - 1.32.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.31.0 - 1.31.0 (6 Dec 2026) - HIS WORDS: "executive will enter location of each site before material starts to dispatch". Every site sheet shows its location with a Navigate button, or an amber "No site location yet" with two ways to set it: paste the Google Maps link, or "I am at the site - use my location". The godown sees it on the challan. 1.30.1 - 1.30.1 (1 Dec 2026) - a quote whose brand is set to "net rate only" in the CRM prints that brand with no list price and no discount % here too. 1.30.0 - 1.30.0 (1 Dec 2026) - HIS EIGHT STAGES: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Old names read as one of them, and a site moves forward by itself from what his challans supplied, never back (CRM 6.9.1090). 1.29.0 - 1.29.0 (1 Dec 2026) - HIS RULE: one mobile, one person, his sites under him (CRM 6.9.1085). New client: a number that is a client's offers Quote him or "+ New site for <him>" (his name then the site, his district and partners carried over); a partner's or staff number cannot become a client. "Another site - save him" with any name is gone. 1.28.0 - 1.28.0 (27 Nov 2026) - HIS WORDS: "executive can see their daily visit log with site pic and site location, can see area wise site details and visit log, provide to enter site location at the time of visit entry, in future he can see nearby sites for that location, if executive type model town then he can see how many sites he has visited and entered for that area, clicking a site will show how many times that site visited and which brands are quoted, which brands we won at site, which brands still to quote, executive can see at top of app - sale this month, collection this month, total pending - in attractive table format ... type initial name or initial phone no will show drop down to select" and "show executive score to him ... salary X 4 time or something that we have designed for executives, also include that incentive for timely payment collection". My day opens with the month table (sale, collection, pending), his Scorecard, the plan slabs as multiples of salary and the payment-speed slabs. A Visit log by day with photos and the map. An Areas tab. The first visit with GPS fixes a site's location; Near me looks 1 km round and says how far. Plumber / architect boxes drop down by name, code or the first digits of the mobile. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -6760,7 +6760,7 @@ table.att td.ok,table.att td.no{font-size:16px}
 (function () {
     "use strict";
     var CO_GAS = "https://script.google.com/macros/s/AKfycbxXTOOJNJL3uQyuf7z81sSkFCVVXvt8MPuWHb5H8G09PFsCt-I-7esIDJ-tvuT1AP0A/exec";
-    var TT = "ew_tools_session", MINI = "ew_tools_mini", FRESH = 10 * 60000, LATE = 30;
+    var TT = "ew_tools_session", MINI = "ew_tools_mini", FRESH = 10 * 60000, FRESH_START = 30 * 60000, LATE = 30, QK = "ew_tools_q";   /* 10 Dec 2026 - the whole list is read when the sheet is opened (if older than 10 min) and on app start only if older than 30 min - no more a whole-list read on every app opening on every phone */
     var p = String(location.pathname || "");
     var SK = /\/challan\//.test(p) ? "ew_challan_session" : /\/service\//.test(p) ? "ew_service_session" : /\/visit\//.test(p) ? "ew_vq_session" : /\/team\//.test(p) ? "ew_team_session" : /\/collect\//.test(p) ? "ew_collect_session" : "";   /* 7 Dec 2026 - and the CRM and the Payment app: "a complete tool tracking and transfer in every app" */
     if (!SK) return;
@@ -6772,7 +6772,11 @@ table.att td.ok,table.att td.no{font-size:16px}
     function days(iso) { var t = Date.parse(iso); return isNaN(t) ? 0 : Math.max(0, Math.floor((Date.now() - t) / 86400000)); }
     function me() { var s = g(SK); return s && s.user ? s : null; }
     function tok() { var s = me(), t = g(TT); return s && t && t.tok && key(t.user) === key(s.user) ? String(t.tok) : ""; }
-    function post(b) { return fetch(CO_GAS, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }); }
+    function post(b, ms) {   /* 10 Dec 2026 - a call that hangs is given up after 2.5 min, so it does not block the phone's other calls */
+      var ac = typeof AbortController === "function" ? new AbortController() : null, tm = ac ? setTimeout(function () { try { ac.abort(); } catch (e) { } }, ms || 150000) : 0;
+      return fetch(CO_GAS, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(b), signal: ac ? ac.signal : undefined })
+        .then(function (r) { clearTimeout(tm); return r.json(); }, function (e) { clearTimeout(tm); throw e; });
+    }
     function login(pin) {
       var s = me(); if (!s || !pin) return Promise.resolve(false);
       return post({ action: "tkLogin", user: s.user, pin: String(pin), app: "Tools in " + SK.replace(/^ew_|_session$/g, "") }).then(function (r) {
@@ -6784,9 +6788,10 @@ table.att td.ok,table.att td.no{font-size:16px}
       var m = g(MINI), s = me();
       if (m && s && key(m.user) === key(s.user) && m.ver === 2) {   /* 7 Dec 2026 - ver 2 carries make, value, photo; an older copy waits for the pull */ T.tools = m.tools || []; T.at = m.at || 0; if (m.dir) T.dir = m.dir; if (m.log) T.log = m.log; }
     }
-    function pull(force) {
+    function pull(force, fresh) {
       var s = me(); if (!s || T.busy) return Promise.resolve();
-      if (!force && Date.now() - T.at < FRESH) return Promise.resolve();
+      if (!force && Date.now() - T.at < (fresh || FRESH)) return Promise.resolve();
+      if (qJobs().length) { drain(); return Promise.resolve(); }   /* 10 Dec 2026 - saves first; the list is read after them */
       var t = tok();
       if (!t) {
         if (s.pin) { T.busy = true; return login(s.pin).then(function (ok) { T.busy = false; if (ok) return pull(true); T.at = Date.now(); draw(); }); }
@@ -6797,6 +6802,7 @@ table.att td.ok,table.att td.no{font-size:16px}
         T.busy = false;
         if (!r || !r.ok) { if (r && r.out) { try { localStorage.removeItem(TT); } catch (e) { } T.msg = "need-pin"; } else T.msg = "The tool list did not load - try Refresh."; draw(); return; }
         T.tools = (r.tools || []).filter(function (x) { return !x.off; }).map(ewtPub);
+        qJobs().forEach(qApply);   /* a take / give made while the list was being read stays shown */
         if (r.dir) T.dir = { partners: r.dir.partners || [], sites: r.dir.sites || [], staff: r.dir.staff || [] };
         T.at = Date.now(); T.msg = ""; T.log = { moves: (r.moves || []).slice(-400).map(ewtMvPub), events: (r.events || []).slice(-300).map(ewtEvPub) };
         put(MINI, { ver: 2, user: s.user, at: T.at, tools: T.tools, dir: T.dir, log: T.log }); draw();
@@ -6810,16 +6816,62 @@ table.att td.ok,table.att td.no{font-size:16px}
     function ewtMvPub(x) { return { i: String(x.tid || ""), at: String(x.at || ""), k: String(x.kind || ""), f: [WHO[x.fType] || x.fType || "", x.fName || ""].filter(Boolean).join(" "), to: [WHO[x.tType] || x.tType || "", x.tName || ""].filter(Boolean).join(" ") + (x.tSite && x.tSite !== x.tName ? " at " + x.tSite : ""), by: String(x.by || ""), note: String(x.note || "") }; }
     function ewtEvPub(x) { return { i: String(x.tid || ""), at: String(x.at || ""), k: String(x.kind || ""), note: String(x.note || ""), amt: Number(x.amount) || 0, who: String(x.who || ""), rec: String(x.recovered || "") === "Y", by: String(x.by || ""), ph: String(x.photo || "") }; }
     /* ---- TAKE / GIVE, from the sheet (the server's "move": who it goes to, and a line in the hand-over log) ---- */
-    function ewtMove(x, to) {
+    /* 10 Dec 2026 - HIS WORDS: "its taking long time in adding or deleting a thing, that why that not traced thing happended" -
+       and then "apply all suggestion" (this one: Take / Give in every app saved at once). MEASURED: one tool call 1.5 s, but the
+       server can take 40 s and more when it is busy; the sheet used to say "Saving…" and wait for it, and "No signal - not saved"
+       lost the hand-over. NOW a Take / Give is shown at once (an hourglass on the row) and kept in this phone's OUTBOX
+       (shared by every EW app on this phone), sent one at a time, in order; no signal or a closed app loses nothing - it goes
+       when the app is opened again or the signal comes back (3 s, 6 s, 12 s ... 1 min). A refusal from the server (e.g. not
+       allowed) is shown and the list is read again, so the screen is never left showing what was not saved. */
+    function qGet() { var q = g(QK), s = me(); return q && s && key(q.user) === key(s.user) && Array.isArray(q.jobs) ? q : { user: s ? s.user : "", jobs: [] }; }
+    function qJobs() { return qGet().jobs; }
+    function qPut(q) { put(QK, q); }
+    function qApply(j) {
+      T.tools = T.tools.map(function (z) {
+        if (z.i !== j.tid) return z;
+        var y = {}; for (var k in z) y[k] = z[k];
+        y.t = j.to.type; y.h = j.to.type === "godown" ? "Godown" : (j.to.name || ""); y.s = j.to.type === "site" ? (j.to.name || "") : (j.to.site || ""); y.since = j.at; y.pend = 1; return y;
+      });
+    }
+    function qSave() { var s = me(); put(MINI, { ver: 2, user: s ? s.user : "", at: T.at, tools: T.tools, dir: T.dir, log: T.log }); }
+    var _qRun = 0, _qT = 0;
+    function drain() {
+      clearTimeout(_qT); _qT = 0;
+      var q = qGet(), j = q.jobs[0]; if (!j || _qRun) return;
+      if (q.lock && Date.now() - q.lock < 160000 && q.lockBy !== T.me) { _qT = setTimeout(drain, 20000); return; }   /* another EW app on this phone is sending it */
       var t = tok(); if (!t) { T.msg = "need-pin"; draw(); return; }
-      T.busy = true; T.mvSay = "Saving…"; draw();
-      post({ action: "tkStaff", op: "move", tkTok: t, tids: [x.i], tType: to.type, tName: to.name || "", tRef: to.ref || "", tCode: to.code || "", tSite: to.site || "", note: to.note || "" }).then(function (r) {
-        T.busy = false;
-        if (!r || !r.ok) { T.mvSay = (r && r.err) || "Not saved - try again."; draw(); return; }
-        (r.tools || []).forEach(function (y) { var p = ewtPub(y); T.tools = T.tools.map(function (z) { return z.i === p.i ? p : z; }); });
-        var s = me(); put(MINI, { ver: 2, user: s ? s.user : "", at: Date.now(), tools: T.tools, dir: T.dir, log: T.log });
-        T.mv = null; T.mvSay = ""; T.msg = x.c + " " + (to.type === "godown" ? "is back in the godown." : (to.type === "staff" && s && key(to.name) === key(s.user) ? "is with you now." : "handed to " + to.name + (to.site && to.site !== to.name ? " at " + to.site : "") + ".")); draw();
-      }).catch(function () { T.busy = false; T.mvSay = "No signal - not saved."; draw(); });
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      _qRun = 1; q.lock = Date.now(); q.lockBy = T.me; qPut(q);
+      var done = function () { _qRun = 0; var q2 = qGet(); delete q2.lock; delete q2.lockBy; qPut(q2); };
+      post({ action: "tkStaff", op: "move", tkTok: t, tids: [j.tid], tType: j.to.type, tName: j.to.name || "", tRef: j.to.ref || "", tCode: j.to.code || "", tSite: j.to.site || "", note: j.to.note || "" }).then(function (r) {
+        var q2 = qGet();
+        if (r && r.ok) {
+          q2.jobs = q2.jobs.filter(function (x) { return x.id !== j.id; }); qPut(q2); done();
+          (r.tools || []).forEach(function (y) { var p = ewtPub(y); T.tools = T.tools.map(function (z) { return z.i === p.i ? p : z; }); });
+          q2.jobs.forEach(qApply);
+          T.log.moves = (T.log.moves || []).concat([{ i: j.tid, at: new Date().toISOString(), k: "Handed over", f: "", to: (WHO[j.to.type] || j.to.type) + " " + (j.to.type === "godown" ? "" : j.to.name || ""), by: (me() || {}).user || "", note: j.to.note || "" }]);
+          qSave(); if (T.say && T.say.id === j.id) T.say = null; draw();
+          if (q2.jobs.length) drain(); else pull(true);
+          return;
+        }
+        if (r && r.out) { try { localStorage.removeItem(TT); } catch (e) { } done(); T.msg = "need-pin"; draw(); return; }
+        /* refused: say it, drop it, read the list again so the screen shows the truth */
+        q2.jobs = q2.jobs.filter(function (x) { return x.id !== j.id; }); qPut(q2); done();
+        T.msg = j.code + " NOT handed over: " + ((r && r.err) || "the server said no") + "."; T.at = 0; draw(); pull(true);
+      }).catch(function () {
+        done(); var q2 = qGet(), jj = q2.jobs.filter(function (x) { return x.id === j.id; })[0];
+        if (jj) { jj.tries = (jj.tries || 0) + 1; qPut(q2); }
+        _qT = setTimeout(drain, Math.min(60000, 3000 * Math.pow(2, Math.min(5, (jj ? jj.tries : 1) - 1)))); draw();
+      });
+    }
+    function ewtMove(x, to) {
+      var s = me(); if (!s) return;
+      var j = { id: "Q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), tid: x.i, code: x.c, to: { type: to.type, name: to.name || "", ref: to.ref || "", code: to.code || "", site: to.site || "", note: to.note || "" }, at: new Date().toISOString(), tries: 0 };
+      var q = qGet(); q.user = s.user; q.jobs.push(j); qPut(q);
+      qApply(j); qSave();
+      T.mv = null; T.mvSay = "";
+      T.msg = x.c + " " + (to.type === "godown" ? "is back in the godown" : (to.type === "staff" && key(to.name) === key(s.user) ? "is with you now" : "handed to " + to.name + (to.site && to.site !== to.name ? " at " + to.site : ""))) + " - saved on this phone, going up.";
+      draw(); drain();
     }
     function ewtMvPanel(x) {
       var s = me(), M = T.mv, ty = M.type || "partner", list = ty === "partner" ? T.dir.partners : ty === "site" ? T.dir.sites : T.dir.staff;
@@ -6940,7 +6992,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       var td = 'padding:5px 4px;border-bottom:1px solid #f1f5f9;vertical-align:top';
       return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr>' + ["Tool", "With", "Since", "Value", ""].map(function (h, i) { return '<th style="text-align:' + (i === 2 || i === 3 ? 'right' : 'left') + ';font-size:12px;color:#64748b;padding:4px 4px;border-bottom:1px solid #e2e8f0;white-space:nowrap">' + h + '</th>'; }).join("") + '</tr>' +
         list.map(function (x) { var d = x.since ? days(x.since) : 0, L = late(x);
-          return '<tr><td style="' + td + '"><div style="display:flex;gap:8px;align-items:flex-start">' + ewtPic(x, 48) + '<div><b>' + esc(x.c) + '</b> ' + esc(x.n) + (x.mk || x.md ? '<div style="font-size:12px;color:#64748b">' + esc([x.mk, x.md].filter(Boolean).join(" ")) + '</div>' : '') + (x.cond !== "OK" ? ' <span style="color:#b91c1c;font-weight:700">' + esc(x.cond) + '</span>' : '') + '</div></div></td>' +
+          return '<tr><td style="' + td + '"><div style="display:flex;gap:8px;align-items:flex-start">' + ewtPic(x, 48) + '<div><b>' + esc(x.c) + '</b> ' + esc(x.n) + (x.pend ? ' <span title="Saved on this phone, going up" style="font-size:12px;color:#b45309;font-weight:700;white-space:nowrap">&#8987; saving</span>' : '') + (x.mk || x.md ? '<div style="font-size:12px;color:#64748b">' + esc([x.mk, x.md].filter(Boolean).join(" ")) + '</div>' : '') + (x.cond !== "OK" ? ' <span style="color:#b91c1c;font-weight:700">' + esc(x.cond) + '</span>' : '') + '</div></div></td>' +
             '<td style="' + td + '">' + esc(WHO[x.t] || x.t) + (x.h && x.t !== "godown" ? '<div style="font-size:12px;color:#334155">' + esc(x.h) + '</div>' : '') + (x.s && x.s !== x.h ? '<div style="font-size:12px;color:#64748b">at ' + esc(x.s) + '</div>' : '') + '</td>' +
             '<td style="' + td + ';text-align:right;white-space:nowrap;' + (L ? 'color:#b91c1c;font-weight:700' : '') + '">' + (x.since ? esc(dmy(x.since)) + '<div style="font-size:12px">' + d + ' d' + (L ? ' late' : '') + '</div>' : '-') + '</td>' +
             '<td style="' + td + ';text-align:right;white-space:nowrap">' + rs(x.v) + '</td>' +
@@ -7037,6 +7089,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       var h = '<div style="display:flex;align-items:center;gap:8px"><div style="font-weight:800;font-size:17px;flex:1">Tools</div>' +
         '<button type="button" data-ewt="ref" style="min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700">' + (T.busy ? 'Loading…' : 'Refresh') + '</button>' +
         '<button type="button" data-ewt="x" aria-label="Close" style="min-height:44px;min-width:44px;border-radius:10px;border:0;background:#f1f5f9;font-size:18px">&times;</button></div>';
+      var QJ = qJobs(); if (QJ.length) h += '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;font-size:13px;display:flex;align-items:center;gap:8px"><div style="flex:1">&#8987; <b>' + QJ.length + ' hand-over' + (QJ.length === 1 ? '' : 's') + '</b> saved on this phone, going up' + (QJ[0].tries ? ' - no signal, trying again by itself' : '') + '.</div><button type="button" data-ewt="qnow" style="min-height:44px;padding:0 10px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;font-weight:700">Send now</button></div>';
       if (T.msg === "need-pin") {
         return h + '<div style="font-size:14px;margin:10px 0">Type your PIN once to see the tools on this phone' + (s ? ' (' + esc(s.user) + ')' : '') + '.</div>' +
           '<div style="display:flex;gap:8px"><input id="ewt_pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" style="flex:1;min-height:44px;font-size:16px;padding:0 10px;border:1px solid #cbd5e1;border-radius:10px"/>' +
@@ -7146,10 +7199,13 @@ table.att td.ok,table.att td.no{font-size:16px}
         ewtMove(mx, { type: ty, name: hit ? hit.n : nm, ref: hit ? (hit.i || "") : "", code: hit ? (hit.c || "") : "", site: ty === "site" ? (hit ? hit.n : nm) : String(M.site || "").trim(), note: M.note || "" });
         return;
       }
-      if (k === "ref") { T.msg = ""; pull(true); return; }
+      if (k === "ref") { T.msg = ""; if (qJobs().length) { drain(); draw(); return; } pull(true); return; }
+      if (k === "qnow") { drain(); draw(); return; }
       if (k === "pin") { var v = (document.getElementById("ewt_pin") || {}).value; T.msg = ""; b.disabled = true; login(v).then(function (ok) { if (ok) pull(true); else draw(); }); }
     }
-    function start() { if (!document.body) return setTimeout(start, 200); load(); draw(); pull(false); setInterval(function () { if (!T.open) draw(); }, 15000);   /* never repaints the sheet under a typed PIN or search */ }
+    function start() { if (!document.body) return setTimeout(start, 200); T.me = Math.random().toString(36).slice(2); load(); qJobs().forEach(qApply); draw(); if (qJobs().length) drain(); else pull(false, FRESH_START);
+      window.addEventListener("online", function () { drain(); });
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && qJobs().length) drain(); }); setInterval(function () { if (!T.open) draw(); }, 15000);   /* never repaints the sheet under a typed PIN or search */ }
     window.ewToolsAgain = function () { try { draw(); } catch (e) { } };
     window.ewToolsAt = function (names) { try { if (!T.tools.length) load(); return atNames(names).filter(function (x) { return x.t !== "godown"; }).map(function (x) { return { code: x.c, name: x.n, photo: x.ph, pic: ewtPic(x, 40), type: WHO[x.t] || x.t, who: x.h, site: x.s, days: x.since ? days(x.since) : 0, late: late(x) }; }); } catch (e) { return []; } };
     start();
