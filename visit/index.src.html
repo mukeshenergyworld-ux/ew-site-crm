@@ -273,7 +273,7 @@ table.att td.ok,table.att td.no{font-size:16px}
       button: function () { return '<button type="button" class="ewthm" onclick="ewTheme.next(this)">' + ewtLabel() + '</button>'; }
     };
   })();
-  var APP_VERSION = "1.38.0";   /* 1.38.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.37.0 (10 Dec 2026) - "Office copy (stock)" on a quote: the same PDF stamped OFFICE COPY - NOT FOR THE CLIENT, with a last page of each line's free stock in the coloured circle (stkOfficeDoc). WhatsApp never sends it. */  /* before: */   /* 1.36.0 (10 Dec 2026) - HIS WORDS: "while making quote ... show in a small circle qty of item in stock": every product in Find a product and In the quote carries the free stock in a circle (==EW-STOCKREAD== + ==EW-STKDOT==, the Challan app's own arithmetic); the Tools button round, top right. */  /* before: */   /* 1.35.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.34.0 - 1.34.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.33.0 - 1.33.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 1.32.0 - 1.32.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.31.0 - 1.31.0 (6 Dec 2026) - HIS WORDS: "executive will enter location of each site before material starts to dispatch". Every site sheet shows its location with a Navigate button, or an amber "No site location yet" with two ways to set it: paste the Google Maps link, or "I am at the site - use my location". The godown sees it on the challan. 1.30.1 - 1.30.1 (1 Dec 2026) - a quote whose brand is set to "net rate only" in the CRM prints that brand with no list price and no discount % here too. 1.30.0 - 1.30.0 (1 Dec 2026) - HIS EIGHT STAGES: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Old names read as one of them, and a site moves forward by itself from what his challans supplied, never back (CRM 6.9.1090). 1.29.0 - 1.29.0 (1 Dec 2026) - HIS RULE: one mobile, one person, his sites under him (CRM 6.9.1085). New client: a number that is a client's offers Quote him or "+ New site for <him>" (his name then the site, his district and partners carried over); a partner's or staff number cannot become a client. "Another site - save him" with any name is gone. 1.28.0 - 1.28.0 (27 Nov 2026) - HIS WORDS: "executive can see their daily visit log with site pic and site location, can see area wise site details and visit log, provide to enter site location at the time of visit entry, in future he can see nearby sites for that location, if executive type model town then he can see how many sites he has visited and entered for that area, clicking a site will show how many times that site visited and which brands are quoted, which brands we won at site, which brands still to quote, executive can see at top of app - sale this month, collection this month, total pending - in attractive table format ... type initial name or initial phone no will show drop down to select" and "show executive score to him ... salary X 4 time or something that we have designed for executives, also include that incentive for timely payment collection". My day opens with the month table (sale, collection, pending), his Scorecard, the plan slabs as multiples of salary and the payment-speed slabs. A Visit log by day with photos and the map. An Areas tab. The first visit with GPS fixes a site's location; Near me looks 1 km round and says how far. Plumber / architect boxes drop down by name, code or the first digits of the mobile. */
+  var APP_VERSION = "1.39.0";   /* 1.39.0 (10 Dec 2026) - HIS WORDS: "there are many duplicated, check and fix all" (the plumber picker for "prem"). A partner merged in the CRM is not offered; a typed plumber / architect name that is not on the list but is a short form of one who is ("Prem", "Beera", "Karan") stops the save with "did you mean ..." - six such twins had been auto-added with no mobile. */  /* before: */   /* 1.38.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.37.0 (10 Dec 2026) - "Office copy (stock)" on a quote: the same PDF stamped OFFICE COPY - NOT FOR THE CLIENT, with a last page of each line's free stock in the coloured circle (stkOfficeDoc). WhatsApp never sends it. */  /* before: */   /* 1.36.0 (10 Dec 2026) - HIS WORDS: "while making quote ... show in a small circle qty of item in stock": every product in Find a product and In the quote carries the free stock in a circle (==EW-STOCKREAD== + ==EW-STKDOT==, the Challan app's own arithmetic); the Tools button round, top right. */  /* before: */   /* 1.35.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.34.0 - 1.34.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.33.0 - 1.33.0 (7 Dec 2026) - Tools sheet: Take / Give right there (take it, back to godown, give to a plumber / site / staff from the Tool Tracking names). Also: HIS WORDS: "apply all suggestion" - the call-proof saving Challan got in 1.174.0. A form on screen is written to localStorage the moment the app goes behind (a call, the camera, WhatsApp), on pagehide and freeze, and 0.8 s after every pause in typing; the box being typed in is committed first; it comes back when the app opens again, even if the phone killed it. 1.32.0 - 1.32.0 (7 Dec 2026) - HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.31.0 - 1.31.0 (6 Dec 2026) - HIS WORDS: "executive will enter location of each site before material starts to dispatch". Every site sheet shows its location with a Navigate button, or an amber "No site location yet" with two ways to set it: paste the Google Maps link, or "I am at the site - use my location". The godown sees it on the challan. 1.30.1 - 1.30.1 (1 Dec 2026) - a quote whose brand is set to "net rate only" in the CRM prints that brand with no list price and no discount % here too. 1.30.0 - 1.30.0 (1 Dec 2026) - HIS EIGHT STAGES: Foundation - DPC, All Slab Done, Brickwork Complete, Concealed Plumbing, Plaster, Sanitary & CP, Fit-out, Completed. Old names read as one of them, and a site moves forward by itself from what his challans supplied, never back (CRM 6.9.1090). 1.29.0 - 1.29.0 (1 Dec 2026) - HIS RULE: one mobile, one person, his sites under him (CRM 6.9.1085). New client: a number that is a client's offers Quote him or "+ New site for <him>" (his name then the site, his district and partners carried over); a partner's or staff number cannot become a client. "Another site - save him" with any name is gone. 1.28.0 - 1.28.0 (27 Nov 2026) - HIS WORDS: "executive can see their daily visit log with site pic and site location, can see area wise site details and visit log, provide to enter site location at the time of visit entry, in future he can see nearby sites for that location, if executive type model town then he can see how many sites he has visited and entered for that area, clicking a site will show how many times that site visited and which brands are quoted, which brands we won at site, which brands still to quote, executive can see at top of app - sale this month, collection this month, total pending - in attractive table format ... type initial name or initial phone no will show drop down to select" and "show executive score to him ... salary X 4 time or something that we have designed for executives, also include that incentive for timely payment collection". My day opens with the month table (sale, collection, pending), his Scorecard, the plan slabs as multiples of salary and the payment-speed slabs. A Visit log by day with photos and the map. An Areas tab. The first visit with GPS fixes a site's location; Near me looks 1 km round and says how far. Plumber / architect boxes drop down by name, code or the first digits of the mobile. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -856,13 +856,46 @@ table.att td.ok,table.att td.no{font-size:16px}
   }
   function cancelInfo(tab, id) { return cancelMap()[String(tab) + "|" + String(id || "")] || null; }
   function isCancelled(tab, id) { var c = cancelInfo(tab, id); return !!(c && c.on); }
+  /* 1.39.0 - HIS WORDS: "there are many duplicated, check and fix all" (the plumber picker for "prem"). A partner merged into
+     another in the CRM (partner:merge) is not a partner any more - it was still offered here. */
+  var _pmV = null, _pmVK = -1;
+  function partnerMerged() {
+    var au = (S.data && S.data.audit) || []; if (_pmV && _pmVK === au.length) return _pmV;
+    var m = {}; au.forEach(function (a) { if (!a || String(a.action || "") !== "partner:merge") return; var d = {}; try { d = JSON.parse(a.detail || "{}") || {}; } catch (e) { }
+      if (d.undo) delete m[String(a.target || "")]; else m[String(a.target || "")] = String(d.into || ""); });
+    _pmV = m; _pmVK = au.length; return m;
+  }
+  var PN_STOP = { ji: 1, sir: 1, plumber: 1, plumbing: 1, contractor: 1, ar: 1, er: 1, mr: 1, the: 1, and: 1, works: 1, work: 1 };
+  function pnToks(n) { return String(n || "").toLowerCase().replace(/m\s*\/\s*t\b/g, "mt").replace(/model\s*town/g, "mt").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) { return w && !PN_STOP[w]; }); }
+  function pnEd1(a, b) {
+    if (a === b) return true; if (Math.abs(a.length - b.length) > 1 || Math.min(a.length, b.length) < 4) return false;
+    var i = 0, j = 0, d = 0;
+    while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } }
+    return d + (a.length - i) + (b.length - j) <= 1;
+  }
+  /* live partners of the same trade whose name holds every word of this one - "Prem" in "Prem Kumar MT", "Beera" in "Bheera - Ranbir" */
+  function partnerNear(name, role) {
+    var t = pnToks(name); if (!t.length || !t.some(function (w) { return w.length >= 3; })) return [];
+    var r = String(role || "").toLowerCase().replace(/s$/, ""), k = dkey(name);
+    return assocLive().filter(function (a) {
+      if (dkey(a.name) === k) return false;
+      var ar = String(a.role || "").toLowerCase().replace(/s$/, ""); if (r && ar && ar !== r) return false;
+      var at = pnToks(a.name); return t.every(function (w) { return at.some(function (x) { return pnEd1(w, x); }); });
+    });
+  }
+  /* a typed partner name that is not on the list but has a twin: say it, and do not save until he picks */
+  function partnerTypedCheck(name, role) {
+    name = String(name || "").trim(); if (!name || partnerByName(name)) return "";
+    var n = partnerNear(name, role); if (!n.length) return "";
+    return "\u201c" + name + "\u201d is not on the " + String(role || "partner").toLowerCase() + " list. Did you mean " + n.slice(0, 3).map(function (a) { return (a.code ? a.code + " " : "") + a.name; }).join(" / ") + "? Pick him from the box (or add him new with his mobile).";
+  }
   var _asLiveCache = null, _asLiveKey = "";
   function assocLive() {
     var all = S.data.associates || [], key = all.length + "|" + ((S.data.audit || []).length);
     if (_asLiveCache && _asLiveKey === key) return _asLiveCache;
     var by = {}, order = [];
     all.forEach(function (a) {
-      if (!a || !String(a.name || "").trim() || isCancelled("associates", a.id)) return;
+      if (!a || !String(a.name || "").trim() || isCancelled("associates", a.id) || partnerMerged()[String(a.id || "")]) return;   /* 1.39.0 */
       var k = dkey(a.name);
       if (!by[k]) { by[k] = Object.assign({}, a); order.push(k); return; }
       var cur = by[k], newer = String(a.createdAt || "") >= String(cur.createdAt || "");
@@ -2114,7 +2147,7 @@ table.att td.ok,table.att td.no{font-size:16px}
     /* 1.6.0 - a spelling variant is the same man: "Sumit - Mahavir", "Sumit Mahavir" and "sumit  mahavir" all key to
        "sumit mahavir" (dgKey drops punctuation and doubled spaces). The owner's book has 10 partner rows for one mobile. */
     var k = dgKey(n); if (!k) return null;
-    return S.data.associates.filter(function (a) { return a && !isCancelled("associates", a.id) && dgKey(a.name) === k; })[0] || null;
+    return S.data.associates.filter(function (a) { return a && !isCancelled("associates", a.id) && !partnerMerged()[String(a.id || "")] && dgKey(a.name) === k; })[0] || null;
   }
   /* 1.6.0 - EDITED HERE (the "do not edit" lift above is from 6.9.744; there is no lift.py any more, this file is the source).
      HIS BOOK: "Sumit - Mahavir" x10, each with the same mobile - because this created a partner by NAME with mobile ""
@@ -2126,6 +2159,7 @@ table.att td.ok,table.att td.no{font-size:16px}
     var m = mob10(mob || ""), hit = null;
     if (m.length === 10) { var w = mobWho(m, lower(role)); if (w && w.rec) hit = w.rec; }
     if (!hit) hit = partnerByName(name);
+    if (!hit && m.length !== 10 && partnerNear(name, role).length) return Promise.resolve(null);   /* 1.39.0 - a twin with no mobile is not auto-added */
     if (hit) {
       if (m.length === 10 && mob10(hit.mobile).length !== 10 && !isCancelled("associates", hit.id)) {
         return save("associates", Object.assign({}, hit, { mobile: m })).then(function (r) { return r || hit; });   /* the same row, now with his mobile */
@@ -4233,6 +4267,7 @@ table.att td.ok,table.att td.no{font-size:16px}
     if (!N.dist) { toast("Pick the district, or type a new one."); return; }
     if (!N.city) { toast("Pick the area, or type a new one."); return; }
     if (!N.stage) { toast("Pick the stage."); return; }
+    var _ptc = partnerTypedCheck(N.plumber, "Plumber") || partnerTypedCheck(N.architect, "Architect"); if (_ptc) { toast(_ptc); return; }   /* 1.39.0 */
     /* the same site entered twice: the first man keeps it */
     var same = (S.data.sites || []).filter(function (st) { return dkey(st.name) === dkey(N.name) && (mob10(st.mobile) === m || dkey(st.city) === dkey(N.city)); })[0];
     if (same) {
@@ -4288,6 +4323,7 @@ table.att td.ok,table.att td.no{font-size:16px}
     if (!N.dist) { toast("Pick the district, or type a new one."); return; }
     var same = (S.data.clients || []).filter(function (c) { return dkey(c.name) === dkey(N.name); })[0];
     if (same) { toast("Already on your book: " + same.name + ". Pick him from the list."); return; }
+    var _ptc2 = partnerTypedCheck(N.plumber, "Plumber") || partnerTypedCheck(N.architect, "Architect"); if (_ptc2) { toast(_ptc2); return; }   /* 1.39.0 */
     var dups = dupByMobile(N.mobile);
     /* 1.29.0 - HIS RULE (1 Dec): ONE MOBILE, ONE PERSON - his sites under him. A number that is a client's can only become
        "+ New site for <him>" (his name, then the site); a partner's or staff member's number cannot become a client at all.
@@ -5385,12 +5421,14 @@ table.att td.ok,table.att td.no{font-size:16px}
     if (act === "qp-save") {
       var _qc = clientByName(id), _qf = k === "architect" ? "architect" : "plumber", _qn = val("qp_name");
       if (!_qc || !_qn) { toast("Pick or type the name first."); return; }
+      var _ptc3 = partnerTypedCheck(_qn, _qf === "architect" ? "Architect" : "Plumber"); if (_ptc3) { toast(_ptc3); return; }   /* 1.39.0 */
       saveRow("clients", Object.assign({}, _qc, { [_qf]: _qn }));
       ensurePartner(_qn, _qf === "architect" ? "Architect" : "Plumber", _qc.location, _qc.area);
       S.sheet = null; render(); toast(_qc.name + ": " + _qf + " " + _qn + " saved."); return;
     }
     if (act === "pv-cfix") {
       var _pc = clientByName(val("pv_name")), _pf = k, _pn = val("pv_c" + k); if (!_pc || !_pn) { toast("Pick or type the name first."); return; }
+      var _ptc4 = partnerTypedCheck(_pn, _pf === "architect" ? "Architect" : "Plumber"); if (_ptc4) { toast(_ptc4); return; }   /* 1.39.0 */
       saveRow("clients", Object.assign({}, _pc, { [_pf]: _pn }));
       ensurePartner(_pn, _pf === "architect" ? "Architect" : "Plumber", _pc.location, _pc.area);
       toast(_pc.name + ": " + _pf + " " + _pn + " saved."); pvInfoPaint(); return;
