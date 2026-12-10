@@ -284,7 +284,7 @@ body{background:#F4F6F9}
      an approval is a row added, not a row changed.
      ========================================================================== */
 
-  var APP_VERSION = "1.177.0";   /* 1.177.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row, the tool page, the challan line and the Excel show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.176.0 - 1.176.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". (1) A challan still to be delivered shows our tools at that client / site, so the driver brings them back on the same trip. (2) Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.175.0 - 1.175.0 (7 Dec 2026) - HIS WORDS: "apply all suggestion". The Tools sheet now does Take / Give itself: take it (it is with me), back to godown, or give it to a plumber (and site), a site or a staff member picked from the Tool Tracking names - the same move record the Tool Tracking app writes. 1.174.0 - 1.174.0 (7 Dec 2026) - HIS WORDS: "when Ashish is making a challan or entering a return on his mobile and a call comes in between, the pending challan goes blank - fix this permanently for Android and iOS". The screen was kept only in sessionStorage and only on pagehide; a phone call sends the app to the background, and iOS / Android may then kill it without pagehide, and a home-screen app loses sessionStorage with it. Now: the box being typed in is committed, and the whole screen (the challan or the return, every typed box) is written to localStorage the moment the app is hidden, on pagehide and freeze, and every second while he types; it comes back on the next open. A return now has its own saved draft and Continue / Discard banner, like a challan. HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.173.1 - 1.173.1 (6 Dec 2026) - a document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.173.0 - 1.173.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Every open challan shows the SITE LOCATION with a Navigate button for the godown and the driver (amber "No site location yet" with a pasted-Maps-link box and an "I am at the site" button when nobody has set it). The signed-receipt PDF is 1280px (was 1600), the receipt photo goes up at the same time as the PDF instead of after it, and big uploads use four lanes on a good line (was three). 1.172.0 - 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
+  var APP_VERSION = "1.178.0";   /* 1.178.0 (10 Dec 2026) - stock in a small circle on every product picture of the picker (the free stock, ==EW-STKDOT==, the CRM's own); the Tools button round, top right, red pulse when a tool is held too long. */  /* before: */   /* 1.177.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row, the tool page, the challan line and the Excel show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.176.0 - 1.176.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". (1) A challan still to be delivered shows our tools at that client / site, so the driver brings them back on the same trip. (2) Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.175.0 - 1.175.0 (7 Dec 2026) - HIS WORDS: "apply all suggestion". The Tools sheet now does Take / Give itself: take it (it is with me), back to godown, or give it to a plumber (and site), a site or a staff member picked from the Tool Tracking names - the same move record the Tool Tracking app writes. 1.174.0 - 1.174.0 (7 Dec 2026) - HIS WORDS: "when Ashish is making a challan or entering a return on his mobile and a call comes in between, the pending challan goes blank - fix this permanently for Android and iOS". The screen was kept only in sessionStorage and only on pagehide; a phone call sends the app to the background, and iOS / Android may then kill it without pagehide, and a home-screen app loses sessionStorage with it. Now: the box being typed in is committed, and the whole screen (the challan or the return, every typed box) is written to localStorage the moment the app is hidden, on pagehide and freeze, and every second while he types; it comes back on the next open. A return now has its own saved draft and Continue / Discard banner, like a challan. HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.173.1 - 1.173.1 (6 Dec 2026) - a document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.173.0 - 1.173.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Every open challan shows the SITE LOCATION with a Navigate button for the godown and the driver (amber "No site location yet" with a pasted-Maps-link box and an "I am at the site" button when nobody has set it). The signed-receipt PDF is 1280px (was 1600), the receipt photo goes up at the same time as the PDF instead of after it, and big uploads use four lanes on a good line (was three). 1.172.0 - 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -4176,10 +4176,9 @@ function rnLines(r) {
   function pkRow(x) {
     var have = qtyOf(x.code);
     return '<div class="prow' + (have ? ' picked' : '') + '">' +
-      (x.pic ? fimaPicWrap(x.code, '<img src="' + esc(x.pic) + '" alt="" loading="lazy"/>') : '<div class="noimg">no<br>photo</div>') +
+      (function (pic) { return S.pick && S.pick.into === "rt" ? pic : stkDotWrap(x.code, have, pic); })(x.pic ? fimaPicWrap(x.code, '<img src="' + esc(x.pic) + '" alt="" loading="lazy"/>') : '<div class="noimg">no<br>photo</div>') +   /* 10 Dec 2026 - free stock in a circle (was a pill under the name) */
       '<div class="pinfo"><div class="pname">' + esc(x.desc) + '</div>' +
-      '<div class="pmeta">' + esc(x.code) + (x.unit ? ' · ' + esc(x.unit) : '') + ' · ' + money(x.price) +
-        (S.pick && S.pick.into === "rt" ? '' : chStkTag(x.code, have)) + '</div></div>' +   /* 1.116.0 - stock in hand */
+      '<div class="pmeta">' + esc(x.code) + (x.unit ? ' · ' + esc(x.unit) : '') + ' · ' + money(x.price) + '</div></div>' +
       '<div class="pqty">' +
         '<button class="stp" data-act="pk-minus" data-code="' + esc(x.code) + '">&minus;</button>' +
         '<input class="pk-qty" data-code="' + esc(x.code) + '" inputmode="decimal" value="' + (have || "") + '" placeholder="0"/>' +
@@ -5675,6 +5674,54 @@ function rnLines(r) {
     var st = x.free <= 0 ? ["#fee2e2", "#b91c1c"] : (w > x.free + 1e-9 ? ["#fef3c7", "#92400e"] : ["#dcfce7", "#166534"]);
     return pill("In hand " + x.onhand + " \u00b7 free " + fr, st[0], st[1]);
   }
+  /* ==EW-STKDOT== 10 Dec 2026 - STOCK IN A SMALL CIRCLE ON EVERY PRODUCT PICTURE, WHILE A QUOTE OR A CHALLAN IS MADE.
+     HIS WORDS (screen: the quote's "Set quantities", HR ELBOW 16 ... 40): "while making quote or challan in all apps, it must
+     show smartly in a small circle qty of item in stock, so that to be careful while quoting or making challan".
+     One block, byte-identical in the CRM, the Challan app and the Visit & Quote app (t_stkdot.js holds them to it).
+     The number is FREE stock - on hand less what challans not yet dispatched already hold - the Stock screen's own figure
+     (chStkMap), for the godown on screen. Green: enough; amber: less than the quantity typed; red: none free;
+     grey "?": never counted (a guess would be worse than nothing). A tap on the circle says it in words. */
+  var _stkDotC = null, _stkDotTry = 0;
+  function stkDot(code, want) {
+    code = String(code || "").trim();
+    if (!code) return "";
+    var css = "position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 5px;box-sizing:border-box;border-radius:12px;border:2px solid #fff;" +
+      "box-shadow:0 1px 4px rgba(15,23,42,.35);display:inline-flex;align-items:center;justify-content:center;font:800 11.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;" +
+      "font-variant-numeric:tabular-nums;z-index:2;cursor:help;white-space:nowrap;";
+    var dot = function (txt, bg, ink, tip) { return '<span class="stkdot" role="note" title="' + esc(tip) + '" aria-label="' + esc(tip) + '" style="' + css + 'background:' + bg + ';color:' + ink + '">' + txt + '</span>'; };
+    if (!STOCK_LOADED) {
+      if (Date.now() - _stkDotTry > 60000) { _stkDotTry = Date.now(); try { ensureStock(); } catch (e) { } }
+      return dot("&hellip;", "#e2e8f0", "#64748b", "Stock is loading");
+    }
+    var skip = String((S.ch && S.ch.id) || ""), gd = gdCur();
+    if (!_stkDotC || _stkDotC.skip !== skip || _stkDotC.gd !== gd || Date.now() - _stkDotC.at > 4000) _stkDotC = { at: Date.now(), skip: skip, gd: gd, m: chStkMap(skip) };
+    var x = _stkDotC.m[code];
+    if (!x) return dot("?", "#e2e8f0", "#475569", code + ": stock never counted - check with the godown");
+    var fr = x.free > 0 ? Math.round(x.free * 10) / 10 : 0, w = Number(want) || 0, held = Math.round((x.onhand - x.free) * 10) / 10;
+    var say = code + ": " + fr + " free in stock" + (held > 0 ? " (in hand " + x.onhand + ", " + held + " held on challans not yet dispatched)" : "") + (w > fr ? " - you have " + w + " on this, " + Math.round((w - fr) * 10) / 10 + " short" : "");
+    var c = fr <= 0 ? ["#dc2626", "#fff"] : (w > fr + 1e-9 ? ["#f59e0b", "#1f2937"] : ["#16a34a", "#fff"]);
+    return dot(fr >= 1000 ? "999+" : String(fr), c[0], c[1], say);
+  }
+  /* the product's picture with its circle in the top right corner */
+  function stkDotWrap(code, want, picHtml) { return '<span style="position:relative;display:inline-flex;flex:0 0 auto">' + picHtml + stkDot(code, want) + '</span>'; }
+  /* a tap on a circle: the sentence, for a few seconds, next to it (a phone has no hover) */
+  (function () {
+    if (typeof document === "undefined" || window.__stkDotTap) return;
+    window.__stkDotTap = 1;
+    document.addEventListener("click", function (e) {
+      var d = e.target && e.target.closest ? e.target.closest(".stkdot") : null;
+      var old = document.getElementById("stkdot_tip"); if (old) old.remove();
+      if (!d) return;
+      e.preventDefault(); e.stopPropagation();
+      var r = d.getBoundingClientRect(), tip = document.createElement("div");
+      tip.id = "stkdot_tip"; tip.textContent = d.getAttribute("title") || "";
+      tip.style.cssText = "position:fixed;z-index:99999;max-width:min(320px,86vw);background:#0f172a;color:#fff;font-size:13px;line-height:1.35;padding:8px 10px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);" +
+        "left:" + Math.max(8, Math.min(window.innerWidth - 330, r.left - 10)) + "px;top:" + (r.bottom + 6) + "px";
+      document.body.appendChild(tip);
+      setTimeout(function () { if (tip.parentNode) tip.remove(); }, 4500);
+    }, true);
+  })();
+  /* ==EW-STKDOT:END== */
   function stkOverLines(lines, skipId) {
     if (!S.stock || !S.stock.length) return [];
     var cut = stkCutoff(), mv = stockMovementByCode().m, del = stockDeliveredByCode(), ret = stockReturnedByCode(), res = stkReserved(skipId);
@@ -13118,12 +13165,45 @@ function rnLines(r) {
       return h;
     }
     var fab, ov;
+    /* 10 Dec 2026 - where the round button goes: half over the bottom edge of the app's own header (whatever is fixed or
+       sticky at the very top, at the right edge), so it is in the corner of every app without covering its buttons */
+    function ewtFabPlace() {
+      if (!fab || fab.style.display === "none") return;
+      var x = Math.max(0, window.innerWidth - 34), bot = 0;
+      try {
+        var els = document.elementsFromPoint ? document.elementsFromPoint(x, 6) : [];
+        for (var i = 0; i < els.length && !bot; i++) {
+          var e = els[i]; if (e === fab || fab.contains(e) || (ov && ov.contains(e)) || e.id === "stkdot_tip") continue;
+          for (var a = e; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+            var p = getComputedStyle(a).position;
+            if (p === "fixed" || p === "sticky") { var r = a.getBoundingClientRect(); if (r.top <= 8 && r.height < window.innerHeight * 0.4) bot = r.bottom; break; }
+          }
+        }
+      } catch (er) { bot = 0; }
+      fab.style.top = bot ? Math.max(6, Math.round(bot - 23)) + "px" : "calc(env(safe-area-inset-top) + 8px)";
+    }
     function draw() {
       var s = me();
       if (!fab) {
         fab = document.createElement("button"); fab.type = "button"; fab.id = "ewtFab"; fab.setAttribute("data-ewt", "open");
-        fab.style.cssText = "position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #0d5c56;background:#fff;color:#0d5c56;font-weight:800;font-size:14px;box-shadow:0 4px 14px rgba(15,23,42,.18)";
+        /* 10 Dec 2026 - HIS SCREEN: the "Tools" pill sat bottom left ON the product list (HR ELBOW 16/3/4"); HIS WORDS: "this tool icon
+           also to be shown on top right, highlighted in smart way". A round button at the top right, half over the bottom edge of the
+           app's own header (so it covers no button and hardly any of the list), with the count of tools WITH YOU on it; teal when all
+           is well, a red pulsing ring when one of them is held too long. */
+        fab.style.cssText = "position:fixed;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:40;width:46px;height:46px;padding:0;border-radius:50%;border:2px solid #fff;" +
+          "background:linear-gradient(145deg,#14857c,#0d5c56);color:#fff;font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(13,92,86,.45);cursor:pointer";
+        fab.setAttribute("aria-label", "Tools"); fab.title = "Tools - who has which tool";
+        if (!document.getElementById("ewtFabCss")) {
+          var cs = document.createElement("style"); cs.id = "ewtFabCss";
+          cs.textContent = "@keyframes ewtPulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.55),0 4px 14px rgba(13,92,86,.45)}70%{box-shadow:0 0 0 12px rgba(220,38,38,0),0 4px 14px rgba(13,92,86,.45)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0),0 4px 14px rgba(13,92,86,.45)}}" +
+            "#ewtFab.late{animation:ewtPulse 1.8s infinite}#ewtFab:active{transform:scale(.94)}" +
+            "#ewtFab .n{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;border:2px solid #fff;font:800 11px/16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-align:center}" +
+            "#ewtFab .l{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);font:800 9.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#0d5c56;background:#fff;border-radius:6px;padding:2px 4px;box-shadow:0 1px 3px rgba(15,23,42,.25)}";
+          document.head.appendChild(cs);
+        }
         document.body.appendChild(fab);
+        var plc = 0; window.addEventListener("scroll", function () { if (!plc) plc = setTimeout(function () { plc = 0; ewtFabPlace(); }, 120); }, { passive: true });
+        window.addEventListener("resize", function () { ewtFabPlace(); });
         ov = document.createElement("div"); ov.id = "ewtOv"; ov.style.cssText = "position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.5);display:none;align-items:flex-end;justify-content:center";
         ov.innerHTML = '<div id="ewtIn" style="background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:inherit;color:#0f172a"></div>';
         document.body.appendChild(ov);
@@ -13139,7 +13219,10 @@ function rnLines(r) {
       if (fab && !fab.isConnected) { document.body.appendChild(fab); document.body.appendChild(ov); }   /* an app that repaints the whole body (the CRM) took them with it */
       var M = s ? mine() : [], lt = M.filter(late).length;
       fab.style.display = s && !document.getElementById("ln") ? "" : "none";
-      fab.innerHTML = "&#128295; Tools" + (M.length ? ' <span style="background:' + (lt ? '#b91c1c' : '#0d5c56') + ';color:#fff;border-radius:10px;padding:1px 7px;font-size:12px">' + M.length + '</span>' : '');
+      fab.className = lt ? "late" : "";
+      fab.title = "Tools" + (M.length ? " - " + M.length + " with you" + (lt ? ", " + lt + " held too long" : "") : "");
+      ewtFabPlace();
+      fab.innerHTML = "&#128295;" + '<span class="l">Tools</span>' + (M.length ? '<span class="n" style="background:' + (lt ? '#dc2626' : '#f59e0b') + ';color:' + (lt ? '#fff' : '#1f2937') + '">' + M.length + '</span>' : '');
       ov.style.display = T.open ? "flex" : "none";
       if (T.open) document.getElementById("ewtIn").innerHTML = sheet();
     }
