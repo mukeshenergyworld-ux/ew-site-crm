@@ -24,7 +24,7 @@ H.ok("the libraries load only when a download is pressed, from this site", /"\.\
 H.ok("the photo opens full on a tap", /data-act="zoom"/.test(bare) && /S\.zoom/.test(bare));
 /* 2.2.0 - "it's taking long time in adding or deleting a thing, that's why that not traced thing happened" */
 H.ok("saves go through the outbox (shown at once, sent one at a time, kept in the phone)", /function enqueue\(job\)/.test(bare) && /function drain\(\)/.test(bare) && /var OUTK = "ew_tools_outbox"/.test(bare) && /enqueue\(\{ kind: "move", body: body \}\)/.test(bare) && /enqueue\(\{ kind: "off", body: \{ tid: x\.tid, back: 0, note: why \} \}\)/.test(bare));
-H.ok("add + hand over is ONE job, so nothing is left Not traced half way", /var job = \{ kind: "add", body: \{/.test(bare) && /move: A\.ty === "godown" \? null : \{ tType: A\.ty/.test(bare) && /tk\("move", Object\.assign\(\{\}, j\.move, \{ tids: tids \}\)\)/.test(bare));
+H.ok("add + hand over is ONE job, so nothing is left Not traced half way", /enqueue\(\{ kind: "add", body: \{/.test(bare) && /move: A\.ty === "godown" \? null : \{ tType: A\.ty/.test(bare) && /tk\("move", Object\.assign\(\{\}, j\.move, \{ tids: tids \}\)\)/.test(bare));
 H.ok("a retried add looks for its own reference first (never a second set)", /notes: "\[ref " \+ j\.id \+ "\]"/.test(bare) && /function findMade\(j\)/.test(bare) && /j\.made \? Promise\.resolve\(j\.made\) : \(j\.tries \? findMade\(j\)/.test(bare));
 H.ok("one read of the whole list at a time, never over waiting changes", /if \(_pulling\) return _pulling;/.test(bare) && /if \(OUT\.jobs\.length\) \{ drain\(\); return Promise\.resolve\(null\); \}/.test(bare));
 /* 2.3.0 - HIS WORDS: "Clicking plumber name here will show total list of tools with him" */
