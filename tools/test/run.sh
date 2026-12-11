@@ -71,6 +71,7 @@ node tools/test/t_att_gps.js || fail=1
 node tools/test/t_inc_limit.js || fail=1
 node tools/test/t_sep_flat.js || fail=1
 node tools/test/t_partner_review.js || fail=1
+node tools/test/t_exec_plan.js || fail=1
 node tools/test/t_stkdot.js || fail=1
 node tools/test/t_site_family.js || fail=1
 node tools/test/t_site_override.js || fail=1
