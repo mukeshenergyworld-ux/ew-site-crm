@@ -35,5 +35,5 @@ var t = H.read("team"), ch = H.read("challan");
 names.concat(["incRate"]).forEach(function (n) { H.ok("the CRM and the Challan app carry the same " + n, H.fnOf(t, n) === H.fnOf(ch, n)); });
 H.ok("CRM: over the limit blocks Finalise unless the owner writes why", /if \(!roleIs\("admin"\)\) \{ toast\("Over the discount limit/.test(t) && /action: "hisab:overOk"/.test(t));
 H.ok("Challan: over the limit needs the reason", /hWhy\.length < 3\) \{ toast\("Over the discount limit/.test(ch));
-H.ok("both: a new client starts with nobody ticked", /incNewClient\(cl\) \? '' : ' checked'/.test(t) && /incNewClient\(c\.customerName\) \? '' : ' checked'/.test(ch));
+H.ok("both: Finalise starts with incTickDefault (his choice, else nobody for a new client)", /incTickDefault\(cl, m\.role/.test(t) && /incTickDefault\(c\.customerName, m\.role/.test(ch) && /return st !== null \? st : !incNewClient\(client\)/.test(t));
 H.done();
