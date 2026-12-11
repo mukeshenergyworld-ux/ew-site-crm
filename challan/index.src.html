@@ -284,7 +284,7 @@ body{background:#F4F6F9}
      an approval is a row added, not a row changed.
      ========================================================================== */
 
-  var APP_VERSION = "1.180.0";   /* 1.180.0 (10 Dec 2026) - HIS WORDS: "Show the tick in the Challan app at the time of finalizing it". Add to HISAB shows "GST extra (add 18%) - this delivery", a tick per brand (admin / accounts), the same audit rows as the CRM (hisab:gstx; a client preset hisab:gstxPreset from the CRM\'s Discounts counts from its moment on). Ticked, the challan value, statement and balance carry 18% on that brand. */  /* before: */ /*   /* 1.179.0 (10 Dec 2026) - HIS WORDS: "if vehicle no once added for a driver, why its asking everytime to enter, fix this". A driver's vehicle known (his register, else his latest challan) is shown with Change vehicle and not asked; the box shows only when nothing is known or Change is tapped; the first vehicle typed for a driver with an empty register row goes onto his register when the challan is saved (admin / accounts). ALSO: HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.178.1 (10 Dec 2026) - the shared stock block carries the office-copy page (used by the quote apps; nothing changes here). */  /* before: */   /* 1.178.0 (10 Dec 2026) - stock in a small circle on every product picture of the picker (the free stock, ==EW-STKDOT==, the CRM's own); the Tools button round, top right, red pulse when a tool is held too long. */  /* before: */   /* 1.177.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row, the tool page, the challan line and the Excel show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.176.0 - 1.176.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". (1) A challan still to be delivered shows our tools at that client / site, so the driver brings them back on the same trip. (2) Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.175.0 - 1.175.0 (7 Dec 2026) - HIS WORDS: "apply all suggestion". The Tools sheet now does Take / Give itself: take it (it is with me), back to godown, or give it to a plumber (and site), a site or a staff member picked from the Tool Tracking names - the same move record the Tool Tracking app writes. 1.174.0 - 1.174.0 (7 Dec 2026) - HIS WORDS: "when Ashish is making a challan or entering a return on his mobile and a call comes in between, the pending challan goes blank - fix this permanently for Android and iOS". The screen was kept only in sessionStorage and only on pagehide; a phone call sends the app to the background, and iOS / Android may then kill it without pagehide, and a home-screen app loses sessionStorage with it. Now: the box being typed in is committed, and the whole screen (the challan or the return, every typed box) is written to localStorage the moment the app is hidden, on pagehide and freeze, and every second while he types; it comes back on the next open. A return now has its own saved draft and Continue / Discard banner, like a challan. HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.173.1 - 1.173.1 (6 Dec 2026) - a document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.173.0 - 1.173.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Every open challan shows the SITE LOCATION with a Navigate button for the godown and the driver (amber "No site location yet" with a pasted-Maps-link box and an "I am at the site" button when nobody has set it). The signed-receipt PDF is 1280px (was 1600), the receipt photo goes up at the same time as the PDF instead of after it, and big uploads use four lanes on a good line (was three). 1.172.0 - 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
+  var APP_VERSION = "1.181.0";   /* 1.181.0 (11 Dec 2026) - as CRM 6.9.1121: from deliveries of 15 Dec the plumber earns at most 5% (outside the limit), architect / PMC / builder shares count inside the brand\'s discount limit, nobody earns on Accessory / Drain Chambers / Net Price Items; Add to HISAB shows the discount limit check and refuses a line over the limit without the owner\'s reason; a client registered from 11 Dec starts with nobody ticked. */  /* before: */ /*   /* 1.180.0 (10 Dec 2026) - HIS WORDS: "Show the tick in the Challan app at the time of finalizing it". Add to HISAB shows "GST extra (add 18%) - this delivery", a tick per brand (admin / accounts), the same audit rows as the CRM (hisab:gstx; a client preset hisab:gstxPreset from the CRM\'s Discounts counts from its moment on). Ticked, the challan value, statement and balance carry 18% on that brand. */  /* before: */ /*   /* 1.179.0 (10 Dec 2026) - HIS WORDS: "if vehicle no once added for a driver, why its asking everytime to enter, fix this". A driver's vehicle known (his register, else his latest challan) is shown with Change vehicle and not asked; the box shows only when nothing is known or Change is tapped; the first vehicle typed for a driver with an empty register row goes onto his register when the challan is saved (admin / accounts). ALSO: HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.178.1 (10 Dec 2026) - the shared stock block carries the office-copy page (used by the quote apps; nothing changes here). */  /* before: */   /* 1.178.0 (10 Dec 2026) - stock in a small circle on every product picture of the picker (the free stock, ==EW-STKDOT==, the CRM's own); the Tools button round, top right, red pulse when a tool is held too long. */  /* before: */   /* 1.177.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row, the tool page, the challan line and the Excel show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.176.0 - 1.176.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". (1) A challan still to be delivered shows our tools at that client / site, so the driver brings them back on the same trip. (2) Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.175.0 - 1.175.0 (7 Dec 2026) - HIS WORDS: "apply all suggestion". The Tools sheet now does Take / Give itself: take it (it is with me), back to godown, or give it to a plumber (and site), a site or a staff member picked from the Tool Tracking names - the same move record the Tool Tracking app writes. 1.174.0 - 1.174.0 (7 Dec 2026) - HIS WORDS: "when Ashish is making a challan or entering a return on his mobile and a call comes in between, the pending challan goes blank - fix this permanently for Android and iOS". The screen was kept only in sessionStorage and only on pagehide; a phone call sends the app to the background, and iOS / Android may then kill it without pagehide, and a home-screen app loses sessionStorage with it. Now: the box being typed in is committed, and the whole screen (the challan or the return, every typed box) is written to localStorage the moment the app is hidden, on pagehide and freeze, and every second while he types; it comes back on the next open. A return now has its own saved draft and Continue / Discard banner, like a challan. HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.173.1 - 1.173.1 (6 Dec 2026) - a document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.173.0 - 1.173.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Every open challan shows the SITE LOCATION with a Navigate button for the godown and the driver (amber "No site location yet" with a pasted-Maps-link box and an "I am at the site" button when nobody has set it). The signed-receipt PDF is 1280px (was 1600), the receipt photo goes up at the same time as the PDF instead of after it, and big uploads use four lanes on a good line (was three). 1.172.0 - 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -9373,7 +9373,73 @@ function rnLines(r) {
     if (last < 0) return ch[0].was;
     return last === ch.length - 1 ? now : ch[last].now;
   }
-  function incRate(client, brand, role, onYmd, disc) {
+  /* 1.181.0 - the target brands and limits, as the CRM keeps them (audit xtb:set, newest from-date on or before the day) */
+  var XP_TB_SEED = { HELIROMA: { inT: 1, upto: 55 }, HULIOTHTPRO: { inT: 1, upto: 55 }, HULIOTULTRASILENT: { inT: 1, upto: 52 },
+    GREENHEATPLUS: { inT: 1, upto: 48 }, SANITAAR: { inT: 1, upto: 55 }, MEA: { inT: 1, upto: 55 }, PENTAIR: { inT: 1, upto: 50 },
+    LEO: { inT: 1, upto: 50 }, DRP: { inT: 1, upto: 32 }, GRUNDFOS: { inT: 1, upto: 25 }, CPVCPIPE: { inT: 1, upto: 40 },
+    LUNOS: { inT: 1, upto: 40 }, HELIROMAPPR: { inT: 1, upto: 55 }, DRAINBATHROOM: { inT: 1, upto: 40 }, DWCPIPES: { inT: 1, upto: 55 },
+    INAIR: { inT: 1, upto: 20 }, ACCESSORY: { inT: 1, upto: 0 }, DRAINCHAMBERS: { inT: 1, upto: 0 }, NETPRICEITEMS: { inT: 1, upto: 0 },
+    FIMA: { sep: [[45, 0.5], [50, 0.25]] }, TOTO: { sep: [[45, 0.5], [50, 0.25]] }, OYSTER: { sep: [[32, 0.5], [37, 0.25]] },
+    GEBERIT: { sep: [[32, 0.5], [37, 0.25]] }, ADANI: { flat: 0.25 }, STELLAR: {}, IONCARE: {} };
+  function xpTb(day) {
+    var best = null;
+    ((S.data && S.data.audit) || []).forEach(function (a) {
+      if (!a || a.action !== "xtb:set") return;
+      var d = {}; try { d = JSON.parse(a.detail || "{}") || {}; } catch (e) { return; }
+      if (!d.from || !d.rows || String(d.from) > String(day)) return;
+      if (!best || d.from > best.from || (d.from === best.from && String(a.createdAt || "") > best.at)) best = { from: d.from, at: String(a.createdAt || ""), rows: d.rows };
+    });
+    return best ? best.rows : XP_TB_SEED;
+  }  function xpKey(b) {   /* the line's brand -> the limits table's key (the brand map's brand where the catalogue word differs) */
+    var k = incKey(b), m = null; if (!k) return "";
+    (S.data.brandmap || []).forEach(function (x) { if (!m && x && x.catalogValue && x.brand && incKey(x.catalogValue) === k) m = incKey(x.brand); });
+    return m || k;
+  }
+  /* ===== PARTNER INCENTIVE INSIDE THE DISCOUNT LIMIT  (CRM 6.9.1121 / Challan 1.181.0, 11 Dec 2026) =====
+     HIS WORDS: "only plumbing contractor 5% max incentive is permissible, if any other partner involved in incentive then
+     have to be included in discount limit ... show option in hisab segment that to click it will apply incentive to him else
+     not ... flag red to hisab if calculation go beyond the discount limit". HIS DECISIONS: deliveries from INC_RULE_FROM;
+     a client registered from INC_NEWCL_FROM starts with nobody ticked (older clients keep their ticks, and can be unticked);
+     over the limit blocks Finalise unless the owner writes why; nobody (plumber included) earns on Accessory, Drain Chambers
+     and Net Price Items - the executive still counts them on his slab.
+     HIS EXAMPLE (11 Dec): an item of Rs 118 is Rs 100 before GST; sold at Rs 50, with 5% each to the plumber, the architect
+     and the builder (Rs 2.50 each on the Rs 50), it counts as sold at Rs 42.50 - 57.5% off, over a 55% limit: red.
+     So the check is on the value before GST: the line's discount + EVERY partner's rate (plumber at most 5%) x (1 - discount). */
+  var INC_RULE_FROM = "2026-12-15", INC_NEWCL_FROM = "2026-12-11", INC_PLUMB_MAX = 5;
+  function incZeroBrand(b) { return /^(ACCESSOR|DRAINCHAMBER|NETPRICE)/.test(incKey(b)); }
+  function incRuleCap(r, brand, role, onYmd) {
+    var day = String(onYmd || "").slice(0, 10), ro = String(role || "").toLowerCase();
+    if (!(r > 0) || !day || day < INC_RULE_FROM || ro === "exec") return r;
+    if (incZeroBrand(brand)) return 0;
+    return ro === "plumber" ? Math.min(r, INC_PLUMB_MAX) : r;
+  }
+  function incNewClient(name) { var c = clientByName(name) || {}; return String(c.createdAt || "").slice(0, 10) >= INC_NEWCL_FROM; }
+  /* the lines that go over their brand's limit with the partners in `on` ticked: [{ brand, disc, share, give, lim, amt }] */
+  function incGiveOver(c, lines, on) {
+    var day = localDay(c && (c.createdAt || c.date)), cl = (c && c.customerName) || "", out = {};
+    if (!day || day < INC_RULE_FROM) return [];
+    var oth = (on || []).filter(function (m) { return m && String(m.role || "").toLowerCase() !== "exec"; });   /* every partner, the plumber too */
+    if (!oth.length) return [];
+    var tb = xpTb(day) || {};
+    (lines || []).forEach(function (x) {
+      if (!x || x.job) return;
+      var t = tb[xpKey(x.brand)]; if (!t || !t.inT) return;
+      var d = Number(x.disc) || 0, sh = 0;
+      oth.forEach(function (m) { sh += incRate(cl, x.brand, m.role, day, x.disc) || 0; });
+      if (!(sh > 0)) return;
+      var give = d + sh * (1 - d / 100), lim = Number(t.upto) || 0;   /* his example: 50 + 15 x 0.5 = 57.5 */
+      if (give > lim + 0.005) {
+        var k = String(x.brand) + "|" + d, o = out[k] || (out[k] = { brand: String(x.brand), disc: d, share: sh, give: give, lim: lim, amt: 0 });
+        o.amt += Number(x.amt) || 0;
+      }
+    });
+    return Object.keys(out).map(function (k) { return out[k]; });
+  }
+  function incOverSay(ov) {
+    return ov.map(function (o) { return o.brand + " " + (Math.round(o.give * 10) / 10) + "% (limit " + o.lim + "%)"; }).join(", ");
+  }
+  function incRate(client, brand, role, onYmd, disc) { return incRuleCap(incRate0(client, brand, role, onYmd, disc), brand, role, onYmd); }
+  function incRate0(client, brand, role, onYmd, disc) {
     var cr = incCardRate(client, brand, role, onYmd, disc); if (cr !== null) return cr;   /* 6.9.693 - the card, from its first day */
     var d = discRow(client, brand, onYmd); if (!d) return 0;
     return Number(incMap(d)[String(role).toLowerCase()]) || 0;
@@ -9759,7 +9825,7 @@ function rnLines(r) {
         'It applies to <b>this delivery only</b>, and whoever is ticked here is fixed to it for good.</div>' +
         _lu.map(function (m) {
           return '<label style="display:flex;align-items:center;gap:9px;margin:0;padding:8px 0 0;cursor:pointer">' +
-            '<input type="checkbox" class="hsb-inc" checked data-role="' + esc(m.role) + '" data-name="' + esc(m.name) +
+            '<input type="checkbox" class="hsb-inc"' + (m.role !== "exec" && incNewClient(c.customerName) ? '' : ' checked') + ' data-role="' + esc(m.role) + '" data-name="' + esc(m.name) +   /* 1.181.0 */
               '" style="width:19px;height:19px;flex:0 0 auto"/>' +
             '<span style="flex:1 1 auto;font-weight:600">' + esc(incRoleLabel(m.role)) +
               ' <span class="muted" style="font-weight:500">&middot; ' + esc(m.name) + '</span></span>' +
@@ -9769,6 +9835,22 @@ function rnLines(r) {
         }).join("");
     }
     h += '</div>';
+    /* 1.181.0 - the discount limit check, as the CRM's finalise window */
+    (function () {
+      var _d0 = localDay(c.createdAt || c.date);
+      if (!_d0 || _d0 < INC_RULE_FROM) return;
+      var _oth = _lu.filter(function (m) { return String(m.role || "").toLowerCase() !== "exec"; });
+      if (!_oth.length) return;
+      var _bad = 0, _set = _oth.map(function (m) { return [m]; });
+      if (_oth.length > 1) _set.push(_oth);
+      var _rows = _set.map(function (g) { var ov = incGiveOver(c, _pl, g); if (ov.length) _bad++;
+        var m = g[0], lbl = g.length > 1 ? '<i>all ' + g.length + ' together</i>' : esc(incRoleLabel(m.role)) + ' &middot; ' + esc(m.name);
+        return '<div style="padding:5px 0;border-top:1px solid #e2e8f0;font-size:12.5px"><b>' + lbl + '</b> &mdash; ' +
+          (ov.length ? '<span style="color:#b91c1c;font-weight:700">if ticked, over the limit on ' + esc(incOverSay(ov)) + '</span>' : '<span style="color:#166534">within the limit</span>') + '</div>'; }).join("");
+      h += '<div class="card" style="border-color:' + (_bad ? '#fca5a5;background:#fef2f2' : '#bbf7d0') + '"><div class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase"><b>Discount limit check</b></div>' +
+        '<div class="muted" style="font-size:12.5px;margin:3px 0 4px">Every partner&rsquo;s incentive (the plumber at most ' + INC_PLUMB_MAX + '%) comes out of each brand&rsquo;s discount limit, on the value before GST: e.g. 50% off + 5% each to plumber, architect and builder = 57.5% given.</div>' + _rows +
+        (_bad ? '<input id="hsb_over_why" placeholder="Why you approve going over the limit (leave empty to untick instead)" style="margin-top:8px"/>' : '') + '</div>';
+    })();
 
     return h + '<div class="acts" style="margin-top:14px">' +
       '<button class="btn gry" data-act="close">Not now</button>' +
@@ -11573,6 +11655,17 @@ function rnLines(r) {
                     on: !!e3.checked });
       });
       var hOff = hInc.filter(function (x) { return !x.on; });
+      /* 1.181.0 - over the brand's discount limit with the partners ticked: only with the owner's reason */
+      var hOver = incGiveOver(hc, chPriced(hc), hInc.filter(function (x) { return x.on; }));
+      if (hOver.length) {
+        var hWhy = String(((el("hsb_over_why") || {}).value) || "").trim();
+        if (hWhy.length < 3) { toast("Over the discount limit: " + incOverSay(hOver) + ". Untick a partner, lower his %, or write why you approve it. Nothing was added."); return; }
+        var _ovr = { id: "", createdAt: new Date().toISOString(), actor: S.user || "", action: "hisab:overOk",
+          target: String(hc.challanNo || hc.id || "") + " / " + String(hc.customerName || ""),
+          detail: JSON.stringify({ chId: hc.id, no: hc.challanNo || "", client: hc.customerName || "", over: hOver, why: hWhy }) };
+        if (S.data) (S.data.audit = S.data.audit || []).push(_ovr);
+        saveRow("audit", _ovr);
+      }
 
       var hset = [], hign = [];
       hmiss.forEach(function (b) {
