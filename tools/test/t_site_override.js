@@ -2,7 +2,7 @@
    preset change for every client". The real incRate / execRateFor / incOvr, lifted; the card and the rows stubbed. */
 var H = require("./harness.js");
 var src = H.read("team");
-var body = ["incOvr", "incRate", "execRateFor"].map(function (n) { return H.fnOf(src, n); }).join("\n");
+var body = "var INC_RULE_FROM = \"2026-12-15\", INC_PLUMB_MAX = 5;\nfunction incKey(s) { return String(s == null ? \"\" : s).toUpperCase().replace(/[^A-Z0-9]/g, \"\"); }\n" + ["incOvr", "incZeroBrand", "incRuleCap", "incRate", "incRate0", "execRateFor"].map(function (n) { return H.fnOf(src, n); }).join("\n");
 var rows = { "Swasthik Ar|SANITAAR": { notes: JSON.stringify({ o_plumber: 4 }) }, "Other|SANITAAR": { notes: "" } };
 var lib = new Function("discRow", "incMap", "incCardRate", "incCardLive", "incDayOf", body + "\nreturn { incOvr: incOvr, incRate: incRate, execRateFor: execRateFor };")(
   function (c, b) { return rows[c + "|" + b] || null; },
