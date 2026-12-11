@@ -19,4 +19,6 @@ H.ok("Hand over tools: one person, many lines, one move job", /function sheetGiv
 H.ok("Add tools: + Add another tool, Save all enqueues every line", /data-act="add-more"/.test(js) && /A\.lines\.forEach\(function \(L\) \{\s*enqueue\(\{ kind: "add"/.test(js));
 H.ok("every hand-over makes a slip PDF with Share and Download; its number goes in the log note", /function slipPdf\(I\)/.test(js) && /data-act="slip-share"/.test(js) && /navigator\.share\(\{ files: \[fl\]/.test(js) && /"slip " \+ noG/.test(js) && /"slip " \+ noM/.test(js));
 H.ok("nothing is sent to anyone by itself", /Nothing is sent by itself/.test(js));
+H.ok("2.4.1: the slip has the logo, the brands we deal in and a QR that saves our contact", /var SLIP_LOGO = "\.\.\/assets\/logo_tm\.jpg"/.test(js) && /BRANDS WE DEAL IN/.test(js) && /qrMatrix\(SLIP_VCARD, "M"\)/.test(js) && /TEL;TYPE=WORK,VOICE:\+919466600611/.test(js) && SLIP_FILES_OK());
+function SLIP_FILES_OK() { var m = js.match(/var SLIP_BRANDS = \[([^\]]*)\]/); if (!m) return false; return m[1].match(/"([a-z]+\/[a-z]+)"/g).every(function (x) { return fs.existsSync(path.join(__dirname, "..", "..", "assets/brands/" + x.replace(/"/g, "") + ".png")); }) && fs.existsSync(path.join(__dirname, "..", "..", "assets/logo_tm.jpg")); }
 H.done();
