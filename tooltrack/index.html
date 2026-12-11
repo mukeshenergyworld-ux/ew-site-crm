@@ -156,7 +156,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "2.3.0";   /* 2.3.0 (10 Dec 2026) - HIS SCREEN: the where-sheet of "Battery of Electric Punching Machine", EWT-045 with PL193 Bheera - Ranbir. HIS WORDS: "Clicking plumber name here will show total list of tools with him". NOW: in every piece table the name in "With whom" and the name in "Site" are buttons; a tap opens one sheet with EVERY tool with that plumber (or staff), or every tool at that site (at the site itself and with plumbers working there): a table by tool with photos, every piece, Excel / PDF with photos and the signature line, to recover, and tick to hand over (Select all - hand all back to the godown) or delete. */   /* before: */   /* 2.2.0 (10 Dec 2026) - HIS SCREEN: "Deleting 1 of 1..." on EWT-036; HIS WORDS: "make this app more responsive, it's taking long time in adding or deleting a thing, that's why that not traced thing happened". MEASURED from his Chrome: tkPing 1.5 s, but a book (the whole list) 40 s to over 120 s; every save waited for its own answer AND then a whole book; Chrome lets one site have 6 calls at a time, so piled-up books blocked the next save (a ping in another tab waited 40 s until the Tool Tracking tab was closed). And "Add tools" with a plumber was TWO calls - add, then hand over - so when the second one was slow or the screen was left, the pieces stayed "Not traced". NOW: every add, hand-over, delete, bring-back, edit, rename, price and photo-for-all is saved on this phone at once and shown at once (an hourglass on the row), and goes up from an OUTBOX one call at a time, in order, kept in the phone so a closed app or no signal loses nothing; a failure is retried by itself (3 s, 6 s, 12 s ... 1 min). An add carries its hand-over as the next step of the SAME job, so the pieces cannot be stranded Not traced, and a retried add first looks for its own reference on the list, so a slow first try never makes a second set. The whole list is read only when nothing is waiting, one read at a time, 2 minutes allowed, silently. */   /* before: */   /* 2.1.0 (10 Dec 2026) - HIS WORDS: "apply all suggestions" (after 2.0.0): a "Needs you" card at the top of Tools for the owner and accounts - Not traced N (Find them), Held too long N (See them), and in the first week of a month the signed statements (Who has what PDF in one tap). Each can be put away for the month. */   /* before: */   /* 2.0.0 (10 Dec 2026) - redesign: every count opens where each piece is; Excel (.xlsx) and PDF with the tool photo at every level; delete a wrongly entered piece (kept in the record); every name box a drop-down that suggests, with + Add as new; big photos everywhere. See the note above LIB_PDF. */   /* before: */   /* 1.4.0   /* 1.4.0 (6 Dec 2026) - HIS RULE: "show all in table format, make it a standard rule for every data display", and "show in table format total tools how many of a category, issued to plumber how many (click to view), issued at site how many (click to view), its price (click and edit with PIN); download complete tool data in PDF or Excel, and the list with a plumber or a site to present to them". Tools: one row a tool (Total / Godown / Plumbers / Sites / Staff / Not traced / Damaged / Price / Value) - every number opens its pieces as a table; the price is changed for every piece of that tool after the PIN is typed again. Every piece, Who has what and the Log are tables. Excel (CSV) and PDF of everything, of a tool, of a holder. Picking a tool already on the list in Add tools shows how many we have and with whom. 1.3.0 - 1.3.0 (6 Dec 2026) - HIS WORDS: "simple tool tracking: tool picture, how many pieces, tool name, unique serial for EACH piece, where is the tool (godown / plumber / client site), everything drop-down with add new". One "Add tools" sheet: photo first, the name picked from the tools already on the list (or typed new), - / + for the pieces with the numbers each piece will get shown before saving (EWT-006 to EWT-010), and where they are now - Godown, a plumber, a site or staff picked from the CRM lists, or a new name typed. The photo needs the tool server TK4; on TK3 the tools are added without it. 1.2.0 - 1.2.0 (18 Nov 2026) - HIS WORDS: "do all" (the extras): a photo with a damage / loss line (or added afterwards); a "return within" number of days per tool, and a "Held too long" tile; QR stickers to print, and a Scan button that opens the tool; a printable tool statement for each holder; an amount due from a plumber is cut from his incentive in the CRM, and the owner or accounts mark one recovered in cash (or the owner waives it). Needs the tool server TK3. */   /* 1.1.1 (18 Nov 2026) - its own icon (a toolbox) */   /* 1.1.0 (17 Nov 2026) - signs in on the tool server itself with the CRM name + PIN, once, and keeps that server's token (60 days). 1.0.0 passed the CRM's saved token on, and the tool server's check of it against the CRM hung for 6 minutes, three times in three. The pick lists come from the tool server only (the owner's CRM sends them every 2 hours). */     /* 1.0.0 (17 Nov 2026) - first: the tool list, where each tool is, hand-over, back to godown, damage / loss with recovery, who has what, the log */
+  var APP_VERSION = "2.4.0";   /* 2.4.0 (11 Dec 2026) - HIS WORDS: "make more simpler, if a partner have 3 pcs of same item then dont show individual one, just show, item = 3 nos, while handover or registering more than one tool, make provison that more than one tool to be added and clicking save will save all once, on handing over tools to a partner or issuing to a site, it must generate a handover slip pdf that can we forward to client or partner". (1) A holder's tools and Who has what show one line a tool: "Drill machine = 3 nos", with a - n + to hand over some of them; each piece only behind "Show each piece". (2) Hand over tools: one sheet, the person or site once, then as many tools as needed (+ Add another tool), one Save. (3) Add tools: + Add another tool, then Save all at once. (4) Every hand-over / issue to a site (and a return to the godown) makes a Handover slip PDF with photos, codes, nos, value, return-within days and two signature boxes - Share (WhatsApp) or Download. */  /* before: */ /*   /* 2.3.0 (10 Dec 2026) - HIS SCREEN: the where-sheet of "Battery of Electric Punching Machine", EWT-045 with PL193 Bheera - Ranbir. HIS WORDS: "Clicking plumber name here will show total list of tools with him". NOW: in every piece table the name in "With whom" and the name in "Site" are buttons; a tap opens one sheet with EVERY tool with that plumber (or staff), or every tool at that site (at the site itself and with plumbers working there): a table by tool with photos, every piece, Excel / PDF with photos and the signature line, to recover, and tick to hand over (Select all - hand all back to the godown) or delete. */   /* before: */   /* 2.2.0 (10 Dec 2026) - HIS SCREEN: "Deleting 1 of 1..." on EWT-036; HIS WORDS: "make this app more responsive, it's taking long time in adding or deleting a thing, that's why that not traced thing happened". MEASURED from his Chrome: tkPing 1.5 s, but a book (the whole list) 40 s to over 120 s; every save waited for its own answer AND then a whole book; Chrome lets one site have 6 calls at a time, so piled-up books blocked the next save (a ping in another tab waited 40 s until the Tool Tracking tab was closed). And "Add tools" with a plumber was TWO calls - add, then hand over - so when the second one was slow or the screen was left, the pieces stayed "Not traced". NOW: every add, hand-over, delete, bring-back, edit, rename, price and photo-for-all is saved on this phone at once and shown at once (an hourglass on the row), and goes up from an OUTBOX one call at a time, in order, kept in the phone so a closed app or no signal loses nothing; a failure is retried by itself (3 s, 6 s, 12 s ... 1 min). An add carries its hand-over as the next step of the SAME job, so the pieces cannot be stranded Not traced, and a retried add first looks for its own reference on the list, so a slow first try never makes a second set. The whole list is read only when nothing is waiting, one read at a time, 2 minutes allowed, silently. */   /* before: */   /* 2.1.0 (10 Dec 2026) - HIS WORDS: "apply all suggestions" (after 2.0.0): a "Needs you" card at the top of Tools for the owner and accounts - Not traced N (Find them), Held too long N (See them), and in the first week of a month the signed statements (Who has what PDF in one tap). Each can be put away for the month. */   /* before: */   /* 2.0.0 (10 Dec 2026) - redesign: every count opens where each piece is; Excel (.xlsx) and PDF with the tool photo at every level; delete a wrongly entered piece (kept in the record); every name box a drop-down that suggests, with + Add as new; big photos everywhere. See the note above LIB_PDF. */   /* before: */   /* 1.4.0   /* 1.4.0 (6 Dec 2026) - HIS RULE: "show all in table format, make it a standard rule for every data display", and "show in table format total tools how many of a category, issued to plumber how many (click to view), issued at site how many (click to view), its price (click and edit with PIN); download complete tool data in PDF or Excel, and the list with a plumber or a site to present to them". Tools: one row a tool (Total / Godown / Plumbers / Sites / Staff / Not traced / Damaged / Price / Value) - every number opens its pieces as a table; the price is changed for every piece of that tool after the PIN is typed again. Every piece, Who has what and the Log are tables. Excel (CSV) and PDF of everything, of a tool, of a holder. Picking a tool already on the list in Add tools shows how many we have and with whom. 1.3.0 - 1.3.0 (6 Dec 2026) - HIS WORDS: "simple tool tracking: tool picture, how many pieces, tool name, unique serial for EACH piece, where is the tool (godown / plumber / client site), everything drop-down with add new". One "Add tools" sheet: photo first, the name picked from the tools already on the list (or typed new), - / + for the pieces with the numbers each piece will get shown before saving (EWT-006 to EWT-010), and where they are now - Godown, a plumber, a site or staff picked from the CRM lists, or a new name typed. The photo needs the tool server TK4; on TK3 the tools are added without it. 1.2.0 - 1.2.0 (18 Nov 2026) - HIS WORDS: "do all" (the extras): a photo with a damage / loss line (or added afterwards); a "return within" number of days per tool, and a "Held too long" tile; QR stickers to print, and a Scan button that opens the tool; a printable tool statement for each holder; an amount due from a plumber is cut from his incentive in the CRM, and the owner or accounts mark one recovered in cash (or the owner waives it). Needs the tool server TK3. */   /* 1.1.1 (18 Nov 2026) - its own icon (a toolbox) */   /* 1.1.0 (17 Nov 2026) - signs in on the tool server itself with the CRM name + PIN, once, and keeps that server's token (60 days). 1.0.0 passed the CRM's saved token on, and the tool server's check of it against the CRM hung for 6 minutes, three times in three. The pick lists come from the tool server only (the owner's CRM sends them every 2 hours). */     /* 1.0.0 (17 Nov 2026) - first: the tool list, where each tool is, hand-over, back to godown, damage / loss with recovery, who has what, the log */
   var CO_GAS = "https://script.google.com/macros/s/AKfycbxXTOOJNJL3uQyuf7z81sSkFCVVXvt8MPuWHb5H8G09PFsCt-I-7esIDJ-tvuT1AP0A/exec";
   var STORE = "ew_tools_session", BOOK = "ew_tools_book", DIRK = "ew_tools_dir";
   /* the other Energy World apps on this phone: the name signed in there is filled in, so only the PIN is typed */
@@ -922,7 +922,8 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     var L = live(), n = function (f) { return L.filter(function (t) { return inF(t, f); }).length; };
     var due = dues().reduce(function (a, e) { return a + Number(e.amount); }, 0);
     var h = '';
-    if (boss()) h += '<button class="btn full" style="min-height:52px;margin-top:10px" data-act="add-open">+ Add tools</button>';
+    h += '<div style="display:flex;gap:8px;margin-top:10px">' + (boss() ? '<button class="btn" style="flex:1;min-height:52px" data-act="add-open">+ Add tools</button>' : '') +
+      '<button class="btn' + (boss() ? ' ghost' : '') + '" style="flex:1;min-height:52px" data-act="give-open">Hand over tools</button></div>';   /* 2.4.0 */
     h += '<div class="stats">' + statTile("all", L.length, "All tools") + statTile("godown", n("godown"), "In godown") + statTile("out", n("out"), "Out") +
       statTile("unknown", n("unknown"), "Not traced", 1) + statTile("late", n("late"), "Held too long", 1) + statTile("bad", n("bad"), "Damaged / lost", 1) +
       '<button class="stat' + (due ? ' alert' : '') + '" data-act="tab" data-k="people"><b>' + money(due) + '</b><span>To recover</span></button></div>' +
@@ -962,7 +963,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
   }
   /* where is it: every piece behind a count, with its photo, holder and site; select to hand over or delete */
   function sheetHolder() {
-    var w = S.sheet, o = holderObj(w), list = o.tools, nsel = Object.keys(w.sel || {}).length;
+    var w = S.sheet, o = holderObj(w), list = o.tools, nsel = holderPicked(w).length;
     var du = dues().filter(function (e) { return key(e.who) === key(o.name); }), dt = du.reduce(function (a, e) { return a + Number(e.amount); }, 0);
     var nl = list.filter(function (t) { return lateBy(t) > 0; }).length;
     var by = {}; list.forEach(function (t) { var b = by[key(t.name)] || (by[key(t.name)] = { name: t.name, photo: "", n: 0, val: 0, late: 0, bad: 0 }); b.n++; b.val += Number(t.value) || 0; if (!b.photo && t.photo) b.photo = t.photo; if (lateBy(t) > 0) b.late++; if (t.cond === "Damaged" || t.cond === "Lost") b.bad++; });
@@ -973,12 +974,13 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       '<div class="meta">' + [o.val ? "worth " + money(o.val) : "", nl ? nl + " held too long" : "", dt ? '<span class="rec">' + money(dt) + ' to recover</span>' : "", o.ty === "site" ? "at the site and with plumbers working there" : ""].filter(Boolean).join(" &middot; ") + '</div></div></div>';
     h += '<div class="dl">' + dlBtns("where") + '<button class="btn xs ghost" data-act="wsel-all">' + (nsel === list.length && nsel ? 'Clear selection' : 'Select all') + '</button></div>';
     if (!list.length) return h + '<div class="card empty">No tool ' + (o.ty === "site" ? 'at this site' : 'with ' + esc(o.name)) + ' now.</div>';
-    h += '<div class="tw"><table class="t"><thead><tr><th class="stk1">Tool</th><th class="r">Pieces</th><th class="r">Held too long</th><th class="r">Damaged / lost</th><th class="r">Value</th></tr></thead><tbody>' +
-      bl.map(function (b) { return '<tr><td class="stk1"><div class="tcell" style="min-width:170px">' + thumbHtml(b.photo, "s", b.name) + '<div class="nm" style="font-size:13.5px">' + esc(b.name) + '</div></div></td><td class="r"><b>' + b.n + '</b></td><td class="r">' + (b.late ? '<span class="rec">' + b.late + '</span>' : '-') + '</td><td class="r">' + (b.bad || '-') + '</td><td class="r">' + (b.val ? money(b.val) : '-') + '</td></tr>'; }).join("") +
-      '<tr style="font-weight:900;background:#f8fafc"><td class="stk1">Total</td><td class="r">' + list.length + '</td><td class="r">' + (nl || '-') + '</td><td class="r"></td><td class="r">' + (o.val ? money(o.val) : '-') + '</td></tr></tbody></table></div>';
-    h += '<h3 style="margin:12px 0 4px">Every piece</h3>' + pieceTable(list, w.sel, "wsel");
+    /* 2.4.0 - one line a tool: "Drill machine = 3 nos", with - n + to hand some over; each piece only when asked */
+    h += itemTable(bl.length ? byItem(list) : [], "wq") +
+      '<div class="meta" style="margin:4px 0 0">Total ' + nos(list.length) + (o.val ? ' &middot; ' + money(o.val) : '') + '</div>';
+    h += '<button type="button" class="btn xs ghost" style="margin-top:8px;min-height:40px" data-act="wpcs">' + (w.pcs ? 'Hide each piece' : 'Show each piece (' + list.length + ')') + '</button>';
+    if (w.pcs) h += pieceTable(list, w.sel, "wsel");
     if (du.length) h += '<h3 style="margin:12px 0 4px">To recover</h3>' + du.map(function (e) { return evLine(e, true); }).join("");
-    h += '<div class="meta">Tick pieces to hand them over (Select all, then Hand over to the godown, when he returns everything)' + (admin() ? ' or delete them' : '') + '. Tap a piece for its history.</div>';
+    h += '<div class="meta">Press + on a tool to hand some over, or All, then Hand over (back to the godown when he returns them)' + (admin() ? '; Show each piece to delete one' : '') + '.</div>';
     if (nsel) h += '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" style="flex:2" data-act="move-open" data-from="where">Hand over ' + nsel + '</button>' +
       (admin() ? '<button class="btn warn" style="flex:1" data-act="del-open" data-from="where">Delete ' + nsel + '</button>' : '') + '</div>';
     return h;
@@ -1042,7 +1044,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
           '<td class="r"><b>' + o.tools.length + '</b></td><td><div style="display:flex;gap:4px">' + Object.keys(ph).slice(0, 5).map(function (id) { return thumbHtml(id, "s", ph[id]); }).join("") + '</div></td>' +
           '<td class="r">' + (o.val ? money(o.val) : '-') + '</td><td class="r">' + (nl ? '<span class="rec">' + nl + '</span>' : '-') + '</td><td class="r">' + (o.due ? '<span class="rec">' + money(o.due) + '</span>' : '-') + '</td>' +
           '<td><div class="dl" style="flex-wrap:nowrap;margin:0">' + dlBtns("grp", ' data-k="' + esc(o.k) + '"') + '</div></td></tr>' +
-          (open ? '<tr><td colspan="8" style="padding:4px 6px 10px">' + pieceTable(o.tools) +
+          (open ? '<tr><td colspan="8" style="padding:4px 6px 10px">' + itemTable(byItem(o.tools)) + (o.ty === "partner" || o.ty === "site" || o.ty === "staff" ? '<button type="button" class="btn sm" style="margin-top:6px;min-height:44px" data-act="holder" data-hty="' + esc(o.ty) + '" data-hn="' + esc(o.name) + '">Open ' + esc(o.name) + ' &middot; hand over / each piece</button>' : '') +
             du.filter(function (e) { return key(e.who) === key(o.name); }).map(function (e) { return evLine(e, true); }).join("") + '</td></tr>' : '');
       }).join("") + '</tbody></table></div>';
   }
@@ -1158,6 +1160,170 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
         '<button class="btn full" style="margin-top:14px" data-act="ev-go">Save to the log</button>' : '');
   }
 
+  /* ---------- 2.4.0 - ONE LINE A TOOL, HAND OVER MANY, HANDOVER SLIP ---------- */
+  /* pieces grouped by tool name: "Drill machine = 3 nos" */
+  function byItem(list) {
+    var by = {}, out = [];
+    list.forEach(function (t) { var k = key(t.name), b = by[k];
+      if (!b) { b = by[k] = { k: k, name: t.name, photo: "", n: 0, val: 0, late: 0, bad: 0, tools: [] }; out.push(b); }
+      b.n++; b.val += Number(t.value) || 0; b.tools.push(t); if (!b.photo && t.photo) b.photo = t.photo;
+      if (lateBy(t) > 0) b.late++; if (t.cond === "Damaged" || t.cond === "Lost") b.bad++; });
+    return out.sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name); });
+  }
+  function nos(n) { return n + (n === 1 ? " no" : " nos"); }
+  /* which pieces go when he asks for n of a tool: good ones first, then the longest out */
+  function pickN(tools, n, skip) {
+    var ok = function (t) { return t.cond === "Damaged" || t.cond === "Lost" ? 1 : 0; };
+    return tools.filter(function (t) { return !(skip && skip[t.tid]); })
+      .sort(function (a, b) { return ok(a) - ok(b) || String(a.since || "").localeCompare(String(b.since || "")) || String(a.code).localeCompare(String(b.code)); })
+      .slice(0, Math.max(0, n)).map(function (t) { return t.tid; });
+  }
+  /* the where-sheet of a holder: ticked pieces + the n's chosen on each tool line */
+  function holderPicked(w) {
+    var ids = {}; Object.keys(w.sel || {}).forEach(function (id) { ids[id] = 1; });
+    if (w.hty && w.q) { var B = byItem(holderTools(w.hty, w.hn));
+      B.forEach(function (b) { var q = Number(w.q[b.k]) || 0; if (q > 0) pickN(b.tools, q, ids).forEach(function (id) { ids[id] = 1; }); }); }
+    return Object.keys(ids);
+  }
+  function itemTable(B, stepAct) {
+    return '<div class="tw"><table class="t"><thead><tr><th class="stk1">Tool</th><th class="r">Nos</th>' + (stepAct ? '<th class="c">Hand over</th>' : '') + '<th class="r">Held too long</th><th class="r">Damaged / lost</th><th class="r">Value</th></tr></thead><tbody>' +
+      B.map(function (b) { var q = stepAct ? Number((S.sheet.q || {})[b.k]) || 0 : 0;
+        return '<tr' + (q ? ' class="on"' : '') + '><td class="stk1"><div class="tcell" style="min-width:160px">' + thumbHtml(b.photo, "s", b.name) + '<div class="nm" style="font-size:14px">' + esc(b.name) + '</div></div></td>' +
+          '<td class="r" style="white-space:nowrap"><b style="font-size:16px">' + b.n + '</b> nos</td>' +
+          (stepAct ? '<td class="c" style="white-space:nowrap"><button type="button" class="btn xs ghost" style="min-width:44px;min-height:44px;font-size:18px" data-act="' + stepAct + '" data-k="' + esc(b.k) + '" data-d="-1">&minus;</button>' +
+            '<b style="display:inline-block;min-width:34px;text-align:center;font-size:16px">' + q + '</b>' +
+            '<button type="button" class="btn xs ghost" style="min-width:44px;min-height:44px;font-size:18px" data-act="' + stepAct + '" data-k="' + esc(b.k) + '" data-d="1">+</button>' +
+            '<button type="button" class="btn xs ghost" style="min-height:44px;margin-left:4px" data-act="' + stepAct + '" data-k="' + esc(b.k) + '" data-d="all">All</button></td>' : '') +
+          '<td class="r">' + (b.late ? '<span class="rec">' + b.late + '</span>' : '-') + '</td><td class="r">' + (b.bad || '-') + '</td><td class="r">' + (b.val ? money(b.val) : '-') + '</td>' + '</tr>'; }).join("") + '</tbody></table></div>';
+  }
+
+  /* hand over tools: the person or site once, then as many tools as needed, one Save */
+  function godownBy() { return byItem(live().filter(function (t) { return (t.hType || "unknown") === "godown" && t.cond !== "Lost"; })); }
+  function sheetGive() {
+    var g = S.sheet, G = godownBy(), have = {}; G.forEach(function (b) { have[b.k] = b; });
+    var tot = g.lines.reduce(function (a, l) { return a + (have[l.k] ? Math.min(Number(l.q) || 0, have[l.k].n) : 0); }, 0);
+    var h = '<div class="hd"><h2>Hand over tools</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
+      '<label>1. Goes to</label><div class="chips">' + ["partner", "site", "staff"].map(function (k) { return '<button class="chip' + (g.ty === k ? ' on' : '') + '" data-act="gty" data-k="' + k + '">' + TYPES[k] + '</button>'; }).join("") + '</div>' +
+      (g.ty ? '<label for="m_who">' + (g.ty === "site" ? "Which site" : "To whom") + '</label>' + whoCombo(g) : '') +
+      (g.ty === "partner" || g.ty === "staff" ? '<label for="m_site">Working at site (optional)</label>' + siteCombo("m_site", g, "site") : '');
+    h += '<label>2. Tools from the godown</label>';
+    if (!G.length) return h + '<div class="card empty">No tool in the godown now. To move tools from a plumber or a site, open his name and use Hand over there.</div>';
+    h += '<div class="tw"><table class="t"><thead><tr><th class="stk1">Tool</th><th class="c">Nos</th><th></th></tr></thead><tbody>' +
+      g.lines.map(function (l, i) { var b = have[l.k];
+        return '<tr><td class="stk1"><select data-gl="' + i + '" style="min-height:44px;font-size:14px;max-width:230px"><option value="">Pick a tool</option>' +
+          G.map(function (x) { var used = g.lines.some(function (o, j) { return j !== i && o.k === x.k; }); return used ? '' : '<option value="' + esc(x.k) + '"' + (x.k === l.k ? ' selected' : '') + '>' + esc(x.name) + ' (' + x.n + ' in godown)</option>'; }).join("") + '</select>' +
+          (b ? '<div style="margin-top:4px">' + thumbHtml(b.photo, "s", b.name) + '</div>' : '') + '</td>' +
+          '<td class="c" style="white-space:nowrap"><button type="button" class="btn xs ghost" style="min-width:44px;min-height:44px;font-size:18px" data-act="gq" data-i="' + i + '" data-d="-1">&minus;</button>' +
+          '<b style="display:inline-block;min-width:34px;text-align:center;font-size:16px">' + (Number(l.q) || 0) + '</b>' +
+          '<button type="button" class="btn xs ghost" style="min-width:44px;min-height:44px;font-size:18px" data-act="gq" data-i="' + i + '" data-d="1">+</button>' +
+          (b ? '<div class="meta">of ' + b.n + '</div>' : '') + '</td>' +
+          '<td class="c"><button type="button" class="btn xs ghost" style="min-width:44px;min-height:44px" data-act="gx" data-i="' + i + '" title="Remove this line">&#10005;</button></td></tr>'; }).join("") + '</tbody></table></div>' +
+      '<button type="button" class="btn ghost full" style="margin-top:8px;min-height:48px" data-act="gadd">+ Add another tool</button>' +
+      '<label for="m_note">Note (optional)</label><input id="m_note" type="text" value="' + esc(g.note || "") + '" placeholder="e.g. with blades and case"/>' +
+      '<button class="btn full" style="margin-top:14px;min-height:52px" data-act="give-go">Hand over ' + nos(tot) + ' &amp; make the slip</button>' +
+      '<div class="meta" style="margin-top:6px">One Save hands over every line. A handover slip (PDF) to send to him on WhatsApp opens next.</div>';
+    return h;
+  }
+  function keepGive() {
+    var g = S.sheet; if (!g || g.kind !== "give") return;
+    document.querySelectorAll("select[data-gl]").forEach(function (el) { var i = Number(el.getAttribute("data-gl")); if (g.lines[i]) g.lines[i].k = el.value; });
+    if ($("m_note")) g.note = val("m_note");
+    if ($("m_who") && key(val("m_who")) !== key(g.name)) { g.name = val("m_who"); g.isNew = 0; g.ref = ""; g.code = ""; g._typed = 1; }
+    if ($("m_site") && key(val("m_site")) !== key(g.site)) { g.site = val("m_site"); g.siteNew = 0; g._stTyped = 1; }
+  }
+
+  /* ---------- the handover slip ---------- */
+  function slipNo() { var d = new Date(); return "HS-" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2) + "-" + ("0" + d.getHours()).slice(-2) + ("0" + d.getMinutes()).slice(-2) + ("0" + d.getSeconds()).slice(-2); }
+  function phoneOf(ty, name) {   /* mobile number first, when the CRM directory carries one */
+    var x = dirList(ty).filter(function (p) { return key(p.n) === key(name); })[0]; if (!x) return "";
+    var m = /(\+?\d[\d\s-]{8,}\d)/.exec(String(x.sub || "")); return m ? m[1].replace(/[\s-]/g, "") : "";
+  }
+  /* info: { no, ty, name, code, site, note, back (to the godown), items: [{ name, photo, codes, n, value, due }] } */
+  function slipOf(tids, m, no) {
+    var B = byItem(tids.map(toolOf).filter(Boolean));
+    return { no: no, at: new Date().toISOString(), by: S.user || "", ty: m.ty, name: m.ty === "godown" ? "Godown" : m.name, code: m.code || "", site: m.site || "", note: m.note || "",
+      mobile: m.ty === "partner" || m.ty === "staff" ? phoneOf(m.ty, m.name) : "",
+      items: B.map(function (b) { return { name: b.name, photo: b.photo, n: b.n, value: b.val, codes: b.tools.map(function (t) { return t.code; }).sort(), due: Math.min.apply(null, b.tools.map(dueOf)) }; }) };
+  }
+  function slipTitle(I) { return I.ty === "godown" ? "Tool return slip" : I.ty === "site" ? "Tools issued to site" : "Tool handover slip"; }
+  function slipFile(I) { return "EW_" + fname(I.no) + "_" + fname(I.name) + ".pdf"; }
+  function slipPdf(I) {
+    return loadLib(LIB_PDF, function () { return !!(window.jspdf && window.jspdf.jsPDF); })
+      .then(function () { return imgsFor(I.items.map(function (x) { return /^data:/.test(x.photo || "") ? "" : x.photo; })); })
+      .then(function () {
+        var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" }), W = 210, M = 12, y = 0;
+        var T = function (s) { return String(s == null ? "" : s).replace(/₹/g, "Rs ").replace(/[–—]/g, "-").replace(/[^\x00-\xFF]/g, ""); };
+        var Rs = function (n) { return "Rs " + Math.round(Number(n) || 0).toLocaleString("en-IN"); };
+        doc.setFillColor(11, 59, 54); doc.rect(0, 0, W, 24, "F");
+        doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text("ENERGY WORLD", M, 11);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.text("Modern Plumbing Solution  |  TDI City, Panipat  |  94666 00611  |  94667 01242", M, 18);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.text(T(slipTitle(I)).toUpperCase(), W - M, 11, { align: "right" });
+        doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.text(T(I.no), W - M, 18, { align: "right" });
+        y = 31; doc.setTextColor(15, 23, 42);
+        var box = function (x, w, rows) { var yy = y; rows.forEach(function (r) { if (!r[1]) return; doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(71, 85, 105); doc.text(T(r[0]), x, yy);
+          doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(15, 23, 42); var L = doc.splitTextToSize(T(r[1]), w - 30); doc.text(L, x + 30, yy); yy += Math.max(1, L.length) * 5 + 1.5; }); return yy; };
+        var d = new Date(I.at), when = dmy(I.at) + "  " + hm(I.at);
+        var y1 = box(M, 92, [["Date", when], ["Slip no", I.no], ["Handed over by", I.by + " (Energy World)"]]);
+        var y2 = box(M + 96, 90, [[I.ty === "site" ? "Site" : I.ty === "godown" ? "Returned to" : "Given to", I.name + (I.code ? "  (" + I.code + ")" : "")], ["Mobile", I.mobile], ["At site", I.ty !== "site" ? I.site : ""], ["Note", I.note]]);
+        y = Math.max(y1, y2) + 3;
+        /* the table */
+        var cols = [["#", 8], ["Photo", 20], ["Tool", 52], ["Codes", 56], ["Nos", 14], ["Value", 36]], x0 = M;
+        var head = function () { doc.setFillColor(11, 59, 54); doc.rect(M, y, W - 2 * M, 8, "F"); doc.setTextColor(255, 255, 255); doc.setFont("helvetica", "bold"); doc.setFontSize(9);
+          var x = M; cols.forEach(function (c) { doc.text(c[0], c[0] === "Nos" || c[0] === "Value" ? x + c[1] - 2 : x + 2, y + 5.4, { align: c[0] === "Nos" || c[0] === "Value" ? "right" : "left" }); x += c[1]; }); y += 8; doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "normal"); };
+        head();
+        var totN = 0, totV = 0;
+        I.items.forEach(function (it, i) {
+          var codes = doc.splitTextToSize(T(it.codes.join(", ")), cols[3][1] - 4), nm = doc.splitTextToSize(T(it.name), cols[2][1] - 4);
+          var hgt = Math.max(20, Math.max(codes.length, nm.length) * 4.4 + 5);
+          if (y + hgt > 262) { doc.addPage(); y = 14; head(); }
+          if (i % 2) { doc.setFillColor(248, 250, 252); doc.rect(M, y, W - 2 * M, hgt, "F"); }
+          doc.setDrawColor(226, 232, 240); doc.line(M, y + hgt, W - M, y + hgt);
+          var x = M; doc.setFontSize(10); doc.text(String(i + 1), x + 2, y + 6); x += cols[0][1];
+          var im = /^data:/.test(it.photo || "") ? it.photo : (it.photo ? _img[it.photo] : "");
+          if (im) { try { doc.addImage(im, "JPEG", x + 1.5, y + 1.5, 17, 17); } catch (e) { } } x += cols[1][1];
+          doc.setFont("helvetica", "bold"); doc.text(nm, x + 2, y + 6); doc.setFont("helvetica", "normal"); x += cols[2][1];
+          doc.setFontSize(9); doc.text(codes, x + 2, y + 6); doc.setFontSize(10); x += cols[3][1];
+          doc.setFont("helvetica", "bold"); doc.text(String(it.n), x + cols[4][1] - 2, y + 6, { align: "right" }); doc.setFont("helvetica", "normal"); x += cols[4][1];
+          doc.text(it.value ? Rs(it.value) : "-", x + cols[5][1] - 2, y + 6, { align: "right" });
+          totN += it.n; totV += Number(it.value) || 0; y += hgt;
+        });
+        doc.setFillColor(240, 253, 250); doc.rect(M, y, W - 2 * M, 9, "F"); doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
+        doc.text(T("Total: " + I.items.length + " tool" + (I.items.length === 1 ? "" : "s")), M + 2, y + 6);
+        doc.text(String(totN) + " nos", M + 136 + 14 - 2, y + 6, { align: "right" }); doc.text(totV ? Rs(totV) : "-", W - M - 2, y + 6, { align: "right" }); y += 15;
+        if (y > 230) { doc.addPage(); y = 16; }
+        doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text("Terms", M, y); y += 5; doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+        var due = I.items.length ? Math.min.apply(null, I.items.map(function (x) { return x.due; })) : LATE;
+        (I.ty === "godown" ? ["The tools above were received back into the Energy World godown in the condition noted."] :
+          ["Please check the tools now; by signing you confirm you received them in working condition.",
+           "Please return them to the Energy World godown within " + due + " days, or when the work is finished.",
+           "The tools stay the property of Energy World. Damage or loss is to be made good" + (I.ty === "partner" ? " (it is adjusted against your incentive)." : "."),
+           "Each tool carries its Energy World code (EWT-...) - keep the sticker on."]).forEach(function (t) { var L = doc.splitTextToSize("- " + T(t), W - 2 * M); doc.text(L, M, y); y += L.length * 4.6 + 0.6; });
+        y = Math.max(y + 16, 250); if (y > 280) { doc.addPage(); y = 40; }
+        doc.setDrawColor(100, 116, 139); doc.line(M, y, M + 70, y); doc.line(W - M - 70, y, W - M, y);
+        doc.setFontSize(9.5); doc.text(T("Handed over by: " + I.by), M, y + 5); doc.text(T((I.ty === "godown" ? "Received in godown by" : "Received by") + (I.ty === "site" ? " (at site)" : ": " + I.name)), W - M - 70, y + 5);
+        doc.setFontSize(8); doc.setTextColor(100, 116, 139); doc.text(T("Energy World Tool Tracking  |  " + I.no + "  |  " + when), W / 2, 290, { align: "center" });
+        return doc.output("blob");
+      });
+  }
+  function slipOpen(I) {
+    S.sheet = { kind: "slip", info: I, blob: null, err: "" }; render();
+    slipPdf(I).then(function (b) { if (S.sheet && S.sheet.kind === "slip" && S.sheet.info === I) { S.sheet.blob = b; render(); } })
+      .catch(function (e) { if (S.sheet && S.sheet.kind === "slip") { S.sheet.err = (e && e.message) || "The slip could not be made."; render(); } });
+  }
+  function sheetSlip() {
+    var s = S.sheet, I = s.info, n = I.items.reduce(function (a, x) { return a + x.n; }, 0);
+    var canShare = !!(s.blob && navigator.canShare && window.File && (function () { try { return navigator.canShare({ files: [new File([s.blob], slipFile(I), { type: "application/pdf" })] }); } catch (e) { return false; } })());
+    return '<div class="hd"><h2>' + esc(slipTitle(I)) + '</h2><button class="btn sm ghost" data-act="sh-close">Done</button></div>' +
+      '<div class="meta"><b>' + esc(I.no) + '</b> &middot; ' + esc(I.ty === "godown" ? "back in the godown" : (I.ty === "site" ? "Site " : "") + I.name) + (I.mobile ? ' &middot; ' + esc(I.mobile) : '') + ' &middot; ' + nos(n) + '</div>' +
+      '<div class="tw" style="margin-top:6px"><table class="t"><thead><tr><th class="stk1">Tool</th><th class="r">Nos</th><th>Codes</th></tr></thead><tbody>' +
+        I.items.map(function (x) { return '<tr><td class="stk1"><div class="tcell" style="min-width:150px">' + (/^data:/.test(x.photo || "") ? '<img src="' + x.photo + '" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px"/>' : thumbHtml(x.photo, "s", x.name)) + '<div class="nm" style="font-size:13.5px">' + esc(x.name) + '</div></div></td><td class="r"><b>' + x.n + '</b></td><td style="font-size:12.5px">' + esc(x.codes.join(", ") || "codes given on saving") + '</td></tr>'; }).join("") + '</tbody></table></div>' +
+      (s.err ? '<div class="card" style="color:#b91c1c">' + esc(s.err) + ' <button class="btn xs ghost" data-act="slip-retry">Try again</button></div>' :
+       !s.blob ? '<div class="card empty">Making the slip&hellip;</div>' :
+       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' + (canShare ? '<button class="btn" style="flex:2;min-height:52px" data-act="slip-share">Share slip (WhatsApp)</button>' : '') +
+         '<button class="btn' + (canShare ? ' ghost' : '') + '" style="flex:1;min-height:52px" data-act="slip-dl">Download PDF</button></div>' +
+       '<div class="meta" style="margin-top:6px">Send it to ' + esc(I.ty === "site" ? "the client" : I.ty === "godown" ? "whoever returned the tools" : I.name) + '. Nothing is sent by itself.</div>');
+  }
+
   /* ---------- ADD TOOLS, ONE SHEET ---------- */
   var TOOL_PRESETS = ["Pipe threading machine", "PPR welding machine", "Pressure testing pump", "Drill machine", "Hammer drill", "Angle grinder", "Core cutter",
     "Pipe wrench", "Pipe cutter", "Chasing machine", "Ladder", "Extension board", "Spirit level", "Tool box"];
@@ -1167,10 +1333,14 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     return n <= 1 ? f(max + 1) : f(max + 1) + " to " + f(max + n);
   }
   function sheetAdd() {
-    var a = S.sheet, n = Math.max(1, Math.min(50, Math.round(Number(a.count) || 1)));
+    var a = S.sheet, n = Math.max(1, Math.min(50, Math.round(Number(a.count) || 1))); a.lines = a.lines || [];
+    var lnN = a.lines.reduce(function (s0, l) { return s0 + l.count; }, 0);
     var first = S.tools.filter(function (t) { return key(t.name) === key(a.name0); })[0];
     return '<div class="hd"><h2>Add tools</h2><button class="btn sm ghost" data-act="sh-close">Close</button></div>' +
-      '<label for="a_name">1. Tool name *</label>' + comboHtml("a_name", { items: toolNameItems(), allowNew: true, what: "tool",
+      (a.lines.length ? '<div class="tw"><table class="t"><thead><tr><th class="stk1">Ready to save &middot; ' + a.lines.length + ' tool' + (a.lines.length === 1 ? '' : 's') + '</th><th class="r">Nos</th><th></th></tr></thead><tbody>' +
+        a.lines.map(function (l, i) { return '<tr><td class="stk1"><div class="tcell" style="min-width:150px">' + (l.photo ? '<img src="' + l.photo + '" alt="" style="width:40px;height:40px;object-fit:cover;border-radius:8px"/>' : thumbHtml(l.photoId, "s", l.name)) + '<div class="nm" style="font-size:13.5px">' + esc(l.name) + '</div></div></td><td class="r"><b>' + l.count + '</b></td>' +
+          '<td class="c"><button type="button" class="btn xs ghost" style="min-width:44px;min-height:44px" data-act="aln-x" data-i="' + i + '" title="Remove">&#10005;</button></td></tr>'; }).join("") + '</tbody></table></div><div class="meta" style="margin-bottom:4px">Add the next tool below, or press Save all.</div>' : '') +
+      '<label for="a_name">1. Tool name' + (a.lines.length ? ' (next tool)' : ' *') + '</label>' + comboHtml("a_name", { items: toolNameItems(), allowNew: true, what: "tool",
         state: function () { return a.name0 ? { n: a.name0, isNew: a.nameNew } : null; },
         pick: function (x, isNew) { a.name0 = x.n; a.nameNew = isNew ? 1 : 0; } }, a.name0 || "", "Type the tool - pick from the list") +
       '<div id="a_have">' + haveNow(a.name0 || "") + '</div>' +
@@ -1183,14 +1353,16 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
         '<input id="a_count" type="text" inputmode="numeric" value="' + n + '" style="width:80px;text-align:center;font-size:18px;font-weight:700"/>' +
         '<button type="button" class="btn ghost" style="min-width:52px;font-size:22px" data-act="a-cnt" data-k="1">+</button></div>' +
       '<div class="meta" style="margin-top:6px">Each piece gets its own number: <b>' + esc(nextCodes(n)) + '</b></div>' +
-      '<label>4. Where are they now?</label><div class="chips">' + ["godown", "partner", "site", "staff"].map(function (k) { return '<button class="chip' + (a.ty === k ? ' on' : '') + '" data-act="mty" data-k="' + k + '">' + TYPES[k] + '</button>'; }).join("") + '</div>' +
+      '<label>4. Where are they' + (a.lines.length ? ' all' : '') + ' now?</label><div class="chips">' + ["godown", "partner", "site", "staff"].map(function (k) { return '<button class="chip' + (a.ty === k ? ' on' : '') + '" data-act="mty" data-k="' + k + '">' + TYPES[k] + '</button>'; }).join("") + '</div>' +
       (a.ty && a.ty !== "godown" ? whoCombo(a) : '') +
       '<details style="margin-top:12px"' + (a.more ? ' open' : '') + '><summary style="min-height:40px;cursor:pointer;font-weight:700;color:#0f766e">More details (optional)</summary>' +
         '<div class="two"><div><label for="a_make">Make</label>' + comboHtml("a_make", { items: makeItems(), allowNew: true, what: "make", pick: function (x) { a.make = x.n; } }, a.make || (first && first.make) || "", "Pick or type") + '</div>' +
           '<div><label for="a_model">Model</label><input id="a_model" type="text" value="' + esc(a.model || (first && first.model) || "") + '"/></div></div>' +
         '<div class="two"><div><label for="a_value">Value of one (Rs)</label><input id="a_value" type="text" inputmode="numeric" value="' + esc(a.value || (first && first.value) || "") + '"/></div><div><label for="a_due">Return within (days)</label><input id="a_due" type="text" inputmode="numeric" placeholder="' + LATE + '" value="' + esc(a.due || (first && first.dueDays) || "") + '"/></div></div>' +
         (n === 1 ? '<label for="a_serial">Maker&rsquo;s serial no</label><input id="a_serial" type="text" value="' + esc(a.serial || "") + '"/>' : '') + '</details>' +
-      '<button class="btn full" style="margin-top:14px;min-height:52px" data-act="add-go">Add ' + n + ' piece' + (n === 1 ? '' : 's') + '</button>';
+      '<button type="button" class="btn ghost full" style="margin-top:12px;min-height:48px" data-act="add-more">+ Add another tool</button>' +
+      '<button class="btn full" style="margin-top:10px;min-height:52px" data-act="add-go">' + (a.lines.length ? 'Save all' : 'Add ' + n + ' piece' + (n === 1 ? '' : 's')) + '</button>' +
+      (a.lines.length ? '<div class="meta" style="margin-top:4px">Save all saves the ' + a.lines.length + ' tool' + (a.lines.length === 1 ? '' : 's') + ' above (' + nos(lnN) + ')' + (a.name0 ? ' and this one' : '') + ', all to the place in step 4.</div>' : '');
   }
   function keepAdd() {
     var a = S.sheet; if (!a || a.kind !== "add") return;
@@ -1302,7 +1474,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
       tick();
     }).catch(function () { toast("The camera was not allowed."); });
   }
-  var SHEETS = { move: sheetMove, event: sheetEvent, scan: sheetScan, add: sheetAdd, price: sheetPrice, edit: sheetEdit, where: sheetWhere, del: sheetDel, ren: sheetRename, phall: sheetPhAll };
+  var SHEETS = { give: sheetGive, slip: sheetSlip, move: sheetMove, event: sheetEvent, scan: sheetScan, add: sheetAdd, price: sheetPrice, edit: sheetEdit, where: sheetWhere, del: sheetDel, ren: sheetRename, phall: sheetPhAll };
   function render() {
     var app = $("app");
     if (!S.user) { app.innerHTML = viewLogin(); return; }
@@ -1329,7 +1501,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     var r = cbResolve(id); if (r) { CB[id].pick(r.item, false); return true; }
     return false;
   }
-  function keepSheet() { var m = S.sheet; if (!m) return; if (m.kind === "add") { keepAdd(); return; }
+  function keepSheet() { var m = S.sheet; if (!m) return; if (m.kind === "add") { keepAdd(); return; } if (m.kind === "give") { keepGive(); return; }
     if (m.kind === "move") { if ($("m_note")) m.note = val("m_note"); if ($("m_who") && key(val("m_who")) !== key(m.name)) { m.name = val("m_who"); m.isNew = 0; m.ref = ""; m.code = ""; m._typed = 1; } if ($("m_site") && key(val("m_site")) !== key(m.site)) { m.site = val("m_site"); m.siteNew = 0; m._stTyped = 1; } }
     if (m.kind === "event") { if ($("e_site") && key(val("e_site")) !== key(m.site)) { m.site = val("e_site"); m.siteNew = 0; m._stTyped = 1; } if ($("e_who") && key(val("e_who")) !== key(m.who)) { m.who = val("e_who"); m.whoNew = 0; m.whoRef = ""; m._whoTyped = 1; } if ($("e_note")) m.note = val("e_note"); if ($("e_amt")) m.amt = val("e_amt"); }
     if (m.kind === "edit") { if ($("x_name")) m.name = val("x_name"); if ($("x_make")) m.make = val("x_make"); var pa = $("x_phall"); if (pa) m.phAll = pa.checked; }
@@ -1347,7 +1519,7 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     return step();
   }
   function selIds(from) {
-    if (from === "where") return Object.keys((S.sheet && S.sheet.sel) || {});
+    if (from === "where") return S.sheet && S.sheet.hty ? holderPicked(S.sheet) : Object.keys((S.sheet && S.sheet.sel) || {});
     if (from === "list") return Object.keys(S.lsel || {});
     return Object.keys(S.sel || {});
   }
@@ -1448,10 +1620,14 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
         if (m.site && m._stTyped && !onList(siteItems(), m.site)) { toast("Pick the site from the list, or tap “+ Add as new”."); cbOpen("m_site"); return; }
         body = { tids: m.tids, tType: m.ty, tName: m.name, tRef: m.ref || "", tCode: m.code || "", tSite: m.site || "", note: [m.note || "", m.isNew ? "new name, not in the CRM yet" : "", m.siteNew ? "new site, not in the CRM yet" : ""].filter(Boolean).join(" · ") };
       }
+      /* 2.4.0 - every hand-over from this sheet makes its slip (a return to the godown too); the single "Back" button does not */
+      var slipM = null;
+      if (act === "move-go") { var noM = slipNo(); slipM = slipOf(body.tids, m, noM); body.note = [body.note || "", "slip " + noM].filter(Boolean).join(" · "); }
       /* 2.2.0 - shown at once, sent from the outbox */
       S.sheet = null; S.open = null; S.sel = {}; S.selMode = false;
       enqueue({ kind: "move", body: body });
       toast(body.tids.length + " tool" + (body.tids.length === 1 ? "" : "s") + (body.tType === "godown" ? " back in the godown." : " with " + body.tName + ".") + " Saved - going up.");
+      if (slipM) slipOpen(slipM);
       return;
     }
     if (act === "ev-open") { S.open = null; S.sheet = { kind: "event", tid: id, kindSel: "" }; dirLoad(false); render(); return; }
@@ -1495,27 +1671,83 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     }
     if (act === "add-open") { S.open = null; S.sheet = { kind: "add", ty: "godown", name: "", count: 1, photo: "" }; dirLoad(false); render(); return; }
     if (act === "a-cnt") { keepAdd(); S.sheet.count = Math.max(1, Math.min(50, (Math.round(Number(S.sheet.count) || 1)) + Number(t.getAttribute("data-k")))); render(); return; }
-    if (act === "add-go") {
-      keepAdd(); var A = S.sheet, nm = String(A.name0 || "").trim().replace(/\s+/g, " "), cnt = Math.round(Number(A.count) || 1);
-      if (nm.length < 2) { toast("Pick or write the tool's name."); return; }
-      /* a typed name that is not on the list: one tap to say it is new (stops "Drill machine" and "Drill mchine" side by side) */
-      if (!A.nameNew && !onList(toolNameItems(), nm)) { toast("“" + nm + "” is not on the list - pick it, or tap “+ Add as new”."); cbOpen("a_name"); return; }
-      var hitN = toolNameItems().filter(function (x) { return key(x.n) === key(nm); })[0]; if (hitN) nm = hitN.n;
-      if (cnt < 1 || cnt > 50) { toast("1 to 50 pieces at a time."); return; }
+    if (act === "add-more" || act === "add-go") {
+      keepAdd(); var A = S.sheet; A.lines = A.lines || [];
+      /* the tool in the form becomes a line (checked as before); Save all also takes it if one is filled in */
+      var nm = String(A.name0 || "").trim().replace(/\s+/g, " "), cnt = Math.round(Number(A.count) || 1);
+      if (nm || act === "add-more" || !A.lines.length) {
+        if (nm.length < 2) { toast("Pick or write the tool's name."); return; }
+        /* a typed name that is not on the list: one tap to say it is new (stops "Drill machine" and "Drill mchine" side by side) */
+        if (!A.nameNew && !onList(toolNameItems(), nm)) { toast("“" + nm + "” is not on the list - pick it, or tap “+ Add as new”."); cbOpen("a_name"); return; }
+        var hitN = toolNameItems().filter(function (x) { return key(x.n) === key(nm); })[0]; if (hitN) nm = hitN.n;
+        if (cnt < 1 || cnt > 50) { toast("1 to 50 pieces at a time."); return; }
+        if (A.lines.some(function (l) { return key(l.name) === key(nm); })) { toast(nm + " is already in the list above - remove it there to change the number."); return; }
+        var same = S.tools.filter(function (x) { return key(x.name) === key(nm) && x.photo && !x._tmp; })[0];
+        A.lines.push({ name: nm, count: cnt, photo: A.photo || "", photoId: A.photo ? "" : (same ? same.photo : ""), make: A.make || "", model: A.model || "",
+          value: Number(String(A.value || "").replace(/[^0-9.]/g, "")) || 0, due: Math.round(Number(A.due) || 0), serial: cnt === 1 ? (A.serial || "") : "" });
+        A.name0 = ""; A.nameNew = 0; A.count = 1; A.photo = ""; A.make = ""; A.model = ""; A.value = ""; A.due = ""; A.serial = "";
+      }
+      if (act === "add-more") { render(); toast("Added to the list. Now the next tool."); setTimeout(function () { var e = $("a_name"); if (e) e.focus(); }, 50); return; }
       if (!A.ty) { toast("Pick where they are now."); return; }
       if (A.ty !== "godown") {
         if (A._typed && !cbRead("m_who")) { toast("Pick “" + A.name + "” from the list, or tap “+ Add as new”."); cbOpen("m_who"); return; }
         if (!A.name) { toast("Pick the name from the list, or tap + Add as new."); return; } }
-      var same = S.tools.filter(function (x) { return key(x.name) === key(nm) && x.photo && !x._tmp; })[0];
-      /* 2.2.0 - ONE job: add, then hand over, both from the outbox. In the godown the add itself says so (inGodown), so
-         nothing is ever left "Not traced" half way. Shown on the list at once with an hourglass. */
-      var job = { kind: "add", body: { name: nm, make: A.make || "", model: A.model || "", value: Number(String(A.value || "").replace(/[^0-9.]/g, "")) || 0, count: cnt, serial: cnt === 1 ? (A.serial || "") : "",
-          dueDays: Math.round(Number(A.due) || 0), inGodown: A.ty === "godown" ? 1 : 0, photo: A.photo || "", photoId: A.photo ? "" : (same ? same.photo : "") },
-        move: A.ty === "godown" ? null : { tType: A.ty, tName: A.name, tRef: A.ref || "", tCode: A.code || "", tSite: "", opening: 1, note: A.isNew ? "new name, not in the CRM yet" : "" },
-        localPhoto: A.photo ? "" : "" };
-      S.sheet = null;
-      enqueue(job);
-      toast(cnt + " x " + nm + (A.ty === "godown" ? " in the godown" : " with " + A.name) + ". Saved - going up.");
+      var noA = A.ty === "godown" ? "" : slipNo();
+      /* 2.2.0 - ONE job a tool: add, then hand over, both from the outbox. In the godown the add itself says so (inGodown), so
+         nothing is ever left "Not traced" half way. Shown on the list at once with an hourglass. 2.4.0 - several tools, one Save. */
+      A.lines.forEach(function (L) {
+        enqueue({ kind: "add", body: { name: L.name, make: L.make, model: L.model, value: L.value, count: L.count, serial: L.serial,
+            dueDays: L.due, inGodown: A.ty === "godown" ? 1 : 0, photo: L.photo || "", photoId: L.photoId || "" },
+          move: A.ty === "godown" ? null : { tType: A.ty, tName: A.name, tRef: A.ref || "", tCode: A.code || "", tSite: "", opening: 1, note: [A.isNew ? "new name, not in the CRM yet" : "", "slip " + noA].filter(Boolean).join(" · ") },
+          localPhoto: "" });
+      });
+      var nT = A.lines.reduce(function (a0, l) { return a0 + l.count; }, 0);
+      toast(A.lines.length + " tool" + (A.lines.length === 1 ? "" : "s") + " (" + nos(nT) + ")" + (A.ty === "godown" ? " in the godown" : " with " + A.name) + ". Saved - going up.");
+      if (A.ty === "godown") { S.sheet = null; render(); return; }
+      slipOpen({ no: noA, at: new Date().toISOString(), by: S.user || "", ty: A.ty, name: A.name, code: A.code || "", site: "", note: "",
+        mobile: A.ty === "partner" || A.ty === "staff" ? phoneOf(A.ty, A.name) : "",
+        items: A.lines.map(function (l) { return { name: l.name, photo: l.photo || l.photoId, n: l.count, value: l.value * l.count, codes: [], due: l.due || LATE }; }) });
+      return;
+    }
+    if (act === "aln-x") { keepAdd(); S.sheet.lines.splice(Number(t.getAttribute("data-i")), 1); render(); return; }
+    /* 2.4.0 - a holder's tool lines: - n + / All picks how many go */
+    if (act === "wq") { var W2 = S.sheet; W2.q = W2.q || {}; var bk = t.getAttribute("data-k"), dd = t.getAttribute("data-d");
+      var bb = byItem(holderTools(W2.hty, W2.hn)).filter(function (b) { return b.k === bk; })[0]; if (!bb) return;
+      var qn = dd === "all" ? ((Number(W2.q[bk]) || 0) === bb.n ? 0 : bb.n) : Math.max(0, Math.min(bb.n, (Number(W2.q[bk]) || 0) + Number(dd)));
+      W2.q[bk] = qn; render(); return; }
+    if (act === "wpcs") { S.sheet.pcs = !S.sheet.pcs; render(); return; }
+    /* 2.4.0 - hand over tools: one person / site, many tools, one Save, then the slip */
+    if (act === "give-open") { S.open = null; S.sheet = { kind: "give", ty: "", name: "", site: "", note: "", lines: [{ k: "", q: 1 }] }; dirLoad(false); render(); return; }
+    if (act === "gty") { keepGive(); S.sheet.ty = t.getAttribute("data-k"); S.sheet.name = ""; S.sheet.ref = ""; S.sheet.code = ""; S.sheet.isNew = 0; S.sheet._typed = 0; render(); return; }
+    if (act === "gadd") { keepGive(); S.sheet.lines.push({ k: "", q: 1 }); render(); return; }
+    if (act === "gx") { keepGive(); S.sheet.lines.splice(Number(t.getAttribute("data-i")), 1); if (!S.sheet.lines.length) S.sheet.lines.push({ k: "", q: 1 }); render(); return; }
+    if (act === "gq") { keepGive(); var gl = S.sheet.lines[Number(t.getAttribute("data-i"))]; if (!gl) return;
+      var gb = godownBy().filter(function (b) { return b.k === gl.k; })[0];
+      gl.q = Math.max(1, Math.min(gb ? gb.n : 99, (Number(gl.q) || 0) + Number(t.getAttribute("data-d")))); render(); return; }
+    if (act === "give-go") {
+      keepGive(); var g = S.sheet;
+      if (!g.ty) { toast("Pick who the tools go to."); return; }
+      if (g._typed && !cbRead("m_who")) { toast("Pick “" + g.name + "” from the list, or tap “+ Add as new”."); cbOpen("m_who"); return; }
+      if (!g.name) { toast("Pick the name from the list."); return; }
+      if (g.site && g._stTyped && !onList(siteItems(), g.site)) { toast("Pick the site from the list, or tap “+ Add as new”."); cbOpen("m_site"); return; }
+      var GB = godownBy(), gids = [], short = "";
+      g.lines.forEach(function (l) { if (!l.k) return; var b = GB.filter(function (x) { return x.k === l.k; })[0];
+        if (!b || b.n < (Number(l.q) || 0)) { short = short || (b ? b.name + ": only " + b.n + " in the godown" : "a tool is no longer in the godown"); return; }
+        gids = gids.concat(pickN(b.tools, Number(l.q) || 0)); });
+      if (short) { toast(short + "."); return; }
+      if (!gids.length) { toast("Pick at least one tool."); return; }
+      var noG = slipNo(), slipG = slipOf(gids, g, noG);
+      enqueue({ kind: "move", body: { tids: gids, tType: g.ty, tName: g.name, tRef: g.ref || "", tCode: g.code || "", tSite: g.site || "",
+        note: [g.note || "", g.isNew ? "new name, not in the CRM yet" : "", g.siteNew ? "new site, not in the CRM yet" : "", "slip " + noG].filter(Boolean).join(" · ") } });
+      toast(nos(gids.length) + " with " + g.name + ". Saved - going up.");
+      slipOpen(slipG); return;
+    }
+    if (act === "slip-retry") { slipOpen(S.sheet.info); return; }
+    if (act === "slip-dl") { var sd = S.sheet; if (sd && sd.blob) saveBlob(sd.blob, slipFile(sd.info)); return; }
+    if (act === "slip-share") {
+      var ss = S.sheet; if (!ss || !ss.blob) return;
+      var fl = new File([ss.blob], slipFile(ss.info), { type: "application/pdf" });
+      navigator.share({ files: [fl], title: slipTitle(ss.info) + " " + ss.info.no, text: "Energy World - " + slipTitle(ss.info) + " " + ss.info.no }).catch(function (e) { if (!e || e.name !== "AbortError") saveBlob(ss.blob, slipFile(ss.info)); });
       return;
     }
     if (act === "edit-open") { S.open = null; S.sheet = { kind: "edit", tid: id }; render(); return; }
@@ -1601,6 +1833,9 @@ nav.tabs button.on{color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}
     else if (ev.key === "Escape") box.classList.remove("open");
   });
   document.addEventListener("change", function (ev) {
+    if (ev.target && ev.target.hasAttribute && ev.target.hasAttribute("data-gl") && S.sheet && S.sheet.kind === "give") {   /* 2.4.0 - a tool picked on a hand-over line */
+      keepGive(); var gl0 = S.sheet.lines[Number(ev.target.getAttribute("data-gl"))], gb0 = gl0 && godownBy().filter(function (b) { return b.k === gl0.k; })[0];
+      if (gl0 && gb0 && gl0.q > gb0.n) gl0.q = gb0.n; render(); return; }
     var t = ev.target; if (!t || t.type !== "file" || !t.files || !t.files[0]) return;
     var f = t.files[0];
     var into = { a_ph: "add", e_ph: "event", x_ph: "edit", pa_ph: "phall" }[t.id];
