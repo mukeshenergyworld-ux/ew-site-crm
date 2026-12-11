@@ -69,7 +69,7 @@ H.ok("no tick: GRAND TOTAL - Inclusive of all taxes (no more { GST as Actual })"
 H.ok("no tick: PRICES & GST term says inclusive; Show 18% GST keeps 'charged additionally'", /\(!anyGin && \(showGst \|\| _oldQ\)\)\) return tx;/.test(qs) && /if \(!anyGin\) return "PRICES & GST - All prices are inclusive of GST/.test(qs));
 /* 6.9.1117 - hisab: GST extra ticked per challan + brand, nothing moves by itself; old quotes keep their wording */
 var gxA = [];
-var GX = H.lift("team", ["gstxMap", "gstxOn", "chGstx"], {
+var GX = H.lift("team", ["gstxCk", "gstxMap", "gstxPreOn", "gstxOn", "chGstx"], {
   S: { data: { audit: gxA } },
   pricedLines: function (c) { return [{ brand: "TOTO", amt: 10000 }, { brand: "Jaquar", amt: 5000 }, { brand: "Labour", amt: 700, job: true }]; }
 }, ["_gxCache", "_gxN"]);
@@ -82,4 +82,19 @@ gxA.push({ action: "hisab:gstx", createdAt: "2026-12-10T11:00:00Z", detail: JSON
 H.ok("hisab: untick (latest row wins) - back to 0", GX.chGstx(ch1) === 0);
 H.ok("challanNet carries the ticked GST", /\) \+ chGstx\(c\);   \/\* 6\.9\.1117/.test(src));
 H.ok("old quote (before 10 Dec): SUB-TOTAL { GST as Actual } and '+ GST' kept", /_oldQ = !!q\.createdAt && String\(q\.createdAt\)\.slice\(0, 10\) < "2026-12-10"/.test(src) && /_oldQ \? "SUB-TOTAL" : "GRAND TOTAL"/.test(src) && /_oldQ \? "\+ GST" : "GST Incl\."/.test(src));
+/* 6.9.1119 / Challan 1.180.0 - a client preset counts from its moment; a delivery tick wins; the Challan app agrees */
+var gyA = [{ action: "hisab:gstxPreset", createdAt: "2026-12-10T12:00:00Z", detail: JSON.stringify({ client: "Ram Builders", brand: "TOTO", on: 1, at: "2026-12-10T12:00:00Z" }) }];
+var lines = function () { return [{ brand: "TOTO", amt: 10000 }, { brand: "Jaquar", amt: 5000 }]; };
+["team", "challan"].forEach(function (app) {
+  var GY = H.lift(app, ["gstxCk", "gstxMap", "gstxPreOn", "gstxOn", "chGstx"], { S: { data: { audit: gyA } }, pricedLines: lines }, ["_gxCache", "_gxN"]);
+  var old = { id: "O1", customerName: "Ram Builders", createdAt: "2026-12-09T10:00:00Z" }, nw = { id: "N1", customerName: "ram builders ", createdAt: "2026-12-11T10:00:00Z" };
+  H.ok(app + ": preset - a delivery made BEFORE it is untouched", GY.chGstx(old) === 0);
+  H.ok(app + ": preset - a delivery made after it starts GST extra on TOTO only", GY.chGstx(nw) === 1800);
+  gyA.push({ action: "hisab:gstx", createdAt: "2026-12-11T11:00:00Z", detail: JSON.stringify({ chId: "N1", brand: "TOTO", on: 0 }) });
+  H.ok(app + ": a tick on the delivery wins over the preset", GY.chGstx(nw) === 0);
+  gyA.pop();
+});
+var chs = H.read("challan");
+H.ok("Challan app: finalise shows the GST extra tick and the value carries it", /data-act="hsb-gstx"/.test(chs) && /return net \+ freight \+ chGstx\(c\);/.test(chs) && /return v \+ chGstx\(c\);/.test(chs));
+H.ok("CRM Discounts: GST extra row per brand, written only with Save", /class="gstxp"/.test(src) && /_gxPend\.forEach\(function \(p\) \{ try \{ gstxPresetSave/.test(src));
 H.done();
