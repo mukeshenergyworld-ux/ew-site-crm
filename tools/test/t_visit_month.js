@@ -15,8 +15,8 @@ var ctx = {
   roleIs: function (r) { return r === "sales"; }, isCancelled: function () { return false; },
   ymdLocal: function (d) { return d.toISOString().slice(0, 10); }, execNames: function () { return ["Imran"]; }
 };
-var F = H.lift("visit", ["attDow", "attMarks", "attVisitDays", "attDay", "attYmShift", "attMonthHtml"], ctx,
-  ["ATT_CAL_C", "ATT_MON"]);
+var F = H.lift("visit", ["attDow", "attMarks", "attVisitGeoOk", "attIsSales", "attVisitDays", "attDay", "attYmShift", "attMonthHtml"], ctx,
+  ["ATT_CAL_C", "ATT_MON", "ATT_GPS_FROM", "ATT_GPS_ACC"]);
 var h = F.attMonthHtml("Imran", "2026-11");
 function cell(d) { var m = h.match(new RegExp('title="2026-11-' + d + ' \\u00b7 ([^"]*)"')); return m ? m[1] : null; }
 H.ok("November 2026 is drawn", /November 2026/.test(h));
