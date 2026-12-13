@@ -25,5 +25,10 @@ H.ok("the print draws a receipt QR holding the challan number alone", /pdfQr\(do
 H.ok("both QRs are labelled", /"Receipt", rqx \+ RQ \/ 2/.test(crm) && /"Complaint", R - QS \/ 2/.test(crm));
 ["chPrint150", "pdfQr", "qrMatrix"].forEach(function (n) { H.ok(n + " is the same, letter for letter, in the CRM and the Challan app", fnOf(js, n) === fnOf(ch, n) && fnOf(js, n).length > 100); });
 H.ok("the QR is read before the text reader loads", /return rcvQrRead\(im\)\.then/.test(crm));
-H.ok("Challan app is 1.183.0", /APP_VERSION = "1\.183\.0"/.test(ch));
+H.ok("Challan app is 1.184.0", /APP_VERSION = "1\.184\.0"/.test(ch));
+/* 6.9.1133 - "print qr just below item total counts" */
+H.ok("the item count is printed after the last item", /"Total items: " \+ items\.length/.test(crm));
+H.ok("the receipt QR goes beside it when there is room", /pdfQr\(doc, String\(c\.challanNo\), R - RQ, yt, RQ, true\)/.test(crm) && /yt \+ RQ \+ 1 <= H - FOOT/.test(crm));
+H.ok("and only in the receiving block when there is not", /if \(!_rqBelow\) \{ try \{ _rq = /.test(crm));
+H.ok("the reader looks at the right half and the middle first", /var areas = \[\[hw, 0, hw, H\], \[W \/ 4, H \/ 4, hw, hh\]/.test(crm));
 H.done();
