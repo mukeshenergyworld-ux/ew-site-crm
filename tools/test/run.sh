@@ -61,6 +61,7 @@ node tools/test/t_tools_held_mps.js || fail=1
 node tools/test/t_tool_extras.js || fail=1
 node tools/test/t_tooltrack2.js || fail=1
 node tools/test/t_tooltrack24.js || fail=1
+node tools/test/t_rcf1130.js || fail=1
 node tools/test/t_drv_vehicle.js || fail=1
 node tools/test/t_svc_418.js || fail=1
 node tools/test/t_svc_419.js || fail=1
