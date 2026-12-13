@@ -1,0 +1,70 @@
+/* CRM 6.9.1131 - HIS WORDS: "2026 material receivings, i will only reply challan no as caption, telegram auto fetch it,
+   or telegram identify challan no by itself by zooming pic and let me know which is not identified".
+   The real decision and batch functions are lifted and driven against a small book; the text a photo reader
+   returns is fed in as it would come back. */
+var H = require("./harness.js"), fs = require("fs"), path = require("path");
+var js = fs.readFileSync(path.join(__dirname, "..", "..", "team/app.src.js"), "utf8");
+function fn(name) { var i = js.indexOf("function " + name + "("), d = 0, k = js.indexOf("{", i); for (; k < js.length; k++) { if (js[k] === "{") d++; else if (js[k] === "}") { d--; if (!d) break; } } return js.slice(i, k + 1); }
+var PROOF = { c1: 1 }, ATT = [], MARKS = [], READ = {};
+var ctx = {
+  S: { data: { challans: [
+    { id: "c1", challanNo: "01/12/2026/500", customerName: "Anil Bansal", status: "Received" },
+    { id: "c2", challanNo: "12/12/2026/537", customerName: "Rajesh Mittal Sec 12", status: "Dispatched" },
+    { id: "c3", challanNo: "12/12/2026/543", customerName: "Sushil Garg Ji", status: "Approved" },
+    { id: "c4", challanNo: "11/12/2026/528", customerName: "Kainos Developers", status: "Dispatched" },
+    { id: "c5", challanNo: "02/10/2026/278", customerName: "Old One", status: "Cancelled" },
+    { id: "c6", challanNo: "03/10/2026/278", customerName: "New One", status: "Received" },
+    { id: "c7", challanNo: "12/12/2026/531", customerName: "Vijay Gupta", status: "Dispatched" },
+    { id: "c8", challanNo: "KAPIL2660/180826/001", customerName: "Kapil", status: "Received" } ] } },
+  challanProof: function (id) { return PROOF[id] ? { url: "x" } : null; },
+  rcfQueued: function () { return {}; },
+  rcfAttach: function (groups, each, done) { groups.forEach(function (g) { ATT.push({ id: g.c.id, n: g.files.length }); PROOF[g.c.id] = 1; }); done(groups.length, groups.map(function (g) { return g.c.challanNo.split("/").pop(); })); },
+  rcvBlob: function (b, mid) { return { name: "tg-" + mid + ".jpg" }; },
+  rcvRead: function (blob, it) { return Promise.resolve(READ[it.mid] || ""); },
+  api: function (a, x) { if (a === "rcvMark") MARKS = MARKS.concat(x.marks); return Promise.resolve({ ok: true }); },
+  PRF_MAX_PHOTOS: 4,
+  RCV_FULL: /(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(20\d\d)\s*[\/\-.]\s*(\d{1,4})(?!\d)/g
+};
+var F = new Function("ctx", "with (ctx) { " + ["rcfIndex", "rcvKey", "rcvBook", "rcvFromText", "rcvFromPaper", "rcvLooksChallan", "rcvDecide", "rcvBatch"].map(fn).join("\n") +
+  " return { rcvDecide: rcvDecide, rcvFromText: rcvFromText, rcvBatch: rcvBatch }; }")(ctx);
+var D = F.rcvDecide;
+H.ok("caption 537 picks …/537", (D({ caption: "537" }, null) || {}).c.id === "c2");
+H.ok("a reply with the full number wins over the caption", D({ caption: "537", replyNo: "12/12/2026/543" }, null).c.id === "c3");
+H.ok("an album photo takes the caption of its album", D({ mgCap: "Challan 528" }, null).c.id === "c4");
+H.ok("278 goes to the one not cancelled", D({ caption: "278" }, null).c.id === "c6");
+H.ok("a number with no delivery is asked about, not guessed", D({ caption: "999" }, null).ask === true && /no delivery numbered 999/.test(D({ caption: "999" }, null).why));
+H.ok("no caption and nothing read yet: read the paper", D({}, null) === null);
+var paper = "DELIVERY CHALLAN 12/12/2026/543 | DELIVER TO DATE | Sushil Garg Ji 12/12/2026 | 1 CPVC PIPE";
+H.ok("the printed number with the client's name on it is taken", D({}, paper).c.id === "c3" && D({}, paper).how === "read");
+H.ok("O and l read for 0 and 1 still match", D({}, "DELIVERY CHALLAN 12/12/2O26/543 Sushil Garg").c.id === "c3");
+H.ok("spaces around the slashes still match", D({}, "DELIVERY CHALLAN 11 / 12 / 2026 / 528 Kainos Developers").c.id === "c4");
+var mis = D({}, "DELIVERY CHALLAN 12/12/2026/531 Rajesh Mittal Sec 12");
+H.ok("a misread digit landing on another delivery is refused (name differs)", !mis.c && mis.ask && /name on it did not match/.test(mis.why));
+H.ok("the date printed under DATE alone is not a challan number", D({}, "DELIVERY CHALLAN DATE 12/12/2026 Rajesh").ask === true);
+H.ok("a supplier bill is left alone", D({}, "TAX INVOICE FIMA SANITARY GSTIN 06AAA").skip === true);
+H.ok("a handwritten return list is left alone", D({}, "Rutun meterial rajesh mittal sec 12").skip === true);
+H.ok("old per-client numbers are never matched from a bare number", F.rcvFromText("001").why === "no delivery numbered 1");
+READ = { m3: paper, m4: "TAX INVOICE", m5: "DELIVERY CHALLAN smudged", m6: "DELIVERY CHALLAN 12/12/2026/537 Rajesh Mittal" };
+F.rcvBatch([
+  { mid: "m1", caption: "537", b64: "x" }, { mid: "m2", mg: "G", mgCap: "537", b64: "x" },
+  { mid: "m3", b64: "x" }, { mid: "m4", b64: "x" }, { mid: "m5", b64: "x" }, { mid: "m7", caption: "500", b64: "x" }]).then(function (b) {
+  var by = {}; MARKS.forEach(function (m) { by[m.mid] = m; });
+  H.ok("two photos of one delivery become one receipt of two pages", ATT.some(function (a) { return a.id === "c2" && a.n === 2; }));
+  H.ok("the read one is attached", ATT.some(function (a) { return a.id === "c3"; }) && by.m3.st === "done" && by.m3.no === "12/12/2026/543");
+  H.ok("each photo is reported back with its challan", by.m1.st === "done" && by.m2.st === "done" && by.m1.no === "12/12/2026/537");
+  H.ok("the supplier bill is marked skip (no reply in the group)", by.m4.st === "skip");
+  H.ok("a challan photo it could not read is marked unknown with why", by.m5.st === "unknown" && /could not read/.test(by.m5.why));
+  H.ok("a delivery that already has a receipt is not given a second", by.m7.st === "have" && !ATT.some(function (a) { return a.id === "c1"; }));
+  H.ok("the count says how many were attached", b.n === 2);
+  /* a second batch: …/537 now has its receipt */
+  MARKS = [];
+  return F.rcvBatch([{ mid: "m6", b64: "x" }]);
+}).then(function (b) {
+  H.ok("a later photo of a delivery that now has its receipt says 'already has one'", MARKS[0].st === "have" && b.n === 0);
+  var src = js.replace(/\/\*[\s\S]*?\*\//g, " ");
+  H.ok("the Telegram card sits under the folder card", /rcfStatusHtml\(\) \+ rcvStatusHtml\(\)/.test(src));
+  H.ok("it starts with the other automatic checks", /rcvStartAuto\(\); \} catch/.test(src));
+  H.ok("only the owner and accounts run it", /function rcvCan\(\) \{ return roleAny\(\["admin", "accounts"\]\); \}/.test(src));
+  H.ok("no bot token anywhere in the app", !/api\.telegram\.org\/bot/.test(src.slice(src.indexOf("RECEIPTS FROM THE TELEGRAM GROUP") - 500)));
+  H.done();
+});
