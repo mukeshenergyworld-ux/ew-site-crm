@@ -11,7 +11,7 @@ H.ok("asked once: the button becomes the date", /Review asked on 2026-11-16/.tes
 ctx.window.EW_REVIEW_URL = "";
 H.eq("no link in ew-config: nothing drawn", F.reviewAskBtn("A"), "");
 var S = H.read("team");
-H.ok("the 15x21 challan sheet carries the complaint QR with the challan no", /pdfQr\(doc, new URL\("\.\.\/complaint\/\?ch=" \+ encodeURIComponent\(String\(c\.challanNo/.test(S));
+H.ok("6.9.1134 - he asked: the challan sheet no longer prints the complaint QR", !/pdfQr\(doc, new URL\("\.\.\/complaint\/\?ch="/.test(S));
 H.ok("ew-config carries the review link (the Business Profile's own g.page link, 19 Nov)", /window\.EW_REVIEW_URL = "https:\/\/g\.page\/r\/CQ6kBwH01QxFEBE\/review"/.test(require("fs").readFileSync(__dirname + "/../../ew-config.js", "utf8")));
 H.ok("the complaint form reads ?ch=", /_qp\.get\("ch"\)/.test(require("fs").readFileSync(__dirname + "/../../complaint/index.html", "utf8")));
 H.ok("the CRM and Service workers never serve ew-config.js from their cache (19 Nov - the CRM was showing a weeks-old copy)", /ew-config\\.js/.test(require("fs").readFileSync(__dirname + "/../../team/sw.js", "utf8")) && /ew-config\\.js/.test(require("fs").readFileSync(__dirname + "/../../service/sw.js", "utf8")));
