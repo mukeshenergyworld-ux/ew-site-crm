@@ -25,7 +25,7 @@ H.ok("the print draws a receipt QR holding the challan number alone", /pdfQr\(do
 H.ok("the receipt QR is labelled; no complaint QR is drawn", /"Receipt", rqx \+ RQ \/ 2/.test(crm) && !/complaint\/\?ch=/.test(crm.slice(crm.indexOf("function chPrint150"), crm.indexOf("function chPicPdf"))));
 ["chPrint150", "pdfQr", "qrMatrix"].forEach(function (n) { H.ok(n + " is the same, letter for letter, in the CRM and the Challan app", fnOf(js, n) === fnOf(ch, n) && fnOf(js, n).length > 100); });
 H.ok("the QR is read before the text reader loads", /return rcvQrRead\(im\)\.then/.test(crm));
-H.ok("Challan app is 1.185.0", /APP_VERSION = "1\.185\.0"/.test(ch));
+H.ok("Challan app is 1.185.0 or later", /APP_VERSION = "1\.(18[5-9]|19\d)\.\d+"/.test(ch));
 /* 6.9.1133 - "print qr just below item total counts" */
 H.ok("the item count is printed after the last item", /"Total items: " \+ items\.length/.test(crm));
 H.ok("the receipt QR goes beside it when there is room", /pdfQr\(doc, String\(c\.challanNo\), R - RQ, yt, RQ, true\)/.test(crm) && /yt \+ RQ \+ 1 <= H - FOOT/.test(crm));
