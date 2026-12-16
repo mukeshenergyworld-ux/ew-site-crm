@@ -65,6 +65,7 @@ node tools/test/t_rcf1130.js || fail=1
 node tools/test/t_rcv1131.js || fail=1
 node tools/test/t_rcv1132.js || fail=1
 node tools/test/t_pay_on_account.js || fail=1
+node tools/test/t_widget_feed.js || fail=1
 node tools/test/t_drv_vehicle.js || fail=1
 node tools/test/t_svc_418.js || fail=1
 node tools/test/t_svc_419.js || fail=1
