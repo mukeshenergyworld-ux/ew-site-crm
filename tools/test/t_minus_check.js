@@ -27,4 +27,5 @@ var sim = new Function(fn("stkWords") + fn("stkSim") + " return [stkSim(stkWords
 H.ok("a different size is never offered; a trailing dot does not matter", sim[0] === 0 && sim[1] === 1);
 H.ok("Stock header has the minus button and the view", /data-act="stk-minus"/.test(js) && /S\.stkView === "minus"\) return h \+ stkMinusHtml\(\)/.test(js));
 H.ok("Count now saves a physical count like the count screen", /type: "opening", rows: \[row\]/.test(fn("stkMinusSave")));
+H.ok("6.9.1144 - bills not uploaded come first in the minus check", /Step 1 &middot; /.test(fn("stkMinusHtml")) && /data-act="stk-nag-go"/.test(fn("stkMinusHtml")));
 H.done();
