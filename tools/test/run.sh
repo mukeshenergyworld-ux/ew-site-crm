@@ -71,6 +71,7 @@ node tools/test/t_item_fix.js || fail=1
 node tools/test/t_no_mrp.js || fail=1
 node tools/test/t_share_notitle.js || fail=1
 node tools/test/t_minus_check.js || fail=1
+node tools/test/t_stk_alert.js || fail=1
 node tools/test/t_drv_vehicle.js || fail=1
 node tools/test/t_svc_418.js || fail=1
 node tools/test/t_svc_419.js || fail=1
