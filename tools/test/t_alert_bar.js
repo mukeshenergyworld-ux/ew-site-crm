@@ -19,4 +19,7 @@ ok(/'<main>' \+ _rst \+ alBar\(_al\) \+ body/.test(SRC), "the shell draws the ro
 ok(/\["Attendance", \["attendance"\]\]/.test(SRC) && /attDayBoard\(S\.attD \|\| today\(\)\)/.test(SRC), "Attendance has its own chip and opens on the day board");
 const alFirstN = new Function(fn("alFirstN") + "; return alFirstN;")();
 ok(alFirstN('<div>&#9888; Money still waiting &mdash; not yet</div><span>57</span> x') === 57, "the count is 57, not the 9888 of the warning sign");
+S.alOpen = ""; h = alBar([{ k: "hsb_fin", tone: "red", act: "hsb-tile", v: "fin", on: true, label: "Not finalised" }]);
+ok(/data-act="hsb-tile" data-v="fin"/.test(h) && /border:2px solid #0f172a/.test(h), "6.9.1152: a HISAB tile is a chip that keeps its own tap");
+ok(/_take\("digest"/.test(SRC) && /_chip\("unsent", "yellow"/.test(SRC) && !/h \+= hsbTileStrip\(/.test(SRC), "6.9.1152: Today's boxes and the HISAB tiles go to the row");
 console.log("\n" + pass + " passed, " + fail + " failed"); process.exit(fail ? 1 : 0);
