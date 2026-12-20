@@ -17,4 +17,6 @@ ok(alBar([]) === "", "nothing waiting, nothing drawn");
 ok(/red: \["#b91c1c"/.test(tone) && /yellow: \["#facc15"/.test(tone) && /black: \["#111827"/.test(tone) && /green: \["#15803d"/.test(tone), "red / yellow / black / green");
 ok(/'<main>' \+ _rst \+ alBar\(_al\) \+ body/.test(SRC), "the shell draws the row, not the stacked bands");
 ok(/\["Attendance", \["attendance"\]\]/.test(SRC) && /attDayBoard\(S\.attD \|\| today\(\)\)/.test(SRC), "Attendance has its own chip and opens on the day board");
+const alFirstN = new Function(fn("alFirstN") + "; return alFirstN;")();
+ok(alFirstN('<div>&#9888; Money still waiting &mdash; not yet</div><span>57</span> x') === 57, "the count is 57, not the 9888 of the warning sign");
 console.log("\n" + pass + " passed, " + fail + " failed"); process.exit(fail ? 1 : 0);
