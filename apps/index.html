@@ -119,13 +119,17 @@ footer{text-align:center;font-size:12px;color:var(--muted);margin-top:22px}
     var k = (a.title + " " + a.about + " " + a.who + " " + a.keys + " " + a.dir).toLowerCase();
     var ic = '<div class="ic" style="background:' + esc(a.color) + '">' + esc(a.title.charAt(0)) +
       (a.icon ? '<img src="' + esc(a.icon) + '" alt="" width="60" height="60" onerror="this.remove()"/>' : '') + '</div>';
-    return '<a class="app" href="' + esc(ROOT + a.dir + "/") + '" data-k="' + esc(k) + '">' + ic + '<b>' + esc(a.title) + '</b>' +
+    return '<a class="app" href="' + esc(a.href || (ROOT + a.dir + "/")) + '"' + (a.href ? ' target="_blank" rel="noopener"' : '') + ' data-k="' + esc(k) + '">' + ic + '<b>' + esc(a.title) + '</b>' +
       (a.about ? '<span>' + esc(a.about) + '</span>' : '') +
       (isNew ? '<em class="new">New</em>' : (a.who ? '<em>' + esc(a.who) + '</em>' : '')) + '</a>';
   }
   function draw(newDirs) {
     var by = {};
     state.apps.forEach(function (a) { (by[a.group] = by[a.group] || []).push(a); });
+    /* 6.9.1148 - the Prompt Polisher, on the owner's own devices only (the CRM writes the flag). It lives in Claude, not in this repo. */
+    var _own = false; try { _own = localStorage.getItem("ew_polish_owner") === "1"; } catch (e) { }
+    if (_own && state.apps.length) (by["Office"] = by["Office"] || []).push({ dir: "polish", href: "https://claude.ai/artifact/RfU9PTYyVPZsdvfm5RS7Q5", title: "Prompt Polisher",
+      group: "Office", order: 5, about: "Speak or type a rough request, get a clear prompt for Claude", who: "Owner", keys: "prompt polisher claude ai request", icon: "", color: "#5b21b6" });
     var order = GROUPS.filter(function (g) { return by[g]; }).concat(Object.keys(by).filter(function (g) { return GROUPS.indexOf(g) < 0; }).sort());
     list.innerHTML = (state.apps.length ? order.map(function (g) {
       return '<section><h2>' + esc(g) + '</h2><div class="grid">' + by[g].sort(function (a, b) { return a.order - b.order || a.title.localeCompare(b.title); })
