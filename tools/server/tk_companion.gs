@@ -18,7 +18,7 @@
        var _tk = tkTry_(e); if (_tk) return _tk;
    Staff sign in once with the CRM's name + PIN (teamAuth, checked by the CRM); after that this server's own token.
    ===================================================================================================== */
-var TK_V = "TK5";   /* TK5 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic". tkMine (the Saathi app's "tools with him") also sends the tool's photo and its return-within days. */   /* TK4 (6 Dec 2026) - HIS WORDS: "tool picture". TK_Tools gets a photo column at the END (tkHdr_ names it once); toolAdd and toolEdit take a photo (to Drive "EW Tool Photos" before the lock, like a damage photo) or a photoId already there, and every piece of the batch carries it. */   /* TK3 (18 Nov 2026) - HIS WORDS: "do all" (the tool tracking extras). (1) a photo with a damage / loss entry, kept in Drive
+var TK_V = "TK6";   /* TK6 (21 Dec 2026) - the tools incharge role ("tools"), and roles read as a list */ /* was TK5 */   /* TK5 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic". tkMine (the Saathi app's "tools with him") also sends the tool's photo and its return-within days. */   /* TK4 (6 Dec 2026) - HIS WORDS: "tool picture". TK_Tools gets a photo column at the END (tkHdr_ names it once); toolAdd and toolEdit take a photo (to Drive "EW Tool Photos" before the lock, like a damage photo) or a photoId already there, and every piece of the batch carries it. */   /* TK3 (18 Nov 2026) - HIS WORDS: "do all" (the tool tracking extras). (1) a photo with a damage / loss entry, kept in Drive
    ("EW Tool Photos"), and a photo can be added to an entry later; (2) each tool has a "return within" number of days, so a tool held too long is
    flagged; (3) the book carries every unrecovered amount (not only the last 600 lines), which the owner's CRM files and cuts from the partner's
    incentive; (4) a recovery says how: "cash" or "waived" (an unrecovered amount on a partner is cut from his incentive by the CRM).
@@ -133,7 +133,12 @@ function tkStaff_(b) {
   cache.put("tk_s_" + th, JSON.stringify(me), 600);
   return me;
 }
-function tkBoss_(me) { return me && (me.role === "admin" || me.role === "accounts"); }
+/* TK6 (21 Dec 2026) - HIS WORDS: "for tool tracking want to make Manoj Incharge". A role is a LIST ("service,tools", "admin,sales"):
+   the old exact match also left an "admin,sales" owner without his rights. "tools" = the Tool Tracking incharge: he adds, edits,
+   takes off, scraps and marks recoveries, like the owner. Waiving a recovery and the name-list sync stay the owner's. */
+function tkHas_(me, r) { return !!me && String(me.role || "").toLowerCase().split(/[^a-z]+/).indexOf(r) >= 0; }
+function tkBoss_(me) { return tkHas_(me, "admin") || tkHas_(me, "accounts") || tkHas_(me, "tools"); }
+function tkOwner_(me) { return tkHas_(me, "admin"); }
 function tkKey_(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
 function tkClean_(s, n) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, n || 120); }
 function tkPub_(t) {
@@ -155,7 +160,7 @@ function tkOp_(op, b, me) {
     return { ok: true, v: TK_V, me: me, tools: tools, moves: mv.slice(-600).map(strip), events: ev.slice(-600).map(strip), dues: dues, dir: b.wantDir ? tkDir_() : undefined };
   }
   if (op === "dirSync") {
-    if (me.role !== "admin") return { ok: false, err: "owner only" };
+    if (!tkOwner_(me)) return { ok: false, err: "owner only" };
     var d = b.dir || {}, j = JSON.stringify({ partners: d.partners || [], sites: d.sites || [], staff: d.staff || [] }), parts = [];
     var sh = bxSh_("TK_Dir"); if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 2).clearContent();
     for (var i = 0; i < j.length; i += 45000) parts.push([j.slice(i, i + 45000), now]);
@@ -163,7 +168,7 @@ function tkOp_(op, b, me) {
     return { ok: true, chars: j.length };
   }
   if (op === "toolAdd") {
-    if (!tkBoss_(me)) return { ok: false, err: "Only the owner and accounts add to the tool list." };
+    if (!tkBoss_(me)) return { ok: false, err: "Only the owner, accounts and the tools incharge add to the tool list." };
     var nm = tkClean_(b.name, 80), n = Math.max(1, Math.min(50, Math.round(Number(b.count) || 1)));
     if (nm.length < 2) return { ok: false, err: "Write the tool's name." };
     var have = bxRows_("TK_Tools"), max = 0;
@@ -181,7 +186,7 @@ function tkOp_(op, b, me) {
   var all = bxRows_("TK_Tools");
   var find = function (tid) { return all.filter(function (t) { return String(t.tid) === String(tid); })[0] || null; };
   if (op === "toolEdit") {
-    if (!tkBoss_(me)) return { ok: false, err: "Only the owner and accounts change the tool list." };
+    if (!tkBoss_(me)) return { ok: false, err: "Only the owner, accounts and the tools incharge change the tool list." };
     var t = find(b.tid); if (!t) return { ok: false, err: "That tool is not on the list." };
     var nm2 = tkClean_(b.name, 80); if (nm2.length < 2) return { ok: false, err: "Write the tool's name." };
     t.name = nm2; t.make = tkClean_(b.make, 60); t.model = tkClean_(b.model, 60); t.serial = tkClean_(b.serial, 60);
@@ -192,7 +197,7 @@ function tkOp_(op, b, me) {
     return { ok: true, tool: tkPub_(t) };
   }
   if (op === "toolOff") {
-    if (me.role !== "admin") return { ok: false, err: "Only the owner takes a tool off the list." };
+    if (!tkOwner_(me) && !tkHas_(me, "tools")) return { ok: false, err: "Only the owner and the tools incharge take a tool off the list." };
     var t2 = find(b.tid); if (!t2) return { ok: false, err: "That tool is not on the list." };
     t2.off = b.back ? "" : "1"; t2.updatedAt = now; bxWrite_("TK_Tools", t2._r, t2);
     bxWrite_("TK_Events", 0, { eid: "TE" + Date.now().toString(36) + bxRand_(4), at: now, tid: t2.tid, code: t2.code, tool: t2.name, kind: b.back ? "Back on the list" : "Taken off the list",
@@ -221,7 +226,7 @@ function tkOp_(op, b, me) {
   }
   if (op === "event") {
     var kindE = String(b.kind || ""); if (!TK_EVENTS[kindE]) return { ok: false, err: "Pick what happened." };
-    if (kindE === "Scrapped" && !tkBoss_(me)) return { ok: false, err: "Only the owner and accounts scrap a tool." };
+    if (kindE === "Scrapped" && !tkBoss_(me)) return { ok: false, err: "Only the owner, accounts and the tools incharge scrap a tool." };
     var t4 = find(b.tid); if (!t4) return { ok: false, err: "That tool is not on the list." };
     var note = tkClean_(b.note, 400);
     if ((kindE === "Damaged" || kindE === "Lost") && note.length < 4) return { ok: false, err: "Write what happened, in a line." };
@@ -237,11 +242,11 @@ function tkOp_(op, b, me) {
     return { ok: true, tool: tkPub_(t4), event: ev2 };
   }
   if (op === "recover") {
-    if (!tkBoss_(me)) return { ok: false, err: "Only the owner and accounts mark a recovery." };
+    if (!tkBoss_(me)) return { ok: false, err: "Only the owner, accounts and the tools incharge mark a recovery." };
     var e5 = bxRows_("TK_Events").filter(function (x) { return String(x.eid) === String(b.eid); })[0];
     if (!e5 || !(Number(e5.amount) > 0)) return { ok: false, err: "Nothing to recover on that line." };
     var via = String(b.via || "cash"); if (["cash", "waived"].indexOf(via) < 0) return { ok: false, err: "Say how: cash or waived." };
-    if (via === "waived" && me.role !== "admin") return { ok: false, err: "Only the owner waives a recovery." };
+    if (via === "waived" && !tkOwner_(me)) return { ok: false, err: "Only the owner waives a recovery." };
     e5.recovered = b.undo ? "" : "Y"; e5.recAt = b.undo ? "" : now; e5.recBy = b.undo ? "" : me.name; e5.recVia = b.undo ? "" : via;
     bxWrite_("TK_Events", e5._r, e5); bxLog_(me.name, b.undo ? "tool recovery undone" : "tool recovered (" + via + ")", e5.code + " " + e5.amount);
     return { ok: true, eid: e5.eid, recovered: e5.recovered, recVia: e5.recVia };
