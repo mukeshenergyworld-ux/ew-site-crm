@@ -28,7 +28,10 @@ var ctx = {
   ewPayBoxNarrow: function () { return 30; },
   pdfOut: function (doc, fname) { out = { doc: doc, fname: fname }; return Promise.resolve(true); }
 };
-var names = ["piFy", "piRows", "piAll", "piNextNo", "piRate", "piBrandOf", "piCalc", "piValidTill", "piPdf"];
+var _pt = SRC.match(/var PI_TERMS = \{[\s\S]*?\n  \};/)[0];
+ctx.PI_TERMS = new Function(_pt + " return PI_TERMS;")();
+ctx.PI_TERM_DAYS = { std: 15, ghp: 30 };
+var names = ["piTermsText", "piTermsRows", "piFy", "piRows", "piAll", "piNextNo", "piRate", "piBrandOf", "piCalc", "piValidTill", "piPdf"];
 var body = names.map(fn).join("\n");
 var lib = new Function("ctx", "with (ctx) { " + body + " return {" + names.map(function (n) { return n + ":" + n; }).join(",") + "}; }")(ctx);
 
@@ -43,6 +46,10 @@ ok(C.groups[1].sub === 480 && C.groups[1].gst === 86, "Heliroma ticked: 480 + 18
 ok(C.groups[2].bal && C.groups[2].gst === 0, "the balance line never takes GST");
 ok(C.total === 118184 + 480 + 86 + 5000 + 1500 + 270, "total = lines + ticked GST + freight with 18%");
 ok(lib.piValidTill("2026-12-21") === "2027-01-05", "valid 15 days");
+ok(lib.piValidTill("2026-12-21", 30) === "2027-01-20", "6.9.1160: valid days per proforma (30)");
+var _g = lib.piTermsRows({ terms: ctx.PI_TERMS.ghp });
+ok(_g.length === 8 && _g[2][0] === "Payment Terms" && /Cheques & Drafts/.test(_g[2][1]), "6.9.1160: his heat-pump terms parse to 8 headings, the cheque line stays under Payment Terms");
+ok(/100% advance/.test(lib.piTermsText({})) && /15 days/.test(lib.piTermsText({})), "6.9.1160: no terms typed - the standard four");
 ok(lib.piNextNo("2026-12-21") === "PI/2026-27/001", "first number of the year");
 audit.push({ action: "pi:save", target: "PI/2026-27/001", createdAt: "2026-12-21T10:00:00Z", detail: JSON.stringify({ pi: { id: "A", no: "PI/2026-27/001", client: "X", date: "2026-12-21", lines: [] } }) });
 audit.push({ action: "pi:cancel", target: "A", createdAt: "2026-12-21T11:00:00Z", detail: JSON.stringify({ id: "A", no: "PI/2026-27/001" }) });
