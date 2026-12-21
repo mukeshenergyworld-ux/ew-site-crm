@@ -56,6 +56,14 @@ lib.piPdf(p).then(function () {
   ok(/NOT A TAX INVOICE/.test(txt), "it says it is not a tax invoice");
   ok(/100% advance/.test(txt) && /As per site requirement/.test(txt), "the terms are printed");
   fs.writeFileSync(path.join(require("os").tmpdir(), "pi_test.pdf"), Buffer.from(out.doc.output("arraybuffer")));
+  ok(/Disc %/.test(txt), "with a discount the Disc % column is printed");
+  var q = { id: "PI2", no: "PI/2026-27/003", client: "Dr Test", date: "2026-12-21", gst: {}, freight: 0, pics: false, lines: [{ k: "x", brand: "", code: "", desc: "Custom shower panel", qty: 2, mrp: 15000, disc: 0 }] };
+  return lib.piPdf(q).then(function () {
+    var t2 = out.doc.output();
+    ok(!/Disc %/.test(t2) && !/Net rate/.test(t2), "no discount on any line: no Disc % or Net rate column (his rule)");
+    ok(/Custom shower panel/.test(t2) && lib.piCalc(q).total === 30000, "an item not in the price list prints at its own rate: 2 x 15,000 = 30,000");
+  });
+}).then(function () {
   console.log("\n" + pass + " passed, " + fail + " failed");
   if (fail) process.exit(1);
 }).catch(function (e) { console.log("  FAIL  pdf threw " + e.stack); process.exit(1); });
