@@ -1,0 +1,61 @@
+/* 6.9.1155 - Proforma Invoice: totals, brand GST tick, numbering by financial year, and the PDF draws. */
+var fs = require("fs"), path = require("path");
+var SRC = fs.readFileSync(path.join(__dirname, "..", "..", "team/app.src.js"), "utf8");
+function fn(name) {
+  var i = SRC.indexOf("function " + name + "(");
+  if (i < 0) throw new Error("no " + name);
+  var d = 0, k = SRC.indexOf("{", i);
+  for (; k < SRC.length; k++) { if (SRC[k] === "{") d++; else if (SRC[k] === "}") { d--; if (!d) break; } }
+  return SRC.slice(i, k + 1);
+}
+var pass = 0, fail = 0;
+function ok(c, m) { if (c) { pass++; console.log("  ok    " + m); } else { fail++; console.log("  FAIL  " + m); } }
+global.window = global;
+global.jspdf = require(path.join(__dirname, "..", "..", "assets/jspdf/jspdf.umd.min.js"));
+var audit = [];
+var S = { data: { audit: audit } };
+var out = null;
+var ctx = {
+  S: S, PI_VALID_DAYS: 15, PI_LOGOS: [["Huliot", "FIMA", "TOTO", "Grundfos", "Pentair", "GHP"], ["Heliroma", "Geberit", "Oyster", "MEA", "Adani", "INAIR"]],
+  dkey: function (s) { return String(s || "").toLowerCase().trim(); },
+  ymdLocal: function (d) { return d.toISOString().slice(0, 10); },
+  dmy: function (d) { d = String(d).slice(0, 10); return d.slice(8, 10) + "-" + d.slice(5, 7) + "-" + d.slice(0, 4); },
+  clientByName: function () { return { address: "Panipat", gstin: "06ABCDE1234F1Z5" }; },
+  logosReady: function () { return Promise.resolve(); }, logoFor: function () { return null; },
+  picsForQuote: function () { return Promise.resolve([]); }, picMissSay: function () { return ""; },
+  firmGstin: function () { return "06AAAAA0000A1Z5"; }, EW_LEAF: "", EW_GHP: "",
+  amountWords: function (n) { return String(Math.round(n)); }, toast: function () { },
+  ewPayBoxNarrow: function () { return 30; },
+  pdfOut: function (doc, fname) { out = { doc: doc, fname: fname }; return Promise.resolve(true); }
+};
+var names = ["piFy", "piRows", "piAll", "piNextNo", "piRate", "piBrandOf", "piCalc", "piValidTill", "piPdf"];
+var body = names.map(fn).join("\n");
+var lib = new Function("ctx", "with (ctx) { " + body + " return {" + names.map(function (n) { return n + ":" + n; }).join(",") + "}; }")(ctx);
+
+var p = { id: "PI1", no: "", client: "Asian Handicraft", date: "2026-12-21", gst: { Heliroma: true, Geberit: false }, freight: 1500, pics: false, site: "", ref: "",
+  lines: [{ k: "c", brand: "Geberit", code: "458.233.00.3", desc: "Alpha Duofix", qty: 8, mrp: 16414, disc: 10, ch: "15/12/2026/549" },
+          { k: "m", brand: "Heliroma", code: "K200020-C", desc: "HR Socket 20", qty: 8, mrp: 120, disc: 50 },
+          { k: "b", brand: "", code: "", desc: "Balance due", qty: 1, mrp: 5000, disc: 0 }] };
+var C = lib.piCalc(p);
+ok(C.groups.length === 3, "three groups: Geberit, Heliroma, Account balance");
+ok(C.groups[0].sub === 14773 * 8 && C.groups[0].gst === 0, "Geberit at 10% off, no GST added (not ticked)");
+ok(C.groups[1].sub === 480 && C.groups[1].gst === 86, "Heliroma ticked: 480 + 18% = 86");
+ok(C.groups[2].bal && C.groups[2].gst === 0, "the balance line never takes GST");
+ok(C.total === 118184 + 480 + 86 + 5000 + 1500 + 270, "total = lines + ticked GST + freight with 18%");
+ok(lib.piValidTill("2026-12-21") === "2027-01-05", "valid 15 days");
+ok(lib.piNextNo("2026-12-21") === "PI/2026-27/001", "first number of the year");
+audit.push({ action: "pi:save", target: "PI/2026-27/001", createdAt: "2026-12-21T10:00:00Z", detail: JSON.stringify({ pi: { id: "A", no: "PI/2026-27/001", client: "X", date: "2026-12-21", lines: [] } }) });
+audit.push({ action: "pi:cancel", target: "A", createdAt: "2026-12-21T11:00:00Z", detail: JSON.stringify({ id: "A", no: "PI/2026-27/001" }) });
+ok(lib.piNextNo("2026-12-22") === "PI/2026-27/002", "a set-aside number is not given again");
+ok(lib.piAll().length === 0, "a set-aside proforma leaves the list");
+ok(lib.piNextNo("2027-04-02") === "PI/2027-28/001", "numbering restarts in April");
+p.no = "PI/2026-27/002";
+lib.piPdf(p).then(function () {
+  ok(out && /PI-2026-27-002 Asian Handicraft\.pdf/.test(out.fname), "the PDF is made and named by its number");
+  var txt = out.doc.output();
+  ok(/NOT A TAX INVOICE/.test(txt), "it says it is not a tax invoice");
+  ok(/100% advance/.test(txt) && /As per site requirement/.test(txt), "the terms are printed");
+  fs.writeFileSync(path.join(require("os").tmpdir(), "pi_test.pdf"), Buffer.from(out.doc.output("arraybuffer")));
+  console.log("\n" + pass + " passed, " + fail + " failed");
+  if (fail) process.exit(1);
+}).catch(function (e) { console.log("  FAIL  pdf threw " + e.stack); process.exit(1); });

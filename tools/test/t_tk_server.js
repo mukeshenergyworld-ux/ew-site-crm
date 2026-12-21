@@ -6,7 +6,7 @@ Sheet.prototype.getDataRange=function(){const sh=this;return{getValues(){return 
 Sheet.prototype.getLastColumn=function(){return (this.v[0]||[]).length;};Sheet.prototype.appendRow=function(a){this.v=this.v.filter((row,i)=>i===0||row.some(x=>x!==""&&x!=null));this.v.push(a.slice());};Sheet.prototype.setFrozenRows=function(){};Sheet.prototype.getLastRow=function(){return this.v.length;};
 const SS={sheets:{},getSheetByName(n){return this.sheets[n]||null},insertSheet(n){return this.sheets[n]=new Sheet(n)},getSheets(){return Object.values(this.sheets)},deleteSheet(){},getId(){return "SSID"},getUrl(){return "u"}};
 const props={},cache={},DRIVE=[];let fetches=0;
-const STAFF={"Mukesh Verma":["9999","admin"],"Gautam":["1111","accounts"],"Jaiprakash":["2222","godown"],"Vivek":["3333","sales"]};
+const STAFF={"Mukesh Verma":["9999","admin"],"Gautam":["1111","accounts"],"Jaiprakash":["2222","godown"],"Vivek":["3333","sales"],"Manoj":["4444","service,tools"]};
 const ctx={JSON,Math,Date,String,Number,Array,Object,Error,
  SpreadsheetApp:{create(){return SS},openById(){return SS}},
  PropertiesService:{getScriptProperties(){return{getProperty:k=>props[k]||null,setProperty:(k,v)=>props[k]=v}}},
@@ -32,7 +32,7 @@ ok("a wrong PIN is refused", call({action:"tkLogin",user:"Vivek",pin:"0000"}).ok
 const as=(u,extra)=>Object.assign({action:"tkStaff",tkTok:TOK[u]},extra);
 const own={action:"tkAdmin",crmUser:"Mukesh Verma",crmPin:"9999"};
 ok("not ours: another action is left to the Companion", call({action:"login"})===null && call({action:"bxPing"})===null);
-ok("ping", call({action:"tkPing"}).v==="TK5");
+ok("ping", call({action:"tkPing"}).v==="TK6");
 ok("a made-up token is signed out", call({action:"tkStaff",tkTok:"x".repeat(40),op:"book"}).out===1);
 ok("a CRM name + token passed on is not a sign-in here any more", call({action:"tkStaff",crmUser:"Vivek",crmTok:"tok-Vivek",op:"book"}).out===1);
 ok("godown cannot add to the tool list", call(as("Jaiprakash",{op:"toolAdd",name:"Punching machine"})).ok===false);
@@ -61,7 +61,7 @@ ok("only the owner or accounts scrap a tool", call(as("Vivek",{op:"event",tid:C.
 r=call(as("Vivek",{op:"book"}));
 ok("the book: 4 tools, every move and the damage line", r.ok&&r.tools.length===4&&r.moves.length===4&&r.events.length===2&&r.me.role==="sales");
 ok("staff cannot push the pick lists", call(as("Vivek",{op:"dirSync",dir:{}})).ok===false && call({action:"tkAdmin",crmUser:"Vivek",crmPin:"3333",op:"dirSync",dir:{}}).ok===false);
-const big={partners:Array.from({length:900},(_,i)=>({n:"Partner number "+i+" of Panipat district",c:"PL"+i,r:"Plumber",t:"Panipat",i:"AS-"+i})),sites:[{n:"Site A",cl:"Client A",i:"S1"}],staff:[{n:"Vivek",r:"sales"},{n:"Mukesh Verma",r:"admin"},{n:"Gautam",r:"accounts"}]};
+const big={partners:Array.from({length:900},(_,i)=>({n:"Partner number "+i+" of Panipat district",c:"PL"+i,r:"Plumber",t:"Panipat",i:"AS-"+i})),sites:[{n:"Site A",cl:"Client A",i:"S1"}],staff:[{n:"Vivek",r:"sales"},{n:"Mukesh Verma",r:"admin"},{n:"Gautam",r:"accounts"},{n:"Manoj",r:"service,tools"}]};
 ok("the owner's CRM sends the directory, over as many cells as it needs", call(Object.assign({op:"dirSync",dir:big},own)).chars>45000);
 ok("...and it reads back whole", call(as("Vivek",{op:"book",wantDir:1})).dir.partners.length===900);
 r=call({action:"tkMine",mobile:"9000000001",pin:"4321"});
@@ -105,4 +105,8 @@ ok("TK4: a photo with toolAdd goes to Drive once and every piece carries it", rp
 const rq=call(as("Gautam",{op:"toolAdd",name:"Core cutter",count:1,inGodown:1,photoId:rp.tools[0].photo}));
 ok("TK4: a later piece of the same tool reuses the photo without a second upload", rq.ok&&DRIVE.length===nd+1&&rq.tools[0].photo===rp.tools[0].photo);
 ok("TK4: the book returns the photo", call(as("Gautam",{op:"book"})).tools.filter(x=>x.name==="Core cutter").every(x=>x.photo));}
+login("Manoj");
+var _m=call(as("Manoj",{op:"toolAdd",name:"Test drill"})); if(!_m.ok) console.log("   manoj:",JSON.stringify(_m).slice(0,200));
+ok("TK6: the tools incharge (service,tools) adds to the tool list", _m.ok===true);
+ok("TK6: ...but cannot waive a recovery (owner only)", !/waived/.test(JSON.stringify(call(as("Manoj",{op:"recover",eid:"none",via:"waived"})))) || call(as("Manoj",{op:"recover",eid:"none",via:"waived"})).ok===false);
 console.log(`\n${pass} passed, ${fail} failed`);process.exit(fail?1:0);
