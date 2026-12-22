@@ -12,7 +12,7 @@ var pmap = {
 };
 var ctx = {
   S: {}, stkCtx: function () { return { pos: pos, pmap: pmap }; }, rateByCode: function () { return { T1: 25000, H1: 300 }; },
-  prodByCode: function () { return null; }, realBrand: function (p) { return p.brand; },
+  prodByCode: function () { return null; }, realBrand: function (p) { return p.brand; }, stkNoCost: function () { return false; },   /* 6.9.1165 - an admin view */
   brandGroup: function (b) { return /toto/i.test(b) ? "TOTO" : /huliot/i.test(b) ? "HULIOT" : b; }
 };
 var F = H.lift("team", ["stkSimpleRows", "stkSimpleFilter"], ctx, []);
