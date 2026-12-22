@@ -71,6 +71,17 @@ lib.piPdf(p).then(function () {
     ok(/Custom shower panel/.test(t2) && lib.piCalc(q).total === 30000, "an item not in the price list prints at its own rate: 2 x 15,000 = 30,000");
   });
 }).then(function () {
+  /* 6.9.1163 - a new proforma from the log: find him, or add him as a new client / lead */
+  var cS = { data: { clients: [{ name: "Synergy Infra", mobile: "98120 11111", area: "Model Town" }, { name: "Ram Synergy", mobile: "" }, { name: "Vijay Gupta", mobile: "9812022222" }] } };
+  var P2 = new Function("S", "esc", fn("pilHits") + fn("pilSugHtml") + " return { hits: pilHits, sug: pilSugHtml };")(cS, function (x) { return String(x); });
+  var h1 = P2.hits("syn");
+  ok(h1.length === 2 && h1[0].name === "Synergy Infra", "name search: starts-with first, both Synergy cards");
+  ok(P2.hits("12022222").length === 1, "a mobile finds him, spaces or not");
+  ok(/pil-make" data-n="Synergy Infra"/.test(P2.sug("synergy")) && /pil-newcl/.test(P2.sug("synergy")), "Make PI on each hit; add-new still offered when no name is exact");
+  ok(!/pil-newcl/.test(P2.sug("Vijay Gupta")), "an exact name: no add-new button");
+  ok(/Nobody on the book/.test(P2.sug("Kohli Builders")) && /pil-newcl" data-n="Kohli Builders"/.test(P2.sug("Kohli Builders")), "not found: says so and offers + Add as a new client / lead");
+  var sv = SRC.replace(/\/\*[\s\S]*?\*\//g, " ");
+  ok(/back\.modal === "pi"\) \{ toast\([^)]*\); piNewFor\(r\.name \|\| cn\); return; \}/.test(sv) && /S\.clBack = \{ modal: "pi"/.test(sv), "the saved card goes straight into his proforma");
   console.log("\n" + pass + " passed, " + fail + " failed");
   if (fail) process.exit(1);
 }).catch(function (e) { console.log("  FAIL  pdf threw " + e.stack); process.exit(1); });

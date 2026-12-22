@@ -7,5 +7,5 @@ H.ok("saved on each of that brand's lines", /if \(z\.netOnly && z\.netOnly\[b\]\
 H.ok("kept on a revision", /if \(Number\(i\.netOnly\) === 1 && i\.brand\) m\[i\.brand\] = true;/.test(s));
 H.ok("PDF: no list price / disc % on those lines", /netOnly: Number\(i\.netOnly\) === 1 \? 1 : 0/.test(s) && /if \(r\.disc > 0 && !r\.netOnly && _anyDisc\) \{/.test(s));
 H.ok("PDF: columns go when every discounted line is net-only", /rows\.some\(function \(r\) \{ return Number\(r\.disc\) > 0 && !r\.netOnly; \}\)/.test(s));
-H.ok("Visit prints it the same way", /if \(r\.disc > 0 && !r\.netOnly\) \{/.test(v));
+H.ok("Visit prints it the same way", /if \(r\.disc > 0 && !r\.netOnly && _anyDisc\) \{/.test(v) && /if \(!_anyDisc\) \{ X\.unit = 141; X\.qty = 154; \}/.test(v) && /if \(_anyDisc\) \{ doc\.text\("PRICE"/.test(v));   /* Visit 1.47.0 - no discount anywhere, no PRICE / DIS.% columns */
 H.done();
