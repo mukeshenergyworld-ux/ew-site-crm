@@ -29,5 +29,6 @@ ok(sel().length === 0, "a remembered tick does not come back: every opening is A
 S2.soBr = ["Heliroma"]; ok(sel().join() === "Heliroma", "a tick made in this visit holds"); S2.user = "Imran"; ok(sel().length === 0, "the next man on the same device starts on All");
 ok(/soBr: 1, soBrFor: 1 \};/.test(SRC), "the page-resume does not bring the ticks back");
 ok(/Show all brands/.test(fn("stkOrdChipsHtml")), "a filtered list says how many are shown, with Show all brands");
+ok(/\["challans", "returns", "stockch", "stockrt"\]\.forEach\(function \(t\) \{ \(D\[t\] \|\| \[\]\)\.forEach\(function \(r\) \{ if \(r\) fix\(r, "itemsJson", "code"\);/.test(SRC), "renamed codes are applied to stockch / stockrt too (measured: 225 -> 231, the owner's figure)");
 console.log("\n" + pass + " passed, " + fail + " failed");
 if (fail) process.exit(1);
