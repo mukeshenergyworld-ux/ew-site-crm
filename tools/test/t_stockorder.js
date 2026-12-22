@@ -20,5 +20,13 @@ S1.data.stockch = undefined; ok(F[0]().length === 1, "other roles: the challans 
 ["function stockDeliveredByCode", "function stkReserved", "function stkHist", "function stockReturnedByCode"].forEach(function (f) { var b = fn(f.replace("function ", "")); ok(/stkChs\(\)|stkRts\(\)/.test(b) && !/S\.data\.challans|S\.data\.returns/.test(b), f.replace("function ", "") + " reads stkChs / stkRts"); });
 ok(/if \(stkOrderOnly\(\)\) \{[\s\S]{0,900}return ho \+ \(S\.stkOrd \? stkOrderHtml\(true\) : stkSimpleHtml\(\)\);/.test(SRC), "the role's Stock screen: Stock in hand and Stock to order only");
 ok(/var ctx = stkCtx\(\), rate = stkNoCost\(\) \? \{\} : rateByCode\(\)/.test(SRC), "Stock in hand: no purchase rate for the role");
+/* 6.9.1167 - brand ticks per user */
+var LS = { "ew_so_br:Mukesh Verma": '["Heliroma"]' };
+global.localStorage = { getItem: function (k) { return LS[k] || null; }, setItem: function (k, v) { LS[k] = v; } };
+var S2 = { user: "Mukesh Verma" };
+var sel = new Function("S", fn("stkOrdBrSel") + " return stkOrdBrSel;")(S2);
+ok(sel().join() === "Heliroma", "the owner keeps his own ticks");
+S2.user = "Imran"; ok(sel().length === 0, "the next man on the same device starts on All");
+ok(/Show all brands/.test(fn("stkOrdChipsHtml")), "a filtered list says how many are shown, with Show all brands");
 console.log("\n" + pass + " passed, " + fail + " failed");
 if (fail) process.exit(1);
