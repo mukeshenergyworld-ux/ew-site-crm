@@ -71,6 +71,7 @@ node tools/test/t_widget_feed.js || fail=1
 node tools/test/t_one_doc.js || fail=1
 node tools/test/t_item_fix.js || fail=1
 node tools/test/t_incl_line.js || fail=1
+node tools/test/t_gst_shown.js || fail=1
 node tools/test/t_no_mrp.js || fail=1
 node tools/test/t_share_notitle.js || fail=1
 node tools/test/t_minus_check.js || fail=1
