@@ -14,7 +14,7 @@ var S = { data: {
   returns: [{ id: "r1", returnNo: "R01", createdAt: "2026-12-12T10:00:00Z", customerName: "Test Client", site: "Plot 9", challanNo: "01/12/2026/400" }] } };
 var lines = [{ desc: "HR PIPE 20", code: "HP20", qty: 10, rate: 100, disc: 40, dr: 60, amt: 600 },
              { desc: "A very long catalogue product name that has to wrap onto a second line in the PDF table", code: "LONG1", qty: 2, rate: 5000, disc: 0, dr: 5000, amt: 10000 }];
-var stubs = { S: S, chGstx: function () { return 0; }, chGstxLabel: String, qPicNow: function (i) { return i.code === "HP20" ? "https://x/p.jpg" : ""; }, pricedLines: function () { return lines; }, chFreight: function () { return 500; },
+var stubs = { S: S, chGstx: function () { return 0; }, returnGst: function () { return 0; }, chGstxLabel: String, qPicNow: function (i) { return i.code === "HP20" ? "https://x/p.jpg" : ""; }, pricedLines: function () { return lines; }, chFreight: function () { return 500; },
   chFurtherOff: function () { return 100; }, chOffLabel: function () { return "Further discount"; },
   returnLines: function () { return lines; }, returnGross: function () { return 10600; }, returnNet: function () { return 9540; },
   retShare: function () { return { factor: 0.9, ch: { challanNo: "01/12/2026/400" } }; } };

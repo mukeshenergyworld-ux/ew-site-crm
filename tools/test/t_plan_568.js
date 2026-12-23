@@ -96,5 +96,5 @@ var lines = function () { return [{ brand: "TOTO", amt: 10000 }, { brand: "Jaqua
 });
 var chs = H.read("challan");
 H.ok("Challan app: finalise shows the GST extra tick and the value carries it", /data-act="hsb-gstx"/.test(chs) && /return net \+ freight \+ chGstx\(c\);/.test(chs) && /return v \+ chGstx\(c\);/.test(chs));
-H.ok("CRM Discounts: GST extra row per brand, written only with Save", /class="gstxp"/.test(src) && /_gxPend\.forEach\(function \(p\) \{ try \{ gstxPresetSave/.test(src));
+H.ok("CRM Discounts: GST extra row per brand, written only with Save", /class="gstxp"/.test(src) && /_gxPend\.forEach\(function \(p\) \{ try \{[\s\S]{0,260}gstxPresetSave/.test(src));
 H.done();

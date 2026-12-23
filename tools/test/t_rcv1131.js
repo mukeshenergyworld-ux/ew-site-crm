@@ -25,7 +25,7 @@ var ctx = {
   PRF_MAX_PHOTOS: 4,
   RCV_FULL: /(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(20\d\d)\s*[\/\-.]\s*(\d{1,4})(?!\d)/g
 };
-var F = new Function("ctx", "with (ctx) { " + ["rcfIndex", "rcvKey", "rcvBook", "rcvFromText", "rcvFromPaper", "rcvLooksChallan", "rcvDecide", "rcvBatch"].map(fn).join("\n") +
+var F = new Function("ctx", "with (ctx) { " + ["rcfIndex", "rcvKey", "rcvBook", "rcvFromText", "rcvFromPaper", "rcvLooksChallan", "rcvIsBill", "rcvDecide", "rcvBatch"].map(fn).join("\n") +
   " return { rcvDecide: rcvDecide, rcvFromText: rcvFromText, rcvBatch: rcvBatch }; }")(ctx);
 var D = F.rcvDecide;
 H.ok("caption 537 picks …/537", (D({ caption: "537" }, null) || {}).c.id === "c2");
@@ -42,7 +42,9 @@ var mis = D({}, "DELIVERY CHALLAN 12/12/2026/531 Rajesh Mittal Sec 12");
 H.ok("a misread digit landing on another delivery is refused (name differs)", !mis.c && mis.ask && /name on it did not match/.test(mis.why));
 H.ok("the date printed under DATE alone is not a challan number", D({}, "DELIVERY CHALLAN DATE 12/12/2026 Rajesh").ask === true);
 H.ok("a supplier bill is left alone", D({}, "TAX INVOICE FIMA SANITARY GSTIN 06AAA").skip === true);
-H.ok("a handwritten return list is left alone", D({}, "Rutun meterial rajesh mittal sec 12").skip === true);
+H.ok("6.9.1179: anything else not matched is called out, not dropped", D({}, "Rutun meterial rajesh mittal sec 12").ask === true);
+H.ok("6.9.1179: a photo nothing could be read from is called out", D({}, "").ask === true && D({}, "~ .. l").ask === true);
+H.ok("6.9.1179: a bill that also says challan is still asked about", D({}, "TAX INVOICE against DELIVERY CHALLAN").ask === true);
 H.ok("old per-client numbers are never matched from a bare number", F.rcvFromText("001").why === "no delivery numbered 1");
 READ = { m3: paper, m4: "TAX INVOICE", m5: "DELIVERY CHALLAN smudged", m6: "DELIVERY CHALLAN 12/12/2026/537 Rajesh Mittal" };
 F.rcvBatch([
