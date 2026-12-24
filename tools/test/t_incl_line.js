@@ -7,8 +7,8 @@ var T = lib("team/app.src.js"), fn = T.fn;
 var base = { isJobLine: function (i) { return !!i.job; }, isManualLine: function () { return false; }, noBrandLine: function () { return false; }, productBrandByCode: function () { return "FIMA"; },
   clientDiscountOn: function () { return 53; }, localDay: function (d) { return d; }, realBrand: function (p) { return p.brand; }, rateDayOf: function (c) { return c.createdAt; }, lineBrand: function () { return "FIMA"; },
   rateOnFileOn: function () { return 53; }, clientDiscount: function () { return 53; }, productListByCode: function () { return 0; }, S: { data: { challans: [], returns: [] } } };
-var F = new Function("ctx", "with (ctx) { var INCL_TXT = ' (included in project)'; " + ["pricedLines", "chNoReprice", "lineStoredZero", "chDiscGap", "chRepriced", "brandSplit", "inclApply", "inclGoods", "itemFixApply", "cbdBrands", "offPresetLines"].map(fn).join("\n") +
-  " return { pl: pricedLines, gap: chDiscGap, rep: chRepriced, bs: brandSplit, ap: inclApply, g: inclGoods, fix: itemFixApply, cb: cbdBrands, op: offPresetLines }; }")(base);
+var F = new Function("ctx", "with (ctx) { var INCL_TXT = ' (included in project)'; " + (T.js.match(/var TK_CH_RX = [^\n]*;/) || [''])[0] + "" + ["tkIsTool", "inclWord", "pricedLines", "chNoReprice", "lineStoredZero", "chDiscGap", "chRepriced", "brandSplit", "inclApply", "inclGoods", "itemFixApply", "cbdBrands", "offPresetLines"].map(fn).join("\n") +
+  " return { w: inclWord, pl: pricedLines, gap: chDiscGap, rep: chRepriced, bs: brandSplit, ap: inclApply, g: inclGoods, fix: itemFixApply, cb: cbdBrands, op: offPresetLines }; }")(base);
 var c = { id: "c1", customerName: "X", createdAt: "2026-12-01", itemsJson: JSON.stringify([
   { code: "F2463", desc: "Built-in body", qty: 1, rate: 210908, disc: 53, brand: "FIMA" }, { code: "F1", desc: "Mixer", qty: 2, rate: 1000, brand: "FIMA" }, { code: "", desc: "Fitting", job: 1, qty: 1, rate: 500, disc: 0 }]) };
 var sum = function (ch) { return F.pl(ch, "X").reduce(function (a, x) { return a + x.amt; }, 0); };
@@ -42,15 +42,27 @@ base.S.data.challans = [ch]; base.dkey = function (s) { return String(s).toLower
 var RL = new Function("ctx", "with (ctx) { " + fn("retSourceLine") + fn("returnLines") + " return returnLines; }")(base);
 H.ok("CRM: return credits 0", RL(Object.assign({ itemsJson: '[{"code":"F2463","qty":1}]' }, ret))[0].amt === 0);
 /* papers and screens */
-H.ok("card: owner's button and the word Included", /admin \? '<button class="btn sm ghost" data-act="ch-incl"/.test(fn("viewBilling")) && /x\.incl \? 'Included' : money\(x\.amt\)/.test(fn("viewBilling")));
+H.ok("card: owner's button and the word Included", /admin \? '<button class="btn sm ghost" data-act="ch-incl"/.test(fn("viewBilling")) && /x\.incl \? inclWord\(x\) : money\(x\.amt\)/.test(fn("viewBilling")));
 H.ok("save: owner only, month lock asked, audit row", /act === "ch-incl-save"\) \{\s*if \(!roleIs\("admin"\)\)/.test(T.js) && /lockRefusal\("challans", _inew\)/.test(T.js) && /auditFact\("hisab:incl"/.test(T.js));
-H.ok("statement PDF, challan PDF, billing sheet say Included", /x\.incl \? "Included" : \(isRet/.test(T.js) && /x\.incl \? "Included" : RS\(x\.amt\)/.test(fn("oneDocPaint")) && /r\.incl \? 'Included'/.test(T.js));
+H.ok("statement PDF, challan PDF, billing sheet say Included", /x\.incl \? inclWord\(x\) : \(isRet/.test(T.js) && /x\.incl \? inclWord\(x\) : RS\(x\.amt\)/.test(fn("oneDocPaint")) && /r\.incl \? inclWord\(r\)/.test(T.js));
 /* the challan PDF, real jsPDF */
 global.window = global; global.self = global; global.jspdf = require(path.join(R, "assets/jspdf/jspdf.umd.min.js"));
 var doc = new (global.jspdf.jsPDF)({ unit: "mm", format: "a4" });
-var paint = new Function("ctx", "with (ctx) { " + fn("oneDocPaint") + " return oneDocPaint; }")({ nAmt: Number, qShow: String });
+var paint = new Function("ctx", "with (ctx) { " + fn("inclWord") + fn("oneDocPaint") + " return oneDocPaint; }")({ nAmt: Number, qShow: String });
 paint({ doc: doc, F: function (w) { doc.setFont("helvetica", w); }, uni: false, L: 16, R: 194, PGH: 297 }, { no: "T/1", ref: "", ret: false, lines: F.pl(c2, "X"), extra: [], total: sum(c2), totalWord: "Challan total" }, null, 40);
 var out = doc.output();
 H.ok("PDF: Included printed, the item's amount is not", out.indexOf("(Included)") > 0 && out.indexOf("99,127") < 0 && out.indexOf("2,10,908") < 0 && out.indexOf("1,440") > 0);
 if (process.env.INCL_PDF) fs.writeFileSync(process.env.INCL_PDF, Buffer.from(doc.output("arraybuffer")));
+/* 6.9.1186 - "tools never sold" */
+var tc = { id: "t1", customerName: "X", createdAt: "2026-12-20", itemsJson: JSON.stringify([{ code: "PC1632", desc: "Pipe Cutter 16/32", qty: 2, rate: 1030, disc: 0, brand: "HELIROMA" }, { code: "F1", desc: "Mixer", qty: 1, rate: 1000, disc: 0, brand: "FIMA" }]) };
+var tr = F.ap(tc, { 0: 1 }, "M", "d"), tl = F.pl(Object.assign({}, tc, { itemsJson: JSON.stringify(tr.items) }), "X").filter(function (l) { return l.code === "PC1632"; })[0];
+H.ok("a tool of ours: no charge, quantity kept, says it must come back", tl.amt === 0 && tl.qty === 2 && tl.incl === 2 && /our tool, to be returned/.test(tl.desc) && F.w(tl) === "Returnable" && tr.items[0].incl.rate === 1030);
+H.ok("the other item on that challan is still charged", F.pl(Object.assign({}, tc, { itemsJson: JSON.stringify(tr.items) }), "X").reduce(function (a, l) { return a + l.amt; }, 0) === 1000);
+var C = lib("challan/index.src.html"), G = new Function("num", "gdIsMpsClient", C.js.match(/var TK_CH_RX = [^\n]*;/)[0] + C.fn("tkIsTool") + C.fn("toolFree") + " return toolFree;")(function (v) { return Number(v) || 0; }, function (n) { return /modern plumbing/i.test(n); });
+var L1 = [{ code: "PRESSMANUAL", desc: "Manual Punching Tool", qty: 1, rate: 11505 }, { code: "K1", desc: "Ball valve", qty: 3, rate: 200 }, { code: "IBS20", desc: "Bending Spring", qty: 1, rate: 275, charged: 1 }];
+G(L1, "X", "M", "d");
+H.ok("Challan app: a tool put on a challan is free at once; goods and an old charged line stay", L1[0].rate === 0 && L1[0].incl.rate === 11505 && L1[0].incl.tool === 1 && L1[1].rate === 200 && !L1[1].incl && L1[2].rate === 275);
+G(L1, "X", "M", "e"); H.ok("twice changes nothing", L1[0].incl.rate === 11505 && L1[0].incl.at === "d");
+G(L1, "Modern Plumbing Solutions", "M", "d"); H.ok("to our own second godown it keeps its price", L1[0].rate === 11505 && !L1[0].incl);
+H.ok("the save keeps the mark", /if \(l\.incl\) _o\.incl = l\.incl;/.test(C.js));
 H.done();
