@@ -12,16 +12,16 @@ var L = ["mrIndex", "paySplit", "paySplitTxt", "payRemark", "payNarr"];
 function build(l, x, ctx) { return new Function("ctx", "with (ctx) { var MR_RE = " + /var MR_RE = (\/.*\/);/.exec(l.raw)[1] + "; var _mrC = null, _mrN = ''; " + L.concat(x).map(l.fn).join("\n") + " return {" + L.concat(x).map(function (n) { return n + ":" + n; }).join(",") + "}; }")(ctx || base); }
 var A = build(T, ["payWords"]), K = build(C, []);
 var t = A.payWords(P[0], "in", 410868).ptrs;
-H.ok("the line names the whole amount and both sites: " + t, t === "By bank transfer · HK · part of ₹4,54,106 received 02/12/2026 (MR-261202-9530): Site One ₹4,10,868 + Site Two ₹43,238");
-H.ok("this account's own share comes first", /: Site Two ₹43,238 \+ Site One/.test(A.paySplitTxt(P[1])));
+H.ok("the line names the whole amount and both sites: " + t, t === "By bank transfer · HK · part of ₹4,54,106 received 02/12/2026 (MR-261202-9530) - Site One - ₹4,10,868 & Site Two - ₹43,238");
+H.ok("this account's own share comes first", /\) - Site Two - ₹43,238 & Site One/.test(A.paySplitTxt(P[1])));
 H.ok("a remark typed on it is kept", /^HK · for November bills · part of/.test(A.payNarr(P[1])));
 H.ok("a plain remark shows; the app's own words, the photo link and 'By cheque' do not", A.payNarr(P[2]) === "cash at showroom" && A.payNarr(P[3]) === "" && A.payNarr(P[4]) === "445120" && A.payNarr(P[5]) === "against Huliot");
 H.ok("a payment that went whole to one account is a receipt number, not a split", A.payNarr(P[6]) === "receipt MR-261201-0001");
 H.ok("Collect says the same, word for word", P.every(function (p) { return K.payNarr(p) === A.payNarr(p); }) && L.every(function (n) { return T.fn(n) === C.fn(n); }));
 var b2 = Object.assign({}, base, { S: { data: { payments: [P[0]], audit: [{ action: "mst:pay", recId: "MR-261202-9530", detail: JSON.stringify({ parts: [{ client: "Site One", id: "a", amt: 410868 }, { client: "Site Two", id: "b", amt: 43238 }] }) }] } } });
-H.ok("a login without the other site's rows reads the split from the record", /Site Two ₹43,238/.test(build(T, [], b2).payNarr(P[0])));
+H.ok("a login without the other site's rows reads the split from the record", /Site Two - ₹43,238/.test(build(T, [], b2).payNarr(P[0])));
 var b3 = Object.assign({}, base, { S: { data: { payments: [P[0]], audit: [] } } });
-H.ok("and with neither, says the rest went elsewhere", /\+ other accounts ₹43,238/.test(build(T, [], b3).payNarr(P[0])));
+H.ok("and with neither, says the rest went elsewhere", /& other accounts - ₹43,238/.test(build(T, [], b3).payNarr(P[0])));
 /* the statement's table, real jsPDF */
 global.window = global; global.self = global; global.jspdf = require(path.join(R, "assets/jspdf/jspdf.umd.min.js"));
 var doc = new (global.jspdf.jsPDF)({ unit: "mm", format: "a4", orientation: "landscape" });
@@ -30,8 +30,8 @@ var RS = function (n) { return "Rs." + Math.round(n).toLocaleString("en-IN"); };
 var rows = [{ kind: "ch", date: "21/11/2026", no: "21/11/2026/433", ptrs: "24 items + freight · a long site name that never fitted in this column before", type: "Supply", book: "", debit: 113359, bal: 454107 },
   { kind: "pay", date: "02/12/2026", no: "", ptrs: t, type: "Payment received", book: "", credit: 410868, bal: 43239 }, { kind: "ch", date: "14/12/2026", no: "14/12/2026/545", ptrs: "18 items + freight", type: "Supply", book: "", debit: 25868, bal: 69107 }];
 var y = draw(doc, { rows: rows }, { L: 14, R: 283, y: 30, F: function (w) { doc.setFont("helvetica", w); }, RS: RS, RSs: RS, limit: 190, cX: [14, 34, 71, 115, 140, 156, 175, 208, 235, 262, 264] });
-var out = doc.output();
-H.ok("statement PDF prints both shares and the whole", /Site One Rs\.4,10,868/.test(out) && /Site Two Rs\.43,238/.test(out) && /4,54,106/.test(out));
+var out = doc.output().replace(/\) Tj[\s\S]*?\(/g, " ").replace(/\s+/g, " ");
+H.ok("statement PDF prints both shares and the whole", /Site One - Rs\.4,10,868/.test(out) && /Site Two - Rs\.43,238/.test(out) && /4,54,106/.test(out));
 H.ok("the rows below move down for it", y > 30 + 6.4 + 3 * 4.8 + 3);
 if (process.env.NARR) fs.writeFileSync(process.env.NARR, Buffer.from(doc.output("arraybuffer")));
 H.done();

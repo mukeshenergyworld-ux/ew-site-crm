@@ -75,6 +75,7 @@ node tools/test/t_gst_shown.js || fail=1
 node tools/test/t_gst_from_ret.js || fail=1
 node tools/test/t_keep_partner.js || fail=1
 node tools/test/t_pay_narr.js || fail=1
+node tools/test/t_payer_bills.js || fail=1
 node tools/test/t_no_mrp.js || fail=1
 node tools/test/t_share_notitle.js || fail=1
 node tools/test/t_minus_check.js || fail=1
