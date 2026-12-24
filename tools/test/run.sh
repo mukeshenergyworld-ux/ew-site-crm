@@ -60,6 +60,7 @@ node tools/test/t_cancel_driverpay.js || fail=1
 node tools/test/t_tk_server.js || fail=1
 node tools/test/t_tool_search.js || fail=1
 node tools/test/t_chal_tools.js || fail=1
+node tools/test/t_tool_family.js || fail=1
 node tools/test/t_tooltrack.js || fail=1
 node tools/test/t_tools_held_mps.js || fail=1
 node tools/test/t_tool_extras.js || fail=1

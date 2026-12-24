@@ -34,7 +34,7 @@ ok("a wrong PIN is refused", call({action:"tkLogin",user:"Sales One",pin:"0000"}
 const as=(u,extra)=>Object.assign({action:"tkStaff",tkTok:TOK[u]},extra);
 const own={action:"tkAdmin",crmUser:"Mukesh Verma",crmPin:"9999"};
 ok("not ours: another action is left to the Companion", call({action:"login"})===null && call({action:"bxPing"})===null);
-ok("ping", call({action:"tkPing"}).v==="TK8");
+ok("ping", call({action:"tkPing"}).v==="TK9");
 ok("a made-up token is signed out", call({action:"tkStaff",tkTok:"x".repeat(40),op:"book"}).out===1);
 ok("a CRM name + token passed on is not a sign-in here any more", call({action:"tkStaff",crmUser:"Sales One",crmTok:"tok-Sales One",op:"book"}).out===1);
 ok("godown cannot add to the tool list", call(as("Godown One",{op:"toolAdd",name:"Punching machine"})).ok===false);
@@ -80,7 +80,7 @@ ok("sign out kills the token", call({action:"tkLogout",tkTok:TOK["Sales One"]}).
 /* ---- TK3: the extras ---- */
 SS.sheets.TK_Events.v[0]=SS.sheets.TK_Events.v[0].slice(0,18);SS.sheets.TK_Tools.v[0]=SS.sheets.TK_Tools.v[0].slice(0,19);Object.keys(cache).forEach(k=>delete cache[k]);
 r=call(as("Office One",{op:"toolAdd",name:"Drill machine",count:1,inGodown:1,dueDays:15}));
-ok("TK3: a tab made before TK3 gets the new column names on its header row", SS.sheets.TK_Events.v[0].slice(-2).join()==="photo,recVia"&&SS.sheets.TK_Tools.v[0].slice(-2).join()==="dueDays,photo");
+ok("TK3: a tab made before TK3 gets the new column names on its header row", SS.sheets.TK_Events.v[0].slice(-2).join()==="photo,recVia"&&SS.sheets.TK_Tools.v[0].slice(-3).join()==="dueDays,photo,cat");
 ok("TK3: a tool carries its return-within days", r.ok&&r.tools[0].dueDays===15);
 const E=r.tools[0];
 ok("TK3: edit caps it at a year, and 0 means the usual", call(as("Office One",{op:"toolEdit",tid:E.tid,name:"Drill machine",dueDays:900})).tool.dueDays===365&&call(as("Office One",{op:"toolEdit",tid:E.tid,name:"Drill machine",dueDays:0})).tool.dueDays===0);
@@ -128,10 +128,13 @@ q=call(as("Sales One",{op:"move",tids:[g.tid],tType:"godown"}));ok("TK7: the ask
 const nw=call(as("Office One",{op:"toolAdd",name:"New hammer",count:1})).tools[0];
 ok("TK7: accounts placing a tool just added goes straight in", call(as("Office One",{op:"move",tids:[nw.tid],tType:"site",tName:"Site A"})).tools[0].hName==="Site A");
 ok("TK7: the owner moves without asking", call(as("Mukesh Verma",{op:"move",tids:[nw.tid],tType:"godown"})).tools[0].hType==="godown");}
+{const two=call(as("Incharge One",{op:"book"})).tools.slice(0,2).map(x=>x.tid);
+ok("TK9: a category for many pieces in one go, kept in the book", call(as("Incharge One",{op:"toolCat",tids:two,cat:"Drill Machine"})).tools.length===2&&call(as("Incharge One",{op:"book"})).tools.filter(x=>x.cat==="Drill Machine").length===2);
+ok("TK9: sales cannot change it; an edit leaves it", call(as("Sales One",{op:"toolCat",tids:two,cat:"X"})).ok===false&&call(as("Incharge One",{op:"toolEdit",tid:two[0],name:"Same name"})).tool.cat==="Drill Machine");}
 {const ch=[{i:"C1:PC1632",no:"534",d:"2026-12-11",s:"Site A",p:"Ramesh Plumber",c:"PC1632",n:"Pipe Cutter",q:1}];
 ok("TK8: the owner's CRM sends the tools written on challans", call(Object.assign({op:"dirSync",dir:Object.assign({},big,{chal:ch})},own)).ok);
 ok("TK8: every phone gets them with the book", call(as("Sales One",{op:"book"})).chal[0].no==="534");
-ok("TK8: sales cannot answer one; the incharge can, and undo it", call(as("Sales One",{op:"chMark",id:"C1:PC1632",st:"sold"})).ok===false&&call(as("Incharge One",{op:"chMark",id:"C1:PC1632",st:"sold"})).chm["C1:PC1632"][1]==="Incharge One"&&!call(as("Incharge One",{op:"chMark",id:"C1:PC1632",st:""})).chm["C1:PC1632"]);}
+ok("TK8: sales cannot answer one; the incharge can, and undo it", call(as("Sales One",{op:"chMark",id:"C1:PC1632",st:"back"})).ok===false&&call(as("Incharge One",{op:"chMark",id:"C1:PC1632",st:"back"})).chm["C1:PC1632"][1]==="Incharge One"&&!call(as("Incharge One",{op:"chMark",id:"C1:PC1632",st:""})).chm["C1:PC1632"]);}
 var _m=call(as("Incharge One",{op:"toolAdd",name:"Test drill"})); if(!_m.ok) console.log("   incharge:",JSON.stringify(_m).slice(0,200));
 ok("TK6: the tools incharge (service,tools) adds to the tool list", _m.ok===true);
 ok("TK6: ...but cannot waive a recovery (owner only)", !/waived/.test(JSON.stringify(call(as("Incharge One",{op:"recover",eid:"none",via:"waived"})))) || call(as("Incharge One",{op:"recover",eid:"none",via:"waived"})).ok===false);

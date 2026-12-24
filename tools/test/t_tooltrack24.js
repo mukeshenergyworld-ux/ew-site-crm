@@ -5,7 +5,7 @@ var H = require("./harness.js"), fs = require("fs"), path = require("path");
 var T = fs.readFileSync(path.join(__dirname, "..", "..", "tooltrack/index.html"), "utf8");
 var js = (T.match(/<script>([\s\S]*?)<\/script>/) || [])[1] || "";
 function fn(name) { var i = js.indexOf("function " + name + "("), d = 0, k = js.indexOf("{", i); for (; k < js.length; k++) { if (js[k] === "{") d++; else if (js[k] === "}") { d--; if (!d) break; } } return js.slice(i, k + 1); }
-var F = new Function("key", "lateBy", fn("byItem") + "\n" + fn("pickN") + "\nreturn { byItem: byItem, pickN: pickN };")(
+var F = new Function("key", "lateBy", "var S = { tools: [] };" + js.slice(js.indexOf("var FAMS = ["), js.indexOf("function famLabel(")) + fn("byItem") + "\n" + fn("pickN") + "\nreturn { byItem: byItem, pickN: pickN };")(
   function (s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }, function () { return 0; });
 var L = [{ tid: "a", name: "Drill machine", code: "EWT-001", since: "2026-12-05", value: 1000 }, { tid: "b", name: "Drill machine", code: "EWT-002", since: "2026-12-01", value: 1000, cond: "Damaged" },
   { tid: "c", name: "drill  Machine", code: "EWT-003", since: "2026-12-02", value: 1000 }, { tid: "d", name: "Ladder", code: "EWT-004", value: 500 }];
