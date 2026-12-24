@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1F3A5F">
+<title>Tool Search · Energy World</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+/* Tool Search 1.0.0 (24 Dec 2026) - the search for lost tools, site by site. No site, name or number is in this file: the list comes
+   from the server after sign-in. Every mark is one line with who and when, never edited. */
+:root{--ink:#0D2340;--navy:#1F3A5F;--paper:#F4F6F9;--line:#DCE3EA;--muted:#5E6875;--ok:#15803d;--bad:#b91c1c;--amb:#b45309}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.wrap{max-width:900px;margin:0 auto;padding:0 12px 30px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+header .row{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:8px}header .t{flex:1;min-width:0}header b{display:block;font-size:17px}header small{display:block;font-size:12.5px;opacity:.9}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#4ade80;margin-right:5px}.dot.off{background:#f87171}
+.hb{min-height:44px;min-width:44px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:10px;font:700 14px/1 inherit;font-family:inherit;padding:0 12px;cursor:pointer}
+h2{font-size:18px;margin:14px 0 6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.meta{font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 14px;border:1px solid var(--navy);border-radius:12px;background:var(--navy);color:#fff;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn.g{background:#fff;color:var(--navy);border-color:#cbd5e1}.btn.ok{background:var(--ok);border-color:var(--ok)}.btn.no{background:var(--bad);border-color:var(--bad)}.btn.full{width:100%}.btn:disabled{opacity:.45}
+input,textarea,select{width:100%;min-height:48px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font:16px/1.3 inherit;font-family:inherit;background:#fff;color:var(--ink)}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:12px 0 4px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}.chip{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:700 14px/1 inherit;font-family:inherit;color:var(--ink);cursor:pointer}.chip.on{background:var(--navy);color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;background:#e2e8f0;color:#334155;white-space:nowrap}
+.pill.ok{background:#dcfce7;color:#166534}.pill.no{background:#fee2e2;color:var(--bad)}.pill.am{background:#fef3c7;color:#92400e}.pill.bl{background:#dbeafe;color:#1d4ed8}
+.area{display:flex;width:100%;align-items:center;gap:10px;min-height:56px;padding:8px 12px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;text-align:left;color:inherit;cursor:pointer}
+.area .bar{height:6px;border-radius:3px;background:#e2e8f0;overflow:hidden;margin-top:5px}.area .bar i{display:block;height:100%;background:var(--ok)}
+.site{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-left:6px solid #94a3b8;border-radius:12px;padding:10px 12px;margin:8px 0 0;cursor:pointer}
+.site.v{border-left-color:var(--ok)}.site.p{border-left-color:#2563eb}.site.one{border-left-color:var(--bad)}.site b{font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}th{background:var(--navy);color:#fff;font-size:12px;text-align:right;padding:8px 6px}td{padding:9px 6px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}tr.tot td{font-weight:800;background:#f1f5f9}.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}@media(min-width:560px){.stats{grid-template-columns:repeat(4,1fr)}}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.stat b{display:block;font-size:24px}.stat span{font-size:13px;color:var(--muted);font-weight:700}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(13,35,64,.5);display:flex;align-items:flex-end;justify-content:center}.sheet .in{background:var(--paper);width:100%;max-width:720px;max-height:94vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:14px 14px calc(24px + env(safe-area-inset-bottom))}
+.tl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}nav .row{max-width:900px;margin:0 auto;display:flex}nav button{flex:1;min-height:58px;border:0;border-top:3px solid transparent;background:none;font:700 14px/1 inherit;font-family:inherit;color:var(--muted);cursor:pointer}nav button.on{color:var(--navy);border-top-color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;z-index:60;max-width:88vw;font-size:14px}
+.obar{background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:8px 12px;margin-top:8px;font-size:13.5px}
+.hist{font-size:13.5px;padding:8px 0;border-top:1px solid var(--line)}
+@media(max-width:560px){table{font-size:13px}th{font-size:11.5px}th,td{padding-left:3px;padding-right:3px}th:first-child,td:first-child{padding-left:8px}th:last-child,td:last-child{padding-right:8px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  "use strict";
+  var APP_VERSION = "1.0.0";
+  var GAS = "https://script.google.com/macros/s/AKfycbxXTOOJNJL3uQyuf7z81sSkFCVVXvt8MPuWHb5H8G09PFsCt-I-7esIDJ-tvuT1AP0A/exec";
+  /* one tool sign-in on this phone: the same token as the Tool Tracking app, so a man signed in there is already in here */
+  var STORE = "ew_tools_session", BOOK = "ew_hunt_book", OUTK = "ew_hunt_outbox", SIBS = ["ew_team_session", "ew_challan_session", "ew_vq_session", "ew_service_session", "ew_collect_session"];
+  var POLL = 8000, LINK = location.origin + location.pathname;
+  var S = { user: "", tok: "", me: null, sites: [], log: [], n: 0, sv: "", at: 0, err: "", tab: "sites", f: "todo", q: "", area: "", open: "", add: null, busy: false, msg: "", note: null };
+  var PRI = { 1: ["Go first", "no"], 2: ["Go second", "am"], 3: ["Later", ""], 4: ["Phone first", "bl"], 5: ["Low chance", ""] };
+
+  function $(i) { return document.getElementById(i); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function get(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  function key(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function p2(n) { return ("0" + n).slice(-2); }
+  function when(iso) { var d = new Date(iso); if (isNaN(d)) return ""; var t = new Date(), hm = d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }); return d.toDateString() === t.toDateString() ? "today " + hm : p2(d.getDate()) + "/" + p2(d.getMonth() + 1) + "/" + d.getFullYear() + " " + hm; }
+  function val(i) { var e = $(i); return e ? String(e.value || "").trim() : ""; }
+  function rid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  var _tt; function toast(m) { var o = document.querySelector(".toast"); if (o) o.remove(); var d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = m; document.body.appendChild(d); clearTimeout(_tt); _tt = setTimeout(function () { d.remove(); }, 3200); }
+
+  /* ---------- server ---------- */
+  function post(b, ms) {
+    var c = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (c) c.abort(); }, ms || 60000);
+    return fetch(GAS, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(b), signal: c ? c.signal : undefined }).then(function (r) { return r.json(); }).finally(function () { clearTimeout(t); });
+  }
+  function op(o, x) { var tok = S.tok; return post(Object.assign({ action: "tkStaff", op: o, tkTok: tok, app: "Tool Search " + APP_VERSION }, x || {})).then(function (r) {
+    if (r && r.out && tok === S.tok) { signOut(true); throw new Error("Sign in again."); }
+    if (!r || !r.ok) throw new Error((r && (r.err || r.error)) || "The server did not answer."); return r; }); }
+  function take(r) {
+    S.me = r.me || S.me; if (r.sites) { S.sites = r.sites; S.sv = r.sv; }
+    if (r.log && r.from !== undefined) { S.log = S.log.slice(0, r.from).concat(r.log); }
+    S.n = S.log.length; S.at = Date.now(); S.err = "";
+    put(BOOK, { user: S.user, me: S.me, sites: S.sites, sv: S.sv, log: S.log, at: S.at });
+  }
+  /* the phone asks "anything new since line n?" every few seconds while the app is on screen */
+  var _t = 0, _run = false, _fail = 0;
+  function tick() {
+    clearTimeout(_t); if (!S.tok || document.hidden) return;
+    if (_run) { _t = setTimeout(tick, 1500); return; }
+    _run = true; var jobs = out(), had = S.n, hadS = S.sv, u = S.user;
+    var ask = jobs.length && !jobs[0].site ? op("huntSave", { items: jobs.filter(function (j) { return !j.site; }).slice(0, 40), n: S.n, sv: S.sv }) : jobs.length ? op("huntSite", Object.assign({ n: S.n }, jobs[0].site)) : op("huntBook", { n: S.n, sv: S.sv });
+    ask.then(function (r) {
+      _run = false; _fail = 0; if (u !== S.user) return;
+      if (jobs.length) { var sent = {}; (jobs[0].site ? jobs.slice(0, 1) : jobs.filter(function (j) { return !j.site; }).slice(0, 40)).forEach(function (j) { sent[j.hid] = 1; }); setOut(out().filter(function (j) { return !sent[j.hid]; })); }
+      if (r.bad && r.bad.length) toast(r.bad.length + " entry was not accepted - please mark it again.");
+      take(r); if (had !== S.n || hadS !== S.sv || jobs.length || S.wasErr) { S.wasErr = 0; draw(); } else live();
+      _t = setTimeout(tick, out().length ? 300 : POLL);
+    }, function (e) {
+      _run = false; _fail++; S.err = (e && e.name !== "AbortError" && e.message !== "Failed to fetch" && e.message) || "No signal"; S.wasErr = 1;
+      if (jobs.length && jobs[0].site && /already/i.test(S.err)) { setOut(out().slice(1)); toast(S.err); }
+      if (S.tok) live(); _t = setTimeout(tick, Math.min(60000, POLL * _fail));
+    });
+  }
+  function out() { var o = get(OUTK); return o && key(o.user) === key(S.user) ? o.jobs || [] : []; }
+  function setOut(j) { put(OUTK, { user: S.user, jobs: j }); }
+  function mark(sid, tool, st, note) { setOut(out().concat([{ hid: rid("H"), sid: sid, tool: tool || "", st: st, note: note || "", at: new Date().toISOString() }])); draw(); tick(); }
+
+  function signIn(u, pin) { return post({ action: "tkLogin", user: u, pin: pin, app: "Tool Search " + APP_VERSION }).then(function (r) { if (!r || !r.ok) throw new Error((r && r.err) || "Name or PIN not right.");
+    S.me = r.me; S.user = String((r.me && r.me.name) || u); S.tok = r.tok; S.msg = ""; put(STORE, { user: S.user, tok: S.tok }); boot(); }); }
+  function signOut(quiet) { if (!quiet && S.tok) post({ action: "tkLogout", tkTok: S.tok }).catch(function () { }); try { localStorage.removeItem(STORE); localStorage.removeItem(BOOK); } catch (e) { }
+    clearTimeout(_t); S.user = ""; S.tok = ""; S.me = null; S.sites = []; S.log = []; S.n = 0; S.sv = ""; S.open = ""; S.add = null; S.msg = quiet ? "Please sign in again." : ""; draw(); }
+
+  /* ---------- the state, worked out from the log: the last mark on a site or a tool wins ---------- */
+  function state() {
+    var M = {}, code = {}, rows = S.log.map(function (r) { return { hid: r[0], at: r[1], by: r[2], sid: r[3], tool: r[4], st: r[5], note: r[6] }; });
+    var have = {}; rows.forEach(function (r) { have[r.hid] = 1; });
+    out().forEach(function (j) { if (!j.site && !have[j.hid]) rows.push({ hid: j.hid, at: j.at, by: S.user, sid: j.sid, tool: j.tool, st: j.st, note: j.note, p: 1 }); });
+    rows.forEach(function (r) { var m = M[r.sid] || (M[r.sid] = { v: null, t: {}, h: [], last: null }); m.h.push(r); m.last = r;
+      if (!r.tool) m.v = r.st === "clear" ? null : r; else if (r.st === "clear") delete m.t[r.tool]; else m.t[r.tool] = r; });
+    S.sites.forEach(function (s) { var m = M[s.sid]; if (m) Object.keys(m.t).forEach(function (k) { if (/^EWT-/.test(k) && m.t[k].st === "found") code[k] = { s: s, r: m.t[k] }; }); });
+    return { M: M, code: code, rows: rows };
+  }
+  function toolsOf(s, m) { var L = s.tools.slice(), h = {}; L.forEach(function (t) { h[t.k] = 1; }); if (m) m.h.forEach(function (r) { if (r.tool && !h[r.tool]) { h[r.tool] = 1; L.push({ k: r.tool, n: r.tool.replace(/^x:/, ""), w: "added by " + r.by }); } }); return L; }
+  /* one site's numbers: tools looked for, found, not found, still to look for */
+  function count(s, X) { var m = X.M[s.sid], c = { v: m && m.v ? m.v.st : "", f: 0, nf: 0, left: 0 };
+    toolsOf(s, m).forEach(function (t) { var r = m && m.t[t.k]; if (r) { if (r.st === "found") c.f++; else if (t.k !== "any") c.nf++; } else if (t.k !== "any" && !X.code[t.k]) c.left++; }); return c; }
+  function toolName(s, k) { var t = (s ? s.tools : []).filter(function (x) { return x.k === k; })[0]; return t ? (/^EWT-/.test(k) ? k + " " : "") + t.n : k.replace(/^x:/, ""); }
+
+  /* ---------- screens ---------- */
+  function inF(s, c) { return S.f === "all" ? s.pri < 5 : S.f === "todo" ? s.pri < 5 && !c.v : S.f === "first" ? s.pri === 1 && !c.v : S.f === "done" ? !!c.v : S.f === "found" ? c.f > 0 : S.f === "phone" ? s.pri === 4 && !c.v : s.pri === 5; }
+  function hit(s) { var q = S.q.toLowerCase().split(/\s+/).filter(Boolean); if (!q.length) return true; var h = [s.site, s.area, s.house, s.plumber, s.mat].concat(s.tools.map(function (t) { return t.k + " " + t.n; })).join(" ").toLowerCase(); return q.every(function (w) { return h.indexOf(w) >= 0; }); }
+  function viewSites(X) {
+    var C = {}; S.sites.forEach(function (s) { C[s.sid] = count(s, X); });
+    var L = S.sites.filter(function (s) { return (S.q ? true : inF(s, C[s.sid])) && hit(s); }), A = {};
+    L.forEach(function (s) { (A[s.area] = A[s.area] || []).push(s); });
+    var tot = {}; S.sites.forEach(function (s) { if (s.pri > 4 && S.f !== "low") return; var t = tot[s.area] || (tot[s.area] = [0, 0]); t[0]++; if (C[s.sid].v) t[1]++; });
+    var h = '<input id="q" type="search" placeholder="Search site, area, plumber or tool" value="' + esc(S.q) + '" style="margin-top:10px" aria-label="Search"/>' +
+      '<div class="chips">' + [["todo", "Not visited"], ["first", "Go first"], ["phone", "Phone first"], ["done", "Visited"], ["found", "Tool found"], ["all", "All"], ["low", "Low chance"]].map(function (f) { return '<button class="chip' + (S.f === f[0] ? ' on' : '') + '" data-a="f" data-k="' + f[0] + '">' + f[1] + '</button>'; }).join("") + '</div>';
+    if (!S.sites.length) return h + '<div class="card">' + (S.at ? 'The site list is empty.' : 'Getting the site list&hellip;') + '</div>';
+    h += '<div class="meta">' + L.length + ' site' + (L.length === 1 ? '' : 's') + (S.q ? ' for this search (all lists)' : '') + '. Tap an area to open it.</div>';
+    var far = /area not recorded/i;
+    h += Object.keys(A).sort(function (a, b) { return far.test(a) - far.test(b) || a.localeCompare(b, "en", { numeric: true }); }).map(function (a) {
+      var op1 = S.area === a || !!S.q, t = tot[a] || [0, 0];
+      return '<button class="area" data-a="area" data-k="' + esc(a) + '" aria-expanded="' + op1 + '"><span style="flex:1"><b>' + esc(a) + '</b> <span class="meta">' + A[a].length + ' here</span><span class="bar" style="display:block"><i style="width:' + (t[0] ? Math.round(t[1] / t[0] * 100) : 0) + '%"></i></span></span><span class="meta"><b>' + t[1] + '</b> of ' + t[0] + ' visited</span><span>' + (op1 ? '&#9650;' : '&#9660;') + '</span></button>' +
+        (op1 ? A[a].sort(function (x, y) { return x.pri - y.pri || x.site.localeCompare(y.site); }).map(function (s) { return siteCard(s, C[s.sid], X); }).join("") : '');
+    }).join("");
+    if (!L.length) h += '<div class="card">Nothing here.</div>';
+    return h + '<button class="btn g full" style="margin-top:16px" data-a="add">+ Add a site not on the list</button>';
+  }
+  function siteCard(s, c, X) {
+    var m = X.M[s.sid], P = PRI[s.pri] || PRI[3];
+    return '<button class="site' + (c.v === "visited" ? ' v' : c.v ? ' p' : s.pri === 1 ? ' one' : '') + '" data-a="open" data-k="' + s.sid + '"><b>' + esc(s.site) + '</b>' + (s.house ? '<div style="font-size:14px">' + esc(s.house) + '</div>' : '') +
+      '<div style="margin-top:5px;display:flex;gap:6px;flex-wrap:wrap">' + (c.v ? '<span class="pill ' + (c.v === "visited" ? 'ok' : 'bl') + '">' + (c.v === "visited" ? 'Visited' : 'Asked on phone') + '</span>' : '<span class="pill ' + P[1] + '">' + P[0] + '</span>') +
+      (c.f ? '<span class="pill ok">' + c.f + ' found</span>' : '') + (c.nf ? '<span class="pill no">' + c.nf + ' not found</span>' : '') + (c.left ? '<span class="pill">' + c.left + ' tool' + (c.left > 1 ? 's' : '') + ' to look for</span>' : '') + '</div>' +
+      (m && m.last ? '<div class="meta" style="margin-top:4px">' + esc(m.last.by) + ', ' + when(m.last.at) + '</div>' : '') + '</button>';
+  }
+  function siteSheet(s, X) {
+    var m = X.M[s.sid] || { t: {}, h: [], v: null }, v = m.v, P = PRI[s.pri] || PRI[3];
+    var h = '<div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1"><h2 style="margin:0;font-size:20px">' + esc(s.site) + '</h2><div>' + esc([s.house, s.area].filter(Boolean).join(", ")) + '</div></div><button class="btn g" data-a="close">Close</button></div>' +
+      '<div class="meta" style="margin-top:6px"><span class="pill ' + P[1] + '">' + P[0] + '</span> ' + esc(s.why) + '</div><div class="meta" style="margin-top:4px">' + esc([s.mat, s.years, s.plumber ? "Plumber " + s.plumber : "", s.src ? "From " + s.src : ""].filter(Boolean).join(" · ")) + '</div>';
+    h += '<div class="card"><b>1. Did you go there?</b>' + (v ? '<div style="margin-top:6px"><span class="pill ' + (v.st === "visited" ? 'ok">&#10003; Visited' : 'bl">Asked on phone') + '</span> <span class="meta">' + esc(v.by) + ', ' + when(v.at) + '</span></div><div class="two">' + (v.st === "phoned" ? '<button class="btn ok" data-a="visit" data-k="visited">Visited now</button>' : '') + '<button class="btn g" data-a="visit" data-k="clear">Undo</button></div>' :
+      '<div class="two"><button class="btn ok" data-a="visit" data-k="visited">Yes, visited</button><button class="btn g" data-a="visit" data-k="phoned">Asked on phone</button></div>') + '</div>';
+    h += '<div style="margin-top:14px"><b>2. Each tool: found or not found?</b>' + (v ? '' : '<div class="meta">First tap Visited or Asked on phone.</div>') + '</div>';
+    toolsOf(s, m).forEach(function (t) {
+      var r = m.t[t.k], el = X.code[t.k], N = S.note && S.note.k === t.k;
+      h += '<div class="tl"><b>' + (/^EWT-/.test(t.k) ? '<span class="pill">' + esc(t.k) + '</span> ' : '') + esc(t.n) + '</b>' + (t.w ? '<div class="meta">' + esc(t.w) + '</div>' : '') +
+        (el && el.s.sid !== s.sid ? '<div class="pill ok" style="margin-top:6px;white-space:normal">Already found at ' + esc(el.s.site) + ' by ' + esc(el.r.by) + '</div>' : '');
+      if (r) h += '<div style="margin-top:6px"><span class="pill ' + (r.st === "found" ? 'ok">&#10003; Found' : 'no">&#10007; ' + (t.k === "any" ? 'None here' : 'Not found')) + '</span> <span class="meta">' + esc(r.by) + ', ' + when(r.at) + (r.p ? ' (sending)' : '') + '</span>' + (r.note ? '<div style="margin-top:4px">' + esc(r.note) + '</div>' : '') + '</div>' +
+        (N ? '<label for="nt">Note: where is it now, tool number, who has it</label><input id="nt" value="' + esc(S.note.v) + '" maxlength="300"/><div class="two"><button class="btn" data-a="note-go" data-k="' + esc(t.k) + '">Save note</button><button class="btn g" data-a="note-x">Cancel</button></div>' :
+          '<div class="two"><button class="btn g" data-a="note" data-k="' + esc(t.k) + '">' + (r.note ? 'Change note' : 'Write a note') + '</button><button class="btn g" data-a="tool" data-st="clear" data-k="' + esc(t.k) + '">Undo</button></div>');
+      else h += '<div class="two"><button class="btn ok" data-a="tool" data-st="found" data-k="' + esc(t.k) + '"' + (v ? '' : ' disabled') + '>Found</button><button class="btn no" data-a="tool" data-st="notfound" data-k="' + esc(t.k) + '"' + (v ? '' : ' disabled') + '>' + (t.k === "any" ? 'None here' : 'Not found') + '</button></div>';
+      h += '</div>';
+    });
+    if (v) h += '<div class="card"><b>Found another tool of ours?</b><label for="xt">Which tool</label><input id="xt" placeholder="e.g. Drill machine, 22 mm jaw" maxlength="80"/><button class="btn ok full" style="margin-top:8px" data-a="other">Found this tool here</button></div>';
+    h += '<p class="meta">If a tool is found, also move it in <a href="../tooltrack/">Tool Tracking</a>, so its place is right there too.</p>';
+    if (m.h.length) h += '<details><summary style="min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer">Every entry on this site (' + m.h.length + ')</summary>' + m.h.slice().reverse().map(function (r) { return histRow(r, s); }).join("") + '</details>';
+    return h;
+  }
+  var ST = { visited: "Visited", phoned: "Asked on phone", found: "Found", notfound: "Not found", clear: "Undo" };
+  function histRow(r, s, withSite) { return '<div class="hist"' + (withSite && s ? ' data-a="open" data-k="' + s.sid + '" style="cursor:pointer"' : '') + '><span class="pill ' + ({ visited: "ok", found: "ok", notfound: "no", phoned: "bl" }[r.st] || "") + '">' + ST[r.st] + '</span> ' + (r.tool ? '<b>' + esc(toolName(s, r.tool)) + '</b>' : r.st === "clear" ? 'of the visit' : '') + (withSite ? ' &middot; ' + esc(s ? s.site + ", " + s.area : "") : '') + (r.note ? '<div>' + esc(r.note) + '</div>' : '') + '<div class="meta">' + esc(r.by) + ', ' + when(r.at) + (r.p ? ' (sending)' : '') + '</div></div>'; }
+  function sums(X) { var A = {}, T = { n: 0, v: 0, p: 0, f: 0, nf: 0, left: 0 };
+    S.sites.forEach(function (s) { var c = count(s, X); if (s.pri === 5 && !c.v) return; var a = A[s.area] || (A[s.area] = { n: 0, v: 0, p: 0, f: 0, nf: 0, left: 0 }); [a, T].forEach(function (z) { z.n++; if (c.v === "visited") z.v++; if (c.v === "phoned") z.p++; z.f += c.f; z.nf += c.nf; }); });
+    return { A: A, T: T }; }
+  function areaKeys(A) { return Object.keys(A).sort(function (a, b) { return /not recorded/.test(a) - /not recorded/.test(b) || a.localeCompare(b, "en", { numeric: true }); }); }
+  function viewSum(X) {
+    var R = sums(X), T = R.T, tl = function (n, l, c) { return '<div class="stat"><b style="color:' + (c || 'inherit') + '">' + n + '</b><span>' + l + '</span></div>'; };
+    var row = function (n, a, c) { return '<tr' + (c || '') + '><td>' + esc(n) + '</td><td>' + a.n + '</td><td>' + a.v + '</td><td>' + a.p + '</td><td>' + (a.n - a.v - a.p) + '</td><td style="color:var(--ok);font-weight:800">' + (a.f || '-') + '</td><td style="color:var(--bad);font-weight:800">' + (a.nf || '-') + '</td></tr>'; };
+    var who = {}; X.rows.forEach(function (r) { var w = who[r.by] || (who[r.by] = { s: {}, f: 0 }); if (r.st === "visited") w.s[r.sid] = 1; }); 
+    Object.keys(X.M).forEach(function (k) { var t = X.M[k].t; Object.keys(t).forEach(function (q) { if (t[q].st === "found" && who[t[q].by]) who[t[q].by].f++; }); });
+    return '<div class="stats">' + tl(T.v + ' / ' + T.n, 'Sites visited') + tl(T.p, 'Asked on phone', '#1d4ed8') + tl(T.f, 'Tools found', 'var(--ok)') + tl(T.nf, 'Not found', 'var(--bad)') + '</div>' +
+      '<h2>By area</h2><div class="tw"><table><tr><th>Area</th><th>Sites</th><th>Visited</th><th>Phone</th><th>Left</th><th>Found</th><th>Not found</th></tr>' + areaKeys(R.A).map(function (a) { return row(a, R.A[a]); }).join("") + row("Total", T, ' class="tot"') + '</table></div>' +
+      '<div class="meta">Low-chance sites are counted only after someone visits them. "Not found" counts one search at one site, so the same tool can be not found at several sites.</div>' +
+      (Object.keys(who).length ? '<h2>By person</h2><div class="tw"><table><tr><th>Name</th><th>Sites visited</th><th>Tools found</th></tr>' + Object.keys(who).sort(function (a, b) { return Object.keys(who[b].s).length - Object.keys(who[a].s).length; }).map(function (w) { return '<tr><td>' + esc(w) + '</td><td>' + Object.keys(who[w].s).length + '</td><td>' + who[w].f + '</td></tr>'; }).join("") + '</table></div>' : '') +
+      '<div class="two" style="margin-top:14px"><button class="btn g" data-a="csv">Download Excel (CSV)</button><button class="btn g" data-a="share">Share the link</button></div>';
+  }
+  function viewNew(X) { var B = {}; S.sites.forEach(function (s) { B[s.sid] = s; }); var L = X.rows.slice().reverse().slice(0, 100);
+    return '<h2>Latest from everyone</h2>' + (L.length ? '<div class="card" style="padding-top:2px">' + L.map(function (r) { return histRow(r, B[r.sid], true); }).join("") + '</div>' : '<div class="card">No entry yet. Open a site and tap Visited.</div>'); }
+  function addSheet() { var A = {}; S.sites.forEach(function (s) { A[s.area] = 1; });
+    return '<div style="display:flex;gap:8px"><h2 style="flex:1;margin:0">Add a site</h2><button class="btn g" data-a="close">Close</button></div><label for="ar">Area</label><input id="ar" list="al" autocomplete="off" value="' + esc(S.add.ar || "") + '"/><datalist id="al">' + Object.keys(A).sort().map(function (a) { return '<option value="' + esc(a) + '">'; }).join("") + '</datalist><label for="sn">Site or customer name</label><input id="sn" maxlength="90" value="' + esc(S.add.sn || "") + '"/><label for="hn">House no. (if known)</label><input id="hn" maxlength="90" value="' + esc(S.add.hn || "") + '"/><button class="btn full" style="margin-top:14px" data-a="add-go">Add the site</button>'; }
+  function login() { var u = ""; SIBS.some(function (k) { var o = get(k); u = (o && o.user) || ""; return u; });
+    return '<div class="wrap" style="max-width:420px;padding-top:12vh"><img src="icon-192.png" alt="" width="72" height="72" style="border-radius:16px"/><h2 style="font-size:24px;margin:12px 0 2px">Tool Search</h2><div class="meta">Energy World. Find our lost tools, site by site.</div>' + (S.msg ? '<div class="obar">' + esc(S.msg) + '</div>' : '') +
+      '<label for="u">Your name</label><input id="u" autocomplete="username" value="' + esc(S.last || u) + '"/><label for="p">Your PIN</label><input id="p" type="password" inputmode="numeric" autocomplete="current-password"/><button class="btn full" style="margin-top:14px" data-a="login">Sign in</button><p class="meta">Same name and PIN as the CRM, Challan and Service apps. v' + APP_VERSION + '</p></div>'; }
+  function liveTxt() { var o = out().filter(function (j) { return true; }).length; return '<span class="dot' + (S.err ? ' off' : '') + '"></span>' + (S.err ? esc(S.err) + (o ? ' - ' + o + ' saved on this phone, will go by itself' : ' - showing the last list') : o ? 'Sending ' + o + '...' : S.at ? 'Live - checked ' + new Date(S.at).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", second: "2-digit" }) : 'Connecting...'); }
+  function live() { var e = $("live"); if (e) e.innerHTML = liveTxt(); }
+  /* what is typed is never lost to someone else's update */
+  function keep() { var k = {}; Array.prototype.forEach.call(document.querySelectorAll("#app input"), function (e) { if (e.id) k[e.id] = e.value; }); var a = document.activeElement; return { v: k, id: a && a.id, s: a && a.id && a.setSelectionRange && a.type !== "number" ? a.selectionStart : null }; }
+  function draw() {
+    var K = keep(), wasKey = S._sk, app = $("app"), y = scrollY, sh = document.querySelector(".sheet .in"), sy = sh ? sh.scrollTop : 0, det = !!document.querySelector(".sheet details[open]");
+    if (!S.tok) { app.innerHTML = login(); S._sk = "login"; if (wasKey === "login" && K.v.u) $("u").value = K.v.u; return; }
+    var X = state(), s = S.open && S.sites.filter(function (z) { return z.sid === S.open; })[0], sheet = S.add ? addSheet() : s ? siteSheet(s, X) : "";
+    app.innerHTML = '<header><div class="row"><div class="t"><b>Tool Search</b><small>' + esc(S.user) + ' &middot; <span id="live">' + liveTxt() + '</span></small></div><button class="hb" data-a="share">Share</button><button class="hb" data-a="out">Sign out</button></div></header><div class="wrap">' + (S.tab === "sum" ? viewSum(X) : S.tab === "new" ? viewNew(X) : viewSites(X)) + '</div>' +
+      '<nav><div class="row">' + [["sites", "Sites"], ["sum", "Summary"], ["new", "Latest"]].map(function (t) { return '<button class="' + (S.tab === t[0] ? 'on' : '') + '" data-a="tab" data-k="' + t[0] + '">' + t[1] + '</button>'; }).join("") + '</div></nav>' + (sheet ? '<div class="sheet" data-a="bg"><div class="in" role="dialog" aria-modal="true">' + sheet + '</div></div>' : '');
+    S._sk = S.open + "|" + !!S.add + "|" + S.tab;
+    if (wasKey === S._sk) { Object.keys(K.v).forEach(function (i) { var e = $(i); if (e && i !== "q") e.value = K.v[i]; }); var sh2 = document.querySelector(".sheet .in"); if (sh2) sh2.scrollTop = sy; var dt = document.querySelector(".sheet details"); if (dt && det) dt.open = true; }
+    if (K.id && $(K.id)) { $(K.id).focus({ preventScroll: true }); if (K.s != null) try { $(K.id).setSelectionRange(K.s, K.s); } catch (e) { } }
+    if (S._tab === S.tab) scrollTo(0, y); else scrollTo(0, 0); S._tab = S.tab;
+  }
+  function csv(X) {
+    var q = function (v) { v = String(v == null ? "" : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }, R = [["Area", "Site", "House no.", "Priority", "Visit", "Visited by", "Visited at", "Tool", "Result", "Note", "Marked by", "Marked at"]];
+    S.sites.forEach(function (s) { var m = X.M[s.sid] || { t: {}, h: [] }, v = m.v; toolsOf(s, m).forEach(function (t) { var r = m.t[t.k]; if (t.k === "any" && !r && s.tools.length > 1) return; R.push([s.area, s.site, s.house, (PRI[s.pri] || PRI[3])[0], v ? ST[v.st] : "Not visited", v ? v.by : "", v ? when(v.at) : "", (/^EWT-/.test(t.k) ? t.k + " " : "") + t.n, r ? ST[r.st] : "Not searched", r ? r.note : "", r ? r.by : "", r ? when(r.at) : ""]); }); });
+    var d = new Date(), a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + R.map(function (r) { return r.map(q).join(","); }).join("\r\n")], { type: "text/csv" })); a.download = "EW_Tool_Search_" + p2(d.getDate()) + "-" + p2(d.getMonth() + 1) + "-" + d.getFullYear() + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-a]"); if (!b) return; var a = b.getAttribute("data-a"), k = b.getAttribute("data-k") || "";
+    if (a === "bg") { if (ev.target === b) { S.open = ""; S.add = null; S.note = null; draw(); } return; }
+    if (a === "login") { var u = val("u"), p = val("p"); if (!u || !p) { S.msg = "Type your name and PIN."; draw(); return; } S.last = u; b.disabled = true; b.textContent = "Signing in..."; signIn(u, p).catch(function (e) { S.msg = e.message === "Failed to fetch" || e.name === "AbortError" ? "No signal. Try again." : e.message; draw(); }); return; }
+    if (a === "out") { if (out().length && !confirm("Some entries are not sent yet. They stay on this phone and go when you sign in again. Sign out?")) return; signOut(false); return; }
+    if (a === "tab") { S.tab = k; draw(); return; }
+    if (a === "f") { S.f = k; S.area = ""; draw(); return; }
+    if (a === "area") { S.area = S.area === k ? "" : k; draw(); return; }
+    if (a === "open") { S.open = k; S.note = null; draw(); return; }
+    if (a === "close") { S.open = ""; S.add = null; S.note = null; draw(); return; }
+    if (a === "visit") { mark(S.open, "", k); toast(k === "clear" ? "Visit taken out." : S.err ? "Saved on this phone. It goes when the signal is back." : "Saved."); return; }
+    if (a === "tool") { var st = b.getAttribute("data-st"); if (st === "found") S.note = { k: k, v: "" }; else S.note = null; mark(S.open, k, st); toast(st === "found" ? "Found! Write where it is now." : "Saved."); return; }
+    if (a === "note") { var m = state().M[S.open]; S.note = { k: k, v: (m && m.t[k] && m.t[k].note) || "" }; draw(); return; }
+    if (a === "note-x") { S.note = null; draw(); return; }
+    if (a === "note-go") { var r = state().M[S.open].t[k], n = val("nt"); S.note = null; if (r) mark(S.open, k, r.st, n); toast("Note saved."); return; }
+    if (a === "other") { var x = val("xt"); if (x.length < 3) { toast("Write which tool."); return; } $("xt").value = ""; S.note = { k: "x:" + x, v: "" }; mark(S.open, "x:" + x, "found"); return; }
+    if (a === "add") { S.add = {}; draw(); return; }
+    if (a === "add-go") { var ar = val("ar"), sn = val("sn"); if (ar.length < 2 || sn.length < 2) { toast("Write the area and the site name."); return; }
+      var hit1 = S.sites.filter(function (z) { return key(z.site) === key(sn) && key(z.area) === key(ar); })[0]; if (hit1) { S.add = null; S.open = hit1.sid; draw(); toast("It is already on the list."); return; }
+      setOut([{ hid: rid("H"), site: { sid: rid("HS"), area: ar, site: sn, house: val("hn") } }].concat(out())); S.add = null; S.area = ar; S.f = "todo"; draw(); toast("Adding the site..."); tick(); return; }
+    if (a === "csv") { csv(state()); return; }
+    if (a === "share") { var t = "Energy World - Tool Search. Open this link and sign in with your own CRM name and PIN:"; if (navigator.share) navigator.share({ title: "Tool Search", text: t, url: LINK }).catch(function () { }); else if (navigator.clipboard) navigator.clipboard.writeText(LINK).then(function () { toast("Link copied."); }, function () { prompt("Copy this link", LINK); }); else prompt("Copy this link", LINK); return; }
+  });
+  var _q; document.addEventListener("input", function (e) { if (e.target.id === "q") { clearTimeout(_q); _q = setTimeout(function () { S.q = val("q"); draw(); }, 250); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.id === "p") document.querySelector('[data-a="login"]').click(); if (e.key === "Escape" && (S.open || S.add)) { S.open = ""; S.add = null; draw(); } });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+  addEventListener("online", function () { _fail = 0; tick(); });
+  function boot() { var bk = get(BOOK); if (bk && key(bk.user) === key(S.user)) { S.me = bk.me; S.sites = bk.sites || []; S.sv = bk.sv || ""; S.log = bk.log || []; S.n = S.log.length; S.at = bk.at || 0; } draw(); tick(); }
+  var s0 = get(STORE); if (s0 && s0.tok) { S.user = s0.user; S.tok = s0.tok; } boot();
+})();
+</script>
+</body>
+</html>
