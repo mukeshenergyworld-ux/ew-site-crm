@@ -18,7 +18,9 @@
        var _tk = tkTry_(e); if (_tk) return _tk;
    Staff sign in once with the CRM's name + PIN (teamAuth, checked by the CRM); after that this server's own token.
    ===================================================================================================== */
-var TK_V = "TK6";   /* TK6 (21 Dec 2026) - the tools incharge role ("tools"), and roles read as a list */ /* was TK5 */   /* TK5 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic". tkMine (the Saathi app's "tools with him") also sends the tool's photo and its return-within days. */   /* TK4 (6 Dec 2026) - HIS WORDS: "tool picture". TK_Tools gets a photo column at the END (tkHdr_ names it once); toolAdd and toolEdit take a photo (to Drive "EW Tool Photos" before the lock, like a damage photo) or a photoId already there, and every piece of the batch carries it. */   /* TK3 (18 Nov 2026) - HIS WORDS: "do all" (the tool tracking extras). (1) a photo with a damage / loss entry, kept in Drive
+/* TOOL SEARCH (24 Dec 2026) - the site by site search for lost tools (the toolsearch app): TK_HSites is the list, TK_HLog one line per mark, only ever added to.
+   Who and when come from the sign-in here, never from the phone. */
+var TK_V = "TK7";      /* TK6 (21 Dec 2026) - the tools incharge role ("tools"), and roles read as a list */ /* was TK5 */   /* TK5 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic". tkMine (the Saathi app's "tools with him") also sends the tool's photo and its return-within days. */   /* TK4 (6 Dec 2026) - HIS WORDS: "tool picture". TK_Tools gets a photo column at the END (tkHdr_ names it once); toolAdd and toolEdit take a photo (to Drive "EW Tool Photos" before the lock, like a damage photo) or a photoId already there, and every piece of the batch carries it. */   /* TK3 (18 Nov 2026) - HIS WORDS: "do all" (the tool tracking extras). (1) a photo with a damage / loss entry, kept in Drive
    ("EW Tool Photos"), and a photo can be added to an entry later; (2) each tool has a "return within" number of days, so a tool held too long is
    flagged; (3) the book carries every unrecovered amount (not only the last 600 lines), which the owner's CRM files and cuts from the partner's
    incentive; (4) a recovery says how: "cash" or "waived" (an unrecovered amount on a partner is cut from his incentive by the CRM).
@@ -32,6 +34,8 @@ BX_TABS.TK_Tools  = ["tid", "code", "name", "make", "model", "serial", "value", 
 BX_TABS.TK_Moves  = ["mid", "at", "tid", "code", "tool", "kind", "fType", "fName", "fRef", "fSite", "tType", "tName", "tRef", "tCode", "tSite", "note", "by"];
 BX_TABS.TK_Events = ["eid", "at", "tid", "code", "tool", "kind", "hType", "hName", "hRef", "site", "who", "whoRef", "note", "amount", "recovered", "recAt", "recBy", "by", "photo", "recVia"];
 BX_TABS.TK_Dir    = ["json", "at"];
+BX_TABS.TK_HSites = ["sid", "area", "site", "house", "mat", "years", "src", "why", "plumber", "pri", "tools", "off", "at", "by"];
+BX_TABS.TK_HLog   = ["hid", "at", "by", "sid", "tool", "st", "note"];
 var TK_HTYPES = ["godown", "site", "partner", "staff", "unknown"];
 var TK_EVENTS = { "Damaged": "Damaged", "Lost": "Lost", "Repaired": "OK", "Found": "OK", "Scrapped": "Scrapped" };
 var TK_WRITES = ["toolAdd", "toolEdit", "toolOff", "move", "event", "recover", "photo"];
@@ -71,13 +75,16 @@ function tkTry_(e) {
     if (a === "tkLogout") return bxOut_(tkLogout_(body));
     if (a === "tkAdmin") {                                      /* the owner's CRM: the Brand block's own owner check */
       if (!bxOwner_(body)) return bxOut_({ ok: false, err: "owner sign-in not accepted" });
-      if (String(body.op || "") !== "dirSync") return bxOut_({ ok: false, err: "unknown op" });
+      if (String(body.op || "") !== "dirSync" && String(body.op || "") !== "huntSeed") return bxOut_({ ok: false, err: "unknown op" });
       lock.waitLock(20000); locked = true;
+      if (body.op === "huntSeed") return bxOut_(tkHuntSeed_(body, String(body.crmUser || "")));
       return bxOut_(tkOp_("dirSync", body, { name: String(body.crmUser || ""), role: "admin" }));
     }
     var me = tkStaff_(body);                                   /* who he is: asked first, outside the lock */
     if (!me) return bxOut_({ ok: false, out: 1, err: "Sign in again." });
     var op = String(body.op || "book");
+    if (op === "huntBook") return bxOut_(tkHuntBook_(body, me));
+    if (op === "huntSave" || op === "huntSite") { lock.waitLock(20000); locked = true; return bxOut_(op === "huntSave" ? tkHuntSave_(body, me) : tkHuntSite_(body, me)); }
     if (op === "dirSync") return bxOut_({ ok: false, err: "owner only" });   /* the pick lists come through tkAdmin */
     tkHdr_();
     if ((op === "event" || op === "photo" || op === "toolAdd" || op === "toolEdit") && body.photo) {   /* TK4 - and the tool's own picture */   /* TK3 - the photo goes to Drive before the lock is taken */
@@ -148,6 +155,65 @@ function tkPub_(t) {
 function tkDir_() {
   var rs = bxRows_("TK_Dir"); if (!rs.length) return null;
   try { return JSON.parse(rs.map(function (r) { return String(r.json || ""); }).join("") || "null"); } catch (e) { return null; }
+}
+
+/* ---------- TOOL SEARCH ---------- */
+function tkHC_() { return CacheService.getScriptCache(); }
+function tkHSiteV_(bump) { var p = PropertiesService.getScriptProperties(), v = p.getProperty("TK_HSV") || "1"; if (bump) { v = String(Date.now()); p.setProperty("TK_HSV", v); } return v; }
+function tkHPub_(x) { var t = []; try { t = JSON.parse(x.tools || "[]") || []; } catch (e) { t = []; }
+  return { sid: String(x.sid), area: String(x.area), site: String(x.site), house: String(x.house || ""), mat: String(x.mat || ""), years: String(x.years || ""), src: String(x.src || ""), why: String(x.why || ""), plumber: String(x.plumber || ""), pri: Number(x.pri) || 3, tools: t, by: String(x.by || "") }; }
+function tkHLogPub_(x) { return [String(x.hid), String(x.at), String(x.by), String(x.sid), String(x.tool || ""), String(x.st || ""), String(x.note || "")]; }
+/* a phone says what it already has (n lines, site list sv); nothing new is answered from the cache, without opening the sheet */
+function tkHuntBook_(b, me) {
+  var have = Math.max(0, Math.round(Number(b.n) || 0)), sv = tkHSiteV_(), c = tkHC_(), n = c.get("tk_hn"), wantS = String(b.sv || "") !== sv;
+  if (n !== null && Number(n) === have && !wantS) return { ok: true, v: TK_V, me: me, n: have, sv: sv, log: [] };
+  var L = bxRows_("TK_HLog"); c.put("tk_hn", String(L.length), 21600);
+  if (have > L.length) have = 0;
+  var out = { ok: true, v: TK_V, me: me, n: L.length, sv: sv, from: have, log: L.slice(have).map(tkHLogPub_) };
+  if (wantS) out.sites = bxRows_("TK_HSites").filter(function (x) { return String(x.off || "") !== "1"; }).map(tkHPub_);
+  return out;
+}
+var TK_HST = { visited: 1, phoned: 1, found: 2, notfound: 2, clear: 3 };
+function tkHuntSave_(b, me) {
+  var items = Array.isArray(b.items) ? b.items.slice(0, 60) : []; if (!items.length) return { ok: false, err: "Nothing to save." };
+  var L = bxRows_("TK_HLog"), seen = {}, S = {}, now = new Date().toISOString(), rows = [], bad = [];
+  L.forEach(function (x) { seen[String(x.hid)] = 1; });
+  bxRows_("TK_HSites").forEach(function (x) { S[String(x.sid)] = 1; });
+  items.forEach(function (it) {
+    var hid = tkClean_(it.hid, 40), tool = tkClean_(it.tool, 90), st = String(it.st || ""), k = TK_HST[st];
+    if (!hid || seen[hid]) return;
+    if (!S[String(it.sid)] || !k || (k === 1 && tool) || (k === 2 && !tool)) { bad.push(hid); return; }
+    seen[hid] = 1; rows.push([hid, now, me.name, String(it.sid), tool, st, tkClean_(it.note, 300)].map(tkHSafe_));
+  });
+  if (rows.length) { var sh = bxSh_("TK_HLog"); sh.getRange(L.length + 2, 1, rows.length, BX_TABS.TK_HLog.length).setValues(rows); }
+  tkHC_().put("tk_hn", String(L.length + rows.length), 21600);
+  var out = tkHuntBook_({ n: b.n, sv: b.sv }, me); out.saved = rows.length; out.bad = bad; return out;
+}
+function tkHSafe_(v) { v = String(v == null ? "" : v); return /^[=+\-@0-9]/.test(v) ? "'" + v : v; }   /* a typed "=..." stays words in the sheet, and house 12-13 is not turned into a date */
+/* a site that is not on the list, added by anyone on the team */
+function tkHuntSite_(b, me) {
+  var area = tkClean_(b.area, 60), site = tkClean_(b.site, 90); if (area.length < 2 || site.length < 2) return { ok: false, err: "Write the area and the site name." };
+  var L = bxRows_("TK_HSites"), dup = L.filter(function (x) { return String(x.off || "") !== "1" && tkKey_(x.site) === tkKey_(site) && tkKey_(x.area) === tkKey_(area); })[0];
+  if (dup) return { ok: false, err: "That site is already on the list." };
+  if (tkClean_(b.sid, 40) && L.some(function (x) { return String(x.sid) === String(b.sid); })) return { ok: false, err: "Already added." };
+  var row = { sid: tkClean_(b.sid, 40) || "HS" + Date.now().toString(36) + bxRand_(4), area: tkHSafe_(area), site: tkHSafe_(site), house: tkHSafe_(tkClean_(b.house, 90)), mat: "", years: "", src: "added in the app", why: "", plumber: "", pri: 1, tools: JSON.stringify([{ k: "any", n: "Any other Energy World tool" }]), off: "", at: new Date().toISOString(), by: me.name };
+  bxWrite_("TK_HSites", 0, row); tkHSiteV_(true);
+  var out = tkHuntBook_({ n: b.n, sv: "" }, me); out.sid = row.sid; return out;
+}
+/* the list, sent by the owner's CRM: a site already there (same sid) is brought up to date, nothing is taken away */
+function tkHuntSeed_(b, by) {
+  var inS = Array.isArray(b.sites) ? b.sites.slice(0, 600) : []; if (!inS.length) return { ok: false, err: "No sites sent." };
+  var L = bxRows_("TK_HSites"), at = {}, now = new Date().toISOString(), add = 0, upd = 0, h = BX_TABS.TK_HSites;
+  L.forEach(function (x, i) { at[String(x.sid)] = i; });
+  inS.forEach(function (x) {
+    var r = { sid: tkClean_(x.sid, 40), area: tkClean_(x.area, 60), site: tkClean_(x.site, 90), house: tkClean_(x.house, 90), mat: tkClean_(x.mat, 60), years: tkClean_(x.years, 80), src: tkClean_(x.src, 40), why: tkClean_(x.why, 240), plumber: tkClean_(x.plumber, 60),
+      pri: Math.max(1, Math.min(9, Number(x.pri) || 3)), tools: JSON.stringify((x.tools || []).slice(0, 30)), off: x.off ? "1" : "", at: now, by: by };
+    if (!r.sid || !r.site) return;
+    if (at[r.sid] !== undefined) { L[at[r.sid]] = r; upd++; } else { at[r.sid] = L.length; L.push(r); add++; }
+  });
+  bxSh_("TK_HSites").getRange(2, 1, L.length, h.length).setValues(L.map(function (r) { return h.map(function (k) { return k === "pri" ? r[k] : tkHSafe_(r[k]); }); }));
+  tkHSiteV_(true); bxLog_(by, "tool search list", add + " added, " + upd + " updated");
+  return { ok: true, added: add, updated: upd, total: L.length };
 }
 
 function tkOp_(op, b, me) {
