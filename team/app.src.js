@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1185";   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1186";   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -19493,7 +19493,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
               'color:#0f766e;border:1px dashed #cbd5e1;border-radius:6px;box-sizing:border-box" id="hsbd_' + x.ix + '"/>%'
             : '<span id="hsbd_' + x.ix + '">' + (x.job ? '&mdash;' : (x.disc > 0 ? x.disc + '%' : '&mdash;')) + '</span>') + '</td>' +   /* 6.9.700 */
         '<td id="hsbr_' + x.ix + '" style="padding:5px 6px">' + (x.incl ? '&mdash;' : money(x.dr)) + '</td>' +
-        '<td id="hsba_' + x.ix + '" style="padding:5px 0 5px 6px;font-weight:700">' + (x.incl ? 'Included' : money(x.amt)) + '</td></tr>';
+        '<td id="hsba_' + x.ix + '" style="padding:5px 0 5px 6px;font-weight:700">' + (x.incl ? inclWord(x) : money(x.amt)) + '</td></tr>';
     });
     /* ---- THE TOTAL IS NOT INSIDE THE SCROLLER  (v6.9.468) ----
        DRAWN AT 390px AND LOOKED AT. Six columns do not fit a phone, so the table scrolls
@@ -30695,7 +30695,7 @@ function viewCatalogue() {
           r.incl ? '<div style="font-size:12px;color:#0f766e;font-weight:700">Delivered only &mdash; no amount on this sheet</div></td>' :
           '<div style="font-size:12px;color:#0f766e">MRP ' + money(r.mrp) + (r.disc ? ' &middot; ' + (Math.round(r.disc * 100) / 100) + '% off' : ' &middot; no discount') + (r.gx ? ' &middot; <b style="color:#1e3a8a">+ GST 18%</b>' : '') + '</div></td>') +
           '<td style="' + td + ';text-align:right">' + esc(qShow(r.qty)) + '</td><td style="' + td + ';text-align:right">' + (r.unknown ? '?' : r.incl ? '&mdash;' : money(r.rate)) + '</td>' +
-          '<td style="' + td + ';text-align:right;font-weight:700">' + (r.unknown ? '?' : r.incl ? 'Included' : money(r.amt)) + '</td></tr>';
+          '<td style="' + td + ';text-align:right;font-weight:700">' + (r.unknown ? '?' : r.incl ? inclWord(r) : money(r.amt)) + '</td></tr>';
       }).join("") + '</tbody></table></div>' +
       (D.frAll > 0 ? '<div class="card" style="margin:8px 0 0;padding:8px 10px;border-color:' + (D.fr ? '#99f6e4' : '#e2e8f0') + '">' +
         '<div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><b>Freight</b><b>' + money(D.frAll) + '</b></div>' +
@@ -31566,7 +31566,7 @@ function viewCatalogue() {
     var c = (S.data.challans || []).filter(function (x) { return x.id === id; })[0];
     if (!c) return '<h2>Open for billing</h2><div class="empty">Challan not found.</div><div class="foot"><button class="btn" data-act="close">Close</button></div>';
     return '<h2>Open for billing</h2><p class="sub">' + esc(c.challanNo || "") + ' &middot; ' + clWithCode(c.customerName || "") + (c.site ? ' &middot; ' + esc(c.site) : '') + '</p>' +
-      '<div class="card" style="padding:8px 10px;font-size:13px"><b>What went</b><br>' + chItemsSummary(c, 30) + '</div>' +
+      '<div class="card" style="padding:8px 10px;font-size:13px"><b>What went</b><br>' + chItemsSummary(c, 30) + '</div>' + tkAtClientBar(c.customerName || "") +
       '<div class="meta" style="font-size:13px;margin:6px 0">Choose the name this bill is made in. The prices at the client&rsquo;s preset discount open after that, and the bill number is entered there.</div>' +
       billFormHtml(c, true) +
       '<div class="foot"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="bill-start-go" data-id="' + esc(c.id) + '">Open for billing</button></div>';
@@ -31579,7 +31579,7 @@ function viewCatalogue() {
     out.push(["For billing only. Not added to any hisab. Made " + d10(today()) + " by " + String(S.user || "")]);
     out.push([]);
     out.push(rsHead(["#", "Item", "Code", "HSN", "Qty", "MRP", "Disc %", "Rate", "Amount (incl. GST)"]));
-    D.rows.forEach(function (r) { if (r.incl) { out.push([r.n, r.desc, r.code, r.hsn, r.qty, "", "", "", "Included"]); return; } out.push([r.n, r.desc, r.code, r.hsn, r.qty, { v: r.mrp, s: XL.MONEY }, r.disc || 0, { v: r.rate, s: XL.MONEY }, { v: r.amt, s: XL.MONEY }]); });
+    D.rows.forEach(function (r) { if (r.incl) { out.push([r.n, r.desc, r.code, r.hsn, r.qty, "", "", "", inclWord(r)]); return; } out.push([r.n, r.desc, r.code, r.hsn, r.qty, { v: r.mrp, s: XL.MONEY }, r.disc || 0, { v: r.rate, s: XL.MONEY }, { v: r.amt, s: XL.MONEY }]); });
     if (D.rows.some(function (r) { return r.gx; })) out.push(["", chGstxLabel(c) + " (these lines are priced before GST)", "", "", "", "", "", "", { v: chGstx(c), s: XL.MONEY }]);   /* 6.9.1177 */
     if (D.fr) {   /* 6.9.859 */
       out.push(["", "Freight", "", "", "", "", "", "", { v: D.fr, s: XL.MONEY }]);
@@ -33207,9 +33207,22 @@ function viewCatalogue() {
   }
   /* tools that went out on a challan: one line a challan and tool, what came back on a return taken off (oldest challan first) */
   var TK_CH_RX = /^(PRESS(ELEC|MANUAL)|PC\d{3,}|PR\d{3,}|[IE]BS\d{2,})$/i, TK_CH_DX = /\b(punching (tool|machine|jaw)|press(ing)? (tool|machine|jaw)|pipe cutter|reamer|bending spring)s?\b/i;
+  function tkIsTool(i) { return !!i && (TK_CH_RX.test(String(i.code || "").trim()) || TK_CH_DX.test(String(i.desc || i.name || ""))); }
+  /* 6.9.1186 - our tools still at this client, off his challans less what came back */
+  function tkAtClient(cl) {
+    if (!_ledCache) _ledCache = {};
+    var L = _ledCache["#tools"] || (_ledCache["#tools"] = tkChal()), k = dkey(cl);
+    return L.filter(function (x) { return dkey(x.s) === k; });
+  }
+  function tkAtClientBar(cl) {
+    var L = tkAtClient(cl); if (!L.length) return "";
+    var by = {}, n = 0; L.forEach(function (x) { by[x.n] = (by[x.n] || 0) + x.q; n += x.q; });
+    return '<div style="margin:6px 0;font-size:13px;color:#7f1d1d;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px 10px"><b>' + plural(n, "tool") + ' of ours still at this client</b> &mdash; ' +
+      Object.keys(by).map(function (k) { return esc(k) + (by[k] > 1 ? ' &times;' + by[k] : ''); }).join(", ") + '. Take back before the account is closed.</div>';
+  }
   function tkChal() {
     var pl = {}, out = [], back = {};
-    var isT = function (i) { return TK_CH_RX.test(String(i.code || "").trim()) || TK_CH_DX.test(String(i.desc || i.name || "")); };
+    var isT = tkIsTool;
     (S.data.sites || []).forEach(function (s) { if (!s || isCancelled("sites", s.id)) return; var p = String(s.plumber || "").trim(); if (p) { p = partnerNowName(p); [s.client, s.name].forEach(function (n) { if (n && !pl[dkey(n)]) pl[dkey(n)] = p; }); } });
     (S.data.clients || []).forEach(function (c) { var p = c && !isCancelled("clients", c.id) ? String(c.plumber || "").trim() : ""; if (p && !pl[dkey(c.name)]) pl[dkey(c.name)] = partnerNowName(p); });
     (S.data.returns || []).forEach(function (r) { if (!r || isCancelled("returns", r.id)) return; var L = []; try { L = JSON.parse(r.itemsJson || "[]") || []; } catch (e) { L = []; }
@@ -34973,7 +34986,7 @@ function viewCatalogue() {
     var add = [], back = [];
     var out = items.map(function (it, k) {
       if (!it || isJobLine(it)) return it;
-      if (on[k] && !it.incl) { add.push(it.desc || it.code || ""); return Object.assign({}, it, { rate: 0, incl: { rate: Number(it.rate) || 0, by: by, at: at } }); }
+      if (on[k] && !it.incl) { add.push(it.desc || it.code || ""); return Object.assign({}, it, { rate: 0, incl: Object.assign({ rate: Number(it.rate) || 0, by: by, at: at }, tkIsTool(it) ? { tool: 1 } : {}) }); }
       if (!on[k] && it.incl) { var n = Object.assign({}, it, { rate: Number(it.incl.rate) || 0 }); delete n.incl; back.push(it.desc || it.code || ""); return n; }
       return it;
     });
@@ -41183,6 +41196,7 @@ function viewCatalogue() {
     }).sort(function (a, b) { return (b.amt - a.amt) || (a.job ? 1 : 0) - (b.job ? 1 : 0); });
   }
   var INCL_TXT = " (included in project)";   /* 6.9.1176 */
+  function inclWord(x) { return x && x.incl === 2 ? "Returnable" : "Included"; }   /* 6.9.1186 - 2 = a tool of ours */
   function pricedLines(c, cl) {
     var items = []; try { items = JSON.parse(c.itemsJson || "[]"); } catch (e) { items = []; }
     var priced = items.map(function (i, ix) {
@@ -41204,8 +41218,8 @@ function viewCatalogue() {
       var disc = (i.disc != null && i.disc !== "") ? Number(i.disc) : (_nb ? 0 : clientDiscountOn(cl, bBrand, localDay(c && c.createdAt)));   /* 6.9.666 - the local day; 6.9.852 - no brand, no discount */
       if (i.incl) { rate = 0; disc = 0; }   /* 6.9.1176 - delivered only: the quantity counts, the money does not */
       var dr = Math.round(rate * (1 - disc / 100));
-      return { desc: (i.desc || i.code || "") + (i.was && Number(i.was.show) === 1 && i.was.desc ? " (in place of " + i.was.desc + ")" : "") + (i.incl ? INCL_TXT : ""),   /* 6.9.1140, 6.9.1176 */
-               incl: i.incl ? 1 : 0,
+      return { desc: (i.desc || i.code || "") + (i.was && Number(i.was.show) === 1 && i.was.desc ? " (in place of " + i.was.desc + ")" : "") + (i.incl ? (i.incl.tool ? " (our tool, to be returned)" : INCL_TXT) : ""),   /* 6.9.1140, 6.9.1176 */
+               incl: i.incl ? (i.incl.tool ? 2 : 1) : 0,
                chg: i.was ? (Number(i.was.show) === 1 ? 2 : 1) : 0,
                code: i.code, brand: bBrand, qty: qty, rate: rate, disc: disc, dr: dr,
                amt: qty * dr, job: isJobLine(i), nb: _nb, ix: ix,   /* v6.9.565 - ix: which saved line */
@@ -43916,7 +43930,7 @@ function viewCatalogue() {
     }
     doc.lines = L.map(function (x) {
       return { desc: String(x.desc || ""), code: String(x.code || ""), qty: Number(x.qty) || 0,
-               rate: Number(x.rate) || 0, disc: Number(x.disc) || 0, dr: Number(x.dr) || 0, amt: Math.round(Number(x.amt) || 0), pic: qPicNow({ code: x.code }) || "", incl: x.incl ? 1 : 0 };   /* 6.9.1138 */
+               rate: Number(x.rate) || 0, disc: Number(x.disc) || 0, dr: Number(x.dr) || 0, amt: Math.round(Number(x.amt) || 0), pic: qPicNow({ code: x.code }) || "", incl: x.incl || 0 };   /* 6.9.1138 */
     });
     doc.extra = ex; doc.total = Math.round(total); doc.id = id;
     doc.file = (doc.ret ? "Return_" : "Challan_") + doc.no.replace(/[^\w.-]/g, "_");
@@ -43932,7 +43946,7 @@ function viewCatalogue() {
     out.push([]);
     out.push(["#", "Product" + (d.ret ? " returned" : ""), "Code", "Qty", "Rate", "Disc %", "Net rate", "Amount"].map(function (t) { return { v: t, s: XL.HEAD }; }));
     d.lines.forEach(function (x, i) {
-      if (x.incl) { out.push([i + 1, x.desc, x.code, x.qty, "", "", "", "Included"]); return; }   /* 6.9.1176 */
+      if (x.incl) { out.push([i + 1, x.desc, x.code, x.qty, "", "", "", inclWord(x)]); return; }   /* 6.9.1176 */
       out.push([i + 1, x.desc, x.code, x.qty, Math.round(x.rate * 100) / 100, x.disc > 0 ? x.disc : "", Math.round(x.dr * 100) / 100, x.amt]);
     });
     d.extra.forEach(function (e) { out.push(["", e.t, "", "", "", "", "", Math.round(e.a)]); });
@@ -44001,7 +44015,7 @@ function viewCatalogue() {
       doc.setTextColor(100, 116, 139); doc.text(x.disc > 0 ? R2(x.rate) : "", X.r, y, { align: "right" });
       doc.text(x.disc > 0 ? x.disc + "%" : "", X.d, y, { align: "right" });
       doc.setTextColor(17, 34, 45); doc.text(x.incl ? "-" : R2(x.dr), X.nr, y, { align: "right" });
-      F("bold"); doc.text(x.incl ? "Included" : RS(x.amt), X.a, y, { align: "right" });
+      F("bold"); doc.text(x.incl ? inclWord(x) : RS(x.amt), X.a, y, { align: "right" });
       y += h;
     });
     doc.setDrawColor(203, 213, 225); doc.line(L, y - 3, R, y - 3);
@@ -44175,7 +44189,7 @@ function viewCatalogue() {
         out.push(["", "", "    \u00b7 " + String(i.desc || i.code || ""), "", "", "", "", "", "", "", "",
                   String(i.desc || i.code || ""), String(i.code || ""),
                   Number(i.qty) || 0, i.incl ? "" : Math.round(Number(i.rate) || 0), i.incl ? "" : Number(i.disc) || 0,
-                  i.incl ? "Included" : Math.round(Number(i.amt) || 0), ""]);
+                  i.incl ? inclWord(i) : Math.round(Number(i.amt) || 0), ""]);
       });
       /* the fare is on the delivery's value (chValue) and is not one of its lines, so it is
          written as its own line rather than left to be the difference nobody can account for */
@@ -45254,7 +45268,7 @@ function viewCatalogue() {
           '<td style="padding:5px 6px;text-align:right;color:#94a3b8">' + (disc > 0 ? money(x.rate) : '') + '</td>' +
           '<td style="padding:5px 6px;text-align:center">' + discCell + '</td>' +
           '<td style="padding:5px 6px;text-align:right;font-weight:600">' + (x.incl ? '&mdash;' : money(x.dr)) + '</td>' +
-          '<td style="padding:5px 6px;text-align:right;font-weight:700' + (x.incl ? ';color:#0f766e' : '') + '">' + (x.incl ? 'Included' : money(x.amt)) + '</td></tr>';
+          '<td style="padding:5px 6px;text-align:right;font-weight:700' + (x.incl ? ';color:#0f766e' : '') + '">' + (x.incl ? inclWord(x) : money(x.amt)) + '</td></tr>';
       }).join("");
       /* v6.9.116: each challan shows its billing detail top-right - Bill no, bill date and GSTIN.
          Red \u201cBill pending\u201d with an Add button when nothing is entered yet. */
@@ -45579,6 +45593,7 @@ function viewCatalogue() {
       /* v6.9.385 - and what the same customer looks like on the service side */
       svcLedgerLine(cl) +
       openingNote(cl) +
+      tkAtClientBar(cl) +   /* 6.9.1186 */
       /* v6.9.449 - the previous-balance button is on the account above (see hisabSummaryCard) */
       payTable(cl, true) +
       /* v6.9.360 - money can be entered from the ledger itself now, in all three directions.
@@ -46602,7 +46617,7 @@ function viewCatalogue() {
             doc.text(x.disc > 0 ? RS(x.rate) : "-", cR, y, { align: "right" });
             doc.text(x.disc > 0 ? (x.disc + "%") : "-", cD, y, { align: "right" });
             ink(INK); doc.text(x.incl ? "-" : RS(x.dr), cN, y, { align: "right" });
-            F("bold"); ink(isRet ? RED : INK); doc.text(x.incl ? "Included" : (isRet ? "-" : "") + RS(x.amt), cA, y, { align: "right" }); F("normal");
+            F("bold"); ink(isRet ? RED : INK); doc.text(x.incl ? inclWord(x) : (isRet ? "-" : "") + RS(x.amt), cA, y, { align: "right" }); F("normal");
             y += rowH; sub += x.amt;
           });
           var total = sub;
