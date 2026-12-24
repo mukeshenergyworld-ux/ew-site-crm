@@ -24,7 +24,8 @@
    owner is now an ASK: one line in TK_Asks, the tool stays where it is. The incharge (or the owner) says OK - then the move is written, "by" the man
    who asked, with "OK by ..." in the note - or No, with a reason. The man who asked can take his own ask back. If the tool has moved since, the ask is closed
    by itself. Accounts placing a piece they have just added (within 30 minutes) still goes straight in. The book carries the asks. */
-var TK_V = "TK8";         /* TK6 (21 Dec 2026) - the tools incharge role ("tools"), and roles read as a list */ /* was TK5 */   /* TK5 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic". tkMine (the Saathi app's "tools with him") also sends the tool's photo and its return-within days. */   /* TK4 (6 Dec 2026) - HIS WORDS: "tool picture". TK_Tools gets a photo column at the END (tkHdr_ names it once); toolAdd and toolEdit take a photo (to Drive "EW Tool Photos" before the lock, like a damage photo) or a photoId already there, and every piece of the batch carries it. */   /* TK3 (18 Nov 2026) - HIS WORDS: "do all" (the tool tracking extras). (1) a photo with a damage / loss entry, kept in Drive
+/* TK9 (24 Dec 2026) - a tool has a category (cat, at the END): empty = worked out from its name by the app; toolCat sets it for many pieces at once. */
+var TK_V = "TK9";         /* TK6 (21 Dec 2026) - the tools incharge role ("tools"), and roles read as a list */ /* was TK5 */   /* TK5 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic". tkMine (the Saathi app's "tools with him") also sends the tool's photo and its return-within days. */   /* TK4 (6 Dec 2026) - HIS WORDS: "tool picture". TK_Tools gets a photo column at the END (tkHdr_ names it once); toolAdd and toolEdit take a photo (to Drive "EW Tool Photos" before the lock, like a damage photo) or a photoId already there, and every piece of the batch carries it. */   /* TK3 (18 Nov 2026) - HIS WORDS: "do all" (the tool tracking extras). (1) a photo with a damage / loss entry, kept in Drive
    ("EW Tool Photos"), and a photo can be added to an entry later; (2) each tool has a "return within" number of days, so a tool held too long is
    flagged; (3) the book carries every unrecovered amount (not only the last 600 lines), which the owner's CRM files and cuts from the partner's
    incentive; (4) a recovery says how: "cash" or "waived" (an unrecovered amount on a partner is cut from his incentive by the CRM).
@@ -34,18 +35,18 @@ var TK_V = "TK8";         /* TK6 (21 Dec 2026) - the tools incharge role ("tools
    Saathi staff sign-in has used since October), a token of our own is kept (only its fingerprint, 60 days), and the owner's CRM sends the pick lists through the Brand
    block's owner check. A staff member no longer on the CRM's team list (sent with the pick lists) is signed out. */
 BX_TABS.TK_Sess = ["th", "name", "role", "at"];
-BX_TABS.TK_Tools  = ["tid", "code", "name", "make", "model", "serial", "value", "notes", "cond", "hType", "hName", "hRef", "hCode", "site", "since", "addedAt", "addedBy", "updatedAt", "off", "dueDays", "photo"];   /* TK4 - photo at the END */
+BX_TABS.TK_Tools  = ["tid", "code", "name", "make", "model", "serial", "value", "notes", "cond", "hType", "hName", "hRef", "hCode", "site", "since", "addedAt", "addedBy", "updatedAt", "off", "dueDays", "photo", "cat"];   /* TK4 - photo at the END */
 BX_TABS.TK_Moves  = ["mid", "at", "tid", "code", "tool", "kind", "fType", "fName", "fRef", "fSite", "tType", "tName", "tRef", "tCode", "tSite", "note", "by"];
 BX_TABS.TK_Events = ["eid", "at", "tid", "code", "tool", "kind", "hType", "hName", "hRef", "site", "who", "whoRef", "note", "amount", "recovered", "recAt", "recBy", "by", "photo", "recVia"];
 BX_TABS.TK_Dir    = ["json", "at"];
-/* tools sent to a site on a challan (from the owner's CRM, with the pick lists); a mark on one: sold / back / listed, the newest line per id wins */
+/* tools sent to a site on a challan (from the owner's CRM, with the pick lists); a mark on one: back / listed (tools are never sold), the newest line per id wins */
 BX_TABS.TK_ChMarks = ["id", "st", "at", "by"];
 BX_TABS.TK_Asks   = ["aid", "at", "tid", "code", "tool", "fType", "fName", "fSite", "tType", "tName", "tRef", "tCode", "tSite", "note", "by", "st", "ansAt", "ansBy", "why"];
 BX_TABS.TK_HSites = ["sid", "area", "site", "house", "mat", "years", "src", "why", "plumber", "pri", "tools", "off", "at", "by", "mob", "pmob"];   /* mob, pmob - the customer's and the plumber's mobile, seen only after sign-in */
 BX_TABS.TK_HLog   = ["hid", "at", "by", "sid", "tool", "st", "note"];
 var TK_HTYPES = ["godown", "site", "partner", "staff", "unknown"];
 var TK_EVENTS = { "Damaged": "Damaged", "Lost": "Lost", "Repaired": "OK", "Found": "OK", "Scrapped": "Scrapped" };
-var TK_WRITES = ["toolAdd", "toolEdit", "toolOff", "move", "event", "recover", "photo", "askAns", "chMark"];
+var TK_WRITES = ["toolAdd", "toolEdit", "toolOff", "move", "event", "recover", "photo", "askAns", "chMark", "toolCat"];
 var TK_PHOTO_MAX = 3 * 1024 * 1024;
 /* bxSh_ writes the header row only when it makes a tab, and bxRows_ reads by that row: a column added later must be named on it */
 function tkHdr_() {
@@ -165,7 +166,7 @@ function tkKey_(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]/g, 
 function tkClean_(s, n) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, n || 120); }
 function tkPub_(t) {
   return { tid: t.tid, code: t.code, name: t.name, make: t.make, model: t.model, serial: t.serial, value: Number(t.value) || 0, notes: t.notes, cond: t.cond || "OK",
-    hType: t.hType || "unknown", hName: t.hName, hRef: t.hRef, hCode: t.hCode, site: t.site, since: t.since, off: String(t.off || "") === "1" ? 1 : 0, dueDays: Number(t.dueDays) || 0, photo: String(t.photo || "") };
+    hType: t.hType || "unknown", hName: t.hName, hRef: t.hRef, hCode: t.hCode, site: t.site, since: t.since, off: String(t.off || "") === "1" ? 1 : 0, dueDays: Number(t.dueDays) || 0, photo: String(t.photo || ""), cat: String(t.cat || "") };
 }
 function tkDir_() {
   var rs = bxRows_("TK_Dir"); if (!rs.length) return null;
@@ -259,7 +260,7 @@ function tkOp_(op, b, me) {
     for (var k = 1; k <= n; k++) {
       var num = max + k, row = { tid: "TL" + Date.now().toString(36) + bxRand_(4), code: "EWT-" + (num < 1000 ? ("000" + num).slice(-3) : String(num)), name: nm,
         make: tkClean_(b.make, 60), model: tkClean_(b.model, 60), serial: n === 1 ? tkClean_(b.serial, 60) : "", value: Math.max(0, Math.round(Number(b.value) || 0)), notes: tkClean_(b.notes, 300),
-        photo: tkClean_(b.photoId, 120), cond: "OK", hType: b.inGodown ? "godown" : "unknown", hName: b.inGodown ? "Godown" : "", hRef: "", hCode: "", site: "", since: now, addedAt: now, addedBy: me.name, updatedAt: now, off: "", dueDays: tkDueDays_(b.dueDays) };
+        photo: tkClean_(b.photoId, 120), cond: "OK", hType: b.inGodown ? "godown" : "unknown", hName: b.inGodown ? "Godown" : "", hRef: "", hCode: "", site: "", since: now, addedAt: now, addedBy: me.name, updatedAt: now, off: "", dueDays: tkDueDays_(b.dueDays), cat: tkHSafe_(tkClean_(b.cat, 40)) };
       bxWrite_("TK_Tools", 0, row); made.push(tkPub_(row));
     }
     bxLog_(me.name, "tool added", nm + " x" + n);
@@ -277,6 +278,14 @@ function tkOp_(op, b, me) {
     if (b.photoId) t.photo = tkClean_(b.photoId, 120);   /* TK4 */
     bxWrite_("TK_Tools", t._r, t); bxLog_(me.name, "tool edited", t.code);
     return { ok: true, tool: tkPub_(t) };
+  }
+  if (op === "toolCat") {
+    if (!tkBoss_(me)) return { ok: false, err: "Only the owner, accounts and the tools incharge change the tool list." };
+    var ids = (Array.isArray(b.tids) ? b.tids.slice(0, 300) : []).map(String), ct = tkHSafe_(tkClean_(b.cat, 40)), doneC = [];
+    all.forEach(function (tc) { if (ids.indexOf(String(tc.tid)) < 0) return; tc.cat = ct; tc.updatedAt = now; bxWrite_("TK_Tools", tc._r, tc); doneC.push(tkPub_(tc)); });
+    if (!doneC.length) return { ok: false, err: "That tool is not on the list." };
+    bxLog_(me.name, "tool category", doneC[0].name + " x" + doneC.length + " -> " + (ct || "by the name"));
+    return { ok: true, tools: doneC };
   }
   if (op === "toolOff") {
     if (!tkOwner_(me) && !tkHas_(me, "tools")) return { ok: false, err: "Only the owner and the tools incharge take a tool off the list." };
@@ -329,7 +338,7 @@ function tkOp_(op, b, me) {
   if (op === "chMark") {
     if (!tkBoss_(me)) return { ok: false, err: "Only the owner, accounts and the tools incharge mark these." };
     var cst = String(b.st || ""), cid = tkClean_(b.id, 120);
-    if (!cid || ["", "sold", "back", "listed"].indexOf(cst) < 0) return { ok: false, err: "Pick what happened." };
+    if (!cid || ["", "back", "listed"].indexOf(cst) < 0) return { ok: false, err: "Pick what happened." };
     bxWrite_("TK_ChMarks", 0, { id: cid, st: cst, at: now, by: me.name });
     return { ok: true, chm: tkChMarks_() };
   }
