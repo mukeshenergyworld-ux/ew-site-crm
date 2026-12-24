@@ -209,7 +209,7 @@ table.ct td.wd{white-space:nowrap}
      Anyone else is refused at the door.
      ========================================================================== */
 
-  var APP_VERSION = "1.93.0";   /* 1.92.0 (24 Dec 2026) - with CRM 6.9.1181: every payment line says the whole amount received, how much went to which site, and the remark written on it. */ /* before: */   /* 1.91.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.90.0 (22 Dec 2026) - with CRM 6.9.1177: a brand he ticked GST extra on a delivery (or in the client preset) carries its 18% here too. This app never read the tick, so it showed less than the account. */ /* before: */   /* 1.89.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.88.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.86.1 (17 Dec 2026) - GHP+ logo line now WATER & AIR SYSTEMS (was HOT WATER & PLUMBING) on PDFs, quotes, challans and QR centres */   /* 1.86.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.85.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.84.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 1.83.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.82.0 - 1.82.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app". The Tools button: every tool (where it is, counted, value, condition, make, serial, photo, full hand-over and damage history), Take / Give, damage / loss with photo, WhatsApp reminder for a tool held too long. 1.81.1 - 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "1.94.0";   /* 1.92.0 (24 Dec 2026) - with CRM 6.9.1181: every payment line says the whole amount received, how much went to which site, and the remark written on it. */ /* before: */   /* 1.91.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.90.0 (22 Dec 2026) - with CRM 6.9.1177: a brand he ticked GST extra on a delivery (or in the client preset) carries its 18% here too. This app never read the tick, so it showed less than the account. */ /* before: */   /* 1.89.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.88.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.86.1 (17 Dec 2026) - GHP+ logo line now WATER & AIR SYSTEMS (was HOT WATER & PLUMBING) on PDFs, quotes, challans and QR centres */   /* 1.86.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.85.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.84.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 1.83.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.82.0 - 1.82.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app". The Tools button: every tool (where it is, counted, value, condition, make, serial, photo, full hand-over and damage history), Take / Give, damage / loss with photo, WhatsApp reminder for a tool held too long. 1.81.1 - 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* ===== MOBILE FIRST, ONE SEARCH  (CRM 6.9.1084 / Service 4.6.0 / Challan 1.172.0 / Collect 1.81.0, 1 Dec 2026) =====
      HIS WORDS: "make a standard rule that while registering anything or selecting anything it must be mobile no first to
      check duplicate entry strictly; can it be possible to take access of device contacts to select mobile no from them;
@@ -6924,7 +6924,7 @@ function cancelMap() {
     }
     function load() {
       var m = g(MINI), s = me();
-      if (m && s && key(m.user) === key(s.user) && m.ver === 2) {   /* 7 Dec 2026 - ver 2 carries make, value, photo; an older copy waits for the pull */ T.tools = m.tools || []; T.at = m.at || 0; if (m.dir) T.dir = m.dir; if (m.log) T.log = m.log; }
+      if (m && s && key(m.user) === key(s.user) && m.ver === 2) {   /* 7 Dec 2026 - ver 2 carries make, value, photo; an older copy waits for the pull */ T.tools = m.tools || []; T.at = m.at || 0; if (m.dir) T.dir = m.dir; if (m.log) T.log = m.log; T.asks = m.asks || []; T.can = m.can || 0; }
     }
     function pull(force, fresh) {
       var s = me(); if (!s || T.busy) return Promise.resolve();
@@ -6942,8 +6942,9 @@ function cancelMap() {
         T.tools = (r.tools || []).filter(function (x) { return !x.off; }).map(ewtPub);
         qJobs().forEach(qApply);   /* a take / give made while the list was being read stays shown */
         if (r.dir) T.dir = { partners: r.dir.partners || [], sites: r.dir.sites || [], staff: r.dir.staff || [] };
+        T.asks = (r.asks || []).filter(function (a) { return !a.st; }); T.can = /(^|[^a-z])(admin|tools)([^a-z]|$)/.test(String((r.me && r.me.role) || "").toLowerCase()) ? 1 : 0;   /* 24 Dec 2026 - a tool moves only with the tools incharge's consent (TK7) */
         T.at = Date.now(); T.msg = ""; T.log = { moves: (r.moves || []).slice(-400).map(ewtMvPub), events: (r.events || []).slice(-300).map(ewtEvPub) };
-        put(MINI, { ver: 2, user: s.user, at: T.at, tools: T.tools, dir: T.dir, log: T.log }); draw();
+        put(MINI, { ver: 2, user: s.user, at: T.at, tools: T.tools, dir: T.dir, log: T.log, asks: T.asks, can: T.can }); draw();
         try { if (typeof window.ewToolsAfter === "function") window.ewToolsAfter(); } catch (eA) { }   /* the app repaints its own "tools at this site" lines */
       }).catch(function () { T.busy = false; T.msg = "No signal - showing the last list this phone saw."; draw(); });
     }
@@ -6971,7 +6972,7 @@ function cancelMap() {
         y.t = j.to.type; y.h = j.to.type === "godown" ? "Godown" : (j.to.name || ""); y.s = j.to.type === "site" ? (j.to.name || "") : (j.to.site || ""); y.since = j.at; y.pend = 1; return y;
       });
     }
-    function qSave() { var s = me(); put(MINI, { ver: 2, user: s ? s.user : "", at: T.at, tools: T.tools, dir: T.dir, log: T.log }); }
+    function qSave() { var s = me(); put(MINI, { ver: 2, user: s ? s.user : "", at: T.at, tools: T.tools, dir: T.dir, log: T.log, asks: T.asks, can: T.can }); }
     var _qRun = 0, _qT = 0;
     function drain() {
       clearTimeout(_qT); _qT = 0;
@@ -6987,6 +6988,10 @@ function cancelMap() {
           q2.jobs = q2.jobs.filter(function (x) { return x.id !== j.id; }); qPut(q2); done();
           (r.tools || []).forEach(function (y) { var p = ewtPub(y); T.tools = T.tools.map(function (z) { return z.i === p.i ? p : z; }); });
           q2.jobs.forEach(qApply);
+          if (r.asked) {   /* TK7 - not moved yet: the tools incharge says OK first */
+            (r.asks || []).forEach(function (a) { T.asks = (T.asks || []).filter(function (z) { return z.aid !== a.aid; }).concat([a]); });
+            qSave(); T.msg = j.code + " - sent to the tools incharge. It moves when he says OK."; draw(); if (q2.jobs.length) drain(); return;
+          }
           T.log.moves = (T.log.moves || []).concat([{ i: j.tid, at: new Date().toISOString(), k: "Handed over", f: "", to: (WHO[j.to.type] || j.to.type) + " " + (j.to.type === "godown" ? "" : j.to.name || ""), by: (me() || {}).user || "", note: j.to.note || "" }]);
           qSave(); if (T.say && T.say.id === j.id) T.say = null; draw();
           if (q2.jobs.length) drain(); else pull(true);
@@ -7001,6 +7006,26 @@ function cancelMap() {
         if (jj) { jj.tries = (jj.tries || 0) + 1; qPut(q2); }
         _qT = setTimeout(drain, Math.min(60000, 3000 * Math.pow(2, Math.min(5, (jj ? jj.tries : 1) - 1)))); draw();
       });
+    }
+    /* ---- TK7: the requests waiting for OK ---- */
+    function ewtAsks() { var s = me(); return (T.asks || []).filter(function (a) { return !a.st && (T.can || (s && key(a.by) === key(s.user))); }); }
+    function ewtAskHtml() {
+      var L = ewtAsks(), s = me(); if (!L.length) return "";
+      var b = "min-height:44px;padding:0 14px;border-radius:10px;font-weight:800;font-size:14px;";
+      return '<div style="margin-top:10px;padding:10px;border-radius:12px;background:#fffbeb;border:1px solid #fcd34d"><b>' + (T.can ? L.length + ' waiting for your OK' : L.length + ' waiting for the tools incharge') + '</b>' +
+        L.slice(0, 20).map(function (a) { return '<div style="padding:8px 0;border-top:1px solid #fde68a;font-size:13.5px"><b>' + esc(a.code) + ' ' + esc(a.tool) + '</b> &rarr; <b>' + esc(a.tType === "godown" ? "Godown" : a.tName) + '</b>' + (a.tSite && a.tSite !== a.tName ? ' at ' + esc(a.tSite) : '') +
+          '<div style="font-size:12.5px;color:#64748b">asked by ' + esc(a.by) + ' &middot; ' + esc(dmy(a.at)) + (a.note ? ' &middot; ' + esc(a.note) : '') + '</div><div style="display:flex;gap:8px;margin-top:6px">' +
+          (T.can ? '<button type="button" data-ewt="askok" data-i="' + esc(a.aid) + '" style="' + b + 'border:0;background:#15803d;color:#fff">OK</button>' : '') +
+          '<button type="button" data-ewt="askno" data-i="' + esc(a.aid) + '" style="' + b + 'border:1px solid #b91c1c;background:#fff;color:#b91c1c">' + (T.can && !(s && key(a.by) === key(s.user)) ? 'No' : 'Take back') + '</button></div></div>'; }).join("") + '</div>';
+    }
+    function ewtAnswer(aid, yes) {
+      var t = tok(); if (!t || T.busy) return; T.busy = true; T.msg = "Saving…"; draw();
+      post({ action: "tkStaff", op: "askAns", tkTok: t, aids: [aid], yes: yes ? 1 : 0 }).then(function (r) {
+        T.busy = false; if (!r || !r.ok) { T.msg = (r && r.err) || "Not saved - try again."; draw(); return; }
+        (r.asks || []).forEach(function (a) { T.asks = (T.asks || []).filter(function (z) { return z.aid !== a.aid; }); });
+        (r.tools || []).forEach(function (y) { var p = ewtPub(y); T.tools = T.tools.map(function (z) { return z.i === p.i ? p : z; }); });
+        T.msg = r.old ? "That tool had already moved - the request is closed." : yes ? "OK given - handed to the new holder." : "Closed. The tool stays where it is."; qSave(); draw();
+      }).catch(function () { T.busy = false; T.msg = "No signal - not saved."; draw(); });
     }
     function ewtMove(x, to) {
       var s = me(); if (!s) return;
@@ -7235,6 +7260,7 @@ function cancelMap() {
       }
       h += (T.msg ? '<div style="font-size:13px;color:' + (/is with you|handed to|back in the godown| reported |downloaded/.test(T.msg) ? '#0f766e' : '#b45309') + ';margin-top:6px">' + esc(T.msg) + '</div>' : '') +
         (T.at ? '<div style="font-size:12px;color:#64748b">List of ' + new Date(T.at).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) + ' &middot; ' + T.tools.length + ' tools</div>' : '');
+      h += ewtAskHtml();   /* TK7 */
       h += head("With you &middot; " + M.length) + table(M, "No tool is on your name.");
       if (H.length) h += head("At this client / site / plumber &middot; " + H.length) + table(H, "");
       h += head("Every tool &middot; " + T.tools.length + (T.tools.length ? ' &middot; value ' + rs(T.tools.reduce(function (t, x) { return t + x.v; }, 0)) : '')) +
@@ -7318,6 +7344,7 @@ function cancelMap() {
       var k = b.getAttribute("data-ewt");
       if (k === "open") { T.open = true; draw(); pull(false); return; }
       if (k === "x") { T.open = false; T.mv = null; draw(); return; }
+      if (k === "askok" || k === "askno") { ewtAnswer(b.getAttribute("data-i"), k === "askok"); return; }
       if (k === "f") { T.f = b.getAttribute("data-k"); draw(); return; }
       if (k === "xl") { var ys = document.getElementById("ewt_ym"); ewtDownload(ys ? ys.value : ewtMonths()[0]); return; }
       if (k === "mv") { T.mv = { i: b.getAttribute("data-i"), type: "partner" }; T.mvSay = ""; draw(); return; }
@@ -7344,6 +7371,7 @@ function cancelMap() {
     function start() { if (!document.body) return setTimeout(start, 200); T.me = Math.random().toString(36).slice(2); load(); qJobs().forEach(qApply); draw(); if (qJobs().length) drain(); else pull(false, FRESH_START);
       window.addEventListener("online", function () { drain(); });
       document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && qJobs().length) drain(); }); setInterval(function () { if (!T.open) draw(); }, 15000);   /* never repaints the sheet under a typed PIN or search */ }
+    window.ewToolsAsks = function () { try { if (!T.tools.length) load(); return T.can ? ewtAsks().length : 0; } catch (e) { return 0; } };   /* TK7 - how many wait for this man's OK */
     window.ewToolsAgain = function () { try { draw(); } catch (e) { } };
     window.ewToolsAt = function (names) { try { if (!T.tools.length) load(); return atNames(names).filter(function (x) { return x.t !== "godown"; }).map(function (x) { return { code: x.c, name: x.n, photo: x.ph, pic: ewtPic(x, 40), type: WHO[x.t] || x.t, who: x.h, site: x.s, days: x.since ? days(x.since) : 0, late: late(x) }; }); } catch (e) { return []; } };
     start();
