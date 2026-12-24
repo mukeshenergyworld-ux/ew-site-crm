@@ -50,7 +50,7 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top
 <script>
 (function () {
   "use strict";
-  var APP_VERSION = "1.1.0";   /* 1.1.0 (24 Dec 2026) - the customer's number, the plumber's name and number on every site, with a tap to call */
+  var APP_VERSION = "1.2.0";   /* 1.2.0 (24 Dec 2026) - loads a newer version by itself; the numbers show first */ /* before: */   /* 1.1.0 (24 Dec 2026) - the customer's number, the plumber's name and number on every site, with a tap to call */
   var GAS = "https://script.google.com/macros/s/AKfycbxXTOOJNJL3uQyuf7z81sSkFCVVXvt8MPuWHb5H8G09PFsCt-I-7esIDJ-tvuT1AP0A/exec";
   /* one tool sign-in on this phone: the same token as the Tool Tracking app, so a man signed in there is already in here */
   var STORE = "ew_tools_session", BOOK = "ew_hunt_book", OUTK = "ew_hunt_outbox", SIBS = ["ew_team_session", "ew_challan_session", "ew_vq_session", "ew_service_session", "ew_collect_session"];
@@ -248,7 +248,12 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top
   });
   var _q; document.addEventListener("input", function (e) { if (e.target.id === "q") { clearTimeout(_q); _q = setTimeout(function () { S.q = val("q"); draw(); }, 250); } });
   document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("site")) { e.preventDefault(); e.target.click(); return; } if (e.key === "Enter" && e.target.id === "p") document.querySelector('[data-a="login"]').click(); if (e.key === "Escape" && (S.open || S.add)) { S.open = ""; S.add = null; draw(); } });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+  /* a newer version is picked up when nothing is open or waiting to go */
+  var _vAt = 0;
+  function newer() { if (Date.now() - _vAt < 300000 || document.hidden) return; _vAt = Date.now();
+    fetch("index.html?v=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) { var m = /var APP_VERSION = "([\d.]+)"/.exec(t); if (m && m[1] !== APP_VERSION && !S.open && !S.add && !out().length && !(document.activeElement && document.activeElement.tagName === "INPUT")) location.replace(location.pathname + "?u=" + Date.now()); }).catch(function () { }); }
+  setInterval(newer, 60000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { tick(); newer(); } });
   addEventListener("online", function () { _fail = 0; tick(); });
   function boot() { var bk = get(BOOK); if (bk && key(bk.user) === key(S.user)) { S.me = bk.me; S.sites = bk.sites || []; S.sv = bk.sv || ""; S.log = bk.log || []; S.n = S.log.length; S.at = bk.at || 0; } draw(); tick(); }
   var s0 = get(STORE); if (s0 && s0.tok) { S.user = s0.user; S.tok = s0.tok; } boot();
