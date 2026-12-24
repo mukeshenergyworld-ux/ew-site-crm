@@ -13458,7 +13458,7 @@ function rnLines(r) {
         T.tools = (r.tools || []).filter(function (x) { return !x.off; }).map(ewtPub);
         qJobs().forEach(qApply);   /* a take / give made while the list was being read stays shown */
         if (r.dir) T.dir = { partners: r.dir.partners || [], sites: r.dir.sites || [], staff: r.dir.staff || [] };
-        T.asks = (r.asks || []).filter(function (a) { return !a.st; }); T.can = /(^|[^a-z])(admin|tools)([^a-z]|$)/.test(String((r.me && r.me.role) || "").toLowerCase()) ? 1 : 0;   /* 24 Dec 2026 - "tools tarnsfered only with manoj consent" (TK7) */
+        T.asks = (r.asks || []).filter(function (a) { return !a.st; }); T.can = /(^|[^a-z])(admin|tools)([^a-z]|$)/.test(String((r.me && r.me.role) || "").toLowerCase()) ? 1 : 0;   /* 24 Dec 2026 - a tool moves only with the tools incharge's consent (TK7) */
         T.at = Date.now(); T.msg = ""; T.log = { moves: (r.moves || []).slice(-400).map(ewtMvPub), events: (r.events || []).slice(-300).map(ewtEvPub) };
         put(MINI, { ver: 2, user: s.user, at: T.at, tools: T.tools, dir: T.dir, log: T.log, asks: T.asks, can: T.can }); draw();
         try { if (typeof window.ewToolsAfter === "function") window.ewToolsAfter(); } catch (eA) { }   /* the app repaints its own "tools at this site" lines */
