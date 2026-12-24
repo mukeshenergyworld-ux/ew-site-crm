@@ -209,7 +209,7 @@ table.ct td.wd{white-space:nowrap}
      Anyone else is refused at the door.
      ========================================================================== */
 
-  var APP_VERSION = "1.92.0";   /* 1.92.0 (24 Dec 2026) - with CRM 6.9.1181: every payment line says the whole amount received, how much went to which site, and the remark written on it. */ /* before: */   /* 1.91.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.90.0 (22 Dec 2026) - with CRM 6.9.1177: a brand he ticked GST extra on a delivery (or in the client preset) carries its 18% here too. This app never read the tick, so it showed less than the account. */ /* before: */   /* 1.89.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.88.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.86.1 (17 Dec 2026) - GHP+ logo line now WATER & AIR SYSTEMS (was HOT WATER & PLUMBING) on PDFs, quotes, challans and QR centres */   /* 1.86.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.85.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.84.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 1.83.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.82.0 - 1.82.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app". The Tools button: every tool (where it is, counted, value, condition, make, serial, photo, full hand-over and damage history), Take / Give, damage / loss with photo, WhatsApp reminder for a tool held too long. 1.81.1 - 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "1.93.0";   /* 1.92.0 (24 Dec 2026) - with CRM 6.9.1181: every payment line says the whole amount received, how much went to which site, and the remark written on it. */ /* before: */   /* 1.91.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.90.0 (22 Dec 2026) - with CRM 6.9.1177: a brand he ticked GST extra on a delivery (or in the client preset) carries its 18% here too. This app never read the tick, so it showed less than the account. */ /* before: */   /* 1.89.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.88.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.86.1 (17 Dec 2026) - GHP+ logo line now WATER & AIR SYSTEMS (was HOT WATER & PLUMBING) on PDFs, quotes, challans and QR centres */   /* 1.86.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.85.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.84.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 1.83.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.82.0 - 1.82.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app". The Tools button: every tool (where it is, counted, value, condition, make, serial, photo, full hand-over and damage history), Take / Give, damage / loss with photo, WhatsApp reminder for a tool held too long. 1.81.1 - 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* ===== MOBILE FIRST, ONE SEARCH  (CRM 6.9.1084 / Service 4.6.0 / Challan 1.172.0 / Collect 1.81.0, 1 Dec 2026) =====
      HIS WORDS: "make a standard rule that while registering anything or selecting anything it must be mobile no first to
      check duplicate entry strictly; can it be possible to take access of device contacts to select mobile no from them;
@@ -2119,6 +2119,56 @@ function rnLines(r) {
   /* 26 Sep 2026 - the photo of a cheque or a UPI screen rides in the payment's notes as
      "Photo: <link>", because the Payments sheet has no column for it and the server drops a key
      it does not know. Read back here, in one place, for both apps. */
+  /* ===== CRM 6.9.1182 / Collect 1.93.0 - THE PAYER'S OWN BILLS DECIDE WHOSE MONEY IT IS =====
+     HIS WORDS, 24 Dec 2026: "if a payment comes from HK Enterprises and all of its bills are Unnat Hotel bills, adjust the
+     payment only against Unnat Hotel ... never against any other party ... search for the same kind of issue elsewhere".
+     WHAT HAPPENED: Rs 4,54,106 from HK Enterprises (MR-261202-9530) was spread over a family by oldest dues, and 43,238 of it
+     cleared Kundu Farm House - though every HK bill is an Unnat Hotel bill and Unnat Hotel owed 4,54,107 that day.
+     THE RULE: the payer's name is looked up among the names our bills were raised in. Found: the money may go only to the
+     accounts those bills belong to. Not found: nothing is assumed. Names are compared whole ("Entp" / "Ent" = "Enterprises",
+     dots and GSTIN ignored), so HK Enterprises never matches HK Textiles. This block is the same, letter for letter, in the
+     CRM and Collect. */
+  function ptyKey(s) {
+    return String(s == null ? "" : s).replace(/\b\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]{3}\b/gi, " ").toLowerCase().replace(/\bm\/s\b\.?/g, " ").replace(/\./g, "").replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, " ").trim().split(" ").map(function (w) { return /^(entp|entps|ent|entr|enterprise|enterprises)$/.test(w) ? "enterprises" : /^(pvt|private|ltd|limited)$/.test(w) ? "" : w; }).filter(Boolean).join(" ")
+      .replace(/^((?:[a-z] )+)(?=[a-z]{2})/, function (m) { return m.replace(/ /g, "") + " "; });
+  }
+  var _ptyC = null, _ptyN = "";
+  function ptyBills() {
+    var C = (S.data && S.data.challans) || [], A = (S.data && S.data.audit) || [], k = C.length + "|" + A.length + "|" + ((A[A.length - 1] || {}).id || "");
+    if (_ptyC && _ptyN === k && _ptyC.src === C) return _ptyC.by;
+    var to = {}, at = {}, by = {};
+    A.forEach(function (a) {
+      if (!a || a.action !== "bill:set") return;
+      var id = String(a.target || a.recId || ""), w = String(a.createdAt || ""); if (!id || (at[id] && at[id] > w)) return;
+      var d = {}; try { d = JSON.parse(a.detail || "{}") || {}; } catch (e) { return; }
+      at[id] = w; to[id] = String(d.billTo || "");
+    });
+    C.forEach(function (c) {
+      if (!c || isCancelled("challans", c.id)) return;
+      var t = String(c.billTo || to[String(c.id)] || "").trim(), key = ptyKey(t), cl = String(c.customerName || "").trim();
+      if (!key || !cl) return;
+      var b = by[key] || (by[key] = { name: t.split(" - ")[0].trim() || t, accts: {} }), d = String(c.billedAt || c.createdAt || "");
+      if (!b.accts[cl] || b.accts[cl] < d) b.accts[cl] = d;
+    });
+    _ptyC = { src: C, by: by }; _ptyN = k;
+    return by;
+  }
+  /* what was written about the payer -> { party, accts (latest billed first) }, or null when no bill was raised in that name */
+  function payerAccts(words) {
+    var tx = " " + ptyKey(words) + " ", by, best = ""; if (tx.length < 5) return null;
+    by = ptyBills();
+    Object.keys(by).forEach(function (k) { if ((k.indexOf(" ") > 0 || k.length > 4) && tx.indexOf(" " + k + " ") >= 0 && k.length > best.length) best = k; });
+    if (!best) return null;
+    var a = by[best].accts;
+    return { party: by[best].name, accts: Object.keys(a).sort(function (x, y) { return a[x] < a[y] ? 1 : a[x] > a[y] ? -1 : 0; }) };
+  }
+  /* money from this payer, about to go on this account: null = fine, else the sentence to stop with */
+  function payerClash(client, words) {
+    var P = payerAccts(words), me = String(client || "").trim().toLowerCase();
+    if (!P || P.accts.some(function (n) { return n.trim().toLowerCase() === me; })) return null;
+    return { party: P.party, accts: P.accts, say: "Every bill in the name of " + P.party + " is for " + P.accts.join(" and ") + " - none is for " + client + "." };
+  }
   /* ===== CRM 6.9.1181 / Collect 1.92.0 - A PAYMENT SAYS WHERE IT WENT =====
      HIS WORDS, over a statement that read "By bank transfer - HK ... 4,10,868": "show payment bifurcation narration /
      remarks everywhere, so one can check details; here it seems only 410000 payment received; fix this for all and for old
@@ -2157,13 +2207,13 @@ function rnLines(r) {
   function paySplitTxt(p) {
     var s = paySplit(p); if (!s) return "";
     if (s.one) return "receipt " + s.mr;
-    return "part of " + money(s.whole) + " received " + s.on + " (" + s.mr + "): " +
-      s.parts.map(function (x) { return x.client + " " + money(x.amt); }).concat(s.rest ? ["other accounts " + money(s.rest)] : []).join(" + ");
+    return "part of " + money(s.whole) + " received " + s.on + " (" + s.mr + ") - " +   /* 6.9.1182 - his own format, 24 Dec */
+      s.parts.map(function (x) { return x.client + " - " + money(x.amt); }).concat(s.rest ? ["other accounts - " + money(s.rest)] : []).join(" & ");
   }
   /* what a man wrote on it, without the app's own wording, the photo link, or a word that only repeats the mode */
   function payRemark(p) {
     var t = String((p && p.notes) || "").replace(/\s*(\u00b7\s*)?Photo: https?:\/\/\S+/g, "").replace(/^Entered in the collection app\s*(\u00b7\s*)?/i, "");
-    t = t.replace(/^Advance(\s*\u2014\s*|\s*$)/i, "").replace(MR_RE, "").replace(/^\s*, (more than all his sites owed|oldest dues first)/, "").replace(/^\s*\u2014\s*/, "").trim();
+    t = t.replace(/^Advance(\s*\u2014\s*|\s*$)/i, "").replace(MR_RE, "").replace(/^\s*, (more than all his sites owed|oldest dues first|by the bills of the payer|as picked by hand|his exact balance)/, "").replace(/^\s*\u2014\s*/, "").trim();
     if (/^(by )?(cash|cheque|upi|neft|rtgs|bank transfer|advance|refund to client)\.?$/i.test(t)) return "";
     if (t && t.toLowerCase() === String((p && p.ref) || "").trim().toLowerCase()) return "";
     return t;
@@ -4595,7 +4645,7 @@ function cancelMap() {
         (r.overdue > 0 ? '<button class="btn sm gry" data-act="pi-full" data-v="' + r.overdue + '">Overdue only ' + money(r.overdue) + '</button>' : '') +
         (r.oldBook > 0 ? '<button class="btn sm gry" data-act="pi-full" data-v="' + r.oldBook + '">Old book ' + money(r.oldBook) + '</button>' : '') +
       '</div>' +
-      '<label>Reference (cheque no, UTR — optional)</label><input id="pi_ref" placeholder="optional"/>' +
+      '<label>Who paid, cheque no or UTR</label><input id="pi_ref" placeholder="e.g. HK Enterprises, cheque 000123"/>' +
       '<label>Photo of the cheque or UPI screen (optional)</label><input id="pi_pic" type="file" accept="image/*" style="min-height:44px;font-size:14px"/>' +
       '<div class="muted" style="margin:12px 0 0">This is written to the same Payments book the CRM uses. It will show in his hisab straight away.</div>' +
       '<div class="acts" style="margin-top:14px">' +
@@ -6116,6 +6166,12 @@ function cancelMap() {
         t.textContent = "Yes — a second, separate payment";
         toast(money(amt) + " from " + name + " on " + dstr(dt) + " is already in the book. Press again only if this is a different payment.");
         return;
+      }
+      /* 1.93.0 - the payer's bills are for another account: stop once and say so */
+      var _clash = /adjust/i.test(val("pi_mode")) ? null : payerClash(name, val("pi_ref"));
+      if (_clash && !t.getAttribute("data-force2")) {
+        t.setAttribute("data-force2", "1"); t.textContent = "No, it is for " + name;
+        toast(_clash.say + " Press again only if this money is really for " + name + "."); return;
       }
       t.disabled = true; t.textContent = "Recording…";
       var row = {
