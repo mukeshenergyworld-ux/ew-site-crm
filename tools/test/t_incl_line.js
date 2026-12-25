@@ -58,11 +58,13 @@ var tc = { id: "t1", customerName: "X", createdAt: "2026-12-20", itemsJson: JSON
 var tr = F.ap(tc, { 0: 1 }, "M", "d"), tl = F.pl(Object.assign({}, tc, { itemsJson: JSON.stringify(tr.items) }), "X").filter(function (l) { return l.code === "PC1632"; })[0];
 H.ok("a tool of ours: no charge, quantity kept, says it must come back", tl.amt === 0 && tl.qty === 2 && tl.incl === 2 && /our tool, to be returned/.test(tl.desc) && F.w(tl) === "Returnable" && tr.items[0].incl.rate === 1030);
 H.ok("the other item on that challan is still charged", F.pl(Object.assign({}, tc, { itemsJson: JSON.stringify(tr.items) }), "X").reduce(function (a, l) { return a + l.amt; }, 0) === 1000);
-var C = lib("challan/index.src.html"), G = new Function("num", "gdIsMpsClient", C.js.match(/var TK_CH_RX = [^\n]*;/)[0] + C.fn("tkIsTool") + C.fn("toolFree") + " return toolFree;")(function (v) { return Number(v) || 0; }, function (n) { return /modern plumbing/i.test(n); });
-var L1 = [{ code: "PRESSMANUAL", desc: "Manual Punching Tool", qty: 1, rate: 11505 }, { code: "K1", desc: "Ball valve", qty: 3, rate: 200 }, { code: "IBS20", desc: "Bending Spring", qty: 1, rate: 275, charged: 1 }];
-G(L1, "X", "M", "d");
-H.ok("Challan app: a tool put on a challan is free at once; goods and an old charged line stay", L1[0].rate === 0 && L1[0].incl.rate === 11505 && L1[0].incl.tool === 1 && L1[1].rate === 200 && !L1[1].incl && L1[2].rate === 275);
-G(L1, "X", "M", "e"); H.ok("twice changes nothing", L1[0].incl.rate === 11505 && L1[0].incl.at === "d");
-G(L1, "Modern Plumbing Solutions", "M", "d"); H.ok("to our own second godown it keeps its price", L1[0].rate === 11505 && !L1[0].incl);
+/* 6.9.1187 - "marked returnable if necessary by admin, otherwise its chargeable" */
+var C = lib("challan/index.src.html"), G = new Function("num", C.js.match(/var TK_CH_RX = [^\n]*;/)[0] + C.fn("tkIsTool") + C.fn("toolMark") + " return toolMark;")(function (v) { return Number(v) || 0; });
+var t1 = { code: "PRESSMANUAL", desc: "Manual Punching Tool", qty: 1, rate: 11505 }, v1 = { code: "K1", desc: "Ball valve", qty: 3, rate: 200 };
+H.ok("Challan app: no tool is made free by itself", !/toolFree/.test(C.js));
+G(t1, "M", "d"); H.ok("marked by the owner: free, price kept behind", t1.rate === 0 && t1.incl.rate === 11505 && t1.incl.tool === 1);
+G(t1, "M", "d"); H.ok("tapped again: charged at the same price", t1.rate === 11505 && !t1.incl);
+G(v1, "M", "d"); H.ok("goods cannot be marked", v1.rate === 200 && !v1.incl);
+H.ok("only the owner has the button, in both apps", /canSetPricing\(\) && !isJobLine\(l\) && tkIsTool\(l\)/.test(C.js) && /if \(S\.ch && canSetPricing\(\)\) toolMark/.test(C.js) && /_dEd && !x\.job && tkIsTool/.test(T.js) && /act === "hsb-tool"\) \{\s*if \(!roleIs\("admin"\)\)/.test(T.js));
 H.ok("the save keeps the mark", /if \(l\.incl\) _o\.incl = l\.incl;/.test(C.js));
 H.done();
