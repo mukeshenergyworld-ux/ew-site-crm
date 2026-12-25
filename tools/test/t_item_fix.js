@@ -29,6 +29,12 @@ var q1 = qa.q(c, 0, 5, "", "M", "d"), q2 = qa.q({ itemsJson: JSON.stringify(q1) 
 H.ok("quantity only: same product, rate and discount; the first quantity is remembered", q1[0].qty === 5 && q1[0].rate === 80300 && q1[0].disc === 45 && q1[0].qwas.qty === 2 && q2[0].qty === 3 && q2[0].qwas.qty === 2);
 H.ok("no quantity typed: refused", qa.q(c, 0, 0, "", "M", "d") === null && qa.g(q1) === 5 * 80300 + 2 * 23600);
 H.ok("finalise sheet: Change on every line, owner only; the item can be taken off, after a yes", /_dEd && !x\.job \? ' <button class="btn sm ghost" data-act="hsb-item"/.test(js) && /act === "hsb-item"\) \{\s*if \(!roleIs\("admin"\)\)/.test(js) && /act === "hsb-item-off"\) \{\s*if \(!roleIs\("admin"\)\)/.test(js) && /askSheet\(\{ title: "Take this item off\?"/.test(js));
+/* 6.9.1191 - "its not working": the pump's name has a line break; the box gives it back without */
+var PR = [{ code: "93013371", label: "93013371 - Grundfos SCALA 2: VFD based\n \u2600 Constant Pressure" }, { code: "93013371T", label: "93013371T - Grundfos SCALA 2 Twin" }, { code: "X - 1", label: "X - 1 - Odd code" }];
+var PP = new Function("PRODUCTS", "codeNow", fn("prodPick") + fn("findProduct") + " return { p: prodPick, f: findProduct };")(PR, function (c) { return c; });
+var box = PR[0].label.replace(/[\r\n]/g, "");
+H.ok("a picked name with a line break in it is found", PP.p(box) === PR[0] && PP.f(box) === PR[0] && PP.p("93013371 - Grundfos SCALA 2: VFD based \u2600 Constant Pressure") === PR[0]);
+H.ok("the code alone, the twin, a code with a dash; a wrong text finds nothing", PP.p("93013371") === PR[0] && PP.p(PR[1].label) === PR[1] && PP.p("X - 1") === PR[2] && PP.p("Grundfos") === null && PP.p("") === null && PP.f("nothing") === null);
 /* the real save(), three quick changes of one row, a slow server */
 var wire = [], D = { challans: [{ id: "q", itemsJson: "0" }] }, noop = function () { };
 var ctx = new Proxy({ S: { data: D, pending: 0 }, _inFlight: {}, _pkSeq: 0, Date: Date, Promise: Promise, Object: Object, Math: Math, String: String, JSON: JSON, setTimeout: setTimeout, isNaN: isNaN, console: console, undefined: undefined, _rowQ: {},
