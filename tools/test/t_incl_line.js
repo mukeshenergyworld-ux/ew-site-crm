@@ -67,4 +67,12 @@ G(t1, "M", "d"); H.ok("tapped again: charged at the same price", t1.rate === 115
 G(v1, "M", "d"); H.ok("goods cannot be marked", v1.rate === 200 && !v1.incl);
 H.ok("only the owner has the button, in both apps", /canSetPricing\(\) && !isJobLine\(l\) && tkIsTool\(l\)/.test(C.js) && /if \(S\.ch && canSetPricing\(\)\) toolMark/.test(C.js) && /_dEd && !x\.job && tkIsTool/.test(T.js) && /act === "hsb-tool"\) \{\s*if \(!roleIs\("admin"\)\)/.test(T.js));
 H.ok("the save keeps the mark", /if \(l\.incl\) _o\.incl = l\.incl;/.test(C.js));
+/* 6.9.1188 - three taps while the server is slow: the last state is what is saved and shown */
+var sent = [], cb = [], Q = { data: { challans: [{ id: "q", itemsJson: "0", amount: 0, status: "Received" }] } };
+var TS = new Function("ctx", "with (ctx) { var _toolW = {}; " + fn("toolWant") + fn("toolSave") + " return { s: toolSave, w: function () { return _toolW; } }; }")({ S: Q, _ledCache: 1,
+  save: function (t, r) { sent.push(r.itemsJson); return { then: function (a) { cb.push(function () { Q.data.challans[0] = Object.assign({}, r); a(); }); } }; } });
+["1", "2", "3"].forEach(function (v) { TS.s({ id: "q", itemsJson: v, amount: Number(v) }); });
+H.ok("quick taps: shown at once, one save on its way", sent.join() === "1" && Q.data.challans[0].itemsJson === "3");
+cb.shift()(); H.ok("the first reply does not put the old line back; the newest goes next", sent.join() === "1,3" && Q.data.challans[0].itemsJson === "3");
+cb.shift()(); H.ok("settled on the last tap, nothing waiting", sent.length === 2 && !cb.length && Q.data.challans[0].itemsJson === "3" && !TS.w().q);
 H.done();
