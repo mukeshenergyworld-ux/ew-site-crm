@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1186";   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1187";   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -19471,7 +19471,9 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
         (x.job || x.incl ? ' data-job="1"' : '') + (!x.job && gstxOn(c, x.brand) ? ' data-gx="1"' : '') + ' style="border-top:1px solid #e2e8f0;text-align:right">' +
         '<td style="text-align:left;padding:5px 6px 5px 0">' + esc(x.desc || x.code || "") +
           (x.job ? ' <span class="pill" style="background:#ede9fe;color:#5b21b6">job work</span>'
-                 : (x.brand ? ' <span style="color:#94a3b8;font-size:12px">' + esc(x.brand) + '</span>' : '')) + '</td>' +
+                 : (x.brand ? ' <span style="color:#94a3b8;font-size:12px">' + esc(x.brand) + '</span>' : '')) +
+          (_dEd && !x.job && tkIsTool({ code: x.code, desc: x.desc }) ? '<div style="margin-top:4px"><button class="btn sm ghost" data-act="hsb-tool" data-id="' + esc(c.id) + '" data-ix="' + x.ix + '" style="min-height:44px;font-size:12.5px">' + (x.incl ? 'Charge it' : 'Mark returnable') + '</button></div>' : '') +   /* 6.9.1187 */
+          '</td>' +
         '<td style="padding:5px 6px">' + esc(String(x.qty)) + '</td>' +
         '<td style="padding:5px 6px;color:' + (x.disc > 0 ? '#94a3b8;text-decoration:line-through' : '#334155') + '">' + (x.incl ? '&mdash;' : money(x.rate)) + '</td>' +
         '<td style="padding:5px 6px;font-weight:700;color:' + (x.disc > 0 ? '#0f766e' : '#94a3b8') + ';white-space:nowrap">' +
@@ -33212,7 +33214,8 @@ function viewCatalogue() {
   function tkAtClient(cl) {
     if (!_ledCache) _ledCache = {};
     var L = _ledCache["#tools"] || (_ledCache["#tools"] = tkChal()), k = dkey(cl);
-    return L.filter(function (x) { return dkey(x.s) === k; });
+    /* 6.9.1187 - only the ones the owner marked returnable; a charged tool is covered by its charge */
+    return L.filter(function (x) { return dkey(x.s) === k && (S.data.challans || []).some(function (c) { return x.i === String(c.id) + ":" + x.c && chItems(c).some(function (i) { return String(i.code || i.desc) === x.c && i.incl; }); }); });
   }
   function tkAtClientBar(cl) {
     var L = tkAtClient(cl); if (!L.length) return "";
@@ -35003,7 +35006,7 @@ function viewCatalogue() {
     var rets = (S.data.returns || []).filter(function (r) { return r && r.challanNo && String(r.challanNo) === String(c.challanNo) && !/cancel|reject/i.test(String(r.status || "")); });
     return '<h2>Delivered only &middot; ' + esc(c.challanNo || "") + '</h2>' +
       '<p class="sub">' + esc(cl) + (c.site ? ' &middot; ' + esc(c.site) : '') + '</p>' +
-      '<div class="meta" style="font-size:13px;margin-bottom:6px">Tick the items that are included in the project. The quantity stays on the challan and the statement; the amount shows &ldquo;Included&rdquo; and is left out of the total. Untick to charge it again.</div>' +
+      '<div class="meta" style="font-size:13px;margin-bottom:6px">Tick the items that are included in the project. The quantity stays on the challan and the statement; the amount shows &ldquo;Included&rdquo; and is left out of the total. A tool of ours ticked here reads &ldquo;Returnable&rdquo;. Untick to charge it again.</div>' +
       '<div style="max-height:50vh;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#0b3b36;color:#fff">' +
       '<th style="padding:6px;width:44px"></th><th style="padding:6px;text-align:left">Item</th><th style="padding:6px;text-align:right">Qty</th><th style="padding:6px;text-align:right">Amount</th></tr></thead><tbody>' +
       items.map(function (it, k) {
@@ -79685,6 +79688,29 @@ function viewCatalogue() {
     if (act === "ch-incl") {   /* 6.9.1176 */
       if (!roleIs("admin")) { toast("Only the owner marks an item as included in the project."); return; }
       S.modal = modalIncl(t.getAttribute("data-id") || "", t.getAttribute("data-n") || ""); render(); return;
+    }
+    if (act === "hsb-tool") {   /* 6.9.1187 - one tool on the finalise sheet: returnable, or charged */
+      if (!roleIs("admin")) { toast("Only the owner marks a tool returnable."); return; }
+      var _tc = (S.data.challans || []).filter(function (x) { return x.id === t.getAttribute("data-id"); })[0];
+      if (!_tc) { toast("That delivery is no longer in the book."); return; }
+      var _tk = Number(t.getAttribute("data-ix")), _ton = {}, _tit = chItems(_tc);
+      _tit.forEach(function (i, k) { if (i && i.incl) _ton[k] = 1; });
+      if (_ton[_tk]) delete _ton[_tk]; else _ton[_tk] = 1;
+      var _tr = inclApply(_tc, _ton, S.user || "", new Date().toISOString());
+      var _tn = Object.assign({}, _tc, { itemsJson: JSON.stringify(_tr.items), amount: _tr.items.reduce(function (a, l) { return a + (Number(l.qty) || 0) * (Number(l.rate) || 0); }, 0) });
+      var _tno = lockRefusal("challans", _tn); if (_tno) { toast(_tno); return; }
+      var _tsum = function (z) { return pricedLines(z, z.customerName).reduce(function (a, x) { return a + x.amt; }, 0); }, _tb = _tsum(_tc), _ta = _tsum(_tn);
+      /* whatever is typed or ticked on the sheet stays */
+      var _tkey = function (e) { return e.id || JSON.stringify([e.name, e.type, e.dataset]); }, _tkeep = {};
+      Array.prototype.forEach.call(document.querySelectorAll(".modal input, .modal select, .modal textarea"), function (e) { _tkeep[_tkey(e)] = [e.value, e.checked]; });
+      save("challans", _tn);
+      try { auditFact("hisab:incl", String(_tc.id), { challan: String(_tc.challanNo || ""), client: _tc.customerName || "", delivered_only: _tr.add, charged_again: _tr.back, before: Math.round(_tb), after: Math.round(_ta) }).catch(function () { }); } catch (e) { }
+      S.modal = modalAddToHisab(_tc.id); render();
+      Array.prototype.forEach.call(document.querySelectorAll(".modal input, .modal select, .modal textarea"), function (e) { var v = _tkeep[_tkey(e)]; if (!v) return; if (e.type === "checkbox" || e.type === "radio") e.checked = v[1]; else e.value = v[0]; });
+      try { hsbDiscPaint(); } catch (e) { }
+      try { if (document.getElementById("hsb_extra")) hsbExtraPaint(); } catch (e) { }
+      toast((_tr.add.length ? "Returnable, no charge: " + _tr.add[0] : "Charged: " + _tr.back[0]) + " \u2014 goods " + money(_tb) + " \u2192 " + money(_ta));
+      return;
     }
     if (act === "ch-incl-save") {
       if (!roleIs("admin")) { toast("Only the owner marks an item as included in the project."); return; }
