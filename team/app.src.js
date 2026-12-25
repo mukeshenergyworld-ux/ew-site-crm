@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1188";   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1190";   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -3046,6 +3046,7 @@
     if (_tapCur && p && p.then) _tapCur.ps.push(p);
     return p;
   }
+  var _rowQ = {};   /* 6.9.1190 */
   function saveCore_(tab, row, quiet) {
     var _lk = null; try { _lk = lockRefusal(tab, row); } catch (eLk) { _lk = null; }
     if (_lk) { try { toast(_lk); S.lockSay = _lk; setTimeout(function () { if (S.lockSay === _lk) { S.lockSay = ""; } }, 12000); } catch (e) { } return Promise.resolve(null); }   /* 6.9.744 */
@@ -3146,7 +3147,16 @@
     if (!quiet) renderBg();
     var payload = Object.assign({}, fullRow); delete payload._lid;   // local-only key never leaves the device
     var done = function () { S.pending = Math.max(0, (S.pending || 1) - 1); delete _inFlight[pk]; };
-    return api("teamSave", _chg ? { tab: tab, row: payload, chg: _chg } : { tab: tab, row: payload }).then(function (r) {
+    /* 6.9.1190 - SEEN ON THE LIVE BOOK (25 Dec): four quick changes to one delivery, and the reply to the first put the row
+       back as it was, so the next change was built on the old row and two were lost. Saves of the same row now wait for
+       one another, and only the newest one's reply is laid on the row. The journal holds each from the start. */
+    var _rk = tab + "|" + (fullRow.id || pk), _rPrev = _rowQ[_rk], _rMe = {};
+    var _rSend = function () { return api("teamSave", _chg ? { tab: tab, row: payload, chg: _chg } : { tab: tab, row: payload }); };
+    var _rGo = _rPrev ? _rPrev.p.then(_rSend, _rSend) : _rSend();
+    _rMe.p = _rGo.then(function () { }, function () { });
+    _rowQ[_rk] = _rMe;
+    return _rGo.then(function (r) {
+      var _rNew = _rowQ[_rk] === _rMe; if (_rNew) delete _rowQ[_rk];
       if (!r || !r.ok) {
         done(); pendMark(pk, (r && r.error) || "server refused it");
         toast("Not synced yet - kept safe on this device, will retry.");
@@ -3154,6 +3164,7 @@
         return row;                   // KEEP the record - never discard
       }
       done();
+      if (!_rNew) { pendDrop(pk); if (!quiet) renderBg(); return r.row; }   /* 6.9.1190 - a newer change of this row is on its way */
       if (list[idx]) Object.assign(list[idx], r.row);
       /* v6.9.207: remember what the server just confirmed, and never re-sync on top of a save
          that is still in the air - that race is what erased rows and duplicated discounts. */
@@ -3162,6 +3173,7 @@
       if (!S.pending) quietSync();
       return r.row;
     }).catch(function (e) {
+      if (_rowQ[_rk] === _rMe) delete _rowQ[_rk];
       done(); pendMark(pk, (e && e.message) ? String(e.message).slice(0, 120) : "no answer from the server");
       toast("Not synced yet - kept safe on this device, will retry.");
       if (!quiet) renderBg(); else syncBanner();
@@ -19472,7 +19484,8 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
         '<td style="text-align:left;padding:5px 6px 5px 0">' + esc(x.desc || x.code || "") +
           (x.job ? ' <span class="pill" style="background:#ede9fe;color:#5b21b6">job work</span>'
                  : (x.brand ? ' <span style="color:#94a3b8;font-size:12px">' + esc(x.brand) + '</span>' : '')) +
-          (_dEd && !x.job && tkIsTool({ code: x.code, desc: x.desc }) ? '<div style="margin-top:4px"><button class="btn sm ghost" data-act="hsb-tool" data-id="' + esc(c.id) + '" data-ix="' + x.ix + '" style="min-height:44px;font-size:12.5px">' + (x.incl ? 'Charge it' : 'Mark returnable') + '</button></div>' : '') +   /* 6.9.1187 */
+          (_dEd && !x.job && tkIsTool({ code: x.code, desc: x.desc }) ? '<label style="display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0;text-transform:none;font-size:13px;font-weight:600;cursor:pointer"><input type="checkbox" class="hsbret" data-k="' + x.ix + '"' + (x.incl ? ' checked' : '') + ' style="width:22px;height:22px;margin:0"/>Returnable</label>' : '') +
+          (_dEd && !x.job ? ' <button class="btn sm ghost" data-act="hsb-item" data-id="' + esc(c.id) + '" data-ix="' + x.ix + '" aria-label="Change this item" title="Wrong item or quantity? Change it, or take it off" style="min-height:44px;padding:4px 10px;font-size:12.5px;font-weight:600">&#9998; Change</button>' : '') +   /* 6.9.1190 */   /* 6.9.1187 */
           '</td>' +
         '<td style="padding:5px 6px">' + esc(String(x.qty)) + '</td>' +
         '<td style="padding:5px 6px;color:' + (x.disc > 0 ? '#94a3b8;text-decoration:line-through' : '#334155') + '">' + (x.incl ? '&mdash;' : money(x.rate)) + '</td>' +
@@ -19503,6 +19516,9 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
        "This delivery" rode in the same table and came out clipped to "Rs 17,77". The one
        number this screen exists for was the one number he could not read. */
     h += '</table></div>' +
+      (_dEd && priced.some(function (x) { return !x.job && tkIsTool({ code: x.code, desc: x.desc }); })   /* 6.9.1189 */
+        ? '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><button class="btn sm" data-act="hsb-tool" data-id="' + esc(c.id) + '" style="min-height:44px">Save returnable ticks</button>' +
+          '<span class="meta" style="font-size:12.5px">Ticked = our tool, no charge, to be returned. Not ticked = charged.</span></div>' : '') +
       '<div style="margin-top:8px;border-top:2px solid #cbd5e1;padding-top:7px">' +
       '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline">' +
         '<span style="font-size:12.5px;color:#475569">Goods</span>' +
@@ -34948,25 +34964,51 @@ function viewCatalogue() {
      One line at a time: which line, the right product, its quantity, and whether the statement
      names the change. The right product is priced at its catalogue rate; its discount is the
      line's own when the brand is the same, else the client's preset for the new brand. */
-  function modalItemFix(id, cl) {
+  function modalItemFix(id, cl, at, hsb) {   /* 6.9.1190 - at: the line tapped on the finalise sheet (hsb) */
     var c = (S.data.challans || []).filter(function (x) { return x.id === id; })[0];
     if (!c) return '<h2>Not found</h2><div class="foot"><button class="btn" data-act="close">Close</button></div>';
     var items = []; try { items = JSON.parse(c.itemsJson || "[]"); } catch (e) { items = []; }
     var opts = items.map(function (it, k) {
-      return '<option value="' + k + '">' + esc((k + 1) + ". " + String(it.desc || it.code || "") + " × " + (it.qty || 0)) + '</option>';
+      return '<option value="' + k + '"' + (k === at ? ' selected' : '') + '>' + esc((k + 1) + ". " + String(it.desc || it.code || "") + " × " + (it.qty || 0)) + '</option>';
     }).join("");
     return '<h2>Change an item &middot; ' + esc(c.challanNo || "") + '</h2>' +
       '<p class="sub">' + esc(cl || c.customerName || "") + (c.site ? ' &middot; ' + esc(c.site) : '') + '</p>' +
       '<label>Wrong item</label><select id="if_line" style="min-height:44px">' + opts + '</select>' +
-      '<label>Right product</label><input id="if_prod" list="prodlist" placeholder="Product code or name" style="min-height:44px"/>' + prodDatalist() +
+      '<label>Right product</label><input id="if_prod" list="prodlist" placeholder="' + (hsb ? "Leave blank to change only the quantity" : "Product code or name") + '" style="min-height:44px"/>' + prodDatalist() +
       '<label>Quantity</label><input id="if_qty" inputmode="decimal" placeholder="Same as before" style="min-height:44px"/>' +
       '<label>On the statement</label>' +
-      '<label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px;min-height:44px"><input type="radio" name="if_show" value="1" checked style="width:20px;height:20px"/>Show the change &mdash; the new item reads &ldquo;(in place of &hellip;)&rdquo;</label>' +
-      '<label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px;min-height:44px"><input type="radio" name="if_show" value="0" style="width:20px;height:20px"/>Don&rsquo;t show &mdash; the statement shows only the right item</label>' +
+      '<label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px;min-height:44px"><input type="radio" name="if_show" value="1"' + (hsb ? "" : " checked") + ' style="width:20px;height:20px"/>Show the change &mdash; the new item reads &ldquo;(in place of &hellip;)&rdquo;</label>' +
+      '<label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px;min-height:44px"><input type="radio" name="if_show" value="0"' + (hsb ? " checked" : "") + ' style="width:20px;height:20px"/>Don&rsquo;t show &mdash; the statement shows only the right item</label>' +
       '<label>Note (for you, optional)</label><input id="if_note" placeholder="e.g. wrong code picked" style="min-height:44px"/>' +
       '<div class="meta" style="font-size:12px;margin-top:6px">The old line is kept in the record. The total, the balance and the incentives follow the new item.</div>' +
-      '<div class="foot"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="ch-itemfix-save" data-id="' + esc(c.id) + '" data-n="' + esc(cl || "") + '">Change item</button></div>';
+      (hsb ? '<button class="btn sm ghost" data-act="hsb-item-off" data-id="' + esc(c.id) + '" style="min-height:44px;margin-top:10px;border-color:#fecaca;color:#b91c1c">Take this item off the challan</button>' : '') +
+      '<div class="foot"><button class="btn ghost" data-act="' + (hsb ? 'hsb-item-back" data-id="' + esc(c.id) : 'close') + '">' + (hsb ? 'Back' : 'Cancel') + '</button><button class="btn" data-act="ch-itemfix-save" data-hsb="' + (hsb ? 1 : 0) + '" data-id="' + esc(c.id) + '" data-n="' + esc(cl || "") + '">Change item</button></div>';
   }
+  /* 6.9.1190 - what is typed and ticked on the finalise sheet, kept while one line is put right. skip(el) = not kept */
+  function hsbKeyOf(e) { return e.id || JSON.stringify([e.name, e.type, e.dataset]); }
+  function hsbKeep() {
+    var o = {};
+    Array.prototype.forEach.call(document.querySelectorAll(".modal input, .modal select, .modal textarea"), function (e) { if (!e.classList.contains("hsbret")) o[hsbKeyOf(e)] = [e.value, e.checked]; });
+    return o;
+  }
+  function hsbBack(id, keep, skip) {
+    S.modal = modalAddToHisab(id); render();
+    Array.prototype.forEach.call(document.querySelectorAll(".modal input, .modal select, .modal textarea"), function (e) {
+      var v = (keep || {})[hsbKeyOf(e)]; if (!v || (skip && skip(e))) return;
+      if (e.type === "checkbox" || e.type === "radio") e.checked = v[1]; else e.value = v[0];
+    });
+    try { hsbDiscPaint(); } catch (e) { }
+    try { if (document.getElementById("hsb_extra")) hsbExtraPaint(); } catch (e) { }
+  }
+  function hsbRetDirty() { return Array.prototype.some.call(document.querySelectorAll(".hsbret"), function (e) { return e.checked !== e.defaultChecked; }); }
+  /* the quantity alone: same product, same rate; the first quantity stays on the line */
+  function itemQtyApply(c, k, qty, note, by, at) {
+    var items = []; try { items = JSON.parse(c.itemsJson || "[]"); } catch (e) { items = []; }
+    var old = items[k]; if (!old || !(qty > 0)) return null;
+    items[k] = Object.assign({}, old, { qty: qty, qwas: old.qwas || { qty: old.qty, at: at, by: by, note: note || "" } });
+    return items;
+  }
+  function itemsGross(L) { return L.reduce(function (a, l) { return a + (Number(l.qty) || 0) * (Number(l.rate) || 0); }, 0); }
   function itemFixApply(c, cl, k, p, qty, show, note, by, at) {
     var items = []; try { items = JSON.parse(c.itemsJson || "[]"); } catch (e) { items = []; }
     var old = items[k]; if (!old || !p) return null;
@@ -34994,22 +35036,6 @@ function viewCatalogue() {
       return it;
     });
     return { items: out, add: add, back: back };
-  }
-  /* 6.9.1188 - the tools tapped on one delivery, sent one save at a time. A reply carries the row as it was when it
-     was sent, so while a newer tap is waiting the newest row is put back over it. */
-  var _toolW = {};
-  function toolWant(id) { return _toolW[id] || (_toolW[id] = { w: {}, row: null, busy: 0 }); }
-  function toolSave(row) {
-    var q = toolWant(row.id), put = function () { var L = (S.data && S.data.challans) || []; for (var i = 0; i < L.length; i++) if (L[i] && L[i].id === row.id) { L[i] = Object.assign({}, L[i], { itemsJson: q.row.itemsJson, amount: q.row.amount }); break; } _ledCache = null; };
-    q.row = row; put();
-    if (q.busy) return;
-    q.busy = 1;
-    var go = function () {
-      var sent = q.row;
-      var next = function () { if (q.row !== sent) { put(); go(); return; } put(); delete _toolW[row.id]; };
-      save("challans", sent, true).then(next, next);
-    };
-    go();
   }
   function inclGoods(c, cl, items) { return pricedLines(Object.assign({}, c, { itemsJson: JSON.stringify(items) }), cl).reduce(function (a, x) { return a + x.amt; }, 0); }
   function modalIncl(id, cl) {
@@ -79705,28 +79731,48 @@ function viewCatalogue() {
       if (!roleIs("admin")) { toast("Only the owner marks an item as included in the project."); return; }
       S.modal = modalIncl(t.getAttribute("data-id") || "", t.getAttribute("data-n") || ""); render(); return;
     }
+    if (act === "hsb-item") {   /* 6.9.1190 - a wrong item seen while finalising */
+      if (!roleIs("admin")) { toast("Only the owner changes an item here."); return; }
+      if (hsbRetDirty()) { toast("Press \u201cSave returnable ticks\u201d first \u2014 a tick has changed and is not saved."); return; }
+      var _hc = (S.data.challans || []).filter(function (x) { return x.id === t.getAttribute("data-id"); })[0]; if (!_hc) { toast("That delivery is no longer in the book."); return; }
+      S._hsbKeep = hsbKeep();
+      S.modal = modalItemFix(_hc.id, _hc.customerName || "", Number(t.getAttribute("data-ix")), 1); render(); return;
+    }
+    if (act === "hsb-item-back") { hsbBack(t.getAttribute("data-id"), S._hsbKeep); return; }
+    if (act === "hsb-item-off") {
+      if (!roleIs("admin")) { toast("Only the owner changes an item here."); return; }
+      var _oc = (S.data.challans || []).filter(function (x) { return x.id === t.getAttribute("data-id"); })[0], _ok = Number(val("if_line")) || 0, _oi = _oc ? chItems(_oc) : [], _ol = _oi[_ok];
+      if (!_ol) { toast("That delivery is no longer in the book."); return; }
+      if (_oi.length < 2) { toast("It is the only item. Cancel the challan instead."); return; }
+      if ((S.data.returns || []).some(function (r) { return r && !isCancelled("returns", r.id) && String(r.challanNo || "") === String(_oc.challanNo) && _ol.code && chItems(r).some(function (i) { return String(i.code) === String(_ol.code); }); })) { toast("A return of this item is booked against this challan. It cannot be taken off."); return; }
+      var _on = Object.assign({}, _oc, { itemsJson: JSON.stringify(_oi.filter(function (x, k) { return k !== _ok; })) }); _on.amount = itemsGross(chItems(_on));
+      var _ono = lockRefusal("challans", _on); if (_ono) { toast(_ono); return; }
+      var _ow = String(val("if_note") || "").trim();
+      askSheet({ title: "Take this item off?", sub: esc(_oc.challanNo || "") + " \u00b7 " + esc(_oc.customerName || ""), body: '<div><b>' + esc(_ol.desc || _ol.code || "") + '</b> &times; ' + esc(qShow(_ol.qty)) + '</div><div class="meta" style="margin-top:8px">It leaves the challan, the bill and the stock count. The line is kept in the record.</div>', yes: "Take it off", no: "Keep it" }).then(function (yes) {
+        if (!yes) { hsbBack(_oc.id, S._hsbKeep); return; }
+        save("challans", _on, true);
+        try { auditFact("hisab:itemoff", String(_oc.id), { challan: String(_oc.challanNo || ""), client: _oc.customerName || "", line: _ok + 1, item: _ol, note: _ow }).catch(function () { }); } catch (e) { }
+        hsbBack(_oc.id, S._hsbKeep, function (e) { return /^hsbd_/.test(e.id); });   /* the lines below moved up one */
+        toast((_ol.desc || _ol.code) + " is off this challan.");
+      });
+      return;
+    }
     if (act === "hsb-tool") {   /* 6.9.1187 - one tool on the finalise sheet: returnable, or charged */
       if (!roleIs("admin")) { toast("Only the owner marks a tool returnable."); return; }
       var _tc = (S.data.challans || []).filter(function (x) { return x.id === t.getAttribute("data-id"); })[0];
       if (!_tc) { toast("That delivery is no longer in the book."); return; }
-      var _tk = Number(t.getAttribute("data-ix")), _ton = {}, _tit = chItems(_tc);
-      var _tw = toolWant(_tc.id);   /* 6.9.1188 - taps not yet answered by the server count too */
-      _tit.forEach(function (i, k) { if (_tw.w[k] !== undefined ? _tw.w[k] : (i && i.incl)) _ton[k] = 1; });
-      if (_ton[_tk]) { delete _ton[_tk]; _tw.w[_tk] = 0; } else { _ton[_tk] = 1; _tw.w[_tk] = 1; }
+      var _ton = {}; chItems(_tc).forEach(function (i, k) { if (i && i.incl) _ton[k] = 1; });
+      Array.prototype.forEach.call(document.querySelectorAll(".hsbret"), function (e) { var k = Number(e.getAttribute("data-k")); if (e.checked) _ton[k] = 1; else delete _ton[k]; });
       var _tr = inclApply(_tc, _ton, S.user || "", new Date().toISOString());
+      if (!_tr.add.length && !_tr.back.length) { toast("Nothing changed."); return; }
       var _tn = Object.assign({}, _tc, { itemsJson: JSON.stringify(_tr.items), amount: _tr.items.reduce(function (a, l) { return a + (Number(l.qty) || 0) * (Number(l.rate) || 0); }, 0) });
       var _tno = lockRefusal("challans", _tn); if (_tno) { toast(_tno); return; }
       var _tsum = function (z) { return pricedLines(z, z.customerName).reduce(function (a, x) { return a + x.amt; }, 0); }, _tb = _tsum(_tc), _ta = _tsum(_tn);
-      /* whatever is typed or ticked on the sheet stays */
-      var _tkey = function (e) { return e.id || JSON.stringify([e.name, e.type, e.dataset]); }, _tkeep = {};
-      Array.prototype.forEach.call(document.querySelectorAll(".modal input, .modal select, .modal textarea"), function (e) { _tkeep[_tkey(e)] = [e.value, e.checked]; });
-      toolSave(_tn);
+      var _tkeep = hsbKeep();
+      save("challans", _tn, true);
       try { auditFact("hisab:incl", String(_tc.id), { challan: String(_tc.challanNo || ""), client: _tc.customerName || "", delivered_only: _tr.add, charged_again: _tr.back, before: Math.round(_tb), after: Math.round(_ta) }).catch(function () { }); } catch (e) { }
-      S.modal = modalAddToHisab(_tc.id); render();
-      Array.prototype.forEach.call(document.querySelectorAll(".modal input, .modal select, .modal textarea"), function (e) { var v = _tkeep[_tkey(e)]; if (!v) return; if (e.type === "checkbox" || e.type === "radio") e.checked = v[1]; else e.value = v[0]; });
-      try { hsbDiscPaint(); } catch (e) { }
-      try { if (document.getElementById("hsb_extra")) hsbExtraPaint(); } catch (e) { }
-      toast((_tr.add.length ? "Returnable, no charge: " + _tr.add[0] : "Charged: " + _tr.back[0]) + " \u2014 goods " + money(_tb) + " \u2192 " + money(_ta));
+      hsbBack(_tc.id, _tkeep);
+      toast([_tr.add.length ? plural(_tr.add.length, "tool") + " returnable" : "", _tr.back.length ? plural(_tr.back.length, "tool") + " charged" : ""].filter(Boolean).join(", ") + " \u2014 goods " + money(_tb) + " \u2192 " + money(_ta));
       return;
     }
     if (act === "ch-incl-save") {
@@ -79754,20 +79800,24 @@ function viewCatalogue() {
       if (!_fx) { toast("That delivery is no longer in the book."); return; }
       var _fcl = t.getAttribute("data-n") || _fx.customerName || "", _fpd = String(val("if_prod") || "").trim();
       var _fp = PRODUCTS.filter(function (x) { return x.label === _fpd || x.code === _fpd; })[0];
-      if (!_fp) { toast("Pick the right product from the list."); return; }
+      var _fhs = t.getAttribute("data-hsb") === "1", _fq = qnum(val("if_qty")), _fqo = _fhs && !_fpd;   /* 6.9.1190 */
+      if (_fqo && !(_fq > 0)) { toast("Pick the right product, or type the right quantity."); return; }
+      if (!_fp && !_fqo) { toast("Pick the right product from the list."); return; }
       var _fk = Number(val("if_line")) || 0, _fsh = (document.querySelector('input[name="if_show"]:checked') || {}).value === "1";
       var _fbef = pricedLines(_fx, _fcl).reduce(function (a, x) { return a + x.amt; }, 0);
-      var _fit = itemFixApply(_fx, _fcl, _fk, _fp, qnum(val("if_qty")), _fsh, String(val("if_note") || "").trim(), S.user || "", new Date().toISOString());
+      var _fit = _fqo ? itemQtyApply(_fx, _fk, _fq, String(val("if_note") || "").trim(), S.user || "", new Date().toISOString()) : itemFixApply(_fx, _fcl, _fk, _fp, qnum(val("if_qty")), _fsh, String(val("if_note") || "").trim(), S.user || "", new Date().toISOString());
       if (!_fit) { toast("Could not change that line."); return; }
       var _fold = JSON.parse(_fx.itemsJson || "[]")[_fk] || {};
-      var _fnew = Object.assign({}, _fx, { itemsJson: JSON.stringify(_fit) });
+      var _fnew = Object.assign({}, _fx, { itemsJson: JSON.stringify(_fit), amount: itemsGross(_fit) });
+      if (_fqo) { _fp = { code: _fold.code || "", desc: (_fold.desc || _fold.code || "") + " \u00d7 " + qShow(_fq) }; _fsh = false; }
+      var _flk = lockRefusal("challans", _fnew); if (_flk) { toast(_flk); return; }
       var _faft = pricedLines(_fnew, _fcl).reduce(function (a, x) { return a + x.amt; }, 0);
       save("challans", _fnew);
       try { auditFact("hisab:itemfix", String(_fx.id), { challan: String(_fx.challanNo || ""), client: _fcl, line: _fk + 1,
         from: String(_fold.code || "") + " " + String(_fold.desc || ""), to: String(_fp.code) + " " + String(_fp.desc || ""),
         show: _fsh ? 1 : 0, before: Math.round(_fbef), after: Math.round(_faft) }).catch(function () { }); } catch (e) { }
-      S.modal = null; render();
-      toast("Changed to " + (_fp.desc || _fp.code) + " — lines " + money(_fbef) + " → " + money(_faft) + (_fsh ? ", shown on the statement." : ", not shown on the statement."));
+      if (_fhs) hsbBack(_fx.id, S._hsbKeep, _fqo ? null : function (e) { return e.id === "hsbd_" + _fk; }); else { S.modal = null; render(); }
+      toast("Changed to " + (_fp.desc || _fp.code) + " — lines " + money(_fbef) + " → " + money(_faft) + (_fqo ? "." : _fsh ? ", shown on the statement." : ", not shown on the statement."));
       return;
     }
     if (act === "rt-freight") {
@@ -81172,6 +81222,9 @@ function viewCatalogue() {
         render();
       });
       return;
+    }
+    if (act === "hsb-confirm" && hsbRetDirty()) {   /* 6.9.1189 */
+      toast("Press \u201cSave returnable ticks\u201d first \u2014 a tick has changed and is not saved."); return;
     }
     if (act === "hsb-confirm") {
       var hid = t.getAttribute("data-id");
