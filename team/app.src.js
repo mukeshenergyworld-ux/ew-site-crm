@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1190";   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1191";   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -4763,7 +4763,7 @@ window.addEventListener("beforeunload", function (ev) {
     for (i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].code.toLowerCase() === t) return PRODUCTS[i];
     var _now = String(codeNow(String(text || "").trim()));   /* 6.9.671 - a code it had before Tally's */
     if (_now !== String(text || "").trim()) for (i = 0; i < PRODUCTS.length; i++) if (String(PRODUCTS[i].code) === _now) return PRODUCTS[i];
-    return null;
+    return prodPick(text);   /* 6.9.1191 - a name with a line break in it */
   }
 
   /* ===== 6.9.671 / 1.122.0 - A PRODUCT'S OLD CODES  (Tally is the master for item codes) =====
@@ -4832,12 +4832,22 @@ window.addEventListener("beforeunload", function (ev) {
   }
 
   var PRODLIST_HTML = null;
+  /* 6.9.1191 - the product a typed or picked text stands for: its code, its label (spacing evened out), or the code in front of " - " */
+  function prodPick(v) {
+    var one = function (t) { return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }, t = one(v), i, c;
+    if (!t) return null;
+    for (i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].label === v || PRODUCTS[i].code === t) return PRODUCTS[i];
+    for (i = 0; i < PRODUCTS.length; i++) if (one(PRODUCTS[i].label) === t) return PRODUCTS[i];
+    c = t.indexOf(" - ") > 0 ? t.slice(0, t.indexOf(" - ")).toLowerCase() : t.toLowerCase();
+    var hit = PRODUCTS.filter(function (p) { return String(p.code || "").trim().toLowerCase() === c; });
+    return hit.length === 1 ? hit[0] : null;
+  }
   function prodDatalist() {
     /* 853 option nodes rebuilt on every keystroke was a big part of the lag on a phone.
        Build it once, reuse the string. */
     if (PRODLIST_HTML === null) {
       PRODLIST_HTML = '<datalist id="prodlist">' + PRODUCTS.map(function (p) {
-        return '<option value="' + esc(p.label) + '"></option>';
+        return '<option value="' + esc(String(p.label || "").replace(/\s+/g, " ").trim()) + '"></option>';
       }).join("") + '</datalist>';
     }
     return PRODLIST_HTML;
@@ -79799,7 +79809,7 @@ function viewCatalogue() {
       var _fx = (S.data.challans || []).filter(function (x) { return x.id === t.getAttribute("data-id"); })[0];
       if (!_fx) { toast("That delivery is no longer in the book."); return; }
       var _fcl = t.getAttribute("data-n") || _fx.customerName || "", _fpd = String(val("if_prod") || "").trim();
-      var _fp = PRODUCTS.filter(function (x) { return x.label === _fpd || x.code === _fpd; })[0];
+      var _fp = prodPick(_fpd);
       var _fhs = t.getAttribute("data-hsb") === "1", _fq = qnum(val("if_qty")), _fqo = _fhs && !_fpd;   /* 6.9.1190 */
       if (_fqo && !(_fq > 0)) { toast("Pick the right product, or type the right quantity."); return; }
       if (!_fp && !_fqo) { toast("Pick the right product from the list."); return; }
@@ -82114,7 +82124,7 @@ function viewCatalogue() {
          the server and falls through to the BASE rate, so the one item he singled out is the
          one item that does not move - and nothing on screen says so. */
       if (!(nAmt(pr2) > 0)) { toast("That new rate is not a number I can read: " + pr2); return; }
-      var pp2 = PRODUCTS.filter(function (p) { return p.label === pc || p.code === pc; })[0] || {};
+      var pp2 = prodPick(pc) || {};
       S.pr.brand = val("pr_brand"); S.pr.pct = val("pr_pct"); S.pr.from = val("pr_from"); S.pr.note = val("pr_note");
       S.pr.overrides.push({ code: pp2.code || pc, rate: pr2 });
       S.modal = modalPrice(); render();
@@ -83664,7 +83674,7 @@ function viewCatalogue() {
       altReadBack();
       var pd = val("alt_add"), pq = qnum(val("alt_addq"));   /* v6.9.303 */
       if (!pd || !pq) { toast("Pick a product and a quantity."); return; }
-      var pp = PRODUCTS.filter(function (x) { return x.label === pd || x.code === pd; })[0] || {};
+      var pp = prodPick(pd) || {};
       S.alt.rows.push({ code: pp.code || "", desc: pp.desc || pd, unit: pp.unit || "No's",
         was: 0, now: pq, note: "Added at site" });
       S.modal = modalAlter(); render(); return;
