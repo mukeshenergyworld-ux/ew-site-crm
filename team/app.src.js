@@ -449,7 +449,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1187";   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1188";   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -34994,6 +34994,22 @@ function viewCatalogue() {
       return it;
     });
     return { items: out, add: add, back: back };
+  }
+  /* 6.9.1188 - the tools tapped on one delivery, sent one save at a time. A reply carries the row as it was when it
+     was sent, so while a newer tap is waiting the newest row is put back over it. */
+  var _toolW = {};
+  function toolWant(id) { return _toolW[id] || (_toolW[id] = { w: {}, row: null, busy: 0 }); }
+  function toolSave(row) {
+    var q = toolWant(row.id), put = function () { var L = (S.data && S.data.challans) || []; for (var i = 0; i < L.length; i++) if (L[i] && L[i].id === row.id) { L[i] = Object.assign({}, L[i], { itemsJson: q.row.itemsJson, amount: q.row.amount }); break; } _ledCache = null; };
+    q.row = row; put();
+    if (q.busy) return;
+    q.busy = 1;
+    var go = function () {
+      var sent = q.row;
+      var next = function () { if (q.row !== sent) { put(); go(); return; } put(); delete _toolW[row.id]; };
+      save("challans", sent, true).then(next, next);
+    };
+    go();
   }
   function inclGoods(c, cl, items) { return pricedLines(Object.assign({}, c, { itemsJson: JSON.stringify(items) }), cl).reduce(function (a, x) { return a + x.amt; }, 0); }
   function modalIncl(id, cl) {
@@ -79694,8 +79710,9 @@ function viewCatalogue() {
       var _tc = (S.data.challans || []).filter(function (x) { return x.id === t.getAttribute("data-id"); })[0];
       if (!_tc) { toast("That delivery is no longer in the book."); return; }
       var _tk = Number(t.getAttribute("data-ix")), _ton = {}, _tit = chItems(_tc);
-      _tit.forEach(function (i, k) { if (i && i.incl) _ton[k] = 1; });
-      if (_ton[_tk]) delete _ton[_tk]; else _ton[_tk] = 1;
+      var _tw = toolWant(_tc.id);   /* 6.9.1188 - taps not yet answered by the server count too */
+      _tit.forEach(function (i, k) { if (_tw.w[k] !== undefined ? _tw.w[k] : (i && i.incl)) _ton[k] = 1; });
+      if (_ton[_tk]) { delete _ton[_tk]; _tw.w[_tk] = 0; } else { _ton[_tk] = 1; _tw.w[_tk] = 1; }
       var _tr = inclApply(_tc, _ton, S.user || "", new Date().toISOString());
       var _tn = Object.assign({}, _tc, { itemsJson: JSON.stringify(_tr.items), amount: _tr.items.reduce(function (a, l) { return a + (Number(l.qty) || 0) * (Number(l.rate) || 0); }, 0) });
       var _tno = lockRefusal("challans", _tn); if (_tno) { toast(_tno); return; }
@@ -79703,7 +79720,7 @@ function viewCatalogue() {
       /* whatever is typed or ticked on the sheet stays */
       var _tkey = function (e) { return e.id || JSON.stringify([e.name, e.type, e.dataset]); }, _tkeep = {};
       Array.prototype.forEach.call(document.querySelectorAll(".modal input, .modal select, .modal textarea"), function (e) { _tkeep[_tkey(e)] = [e.value, e.checked]; });
-      save("challans", _tn);
+      toolSave(_tn);
       try { auditFact("hisab:incl", String(_tc.id), { challan: String(_tc.challanNo || ""), client: _tc.customerName || "", delivered_only: _tr.add, charged_again: _tr.back, before: Math.round(_tb), after: Math.round(_ta) }).catch(function () { }); } catch (e) { }
       S.modal = modalAddToHisab(_tc.id); render();
       Array.prototype.forEach.call(document.querySelectorAll(".modal input, .modal select, .modal textarea"), function (e) { var v = _tkeep[_tkey(e)]; if (!v) return; if (e.type === "checkbox" || e.type === "radio") e.checked = v[1]; else e.value = v[0]; });
