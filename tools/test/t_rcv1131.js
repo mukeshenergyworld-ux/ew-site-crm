@@ -25,9 +25,17 @@ var ctx = {
   PRF_MAX_PHOTOS: 4,
   RCV_FULL: /(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(20\d\d)\s*[\/\-.]\s*(\d{1,4})(?!\d)/g
 };
-var F = new Function("ctx", "with (ctx) { " + ["rcfIndex", "rcvKey", "rcvBook", "rcvFromText", "rcvFromPaper", "rcvLooksChallan", "rcvIsBill", "rcvDecide", "rcvBatch"].map(fn).join("\n") +
+var F = new Function("ctx", "with (ctx) { " + ["rcfIndex", "rcvKey", "rcvBook", "rcvFromText", "rcvFromPaper", "rcvGuess", "rcvHas", "rcvLooksChallan", "rcvIsBill", "rcvDecide", "rcvBatch"].map(fn).join("\n") +
   " return { rcvDecide: rcvDecide, rcvFromText: rcvFromText, rcvBatch: rcvBatch }; }")(ctx);
 var D = F.rcvDecide;
+/* 6.9.1193 - "if its already attached, why showing here": his photo of 556, the number cut off at the edge */
+var it6 = JSON.stringify([{ code: "P-PERTAL.32" }, { code: "XLPE346" }, { code: "40010860" }, { code: "41610040" }, { code: "EBS32" }, { code: "54040300-I" }]), at = "2026-12-15T12:33:59Z",
+  sheet = "DELIVERY CHALLAN\nDELIVER TO\nNaveen Chokkar Ji - Naveen Properties\n1 HR PIPE 32 (P-PERTAL.32)\n2 XLPE AL WRAP 32/6 (XLPE346)\n3 HT ELBOW 40/87 Deg (40010860)\n4 HT END CAP 40 M (4161OO40)\n5 Bending Spring 32 E (EBS32)\nTotal items: 6";
+var X = { id: "n1", challanNo: "15/12/2026/556", customerName: "Naveen Chokkar Ji - Naveen Properties", status: "Received", createdAt: "2026-12-15T06:00:00Z", itemsJson: it6 }, CH = ctx.S.data.challans; CH.push(X);
+H.eq("not attached yet: it says which one it looks like, and does not attach by itself", D({ at: at }, sheet).why, "looks like 15/12/2026/556");
+PROOF.n1 = 1; H.ok("already attached: known, so it leaves the list", D({ at: at }, sheet).c === X && D({ at: at }, sheet).how === "items");
+H.ok("another client's sheet, an old photo, or too little read: nothing is guessed", !D({ at: at }, sheet.replace(/Naveen/g, "Somebody").replace("Chokkar", "Else").replace("Properties", "x")).c && !D({ at: "2026-12-29T12:00:00Z" }, sheet).c && !D({ at: at }, "Naveen Chokkar (EBS32) nothing else could be read on this sheet").c);
+CH.push(Object.assign({}, X, { id: "n2", challanNo: "14/12/2026/550", createdAt: "2026-12-14T06:00:00Z" })); H.eq("two deliveries with the same items: never guessed", D({ at: at }, sheet).why, "could not read the number"); CH.pop();
 H.ok("caption 537 picks …/537", (D({ caption: "537" }, null) || {}).c.id === "c2");
 H.ok("a reply with the full number wins over the caption", D({ caption: "537", replyNo: "12/12/2026/543" }, null).c.id === "c3");
 H.ok("an album photo takes the caption of its album", D({ mgCap: "Challan 528" }, null).c.id === "c4");

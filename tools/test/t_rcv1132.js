@@ -11,7 +11,7 @@ var ctx = {
     { id: "c7", challanNo: "12/12/2026/531", customerName: "Vijay Gupta", status: "Dispatched" } ] } },
   RCV_FULL: /(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(20\d\d)\s*[\/\-.]\s*(\d{1,4})(?!\d)/g
 };
-var F = new Function("ctx", "with (ctx) { " + ["rcfIndex", "rcvKey", "rcvBook", "rcvFromText", "rcvFromPaper", "rcvLooksChallan", "rcvDecide", "rcvQrNo"].map(fn).join("\n") +
+var F = new Function("ctx", "with (ctx) { " + ["rcfIndex", "rcvKey", "rcvBook", "rcvFromText", "rcvFromPaper", "rcvGuess", "rcvHas", "rcvLooksChallan", "rcvDecide", "rcvQrNo"].map(fn).join("\n") +
   " return { D: rcvDecide, Q: rcvQrNo }; }")(ctx);
 H.ok("the receipt QR (number alone) is read", F.Q("12/12/2026/537") === "12/12/2026/537");
 H.ok("the complaint QR's link gives the number too", F.Q("https://x.github.io/ew-site-crm/complaint/?ch=12%2F12%2F2026%2F537") === "12/12/2026/537");
