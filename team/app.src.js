@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1193";   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1194";   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -30575,6 +30575,16 @@ function viewCatalogue() {
       });
     });
   }
+  /* 6.9.1194 - the photos this page is reading. If the page goes away meanwhile they are handed back at the next check. */
+  var RCV_HELD = "ew_rcv_held", _rcvHeld = [];
+  function rcvHeldGone() {
+    if (!_rcvHeld.length) return;
+    try { localStorage.setItem(RCV_HELD, JSON.stringify(rcvHeldTake(true).concat(_rcvHeld).slice(-40))); } catch (e) { }
+  }
+  function rcvHeldTake(peek) {
+    var L = []; try { L = JSON.parse(localStorage.getItem(RCV_HELD) || "[]") || []; if (!peek) localStorage.removeItem(RCV_HELD); } catch (e) { }
+    return Array.isArray(L) ? L : [];
+  }
   function rcvAuto(manual) {
     if (_rcvBusy && Date.now() - _rcvBusyAt > 300000) _rcvBusy = false;
     if (manual) {
@@ -30588,12 +30598,15 @@ function viewCatalogue() {
     _rcvBusy = true; _rcvBusyAt = Date.now();
     var got = 0, nos = [], round = 0, unknown = null, last = {};
     var step = function () {
-      return api("rcvList", { max: 6 }).then(function (r) {
+      var free = rcvHeldTake();
+      return api("rcvList", { max: 6, free: free }).then(function (r) {
         if (r && /unknown action/i.test(String(r.error || ""))) { rcvMetaSet({ srv: 0, at: Date.now() }); return null; }
         if (!r || !r.ok) { rcvMetaSet({ srv: 1, at: Date.now(), err: String((r && r.error) || "the server did not answer") }); return null; }
         last = r; unknown = r.unknown || [];
         if (!(r.items || []).length) return null;
+        _rcvHeld = r.items.map(function (x) { return String(x.mid); });
         return rcvBatch(r.items).then(function (b) {
+          _rcvHeld = [];
           got += b.n; nos = nos.concat(b.nos);
           unknown = unknown.concat(b.marks.filter(function (x) { return x.st === "unknown"; }).map(function (x) { return { mid: x.mid, why: x.why, at: new Date().toISOString() }; }));
           if (r.more > 0 && ++round < 5) return step();
@@ -30621,6 +30634,7 @@ function viewCatalogue() {
   function rcvStartAuto() {
     if (_rcvTimer || !rcvCan()) return;
     _rcvTimer = setInterval(function () { if (!document.hidden) rcvAuto(false); }, 600000);
+    window.addEventListener("pagehide", rcvHeldGone);   /* 6.9.1194 */
     setTimeout(function () { rcvAuto(false); }, 15000);
   }
   function rcvStatusHtml() {
