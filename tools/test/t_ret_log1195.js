@@ -13,7 +13,7 @@ function run(role, only) {
     chProofAny: function () { return { has: false }; }, regCell: function () { return ""; }, esc: stub, regDMY: function () { return "24/12/2026"; }, regDate: stub, whoChip: stub, regDay: function () { return ""; },
     canApprove: function () { return role !== "sales"; }, canAttachProof: function () { return role !== "sales"; }, canFinalise: function () { return role === "admin"; }, roleIs: function (r) { return r === role; }, roleAny: function (l) { return l.indexOf(role) >= 0; },
     retStampPill: function () { return "STAMPED"; }, moneySgn: stub, moneyAscii: stub, money: stub, regBalColor: stub, returnNet: function (r) { return r.v; }, num: Number,
-    returnLines: function () { return [{ desc: "Pipe", code: "P1", qty: 2, rate: 10, disc: 5, amt: 19 }]; }, cxCardBtn: function () { return ""; }, plural: function (n, w) { return n + " " + w; }, regSwipe: function () { return ""; }, regHead: function () { return ""; } };
+    retWarn: function (r) { return r.id === "a" ? ["CHECK ME"] : r.id === "c" ? ["NOT ME"] : []; }, returnLines: function () { return [{ desc: "Pipe", code: "P1", qty: 2, rate: 10, disc: 5, amt: 19 }]; }, cxCardBtn: function () { return ""; }, plural: function (n, w) { return n + " " + w; }, regSwipe: function () { return ""; }, regHead: function () { return ""; } };
   return new Function("ctx", "with (ctx) {" + ["regRetNeed", "regRets", "regRetRow", "regRetOpen", "regRetCard"].map(fn).join("\n") + " return regRetCard(); }")(ctx);
 }
 var a = run("admin");
@@ -27,4 +27,20 @@ var r = run("admin", "ret"); H.ok("Returns shows the finished ones too, not the 
 var f = run("admin", "fin"); H.ok("Yet to finalise shows only the booked-in one", /RB\/R01/.test(f) && !/RA\/R01/.test(f));
 H.eq("Receipt pending stays about deliveries", run("admin", "rcpt"), "");
 H.ok("approving still asks first", /if \(rto === "Received"\) \{[\s\S]{0,400}askSheet/.test(src));
+H.ok("the warning stands on a waiting row, not on a finished one", /CHECK ME/.test(a) && !/NOT ME/.test(r));
+/* 6.9.1197 - the real check, on his two returns of 26 Dec: the same items on two clients */
+var six = JSON.stringify([{ code: "K1", desc: "Union", qty: 9 }, { code: "K2", desc: "Elbow", qty: 2 }]);
+var W = function (rets, id, chs, due) {
+  var isC = function () { return false; }, has = function (n) { return { has: function (x) { return x === n; } }; };
+  var DD = { challans: chs, returns: rets, payments: [], audit: [] };
+  return new Function("S", "returnNet", "codeNow", "returnLines", "famRow", "rtSupplied", "plural", "isCancelled", "clientLedger", "money", "var _rwC = {}, _rwK = ''; " + fn("retWarn") + " return retWarn;")({ data: DD }, function (r) { return r.v; }, function (c) { return c; },
+    function (r) { return JSON.parse(r.itemsJson); }, has, function (n) { var o = { sup: {}, ret: {}, any: false }; chs.forEach(function (c) { if (c.customerName === n) { o.any = true; JSON.parse(c.itemsJson).forEach(function (i) { o.sup[i.code] = (o.sup[i.code] || 0) + i.qty; }); } }); rets.forEach(function (c) { if (c.customerName === n) JSON.parse(c.itemsJson).forEach(function (i) { o.ret[i.code] = (o.ret[i.code] || 0) + i.qty; }); }); return o; },
+    function (n, w) { return n + " " + w; }, isC, function () { return { due: due }; }, function (v) { return "Rs " + v; })(rets.filter(function (x) { return x.id === id; })[0]).join(" / ");
+};
+var R1 = { id: "1", returnNo: "SAT/R01", customerName: "Satbir", status: "Raised", createdAt: "2026-12-26T07:06:00Z", itemsJson: six, v: 68313 }, R2 = Object.assign({}, R1, { id: "2", returnNo: "SW/R01", customerName: "Satywan", v: 100 }), CH = [{ customerName: "Satywan", itemsJson: six }];
+var w1 = W([R1, R2], "1", CH, 0); H.ok("no delivery, the twin and the credit are all said", /No delivery to Satbir/.test(w1) && /same items and quantities are on SW\/R01/.test(w1) && /owe him Rs 68313/.test(w1));
+H.eq("a good return says nothing", W([R2], "2", CH, 5000), "");
+H.ok("already approved: his balance before the credit is what counts", W([Object.assign({}, R2, { status: "Received" })], "2", CH, 4900) === "" && /more than he owes \(Rs 40\)/.test(W([Object.assign({}, R2, { status: "Received" })], "2", CH, -60)));
+H.ok("more back than given, and an item never given", /More coming back/.test(W([R2, Object.assign({}, R2, { id: "3", createdAt: "2026-11-01T00:00:00Z" })], "2", CH, 5000)) && /1 item never given to him: Elbow/.test(W([R2], "2", [{ customerName: "Satywan", itemsJson: JSON.stringify([{ code: "K1", qty: 9 }]) }], 5000)));
+H.ok("asked on approve and shown on the finalise sheet", /body: rWarn \+/.test(src) && /retStamp\(r\) \? "" : retWarnBox\(r\)/.test(src));
 H.done();
