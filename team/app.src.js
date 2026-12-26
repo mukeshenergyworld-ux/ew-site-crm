@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1192";   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1193";   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -30361,6 +30361,29 @@ function viewCatalogue() {
     if (seen.length) return { why: "read " + seen[0] + " but the client name on it did not match" };
     return null;
   }
+  /* 6.9.1193 - the number is cut off or unreadable, but the rest of the sheet is not: one delivery of the last days whose
+     client is named on it and most of whose item codes are printed on it. Never two: then nothing is said. */
+  function rcvGuess(it, text) {
+    var at = Date.parse(String((it && it.at) || "")); if (!at) return null;
+    var low = String(text || "").toLowerCase(), sq = low.replace(/[^a-z0-9]/g, "").replace(/o/g, "0").replace(/[il]/g, "1"); if (sq.length < 40) return null;
+    var L = [];
+    (S.data.challans || []).forEach(function (c) {
+      if (!c || /cancel|void|reject|draft/i.test(String(c.status || ""))) return;
+      var t = Date.parse(String(c.createdAt || "")); if (!t || t > at + 3600000 || at - t > 6 * 86400000) return;
+      var w = String(c.customerName || "").toLowerCase().split(/[^a-z0-9]+/).filter(function (x) { return x.length >= 4 && !/^(site|sector|town|model|panipat|sonipat|karnal)$/.test(x); });
+      if (!w.length || !w.some(function (x) { return low.indexOf(x) >= 0; })) return;
+      var its = []; try { its = JSON.parse(c.itemsJson || "[]") || []; } catch (e) { its = []; }
+      var seen = {}, codes = [];
+      its.forEach(function (i) { var k = String((i && i.code) || "").toLowerCase().replace(/[^a-z0-9]/g, "").replace(/o/g, "0").replace(/[il]/g, "1"); if (k.length >= 5 && !seen[k]) { seen[k] = 1; codes.push(k); } });
+      if (!codes.length) return;
+      var hit = codes.filter(function (k) { return sq.indexOf(k) >= 0; }).length;
+      if (hit >= Math.min(2, codes.length) && hit / codes.length >= 0.5) L.push({ c: c, p: hit / codes.length, n: hit });
+    });
+    L.sort(function (a, b) { return b.p - a.p || b.n - a.n; });
+    if (!L.length || (L[1] && L[1].p >= L[0].p - 0.2)) return null;
+    return L[0].c;
+  }
+  function rcvHas(c) { return !!(c && (challanProof(c.id) || rcfQueued()[c.id])); }
   function rcvLooksChallan(text) { return /deliver\w*\s*cha?l+an|challan/i.test(String(text || "")); }
   function rcvIsBill(text) { return /tax\s*invoice|\binvoice\s*(no|number|date)\b|e-?way\s*bill/i.test(String(text || "")); }
   /* one decision for one photo, given its words and what was read off it */
@@ -30372,6 +30395,8 @@ function viewCatalogue() {
     if (q) { var qa = rcvFromText(q[1]); if (qa && qa.c && /^\d{1,2}\s*\/\s*\d{1,2}\s*\/\s*20\d\d\s*\/\s*\d{1,4}$/.test(q[1].trim())) return { c: qa.c, how: "qr" }; }
     var b = rcvFromPaper(text.replace(/^QR:.*$/mg, ""));
     if (b && b.c) return { c: b.c, how: "read" };
+    var g = rcvGuess(it, text);   /* 6.9.1193 */
+    if (g) return rcvHas(g) ? { c: g, how: "items" } : { why: "looks like " + g.challanNo, ask: true };
     if (b && b.why) return { why: b.why, ask: true };
     /* 6.9.1179 - silence only for a paper that says it is a bill; a blurred or shaded challan reads as nothing at all, and was dropped without a word */
     return !rcvLooksChallan(text) && rcvIsBill(text) ? { skip: true } : { why: "could not read the number", ask: true };
@@ -30491,7 +30516,7 @@ function viewCatalogue() {
     /* 6.9.1132 - the QR first: exact, and no text reader needs to load at all */
     return rcvImg(blob).then(function (im) {
       return rcvQrRead(im).then(function (no) {
-        if (no && rcvDecide({}, "QR:" + no).c) return "QR:" + no;
+        if (no && (rcvDecide({}, "QR:" + no) || {}).c) return "QR:" + no;
         return rcvTess().then(function (wk) { return [wk, im, no]; });
       });
     }).then(function (a) {
@@ -30501,7 +30526,7 @@ function viewCatalogue() {
         if (i >= views.length) return all;
         return wk.recognize(views[i++]()).then(function (r) {
           var t = String((r && r.data && r.data.text) || ""); all += "\n" + t;
-          var d = rcvDecide({}, t); if (d && d.c) return all;
+          var d = rcvDecide({ at: it && it.at }, all); if (d && (d.c || /^looks like /.test(String(d.why)))) return all;
           return next();
         }, function () { return next(); });
       };
@@ -30524,7 +30549,7 @@ function viewCatalogue() {
         : rcvRead(blob, it).then(function (t) { return rcvDecide(it, t); }, function (e) { return { why: String((e && e.message) || "the photo could not be read"), ask: true, retry: /did not load/.test(String(e && e.message)) }; });
       return p.then(function (d) {
         if (d && d.c && blob) {
-          if (!groups[d.c.id]) { groups[d.c.id] = { c: d.c, files: [], mids: [], have: challanProof(d.c.id) }; order.push(d.c.id); }
+          if (!groups[d.c.id]) { groups[d.c.id] = { c: d.c, files: [], mids: [], have: challanProof(d.c.id), quiet: d.how === "items" }; order.push(d.c.id); }
           groups[d.c.id].files.push(blob); groups[d.c.id].mids.push(it.mid);
         } else if (d && d.retry) { /* left leased: the next check tries it again */ }
         else if (d && d.skip) marks.push({ mid: it.mid, st: "skip", note: "a bill, not a delivery challan" });
@@ -30536,7 +30561,7 @@ function viewCatalogue() {
       var q = rcfQueued(), todo = [], names = [];
       order.forEach(function (id) {
         var g = groups[id];
-        if (g.have || q[id]) { g.mids.forEach(function (m) { marks.push({ mid: m, st: "have", no: g.c.challanNo }); }); return; }
+        if (g.have || q[id]) { g.mids.forEach(function (m) { marks.push({ mid: m, st: "have", no: g.c.challanNo, quiet: g.quiet ? 1 : 0 }); }); return; }
         g.files = g.files.slice(0, PRF_MAX_PHOTOS); todo.push(g);
       });
       return new Promise(function (res) {
@@ -30582,6 +30607,8 @@ function viewCatalogue() {
         var seen = {}; unknown = (unknown || []).filter(function (x) { if (seen[x.mid]) return false; seen[x.mid] = 1; return true; });
         rcvMetaSet({ srv: 1, at: Date.now(), err: "", tgErr: String(last.tgErr || ""), chat: String(last.chat || ""), linked: !!last.linked, last: new Date().toISOString(), lastN: got, lastNos: nos.slice(0, 12), unknown: unknown.slice(-40) });
         S.rcvUnk = unknown;
+        _rcvBusy = true; _rcvBusyAt = Date.now();   /* 6.9.1193 */
+        rcvRecheck().then(function () { _rcvBusy = false; renderBg(); }, function () { _rcvBusy = false; });
       }
       if (manual || got) {
         var mm = rcvMeta();
@@ -30626,11 +30653,37 @@ function viewCatalogue() {
           (x.from ? ' &middot; ' + esc(x.from) : '') + (x.caption ? ' &middot; caption &ldquo;' + esc(x.caption) + '&rdquo;' : '') + ' &middot; <span style="color:#b45309">' + esc(x.why || x.note || "not identified") + '</span></div>' +
         (img ? '<img src="data:image/jpeg;base64,' + img + '" style="max-width:100%;max-height:320px;margin-top:6px;border-radius:8px;border:1px solid #e2e8f0"/>' :
           '<button class="btn sm ghost" data-act="rcv-show" data-mid="' + esc(x.mid) + '" style="min-height:44px;margin-top:6px">Show photo</button>') +
-        '<div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><input id="rcvno_' + esc(x.mid) + '" inputmode="numeric" placeholder="Challan no" style="font-size:14px;min-height:44px;max-width:180px"/>' +
+        '<div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><input id="rcvno_' + esc(x.mid) + '" inputmode="numeric" value="' + esc((String(x.why || x.note || "").match(/^looks like (\S+)/) || [])[1] || "") + '" placeholder="Challan no" style="font-size:14px;min-height:44px;max-width:180px"/>' +
           '<button class="btn sm" data-act="rcv-put" data-mid="' + esc(x.mid) + '" style="min-height:44px">Attach</button>' +
           '<button class="btn sm ghost" data-act="rcv-skip" data-mid="' + esc(x.mid) + '" style="min-height:44px">Not a challan</button></div></div>';
     }).join("") + '</div>';
     return h + '<div class="foot"><button class="btn ghost" data-act="close">Close</button></div>';
+  }
+  /* 6.9.1193 - the photos still waiting: a guess whose delivery has got its receipt since is settled; the ones never
+     looked at this way are read once more, two at a time */
+  function rcvRecheck() {
+    var L = (S.rcvUnk || rcvMeta().unknown || []).slice(), did = rcvMeta().looked || {}, marks = [], n = 0;
+    var off = function (mid, c) { marks.push({ mid: mid, st: "have", no: c.challanNo, quiet: 1, note: "already had a receipt" }); L = L.filter(function (y) { return String(y.mid) !== String(mid); }); };
+    L.slice().forEach(function (x) { var m = String(x.why || x.note || did[x.mid] || "").match(/^looks like (\S+)/), d = m && rcvFromText(m[1]); if (d && d.c && rcvHas(d.c)) off(x.mid, d.c); });
+    var todo = L.filter(function (x) { return did[x.mid] === undefined && x.at; }).slice(0, 2);
+    var one = function (i) {
+      if (i >= todo.length) return Promise.resolve();
+      var x = todo[i];
+      return api("rcvPhoto", { mid: x.mid }).then(function (r) {
+        if (!r || !r.ok || !r.b64) return;
+        return rcvRead(rcvBlob(r.b64, x.mid), x).then(function (t) {
+          var d = rcvDecide({ at: x.at }, t); did[x.mid] = String((d && d.why) || ""); n++;
+          if (d && d.c && rcvHas(d.c)) off(x.mid, d.c);
+          else if (d && (d.c || /^looks like /.test(String(d.why)))) { did[x.mid] = "looks like " + (d.c ? d.c.challanNo : String(d.why).slice(11)); L.forEach(function (y) { if (String(y.mid) === String(x.mid)) y.why = did[x.mid]; }); }
+        });
+      }).then(function () { return one(i + 1); }, function () { return one(i + 1); });
+    };
+    return one(0).then(function () {
+      L.forEach(function (y) { if (/^looks like /.test(String(did[y.mid] || ""))) y.why = did[y.mid]; });
+      if (marks.length) api("rcvMark", { marks: marks }).catch(function () { });
+      S.rcvUnk = L; rcvMetaSet({ unknown: L.slice(-40), looked: did });
+      return { off: marks.length, read: n };
+    });
   }
   function rcvUnkDrop(mid) {
     S.rcvUnk = (S.rcvUnk || rcvMeta().unknown || []).filter(function (x) { return String(x.mid) !== String(mid); });
@@ -30640,7 +30693,15 @@ function viewCatalogue() {
     var el = document.getElementById("rcvno_" + mid), v = el ? String(el.value || "").trim() : "";
     var d = rcvFromText(v);
     if (!d || !d.c) { toast(d && d.why ? d.why[0].toUpperCase() + d.why.slice(1) + "." : "Type the challan number."); return; }
-    if (challanProof(d.c.id) || rcfQueued()[d.c.id]) { toast(d.c.challanNo + " already has a receipt."); return; }
+    if (rcvHas(d.c)) {   /* 6.9.1193 - then the photo has nothing left to do here */
+      askSheet({ title: "Receipt already attached", sub: esc(d.c.challanNo) + " \u00b7 " + esc(d.c.customerName || ""),
+        body: '<div>This challan has its receipt. Take this photo off the list? Its red warning in Telegram goes too.</div>', yes: "Take it off", no: "Wrong number" }).then(function (yes) {
+        if (!yes) { S.modal = modalRcvUnk(); render(); return; }
+        api("rcvMark", { marks: [{ mid: mid, st: "have", no: d.c.challanNo, quiet: 1, note: "already had a receipt" }] }).catch(function () { });
+        rcvUnkDrop(mid); toast(d.c.challanNo + " already has its receipt \u2014 photo taken off the list.");
+      });
+      return;
+    }
     var go = function (b64) {
       var f = rcvBlob(b64, mid);
       rcfAttach([{ c: d.c, files: [f], have: null }], null, function (n) {
