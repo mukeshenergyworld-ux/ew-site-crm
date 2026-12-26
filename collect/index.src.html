@@ -209,7 +209,7 @@ table.ct td.wd{white-space:nowrap}
      Anyone else is refused at the door.
      ========================================================================== */
 
-  var APP_VERSION = "1.95.0";   /* 1.95.0 (24 Dec 2026) - with CRM 6.9.1186: a tool of ours on a challan reads "our tool, to be returned" and "Returnable". */ /* before: */   /* 1.92.0 (24 Dec 2026) - with CRM 6.9.1181: every payment line says the whole amount received, how much went to which site, and the remark written on it. */ /* before: */   /* 1.91.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.90.0 (22 Dec 2026) - with CRM 6.9.1177: a brand he ticked GST extra on a delivery (or in the client preset) carries its 18% here too. This app never read the tick, so it showed less than the account. */ /* before: */   /* 1.89.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.88.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.86.1 (17 Dec 2026) - GHP+ logo line now WATER & AIR SYSTEMS (was HOT WATER & PLUMBING) on PDFs, quotes, challans and QR centres */   /* 1.86.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.85.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.84.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 1.83.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.82.0 - 1.82.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app". The Tools button: every tool (where it is, counted, value, condition, make, serial, photo, full hand-over and damage history), Take / Give, damage / loss with photo, WhatsApp reminder for a tool held too long. 1.81.1 - 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "1.96.0";   /* 1.96.0 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 1.95.0 (24 Dec 2026) - with CRM 6.9.1186: a tool of ours on a challan reads "our tool, to be returned" and "Returnable". */ /* before: */   /* 1.92.0 (24 Dec 2026) - with CRM 6.9.1181: every payment line says the whole amount received, how much went to which site, and the remark written on it. */ /* before: */   /* 1.91.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.90.0 (22 Dec 2026) - with CRM 6.9.1177: a brand he ticked GST extra on a delivery (or in the client preset) carries its 18% here too. This app never read the tick, so it showed less than the account. */ /* before: */   /* 1.89.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.88.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.86.1 (17 Dec 2026) - GHP+ logo line now WATER & AIR SYSTEMS (was HOT WATER & PLUMBING) on PDFs, quotes, challans and QR centres */   /* 1.86.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.85.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.84.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 1.83.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.82.0 - 1.82.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app". The Tools button: every tool (where it is, counted, value, condition, make, serial, photo, full hand-over and damage history), Take / Give, damage / loss with photo, WhatsApp reminder for a tool held too long. 1.81.1 - 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* ===== MOBILE FIRST, ONE SEARCH  (CRM 6.9.1084 / Service 4.6.0 / Challan 1.172.0 / Collect 1.81.0, 1 Dec 2026) =====
      HIS WORDS: "make a standard rule that while registering anything or selecting anything it must be mobile no first to
      check duplicate entry strictly; can it be possible to take access of device contacts to select mobile no from them;
@@ -772,6 +772,35 @@ table.ct td.wd{white-space:nowrap}
     return /Android|iPhone|iPod/i.test(ua) || (/iPad|Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
   }
 
+  /* ===== 26 Dec 2026 - A BROWSER THAT CANNOT SAVE A FILE MADE IN THE PAGE =====
+     HIS WORDS, a second time: "hisab pdf not downloaded in android, its showing txt file only, fix this for all".
+     FOUND in the apps' own log: the phone was a vivo, in the phone maker's browser (its name says "Version/4.0" beside
+     Chrome - a web view, not Chrome). Such a browser drops the download of a blob without a word, and its share sheet's
+     "save" writes an empty "Text share_....txt". Taking the title off (16 Dec) could not cure that. There the file now
+     goes to our server (pdfHost, as the WhatsApp links do) and comes back as an ordinary https download. */
+  function dlWeak() {
+    var ua = String((navigator && navigator.userAgent) || "");
+    return /Android/i.test(ua) && /Version\/\d|; wv\)|VivoBrowser|MiuiBrowser|HeyTapBrowser|OppoBrowser|RealmeBrowser|HuaweiBrowser|UCBrowser|PHX\//i.test(ua);
+  }
+  function dlHostUrl(url) {   /* the file itself: this address is not caught by the Drive app */
+    var m = String(url || "").match(/\/d\/([A-Za-z0-9_-]{20,})/) || String(url || "").match(/[?&]id=([A-Za-z0-9_-]{20,})/);
+    return m ? "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download" : "";
+  }
+  function dlHost(blob, fname, type) {
+    return new Promise(function (go, no) {
+      if (typeof api !== "function") { no(new Error("this app has no server for files")); return; }
+      var r = new FileReader();
+      r.onerror = function () { no(new Error("the file could not be read")); };
+      r.onload = function () {
+        api("pdfHost", { pdfBase64: String(r.result || "").split(",")[1] || "", filename: fname, mime: String(type || "application/pdf").split(";")[0] }, 120000).then(function (x) {
+          var u = x && x.ok ? dlHostUrl(x.url) : ""; if (u) go(u); else no(new Error((x && x.error) || "the server gave no link"));
+        }, no);
+      };
+      r.readAsDataURL(blob);
+    });
+  }
+  function dlChromeLink() { return "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end"; }
+
   function dlPanel(blob, fname, ready) {
     try {
       if (!blob || !dlIsPhone()) return;
@@ -779,6 +808,7 @@ table.ct td.wd{white-space:nowrap}
       var type = blob.type || (/\.xlsx$/i.test(fname) ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : "application/pdf");
       var file = null; try { file = new File([blob], fname, { type: type }); } catch (e) { file = null; }
       var canSh = false; try { canSh = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canSh = false; }
+      var weak = dlWeak() || ready === "host", andr = /Android/i.test(String(navigator.userAgent || "")); if (weak) canSh = false;
       var url = URL.createObjectURL(blob);
       var box = document.createElement("div");
       box.id = "ewdl";
@@ -790,8 +820,8 @@ table.ct td.wd{white-space:nowrap}
       nm.textContent = (ready ? "Your file is ready \u2014 " : "\u2713 Downloaded \u2014 ") + fname;
       var where = document.createElement("div");
       where.setAttribute("style", "font-size:12.5px;color:#cbd5e1;margin-top:3px");
-      where.innerHTML = (ready ? "It took a moment to build. Tap <b>Download</b> to save it." : dlWhereSay()) + (!canSh ? "" : /Android/i.test(String(navigator.userAgent || ""))
-        ? " To put it in Drive or send it on WhatsApp, tap <b>Save to\u2026 / Send</b>."
+      where.innerHTML = (ready ? "It took a moment to build. Tap <b>Download</b> to save it." : dlWhereSay()) + (!canSh ? "" : andr
+        ? " To send it, tap <b>Send</b> and pick WhatsApp."
         : " To keep it in a folder of your choice, tap <b>Save to\u2026</b> and pick <b>Save to Files</b>.");
       var row = document.createElement("div");
       row.setAttribute("style", "display:flex;gap:8px;margin-top:9px;flex-wrap:wrap");
@@ -804,15 +834,42 @@ table.ct td.wd{white-space:nowrap}
         row.appendChild(b);
       };
       var close = function () { if (box.parentNode) box.parentNode.removeChild(box); setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { } }, 60000); };
+      if (weak) {   /* 26 Dec 2026 - see dlWeak */
+        var link = function (label, href, main) {
+          var l = document.createElement("a"); l.href = href; l.target = "_blank"; l.rel = "noopener"; l.textContent = label;
+          l.setAttribute("style", "display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;color:#fff;" +
+            "font:700 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;border:1px solid " + (main ? "#14b8a6" : "#475569") + ";background:" + (main ? "#0f766e" : "transparent") + ";flex:" + (main ? "1 1 auto" : "0 0 auto"));
+          row.appendChild(l); return l;
+        };
+        var run = function () {
+          row.innerHTML = ""; nm.textContent = "Getting it ready \u2014 " + fname;
+          where.textContent = "This phone\u2019s browser cannot save a file by itself, so it is coming from our server. A few seconds\u2026";
+          dlHost(blob, fname, type).then(function (u) {
+            nm.textContent = "Ready \u2014 " + fname; row.innerHTML = "";
+            where.innerHTML = "Tap <b>Download</b>. It goes to your phone\u2019s <b>Downloads</b> folder.";
+            link("Download", u, true); link("Send on WhatsApp", "https://wa.me/?text=" + encodeURIComponent(fname + "\n" + u)); link("Open app in Chrome", dlChromeLink()); btn("Close", false, close);
+          }, function (e) {
+            nm.textContent = "Not ready \u2014 " + fname; row.innerHTML = "";
+            where.textContent = "It could not be prepared: " + String((e && e.message) || e).slice(0, 140) + ". Try again, or open this app in Google Chrome.";
+            btn("Try again", true, run); link("Open app in Chrome", dlChromeLink()); btn("Close", false, close);
+          });
+        };
+        box.appendChild(nm); box.appendChild(where); box.appendChild(row); document.body.appendChild(box);
+        run(); setTimeout(function () { if (document.getElementById("ewdl") === box) close(); }, 600000);
+        return;
+      }
       if (ready) btn("Download", true, function () { dlBlob(blob, fname); nm.textContent = "\u2713 Downloaded \u2014 " + fname; where.innerHTML = dlWhereSay(); });
       btn("Open", !canSh && !ready, function () { var w = null; try { w = window.open(url, "_blank"); } catch (e) { w = null; } if (!w) { var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); } });   /* never navigate the app itself away */
-      if (canSh) btn("Save to… / Send", !ready, function () { navigator.share({ files: [file] }).then(close, function () { });   /* 6.9.1142 - no title: on Android a "Save" target took the title as text and saved an empty "Text share" file instead of the PDF */ });
+      if (canSh) btn(andr ? "Send" : "Save to\u2026 / Send", !ready && !andr, function () { navigator.share({ files: [file] }).then(close, function () { }); });   /* 6.9.1142 - no title; 26 Dec 2026 - on Android it is for sending, never called Save */
+      if (andr && typeof api === "function") btn("Not saved?", false, function () { dlPanel(blob, fname, "host"); });
       btn("Close", false, close);
       box.appendChild(nm); box.appendChild(where); box.appendChild(row);
       document.body.appendChild(box);
       setTimeout(function () { if (document.getElementById("ewdl") === box) close(); }, 60000);
     } catch (e) { }
   }
+
+  try { window.ewDlPanel = dlPanel; } catch (e) { }   /* the Tools sheet lives in its own block */
 
   function dlWhereSay() {
     var ua = String((navigator && navigator.userAgent) || "");
@@ -858,7 +915,8 @@ table.ct td.wd{white-space:nowrap}
     _pdfOutAt = now;
     if (dlIsPhone()) {   /* 6.9.703 - never jsPDF's save on a phone, and only inside a fresh tap */
       var _fn = String(fname || "document.pdf"), _bl = doc.output("blob");
-      if (dlFresh()) { dlBlob(_bl, _fn); dlPanel(_bl, _fn, false); } else dlPanel(_bl, _fn, true);
+      if (dlWeak()) dlPanel(_bl, _fn, false);
+      else if (dlFresh()) { dlBlob(_bl, _fn); dlPanel(_bl, _fn, false); } else dlPanel(_bl, _fn, true);
       return Promise.resolve(true);
     }
     doc.save(String(fname || "document.pdf"));
@@ -7234,6 +7292,8 @@ function cancelMap() {
       try {
         var blob = ewtReport(ym), a = document.createElement("a"), u = URL.createObjectURL(blob);
         a.href = u; a.download = "EW_Tools_" + ym + ".xlsx"; document.body.appendChild(a); a.click();
+        try { if (window.ewDlPanel) window.ewDlPanel(blob, "EW_Tools_" + ym + ".xlsx");   /* 26 Dec 2026 - a phone maker's own browser saves nothing a page makes */
+          else if (/Android/i.test(navigator.userAgent) && /Version\/\d|; wv\)|VivoBrowser|MiuiBrowser|HeyTapBrowser|UCBrowser/i.test(navigator.userAgent)) { T.msg = "This phone\u2019s browser cannot save files. Open this app in Google Chrome and download there."; draw(); return; } } catch (e) { }
         setTimeout(function () { try { URL.revokeObjectURL(u); a.remove(); } catch (e) { } }, 4000);
         T.msg = "EW_Tools_" + ym + ".xlsx downloaded - 4 sheets."; draw();
       } catch (e) { T.msg = "The Excel could not be made: " + (e && e.message || e); draw(); }
