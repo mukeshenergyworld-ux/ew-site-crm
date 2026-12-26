@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1194";   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1195";   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -35371,6 +35371,7 @@ function viewCatalogue() {
       if (_regRcpt[c.id]) nR++;
       if (!inHisab(c)) nF++;
     });
+    var nRet = 0; regRets().forEach(function (r) { var k = regRetNeed(r); if (k) nRet++; if (k === "fin") nF++; });   /* 6.9.1195 */
     var o = S.regOnly || "";
     var ob = function (v, label, n, ink) {
       return '<button class="btn sm ' + (o === v ? '' : 'ghost') + '" data-act="regx-only" data-v="' + v + '" style="min-height:44px' +
@@ -35381,7 +35382,73 @@ function viewCatalogue() {
       b("num", "By challan number") + b("client", "By client") + '</div>' +
       '<div class="row" style="gap:6px;flex-wrap:wrap;margin:0 0 8px;align-items:center">' +
       '<span style="font-size:12.5px;font-weight:700;color:#475569;min-width:42px">Only</span>' +
-      ob("", "All", 0) + ob("rcpt", "Receipt pending", nR, "#b91c1c") + ob("fin", "Yet to finalise", nF, "#b45309") + '</div>';
+      ob("", "All", 0) + ob("rcpt", "Receipt pending", nR, "#b91c1c") + ob("fin", "Yet to finalise", nF, "#b45309") + ob("ret", "Returns waiting", nRet, "#b45309") + '</div>';
+  }
+  /* ===== 6.9.1195 - MATERIAL RETURNS ON THE CHALLAN LOG =====
+     A return has its own number (R01), so it has no place on the running series and must never look like a gap in it:
+     it sits in its own table above. Approving is the move the app already had (goods counted back in, credit lands);
+     finalising is the owner's stamp. No new step, no change to when money moves. */
+  function regRetNeed(r) {
+    var st = String((r && r.status) || "Raised");
+    if (/cancel|reject/i.test(st)) return "";
+    if (st !== "Received") return "app";
+    return retStamp(r) ? "" : "fin";
+  }
+  function regRets() {
+    return ((S.data && S.data.returns) || []).filter(function (r) {
+      if (!r || isCancelled("returns", r.id) || /cancel|reject/i.test(String(r.status || ""))) return false;
+      var c = Object.assign({}, r, { challanNo: String(r.returnNo || "") + " " + String(r.challanNo || "") });
+      return regMine(c) && regPass(c);
+    }).sort(function (a, b) { return String(b.createdAt || "").localeCompare(String(a.createdAt || "")); });
+  }
+  function regRetRow(r, alt) {
+    var need = regRetNeed(r), bal = regBalances(String(r.customerName || "")), lim = Number(bal.terms.limit) || 0;
+    var pf = chProofAny(r).has, open = !!(S.rtExp && S.rtExp[r.id]), bg = need === "app" ? "#fffbeb" : (alt ? "#f8fafc" : "#fff");
+    var act = function (a, label, fill, extra) {
+      return '<button class="btn sm' + (fill ? '' : ' ghost') + '" data-act="' + a + '" data-id="' + esc(r.id) + '"' + (extra || '') + ' style="min-height:44px;padding:2px 10px;font-size:12.5px;font-weight:700' + (fill ? ';background:' + fill + ';border-color:' + fill : '') + '">' + label + '</button>';
+    };
+    var h = '<tr style="background:' + bg + '">' +
+      '<td style="' + regCell(";font-weight:800;color:#b45309") + '">RET</td>' +
+      '<td style="' + regCell(";line-height:1.35") + '">' + act("regx-ret", esc(r.returnNo || "no number") + (open ? " \u25b4" : " \u25be")) +
+        '<div style="font-size:12px;color:#64748b;margin-top:2px;white-space:nowrap">' + esc(regDMY(regDate(r)).replace(/\/(\d\d)(\d\d)$/, "/$2")) + (r.challanNo ? ' &middot; from ' + esc(r.challanNo) : '') + '</div></td>' +
+      '<td style="' + regCell(";min-width:120px;max-width:200px;white-space:normal;line-height:1.3") + '"><a href="#" data-act="ch-hisab" data-cl="' + esc(r.customerName || "") + '" style="font-weight:700;color:#0b3b36;text-decoration:none;word-break:break-word">' + esc(r.customerName || "\u2014") + '</a></td>' +
+      '<td style="' + regCell(";line-height:1.6;white-space:normal") + '">' + whoChip(r.createdBy) + regDay(r.createdAt) + ' <span style="color:#cbd5e1">&middot;</span> ' +
+        (need !== "app" ? whoChip(r.receivedBy) : canApprove() ? act("rt-move", "Approve", "#b45309", ' data-to="Received"') : '<span style="color:#b91c1c;font-size:12px">not approved</span>') +
+        (String(r.status) === "Picked up" ? ' <span style="font-size:12px;color:#64748b">picked up</span>' : '') + '</td>' +
+      '<td style="' + regCell(";line-height:1.6;white-space:normal") + '">' +
+        (pf ? '\u2713 <span style="font-size:12px;color:#64748b">slip in</span>' : need === "app" ? '<span style="font-size:12px;color:#64748b">slip after approval</span>' : canAttachProof() ? act("ch-proof", "Attach") : '<span style="color:#b45309">none</span>') + ' ' +
+        (retStamp(r) ? retStampPill(r) : need === "fin" ? (canFinalise() ? act("rt-final", "Finalise", "#0f766e") : '<span style="color:#b45309;font-size:12px">not finalised</span>') : '') + '</td>' +
+      '<td style="' + regCell(";text-align:right;font-weight:700;color:#0f766e") + '">' + moneySgn(-returnNet(r)) + '</td>' +
+      '<td style="' + regCell(";text-align:right;color:" + regBalColor(bal.due)) + '">' + moneySgn(bal.due) + (need === "app" ? ' <span style="font-size:12px;color:#b45309" title="this return is not on his account yet">*</span>' : '') + '</td>' +
+      '<td style="' + regCell(";text-align:right;color:#64748b") + '">' + (lim > 0 ? moneySgn(lim) : '<span style="font-size:12px">not set</span>') + '</td></tr>';
+    if (open) h += '<tr style="background:' + bg + '"><td colspan="8" style="padding:2px 6px 10px;border-top:0">' + regRetOpen(r) + '</td></tr>';
+    return h;
+  }
+  function regRetOpen(r) {
+    var L = returnLines(r), td = function (x, right) { return '<td style="' + regCell(";white-space:normal" + (right ? ";text-align:right" : "")) + '">' + x + '</td>'; };
+    var bits = [r.site ? "Site " + r.site : "", r.reason ? "Reason: " + r.reason : "", r.driver ? "Pickup " + r.driver + (r.vehicle ? " (" + r.vehicle + ")" : "") : "", num(r.freight) > 0 ? "Freight " + moneyAscii(num(r.freight)) : ""].filter(Boolean);
+    return '<div class="card" style="margin:0;padding:8px 10px">' + (bits.length ? '<div class="meta" style="font-size:12.5px;margin-bottom:6px">' + esc(bits.join(" \u00b7 ")) + '</div>' : '') +
+      '<div style="overflow-x:auto"><table style="border-collapse:collapse;min-width:100%"><tr>' + ["ITEM", "QTY", "RATE", "DISC", "CREDIT"].map(function (x, i) { return '<th style="padding:4px 7px;font-size:12px;color:#475569;text-align:' + (i ? "right" : "left") + '">' + x + '</th>'; }).join("") + '</tr>' +
+      L.map(function (x) { return '<tr>' + td(esc(x.desc) + (x.code ? ' <span style="font-size:12px;color:#64748b">' + esc(x.code) + '</span>' : '') + (x.est ? ' <span class="pill" style="font-size:12px" title="no earlier delivery found - today\'s price">today\u2019s price</span>' : '')) + td(esc(x.qty), 1) + td(moneySgn(x.rate), 1) + td(x.disc > 0 ? esc(x.disc) + '%' : '\u2014', 1) + td(moneySgn(x.amt), 1) + '</tr>'; }).join("") + '</table></div>' +
+      '<div class="acts" style="margin-top:8px;gap:6px;flex-wrap:wrap">' +
+        (roleAny(["admin", "accounts"]) ? '<button class="btn sm ghost" data-act="rt-freight" data-id="' + esc(r.id) + '" style="min-height:44px">' + (num(r.freight) > 0 ? "Change freight" : "Add freight") + '</button>' : '') +
+        (regRetNeed(r) === "fin" && roleIs("admin") ? '<button class="btn sm ghost" data-act="rt-unreceive" data-id="' + esc(r.id) + '" style="min-height:44px">Undo approval</button>' : '') + cxCardBtn("returns", r.id) + '</div></div>';
+  }
+  function regRetCard() {
+    var o = S.regOnly || "", all = regRets();
+    if (o === "rcpt") return "";
+    var list = o === "ret" ? all : all.filter(function (r) { var n = regRetNeed(r); return o === "fin" ? n === "fin" : !!n; });
+    if (!list.length) return o === "ret" ? '<div class="empty">No material return answers that filter.</div>' : "";
+    var nA = 0, nF = 0, tot = 0;
+    list.forEach(function (r) { var n = regRetNeed(r); if (n === "app") nA++; if (n === "fin") nF++; tot += returnNet(r); });
+    return '<div class="card" style="padding:8px 10px;border-color:#fdba74">' +
+      '<div style="font-weight:800;font-size:13.5px;margin-bottom:3px">Material returns <span style="font-weight:600;color:#64748b;font-size:12.5px">\u00b7 ' + plural(list.length, "return") + ' \u00b7 ' + moneySgn(-tot) + '</span>' +
+        (nA ? ' <span class="pill" style="background:#fed7aa;color:#7c2d12;font-size:12px">' + nA + ' to approve</span>' : '') + (nF ? ' <span class="pill" style="background:#ccfbf1;color:#0f766e;font-size:12px">' + nF + ' to finalise</span>' : '') + '</div>' +
+      '<div class="meta" style="font-size:12.5px;margin-bottom:5px">Approve only when the goods are back in the godown: the credit goes on his account at that moment. Then finalise.</div>' +
+      regSwipe("the amount, the balance and limit on a phone") +
+      '<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="regtbl" style="border-collapse:collapse;min-width:100%">' + regHead() +
+      list.map(function (r, i) { return regRetRow(r, i % 2 === 1); }).join("") + '</table></div>' +
+      (o ? '' : '<button class="btn sm ghost" data-act="regx-only" data-v="ret" style="min-height:44px;margin-top:6px">Show all ' + all.length + ' returns</button>') + '</div>';
   }
   function regClientGroups() {
     var cxId = {};
@@ -35663,6 +35730,8 @@ function viewCatalogue() {
     _regRcpt = regRcptMap();
     if (S.regOnly) filt = true;   /* a narrowed list hides the gap rows, like any filter */
     h += regByBar();
+    if (S.regOnly === "ret") return h + regRetCard();   /* 6.9.1195 */
+    h += regRetCard();
     h += regChaseBar();   /* 6.9.993 - the sheet the godown can work from */
     if (regByClient()) return h + regClientCard();
 
@@ -75014,6 +75083,7 @@ function viewCatalogue() {
       return;
     }
     if (act === "regx-by") { S.regBy = t.getAttribute("data-v") === "client" ? "client" : "num"; keepScroll = true; render(); return; }
+    if (act === "regx-ret") { S.rtExp = S.rtExp || {}; S.rtExp[id] = !S.rtExp[id]; keepScroll = true; render(); return; }   /* 6.9.1195 */
     if (act === "regx-only") { S.regOnly = t.getAttribute("data-v") || ""; keepScroll = true; render(); return; }
     if (act === "regx-sort") { S.regSort = t.getAttribute("data-v") || "last"; keepScroll = true; render(); return; }
     if (act === "regx-cl") {
