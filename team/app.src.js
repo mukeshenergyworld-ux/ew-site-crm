@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1195";   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1196";   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -35147,6 +35147,7 @@ function viewCatalogue() {
       '<p class="sub">' + esc(cl || c.customerName || "") + (c.site ? ' &middot; ' + esc(c.site) : '') + '</p>' +
       '<label>Wrong item</label><select id="if_line" style="min-height:44px">' + opts + '</select>' +
       '<label>Right product</label><input id="if_prod" list="prodlist" placeholder="' + (hsb ? "Leave blank to change only the quantity" : "Product code or name") + '" style="min-height:44px"/>' + prodDatalist() +
+      pkNewBtn("if", "", "", "", "+ Not in the list? Add a new product") +   /* 6.9.1196 */
       '<label>Quantity</label><input id="if_qty" inputmode="decimal" placeholder="Same as before" style="min-height:44px"/>' +
       '<label>On the statement</label>' +
       '<label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:14px;min-height:44px"><input type="radio" name="if_show" value="1"' + (hsb ? "" : " checked") + ' style="width:20px;height:20px"/>Show the change &mdash; the new item reads &ldquo;(in place of &hellip;)&rdquo;</label>' +
@@ -66047,7 +66048,24 @@ function viewCatalogue() {
     return '<div style="margin:10px 0 4px"><button class="btn sm ghost" data-act="pk-np" data-pre="' + esc(pre) + '" data-brand="' + esc(brand) +
       '" data-fam="' + esc(fam) + '" data-desc="' + esc(desc) + '" style="min-height:44px;border-style:dashed;border-color:#0f766e;color:#0f766e">' + esc(label) + '</button></div>';
   }
+  /* 6.9.1196 - from the Change item sheet: the name is what he typed (if it is not a product already), the brand and
+     unit are the wrong line's. The price is never filled in for him: the list takes the MRP, the line may be a net rate. */
+  function ifNewSeed() {
+    var sv = document.querySelector('[data-act="ch-itemfix-save"]'), c = sv && (S.data.challans || []).filter(function (x) { return x.id === sv.getAttribute("data-id"); })[0];
+    var L = []; try { L = JSON.parse((c && c.itemsJson) || "[]") || []; } catch (e) { L = []; }
+    var it = L[Number(val("if_line")) || 0] || {}, typed = String(val("if_prod") || "").trim();
+    if (typed && prodPick(typed)) typed = "";
+    return { brand: realBrand(it) || it.brand || "", desc: typed || String(it.desc || ""), unit: it.unit || "", rate: Number(it.rate) || 0 };
+  }
+  /* the new product, put in the box as if it had been picked from the list */
+  function ifNewDone(p) {
+    var dl = el("prodlist"); if (dl) dl.outerHTML = prodDatalist();
+    var b = el("if_prod"); if (!b || !p) return false;
+    b.value = String(p.label || p.code).replace(/\s+/g, " ").trim(); return true;
+  }
   function pkNewOpen(pre, brand, fam, desc) {
+    var seed = pre === "if" ? ifNewSeed() : null;
+    if (seed) { brand = seed.brand; desc = seed.desc; }
     var cv = brand, cat = "", m = {};
     var bp = brand ? brandProducts(brand) : [];
     if (bp.length) cv = bp[0].brand || brand;   /* the form lists brands as the price list spells them */
@@ -66055,14 +66073,14 @@ function viewCatalogue() {
     Object.keys(m).forEach(function (c) { if (!cat || m[c] > m[cat]) cat = c; });
     var famSp = fam; if (fam) bp.some(function (p) { if (famSame(p.family, fam)) { famSp = p.family; return true; } return false; });
     var old = el("pk_np"); if (old) old.parentNode.removeChild(old);
-    var html = modalProduct({ brand: cv, family: famSp, cat: cat, desc: desc || "" })
+    var html = modalProduct({ brand: cv, family: famSp, cat: cat, desc: desc || "", unit: (seed && seed.unit) || "" })
       .replace('data-act="close"', 'data-act="pk-np-close"')
       .replace('data-act="cat-save" data-new="1"', 'data-act="cat-save" data-new="1" data-ret="pk" data-pre="' + esc(pre) + '"');
     var d = document.createElement("div");
     d.id = "pk_np";
     d.style.cssText = "position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.45);overflow:auto;padding:16px";
     d.innerHTML = '<div class="modal" style="position:relative;max-width:640px;margin:0 auto;background:#fff;border-radius:14px;padding:16px 18px 20px">' +
-      '<div style="font-size:12.5px;color:#0f766e;margin-bottom:4px">Your ' + esc((PICKERS[pre] || {}).noun || "form") + ' stays open underneath \u2014 nothing on it changes.</div>' + html + '</div>';
+      '<div style="font-size:12.5px;color:#0f766e;margin-bottom:4px">Your ' + esc(seed ? "Change item sheet" : (PICKERS[pre] || {}).noun || "form") + ' stays open underneath \u2014 nothing on it changes.' + (seed && seed.rate > 0 ? ' On this challan the wrong item is at <b>' + money(seed.rate) + '</b> each.' : '') + '</div>' + html + '</div>';
     document.body.appendChild(d);
     setTimeout(function () { var c = el("p_code"); if (c) c.focus(); }, 60);
   }
@@ -75545,9 +75563,13 @@ function viewCatalogue() {
         if (r._specsDropped) setTimeout(function () { toast("Saved without the specifications \u2014 the server would not take them. Type them in the Product Catalog sheet, column L."); }, 3500);
         var _pkItem = catalogPatch(pForm);              /* v6.9.246 - no full re-download */
         if (t.getAttribute("data-ret") === "pk") {   /* 6.9.911 - back to the quote / challan it was added from */
-          var _pre = t.getAttribute("data-pre"), _z = pickState(_pre);
+          var _pre = t.getAttribute("data-pre"), _z = _pre === "if" ? null : pickState(_pre);
           pkNewClose();
           try { _pcbCache = null; _plcCache = null; } catch (eC) { }
+          if (_pre === "if") {   /* 6.9.1196 */
+            toast(ifNewDone(_pkItem) ? pc + " added to the price list and chosen \u2014 check the quantity, then tap Change item." : pc + " added to the price list.");
+            return;
+          }
           if (_z && _pkItem) { _z.q = ""; _z.brand = realBrand(_pkItem) || _pkItem.brand; _z.family = _pkItem.family; }
           try { repaintPick(_pre); } catch (eR) { renderBg(); }
           toast(pc + " added to the price list \u2014 set its quantity below.");
@@ -80044,7 +80066,7 @@ function viewCatalogue() {
       var _fp = prodPick(_fpd);
       var _fhs = t.getAttribute("data-hsb") === "1", _fq = qnum(val("if_qty")), _fqo = _fhs && !_fpd;   /* 6.9.1190 */
       if (_fqo && !(_fq > 0)) { toast("Pick the right product, or type the right quantity."); return; }
-      if (!_fp && !_fqo) { toast("Pick the right product from the list."); return; }
+      if (!_fp && !_fqo) { toast(_fpd ? "\u201c" + _fpd + "\u201d is not on the price list. Pick it from the list, or tap + Add a new product." : "Pick the right product from the list."); return; }
       var _fk = Number(val("if_line")) || 0, _fsh = (document.querySelector('input[name="if_show"]:checked') || {}).value === "1";
       var _fbef = pricedLines(_fx, _fcl).reduce(function (a, x) { return a + x.amt; }, 0);
       var _fit = _fqo ? itemQtyApply(_fx, _fk, _fq, String(val("if_note") || "").trim(), S.user || "", new Date().toISOString()) : itemFixApply(_fx, _fcl, _fk, _fp, qnum(val("if_qty")), _fsh, String(val("if_note") || "").trim(), S.user || "", new Date().toISOString());
