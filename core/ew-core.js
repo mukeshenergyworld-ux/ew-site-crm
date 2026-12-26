@@ -499,6 +499,35 @@
     return /Android|iPhone|iPod/i.test(ua) || (/iPad|Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
   }
 
+  /* ===== 26 Dec 2026 - A BROWSER THAT CANNOT SAVE A FILE MADE IN THE PAGE =====
+     HIS WORDS, a second time: "hisab pdf not downloaded in android, its showing txt file only, fix this for all".
+     FOUND in the apps' own log: the phone was a vivo, in the phone maker's browser (its name says "Version/4.0" beside
+     Chrome - a web view, not Chrome). Such a browser drops the download of a blob without a word, and its share sheet's
+     "save" writes an empty "Text share_....txt". Taking the title off (16 Dec) could not cure that. There the file now
+     goes to our server (pdfHost, as the WhatsApp links do) and comes back as an ordinary https download. */
+  function dlWeak() {
+    var ua = String((navigator && navigator.userAgent) || "");
+    return /Android/i.test(ua) && /Version\/\d|; wv\)|VivoBrowser|MiuiBrowser|HeyTapBrowser|OppoBrowser|RealmeBrowser|HuaweiBrowser|UCBrowser|PHX\//i.test(ua);
+  }
+  function dlHostUrl(url) {   /* the file itself: this address is not caught by the Drive app */
+    var m = String(url || "").match(/\/d\/([A-Za-z0-9_-]{20,})/) || String(url || "").match(/[?&]id=([A-Za-z0-9_-]{20,})/);
+    return m ? "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download" : "";
+  }
+  function dlHost(blob, fname, type) {
+    return new Promise(function (go, no) {
+      if (typeof api !== "function") { no(new Error("this app has no server for files")); return; }
+      var r = new FileReader();
+      r.onerror = function () { no(new Error("the file could not be read")); };
+      r.onload = function () {
+        api("pdfHost", { pdfBase64: String(r.result || "").split(",")[1] || "", filename: fname, mime: String(type || "application/pdf").split(";")[0] }, 120000).then(function (x) {
+          var u = x && x.ok ? dlHostUrl(x.url) : ""; if (u) go(u); else no(new Error((x && x.error) || "the server gave no link"));
+        }, no);
+      };
+      r.readAsDataURL(blob);
+    });
+  }
+  function dlChromeLink() { return "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end"; }
+
   function dlPanel(blob, fname, ready) {
     try {
       if (!blob || !dlIsPhone()) return;
@@ -506,6 +535,7 @@
       var type = blob.type || (/\.xlsx$/i.test(fname) ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : "application/pdf");
       var file = null; try { file = new File([blob], fname, { type: type }); } catch (e) { file = null; }
       var canSh = false; try { canSh = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canSh = false; }
+      var weak = dlWeak() || ready === "host", andr = /Android/i.test(String(navigator.userAgent || "")); if (weak) canSh = false;
       var url = URL.createObjectURL(blob);
       var box = document.createElement("div");
       box.id = "ewdl";
@@ -517,8 +547,8 @@
       nm.textContent = (ready ? "Your file is ready \u2014 " : "\u2713 Downloaded \u2014 ") + fname;
       var where = document.createElement("div");
       where.setAttribute("style", "font-size:12.5px;color:#cbd5e1;margin-top:3px");
-      where.innerHTML = (ready ? "It took a moment to build. Tap <b>Download</b> to save it." : dlWhereSay()) + (!canSh ? "" : /Android/i.test(String(navigator.userAgent || ""))
-        ? " To put it in Drive or send it on WhatsApp, tap <b>Save to\u2026 / Send</b>."
+      where.innerHTML = (ready ? "It took a moment to build. Tap <b>Download</b> to save it." : dlWhereSay()) + (!canSh ? "" : andr
+        ? " To send it, tap <b>Send</b> and pick WhatsApp."
         : " To keep it in a folder of your choice, tap <b>Save to\u2026</b> and pick <b>Save to Files</b>.");
       var row = document.createElement("div");
       row.setAttribute("style", "display:flex;gap:8px;margin-top:9px;flex-wrap:wrap");
@@ -531,15 +561,42 @@
         row.appendChild(b);
       };
       var close = function () { if (box.parentNode) box.parentNode.removeChild(box); setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { } }, 60000); };
+      if (weak) {   /* 26 Dec 2026 - see dlWeak */
+        var link = function (label, href, main) {
+          var l = document.createElement("a"); l.href = href; l.target = "_blank"; l.rel = "noopener"; l.textContent = label;
+          l.setAttribute("style", "display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;color:#fff;" +
+            "font:700 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;border:1px solid " + (main ? "#14b8a6" : "#475569") + ";background:" + (main ? "#0f766e" : "transparent") + ";flex:" + (main ? "1 1 auto" : "0 0 auto"));
+          row.appendChild(l); return l;
+        };
+        var run = function () {
+          row.innerHTML = ""; nm.textContent = "Getting it ready \u2014 " + fname;
+          where.textContent = "This phone\u2019s browser cannot save a file by itself, so it is coming from our server. A few seconds\u2026";
+          dlHost(blob, fname, type).then(function (u) {
+            nm.textContent = "Ready \u2014 " + fname; row.innerHTML = "";
+            where.innerHTML = "Tap <b>Download</b>. It goes to your phone\u2019s <b>Downloads</b> folder.";
+            link("Download", u, true); link("Send on WhatsApp", "https://wa.me/?text=" + encodeURIComponent(fname + "\n" + u)); link("Open app in Chrome", dlChromeLink()); btn("Close", false, close);
+          }, function (e) {
+            nm.textContent = "Not ready \u2014 " + fname; row.innerHTML = "";
+            where.textContent = "It could not be prepared: " + String((e && e.message) || e).slice(0, 140) + ". Try again, or open this app in Google Chrome.";
+            btn("Try again", true, run); link("Open app in Chrome", dlChromeLink()); btn("Close", false, close);
+          });
+        };
+        box.appendChild(nm); box.appendChild(where); box.appendChild(row); document.body.appendChild(box);
+        run(); setTimeout(function () { if (document.getElementById("ewdl") === box) close(); }, 600000);
+        return;
+      }
       if (ready) btn("Download", true, function () { dlBlob(blob, fname); nm.textContent = "\u2713 Downloaded \u2014 " + fname; where.innerHTML = dlWhereSay(); });
       btn("Open", !canSh && !ready, function () { var w = null; try { w = window.open(url, "_blank"); } catch (e) { w = null; } if (!w) { var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); } });   /* never navigate the app itself away */
-      if (canSh) btn("Save to… / Send", !ready, function () { navigator.share({ files: [file] }).then(close, function () { });   /* 6.9.1142 - no title: on Android a "Save" target took the title as text and saved an empty "Text share" file instead of the PDF */ });
+      if (canSh) btn(andr ? "Send" : "Save to\u2026 / Send", !ready && !andr, function () { navigator.share({ files: [file] }).then(close, function () { }); });   /* 6.9.1142 - no title; 26 Dec 2026 - on Android it is for sending, never called Save */
+      if (andr && typeof api === "function") btn("Not saved?", false, function () { dlPanel(blob, fname, "host"); });
       btn("Close", false, close);
       box.appendChild(nm); box.appendChild(where); box.appendChild(row);
       document.body.appendChild(box);
       setTimeout(function () { if (document.getElementById("ewdl") === box) close(); }, 60000);
     } catch (e) { }
   }
+
+  try { window.ewDlPanel = dlPanel; } catch (e) { }   /* the Tools sheet lives in its own block */
 
   function dlWhereSay() {
     var ua = String((navigator && navigator.userAgent) || "");
@@ -585,7 +642,8 @@
     _pdfOutAt = now;
     if (dlIsPhone()) {   /* 6.9.703 - never jsPDF's save on a phone, and only inside a fresh tap */
       var _fn = String(fname || "document.pdf"), _bl = doc.output("blob");
-      if (dlFresh()) { dlBlob(_bl, _fn); dlPanel(_bl, _fn, false); } else dlPanel(_bl, _fn, true);
+      if (dlWeak()) dlPanel(_bl, _fn, false);
+      else if (dlFresh()) { dlBlob(_bl, _fn); dlPanel(_bl, _fn, false); } else dlPanel(_bl, _fn, true);
       return Promise.resolve(true);
     }
     doc.save(String(fname || "document.pdf"));
