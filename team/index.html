@@ -749,6 +749,8 @@ window.addEventListener("beforeinstallprompt", function (e) {
       try {
         var blob = ewtReport(ym), a = document.createElement("a"), u = URL.createObjectURL(blob);
         a.href = u; a.download = "EW_Tools_" + ym + ".xlsx"; document.body.appendChild(a); a.click();
+        try { if (window.ewDlPanel) window.ewDlPanel(blob, "EW_Tools_" + ym + ".xlsx");   /* 26 Dec 2026 - a phone maker's own browser saves nothing a page makes */
+          else if (/Android/i.test(navigator.userAgent) && /Version\/\d|; wv\)|VivoBrowser|MiuiBrowser|HeyTapBrowser|UCBrowser/i.test(navigator.userAgent)) { T.msg = "This phone\u2019s browser cannot save files. Open this app in Google Chrome and download there."; draw(); return; } } catch (e) { }
         setTimeout(function () { try { URL.revokeObjectURL(u); a.remove(); } catch (e) { } }, 4000);
         T.msg = "EW_Tools_" + ym + ".xlsx downloaded - 4 sheets."; draw();
       } catch (e) { T.msg = "The Excel could not be made: " + (e && e.message || e); draw(); }
