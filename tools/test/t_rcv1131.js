@@ -28,6 +28,11 @@ var ctx = {
 var F = new Function("ctx", "with (ctx) { " + ["rcfIndex", "rcvKey", "rcvBook", "rcvFromText", "rcvFromPaper", "rcvGuess", "rcvHas", "rcvLooksChallan", "rcvIsBill", "rcvDecide", "rcvBatch"].map(fn).join("\n") +
   " return { rcvDecide: rcvDecide, rcvFromText: rcvFromText, rcvBatch: rcvBatch }; }")(ctx);
 var D = F.rcvDecide;
+/* 6.9.1194 - "10 receipt uploaded, action mention only for 5": photos in hand when the page closes are handed back */
+var LS = {}, HB = new Function("localStorage", "var RCV_HELD = 'h', _rcvHeld = ['168','169'];" + fn("rcvHeldGone") + fn("rcvHeldTake") + "return { gone: rcvHeldGone, take: rcvHeldTake, set: function (x) { _rcvHeld = x; } };")(
+  { getItem: function (k) { return LS[k] || null; }, setItem: function (k, v) { LS[k] = v; }, removeItem: function (k) { delete LS[k]; } });
+HB.gone(); H.eq("a page closed in the middle leaves its photos to be handed back", HB.take().join(), "168,169"); H.eq("once only", HB.take().length, 0);
+HB.set([]); HB.gone(); H.eq("a page closed with nothing in hand hands back nothing", HB.take().length, 0);
 /* 6.9.1193 - "if its already attached, why showing here": his photo of 556, the number cut off at the edge */
 var it6 = JSON.stringify([{ code: "P-PERTAL.32" }, { code: "XLPE346" }, { code: "40010860" }, { code: "41610040" }, { code: "EBS32" }, { code: "54040300-I" }]), at = "2026-12-15T12:33:59Z",
   sheet = "DELIVERY CHALLAN\nDELIVER TO\nNaveen Chokkar Ji - Naveen Properties\n1 HR PIPE 32 (P-PERTAL.32)\n2 XLPE AL WRAP 32/6 (XLPE346)\n3 HT ELBOW 40/87 Deg (40010860)\n4 HT END CAP 40 M (4161OO40)\n5 Bending Spring 32 E (EBS32)\nTotal items: 6";
@@ -74,6 +79,7 @@ F.rcvBatch([
   var src = js.replace(/\/\*[\s\S]*?\*\//g, " ");
   H.ok("the Telegram card sits under the folder card", /rcfStatusHtml\(\) \+ rcvStatusHtml\(\)/.test(src));
   H.ok("it starts with the other automatic checks", /rcvStartAuto\(\); \} catch/.test(src));
+  H.ok("the next check sends them to the server", /api\("rcvList", \{ max: 6, free: free \}\)/.test(src) && /addEventListener\("pagehide", rcvHeldGone\)/.test(src));
   H.ok("only the owner and accounts run it", /function rcvCan\(\) \{ return roleAny\(\["admin", "accounts"\]\); \}/.test(src));
   H.ok("no bot token anywhere in the app", !/api\.telegram\.org\/bot/.test(src.slice(src.indexOf("RECEIPTS FROM THE TELEGRAM GROUP") - 500)));
   H.done();
