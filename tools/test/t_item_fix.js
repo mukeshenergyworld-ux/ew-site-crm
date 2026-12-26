@@ -35,6 +35,17 @@ var PP = new Function("PRODUCTS", "codeNow", fn("prodPick") + fn("findProduct") 
 var box = PR[0].label.replace(/[\r\n]/g, "");
 H.ok("a picked name with a line break in it is found", PP.p(box) === PR[0] && PP.f(box) === PR[0] && PP.p("93013371 - Grundfos SCALA 2: VFD based \u2600 Constant Pressure") === PR[0]);
 H.ok("the code alone, the twin, a code with a dash; a wrong text finds nothing", PP.p("93013371") === PR[0] && PP.p(PR[1].label) === PR[1] && PP.p("X - 1") === PR[2] && PP.p("Grundfos") === null && PP.p("") === null && PP.f("nothing") === null);
+/* 6.9.1196 - "make provision to add product at this stage also": the seed of the form, and the way back */
+(function () {
+  var V = { if_line: "0", if_prod: "Grundfos CM1-45 24 L" }, E = { prodlist: {}, if_prod: { value: "" } }, P = [{ code: "A1", label: "A1 - Pipe  32", desc: "Pipe" }];
+  var N = new Function("S", "PRODUCTS", "val", "el", "document", "realBrand", "prodDatalist", fn("prodPick") + fn("ifNewSeed") + fn("ifNewDone") + " return { seed: ifNewSeed, done: ifNewDone, pick: prodPick };")(
+    { data: { challans: [{ id: "c1", itemsJson: JSON.stringify([{ code: "X-1", desc: "presar pump", unit: "No's", qty: 1, rate: 100000, brand: "Grundfos" }]) }] } }, P,
+    function (k) { return V[k]; }, function (k) { return E[k]; }, { querySelector: function () { return { getAttribute: function () { return "c1"; } }; } }, function () { return ""; }, function () { return "LIST"; });
+  var s = N.seed(); H.ok("new product form: what he typed, the wrong line's brand and unit", s.desc === "Grundfos CM1-45 24 L" && s.brand === "Grundfos" && s.unit === "No's" && s.rate === 100000);
+  V.if_prod = "A1"; H.eq("a product already chosen is not copied as the new name", N.seed().desc, "presar pump");
+  P.push({ code: "98", label: "98 - Grundfos\nCM1-45", desc: "x" }); N.done(P[1]);
+  H.ok("saved: it is in the box and reads back as that product", E.prodlist.outerHTML === "LIST" && N.pick(E.if_prod.value) === P[1]);
+})();
 /* the real save(), three quick changes of one row, a slow server */
 var wire = [], D = { challans: [{ id: "q", itemsJson: "0" }] }, noop = function () { };
 var ctx = new Proxy({ S: { data: D, pending: 0 }, _inFlight: {}, _pkSeq: 0, Date: Date, Promise: Promise, Object: Object, Math: Math, String: String, JSON: JSON, setTimeout: setTimeout, isNaN: isNaN, console: console, undefined: undefined, _rowQ: {},
