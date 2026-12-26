@@ -13,14 +13,16 @@ function run(role, only) {
     chProofAny: function () { return { has: false }; }, regCell: function () { return ""; }, esc: stub, regDMY: function () { return "24/12/2026"; }, regDate: stub, whoChip: stub, regDay: function () { return ""; },
     canApprove: function () { return role !== "sales"; }, canAttachProof: function () { return role !== "sales"; }, canFinalise: function () { return role === "admin"; }, roleIs: function (r) { return r === role; }, roleAny: function (l) { return l.indexOf(role) >= 0; },
     retStampPill: function () { return "STAMPED"; }, moneySgn: stub, moneyAscii: stub, money: stub, regBalColor: stub, returnNet: function (r) { return r.v; }, num: Number,
-    retWarn: function (r) { return r.id === "a" ? ["CHECK ME"] : r.id === "c" ? ["NOT ME"] : []; }, returnLines: function () { return [{ desc: "Pipe", code: "P1", qty: 2, rate: 10, disc: 5, amt: 19 }]; }, cxCardBtn: function () { return ""; }, plural: function (n, w) { return n + " " + w; }, regSwipe: function () { return ""; }, regHead: function () { return ""; } };
-  return new Function("ctx", "with (ctx) {" + ["regRetNeed", "regRets", "regRetRow", "regRetOpen", "regRetCard"].map(fn).join("\n") + " return regRetCard(); }")(ctx);
+    retWarn: function (r) { return r.id === "a" ? ["CHECK ME"] : r.id === "c" ? ["NOT ME"] : []; }, returnLines: function () { return [{ desc: "Pipe", code: "P1", qty: 2, rate: 10, disc: 5, amt: 19 }]; }, cxCardBtn: function () { return ""; }, cxAsk: function () { return null; }, cxOwn: function () { return role === "admin"; }, canAskCancel: function () { return role !== "admin"; }, plural: function (n, w) { return n + " " + w; }, regSwipe: function () { return ""; }, regHead: function () { return ""; } };
+  return new Function("ctx", "with (ctx) {" + ["regRetNeed", "regCx", "regRets", "regRetRow", "regRetOpen", "regRetCard"].map(fn).join("\n") + " return regRetCard(); }")(ctx);
 }
 var a = run("admin");
 H.ok("owner: the raised one has Approve, which is the goods-back move", /data-act="rt-move" data-id="a" data-to="Received"/.test(a));
 H.ok("owner: the one booked in has Finalise and Attach", /data-act="rt-final" data-id="b"/.test(a) && /data-act="ch-proof" data-id="b"/.test(a));
 H.ok("finished and cancelled ones are not in the waiting list", !/RC\/R01|RD\/R01/.test(a) && /Show all 3 returns/.test(a));
 H.ok("opened, it shows its lines", /Pipe/.test(a));
+H.ok("Cancel on both waiting rows, none on a finished one", (a.match(/data-act="cx-open" data-tab="returns"/g) || []).length === 2 && !/cx-open" data-tab="returns" data-id="c"/.test(run("admin", "ret")));
+H.ok("others can only ask", /Ask to cancel/.test(run("accounts")) && !/>Cancel</.test(run("accounts")));
 var ac = run("accounts"); H.ok("accounts may approve, never finalise", /rt-move/.test(ac) && !/rt-final/.test(ac));
 var sa = run("sales"); H.ok("an executive sees them with no buttons", /RA\/R01/.test(sa) && !/rt-move|rt-final|ch-proof|rt-freight/.test(sa));
 var r = run("admin", "ret"); H.ok("Returns shows the finished ones too, not the cancelled", /RC\/R01/.test(r) && /STAMPED/.test(r) && !/RD\/R01/.test(r));
@@ -42,5 +44,22 @@ var w1 = W([R1, R2], "1", CH, 0); H.ok("no delivery, the twin and the credit are
 H.eq("a good return says nothing", W([R2], "2", CH, 5000), "");
 H.ok("already approved: his balance before the credit is what counts", W([Object.assign({}, R2, { status: "Received" })], "2", CH, 4900) === "" && /more than he owes \(Rs 40\)/.test(W([Object.assign({}, R2, { status: "Received" })], "2", CH, -60)));
 H.ok("more back than given, and an item never given", /More coming back/.test(W([R2, Object.assign({}, R2, { id: "3", createdAt: "2026-11-01T00:00:00Z" })], "2", CH, 5000)) && /1 item never given to him: Elbow/.test(W([R2], "2", [{ customerName: "Satywan", itemsJson: JSON.stringify([{ code: "K1", qty: 9 }]) }], 5000)));
+/* 6.9.1198 - "put all yet to finalized on top, once finalized will show as per serial no" */
+var fin = { x: 1 }, T = function (R) { var yes = function () { return true; }; return new Function("regMine", "regPass", "regOnlyPass", "inHisab", fn("regTopRows") + " return regTopRows;")(yes, yes, yes, function (c) { return !!fin[c.id]; })(R).map(function (x) { return x.c.id; }).join(); };
+var RR = { line: [{ n: 3, chs: [{ id: "z" }] }, { n: 2, chs: [{ id: "x" }] }, { n: 9, gap: true }, { n: 8, cx: true, chs: [{ id: "k" }] }, { n: 1, chs: [{ id: "y" }] }], old: [{ id: "o" }] };
+H.eq("on top: the open ones, latest first, then the old book; no gap, no cancelled", T(RR), "z,y,o"); fin.z = 1; H.eq("finalised: it leaves the top", T(RR), "y,o");
+H.ok("and only finalised ones are drawn on the series and the old book", (src.match(/filter\(regOnlyPass\)\.filter\(function \(c\) \{ return inHisab\(c\); \}\)/g) || []).length === 2);
+/* 6.9.1198 - not on the price list */
+var off = new Function("S", "PRODUCTS", "isCancelled", "regMine", "regPass", "chItems", "isJobLine", "isManualLine", "codeNow", fn("regOffList") + " return regOffList();")(
+  { data: { challans: [{ id: "1", createdAt: "2", items: [{ code: "A1", desc: "on" }, { code: "X-9", desc: "pump" }, { code: "OLD", desc: "renamed" }, { code: "X-8", desc: "shop", local: 1 }, { job: true, desc: "work" }] }, { id: "2", createdAt: "1", items: [{ code: "ZZ", desc: "never added" }] }] } },
+  [{ code: "a1" }, { code: "NEW" }], function () { return false; }, function () { return true; }, function () { return true; }, function (c) { return c.items; }, function (l) { return !!l.job; }, function () { return false; }, function (c) { return c === "OLD" ? "NEW" : c; });
+H.eq("only what is typed by hand or never added; not renamed codes, job work or market buys", off.map(function (o) { return o.l.desc + o.ix; }).join(), "pump1,never added0");
+/* Challan 1.199.0 - the same check where the return is made */
+var csrc = H.read("challan"), cfn = function (n) { return H.fnOf(csrc, n); };
+var CW = function (z, chs, rets) { return new Function("S", "codeNow", "num", "stkBom", "stkExpand", "stkChDead", "chItems", "returns", "isCancelled", cfn("rtWarn") + " return rtWarn;")({ data: { challans: chs } }, function (c) { return c; }, Number, function () { return {}; }, function () { return []; }, function () { return false; }, function (c) { return JSON.parse(c.itemsJson); }, function () { return rets; }, function () { return false; })(z).join(" / "); };
+var now = new Date().toISOString(), itm = JSON.parse(six), w2 = CW({ client: "Satbir", items: itm }, CH, [{ id: "9", returnNo: "SW/R01", customerName: "Satywan", createdAt: now, itemsJson: six }]);
+H.ok("Challan app: wrong client and the same items just returned are said", /No delivery to Satbir/.test(w2) && /SW\/R01/.test(w2));
+H.eq("Challan app: a good return says nothing", CW({ client: "Satywan", items: itm }, CH, []), "");
+H.ok("Challan app: more than given counts what came back before", /More coming back/.test(CW({ client: "Satywan", items: [itm[0]] }, CH, [{ id: "9", customerName: "Satywan", createdAt: "2026-01-01T00:00:00Z", itemsJson: six }])));
 H.ok("asked on approve and shown on the finalise sheet", /body: rWarn \+/.test(src) && /retStamp\(r\) \? "" : retWarnBox\(r\)/.test(src));
 H.done();
