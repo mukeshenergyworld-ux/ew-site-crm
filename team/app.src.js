@@ -167,6 +167,35 @@
     return /Android|iPhone|iPod/i.test(ua) || (/iPad|Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1);
   }
 
+  /* ===== 26 Dec 2026 - A BROWSER THAT CANNOT SAVE A FILE MADE IN THE PAGE =====
+     HIS WORDS, a second time: "hisab pdf not downloaded in android, its showing txt file only, fix this for all".
+     FOUND in the apps' own log: the phone was a vivo, in the phone maker's browser (its name says "Version/4.0" beside
+     Chrome - a web view, not Chrome). Such a browser drops the download of a blob without a word, and its share sheet's
+     "save" writes an empty "Text share_....txt". Taking the title off (16 Dec) could not cure that. There the file now
+     goes to our server (pdfHost, as the WhatsApp links do) and comes back as an ordinary https download. */
+  function dlWeak() {
+    var ua = String((navigator && navigator.userAgent) || "");
+    return /Android/i.test(ua) && /Version\/\d|; wv\)|VivoBrowser|MiuiBrowser|HeyTapBrowser|OppoBrowser|RealmeBrowser|HuaweiBrowser|UCBrowser|PHX\//i.test(ua);
+  }
+  function dlHostUrl(url) {   /* the file itself: this address is not caught by the Drive app */
+    var m = String(url || "").match(/\/d\/([A-Za-z0-9_-]{20,})/) || String(url || "").match(/[?&]id=([A-Za-z0-9_-]{20,})/);
+    return m ? "https://drive.usercontent.google.com/download?id=" + m[1] + "&export=download" : "";
+  }
+  function dlHost(blob, fname, type) {
+    return new Promise(function (go, no) {
+      if (typeof api !== "function") { no(new Error("this app has no server for files")); return; }
+      var r = new FileReader();
+      r.onerror = function () { no(new Error("the file could not be read")); };
+      r.onload = function () {
+        api("pdfHost", { pdfBase64: String(r.result || "").split(",")[1] || "", filename: fname, mime: String(type || "application/pdf").split(";")[0] }, 120000).then(function (x) {
+          var u = x && x.ok ? dlHostUrl(x.url) : ""; if (u) go(u); else no(new Error((x && x.error) || "the server gave no link"));
+        }, no);
+      };
+      r.readAsDataURL(blob);
+    });
+  }
+  function dlChromeLink() { return "intent://" + location.host + location.pathname + "#Intent;scheme=https;package=com.android.chrome;end"; }
+
   function dlPanel(blob, fname, ready) {
     try {
       if (!blob || !dlIsPhone()) return;
@@ -174,6 +203,7 @@
       var type = blob.type || (/\.xlsx$/i.test(fname) ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" : "application/pdf");
       var file = null; try { file = new File([blob], fname, { type: type }); } catch (e) { file = null; }
       var canSh = false; try { canSh = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) { canSh = false; }
+      var weak = dlWeak() || ready === "host", andr = /Android/i.test(String(navigator.userAgent || "")); if (weak) canSh = false;
       var url = URL.createObjectURL(blob);
       var box = document.createElement("div");
       box.id = "ewdl";
@@ -185,8 +215,8 @@
       nm.textContent = (ready ? "Your file is ready \u2014 " : "\u2713 Downloaded \u2014 ") + fname;
       var where = document.createElement("div");
       where.setAttribute("style", "font-size:12.5px;color:#cbd5e1;margin-top:3px");
-      where.innerHTML = (ready ? "It took a moment to build. Tap <b>Download</b> to save it." : dlWhereSay()) + (!canSh ? "" : /Android/i.test(String(navigator.userAgent || ""))
-        ? " To put it in Drive or send it on WhatsApp, tap <b>Save to\u2026 / Send</b>."
+      where.innerHTML = (ready ? "It took a moment to build. Tap <b>Download</b> to save it." : dlWhereSay()) + (!canSh ? "" : andr
+        ? " To send it, tap <b>Send</b> and pick WhatsApp."
         : " To keep it in a folder of your choice, tap <b>Save to\u2026</b> and pick <b>Save to Files</b>.");
       var row = document.createElement("div");
       row.setAttribute("style", "display:flex;gap:8px;margin-top:9px;flex-wrap:wrap");
@@ -199,15 +229,42 @@
         row.appendChild(b);
       };
       var close = function () { if (box.parentNode) box.parentNode.removeChild(box); setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) { } }, 60000); };
+      if (weak) {   /* 26 Dec 2026 - see dlWeak */
+        var link = function (label, href, main) {
+          var l = document.createElement("a"); l.href = href; l.target = "_blank"; l.rel = "noopener"; l.textContent = label;
+          l.setAttribute("style", "display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;color:#fff;" +
+            "font:700 14px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;border:1px solid " + (main ? "#14b8a6" : "#475569") + ";background:" + (main ? "#0f766e" : "transparent") + ";flex:" + (main ? "1 1 auto" : "0 0 auto"));
+          row.appendChild(l); return l;
+        };
+        var run = function () {
+          row.innerHTML = ""; nm.textContent = "Getting it ready \u2014 " + fname;
+          where.textContent = "This phone\u2019s browser cannot save a file by itself, so it is coming from our server. A few seconds\u2026";
+          dlHost(blob, fname, type).then(function (u) {
+            nm.textContent = "Ready \u2014 " + fname; row.innerHTML = "";
+            where.innerHTML = "Tap <b>Download</b>. It goes to your phone\u2019s <b>Downloads</b> folder.";
+            link("Download", u, true); link("Send on WhatsApp", "https://wa.me/?text=" + encodeURIComponent(fname + "\n" + u)); link("Open app in Chrome", dlChromeLink()); btn("Close", false, close);
+          }, function (e) {
+            nm.textContent = "Not ready \u2014 " + fname; row.innerHTML = "";
+            where.textContent = "It could not be prepared: " + String((e && e.message) || e).slice(0, 140) + ". Try again, or open this app in Google Chrome.";
+            btn("Try again", true, run); link("Open app in Chrome", dlChromeLink()); btn("Close", false, close);
+          });
+        };
+        box.appendChild(nm); box.appendChild(where); box.appendChild(row); document.body.appendChild(box);
+        run(); setTimeout(function () { if (document.getElementById("ewdl") === box) close(); }, 600000);
+        return;
+      }
       if (ready) btn("Download", true, function () { dlBlob(blob, fname); nm.textContent = "\u2713 Downloaded \u2014 " + fname; where.innerHTML = dlWhereSay(); });
       btn("Open", !canSh && !ready, function () { var w = null; try { w = window.open(url, "_blank"); } catch (e) { w = null; } if (!w) { var a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); } });   /* never navigate the app itself away */
-      if (canSh) btn("Save to… / Send", !ready, function () { navigator.share({ files: [file] }).then(close, function () { });   /* 6.9.1142 - no title: on Android a "Save" target took the title as text and saved an empty "Text share" file instead of the PDF */ });
+      if (canSh) btn(andr ? "Send" : "Save to\u2026 / Send", !ready && !andr, function () { navigator.share({ files: [file] }).then(close, function () { }); });   /* 6.9.1142 - no title; 26 Dec 2026 - on Android it is for sending, never called Save */
+      if (andr && typeof api === "function") btn("Not saved?", false, function () { dlPanel(blob, fname, "host"); });
       btn("Close", false, close);
       box.appendChild(nm); box.appendChild(where); box.appendChild(row);
       document.body.appendChild(box);
       setTimeout(function () { if (document.getElementById("ewdl") === box) close(); }, 60000);
     } catch (e) { }
   }
+
+  try { window.ewDlPanel = dlPanel; } catch (e) { }   /* the Tools sheet lives in its own block */
 
   function dlWhereSay() {
     var ua = String((navigator && navigator.userAgent) || "");
@@ -253,7 +310,8 @@
     _pdfOutAt = now;
     if (dlIsPhone()) {   /* 6.9.703 - never jsPDF's save on a phone, and only inside a fresh tap */
       var _fn = String(fname || "document.pdf"), _bl = doc.output("blob");
-      if (dlFresh()) { dlBlob(_bl, _fn); dlPanel(_bl, _fn, false); } else dlPanel(_bl, _fn, true);
+      if (dlWeak()) dlPanel(_bl, _fn, false);
+      else if (dlFresh()) { dlBlob(_bl, _fn); dlPanel(_bl, _fn, false); } else dlPanel(_bl, _fn, true);
       return Promise.resolve(true);
     }
     doc.save(String(fname || "document.pdf"));
@@ -449,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1191";   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1192";   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -30711,7 +30769,7 @@ function viewCatalogue() {
     var D = billSheetData(c), td = 'padding:5px 6px;border-top:1px solid #e2e8f0;font-size:13px;vertical-align:top';
     var h = '<h2>Billing sheet</h2>' +
       '<p class="sub">' + esc(c.challanNo || "") + ' &middot; ' + clWithCode(c.customerName || "") + (c.site ? ' &middot; ' + esc(c.site) : '') + ' &middot; ' + esc(dmy(String(c.createdAt || "").slice(0, 10))) + '</p>' +
-      billAskBox(billAskOf(c)) +   /* 6.9.1003 */
+      (billAskOf(c) ? billAskBox(billAskOf(c), c) : billMarkLine(c)) +   /* 6.9.1003, 6.9.1192 */
       '<div class="meta" style="font-size:13px;margin-bottom:6px">The challan&rsquo;s items at this client&rsquo;s preset discount, to raise the bill from. <b>For accounts and the owner only.</b> These figures are not saved or added to any hisab; only the bill details below are saved on the challan.</div>' +
       '<div style="max-height:52vh;overflow:auto"><table style="width:100%;border-collapse:collapse;table-layout:fixed"><thead><tr style="background:#0b3b36;color:#fff;font-size:12px">' +
       '<th style="padding:6px;text-align:left">ITEM</th><th style="padding:6px;text-align:right;width:40px">QTY</th>' +
@@ -31055,10 +31113,39 @@ function viewCatalogue() {
     return m;
   }
   function billAskOf(c, m) { var x = (m || billAskMap())[String(c && c.id)]; return x && x.on && !String((c && c.billNo) || "").trim() ? x : null; }
-  function billAskBox(x) {
+  /* 6.9.1192 - WHO SENT IT FOR BILLING: the last time anybody switched "Send for billing" or "Bill with the material" on,
+     kept after the bill is made too. Read from the facts already in the book, so the old ones show as well. */
+  var _bmkKey = "", _bmkMap = null;
+  function billMarkMap() {
+    var A = (S.data && S.data.audit) || [], key = A.length + "|" + String((A[A.length - 1] || {}).id || "") + "|" + String((A[0] || {}).id || "");
+    if (_bmkMap && _bmkKey === key) return _bmkMap;
+    var m = {}, run = {};
+    /* the man who switched it on - not one who only changed the remarks afterwards */
+    A.filter(function (a) { return a && (a.action === "bill:ask" || a.action === "bill:now") && a.target; })
+      .sort(function (a, b) { return String(a.createdAt || "").localeCompare(String(b.createdAt || "")); }).forEach(function (a) {
+        var d = {}; try { d = JSON.parse(a.detail || "{}") || {}; } catch (e) { d = {}; }
+        var k = String(a.target), r = k + "|" + a.action;
+        if (Number(d.on) !== 1) { run[r] = 0; return; }
+        if (run[r]) return;
+        run[r] = 1; m[k] = { by: String(a.actor || ""), at: String(a.createdAt || ""), now: a.action === "bill:now" };
+      });
+    _bmkKey = key; _bmkMap = m; return m;
+  }
+  function billMarkWhen(at) {
+    var d = new Date(at); if (isNaN(d.getTime())) return "";
+    return dmy(localDay(at)) + ", " + d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+  }
+  function billMarkSay(c) { var x = c && billMarkMap()[String(c.id)]; return x && x.by ? x.by + (x.at ? " \u00b7 " + billMarkWhen(x.at) : "") : ""; }
+  function billMarkLine(c, none) {
+    var x = c && billMarkMap()[String(c.id)];
+    if (x && x.by) return '<div style="font-size:12.5px;color:#334155;margin-top:2px">&#128228; Sent for billing by <b style="color:#1e3a8a">' + esc(x.by) + '</b>' + (x.at ? ' &middot; ' + esc(billMarkWhen(x.at)) : '') + '</div>';
+    return none ? '<div style="font-size:12.5px;color:#64748b;margin-top:2px">Not sent by anyone yet' + (c && c.createdBy ? ' &middot; challan made by ' + esc(c.createdBy) : '') + '</div>' : '';
+  }
+  function billAskBox(x, c) {
     if (!x) return "";
+    var mk = c && billMarkMap()[String(c.id)]; if (mk && mk.by) x = Object.assign({}, x, { by: mk.by, at: mk.at });
     return '<div style="margin:6px 0;padding:8px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fcd34d;font-size:13px;color:#78350f;white-space:pre-wrap">' +
-      '<b>Sent for billing</b> by ' + esc(x.by || "") + ' on ' + esc(dmy(String(x.at).slice(0, 10))) + (x.note ? '\n' + esc(x.note) : '') + '</div>';
+      '<b>Sent for billing</b> by <b>' + esc(x.by || "") + '</b> &middot; ' + esc(billMarkWhen(x.at)) + (x.note ? '\n' + esc(x.note) : '') + '</div>';
   }
   /* on Today, for accounts and the owner: how many wait, one tap to the desk */
   function billAskDayCard() {
@@ -31066,7 +31153,7 @@ function viewCatalogue() {
     if (!L.length) return "";
     return '<div class="card" style="border-left:4px solid #f59e0b;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px">' +
       '<div style="font-weight:700">&#128228; ' + plural(L.length, "challan") + ' sent for billing</div><div class="meta" style="font-size:13px">' +
-      esc(L.slice(0, 4).map(function (c) { return (c.challanNo || "") + " \u00b7 " + (c.customerName || ""); }).join("; ")) + (L.length > 4 ? ' and ' + (L.length - 4) + ' more' : '') + '</div></div>' +
+      esc(L.slice(0, 4).map(function (c) { return (c.challanNo || "") + " \u00b7 " + (c.customerName || "") + " (by " + (billAskOf(c, m).by || "?") + ")"; }).join("; ")) + (L.length > 4 ? ' and ' + (L.length - 4) + ' more' : '') + '</div></div>' +
       '<button class="btn sm" data-act="del-sub" data-s="bill" style="min-height:44px">Open the Billing desk</button></div>';
   }
   /* 6.9.1052 - the driver, his vehicle and the freight, as the bill will carry them (billVehSrc: challan, register, his nearest challan) */
@@ -31135,7 +31222,7 @@ function viewCatalogue() {
         var _dr = String(c.status || "Draft") === "Draft";
         return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid #fecaca;font-size:13.5px"><div style="flex:1;min-width:180px"><b>' + esc(c.challanNo || "held on a phone") + '</b> &middot; ' + esc(c.customerName || "") +
           ' <span class="meta">&middot; ' + money(chValue(c)) + '</span>' +
-          (_dr ? '<br><span style="font-size:12.5px;color:#b45309;font-weight:700">Not passed yet \u2014 prepare the bill; the bill no is saved once it is passed</span>' : ' <span class="meta">&middot; ' + esc(c.status || "") + '</span>') + '</div>' +
+          (_dr ? '<br><span style="font-size:12.5px;color:#b45309;font-weight:700">Not passed yet \u2014 prepare the bill; the bill no is saved once it is passed</span>' : ' <span class="meta">&middot; ' + esc(c.status || "") + '</span>') + billMarkLine(c) + '</div>' +
           '<button class="btn sm" data-act="bill-sheet" data-id="' + esc(c.id) + '" style="min-height:44px;background:#b91c1c;border-color:#b91c1c">Billing sheet</button></div>';
       }).join("") + '</div>';
   }
@@ -31520,7 +31607,7 @@ function viewCatalogue() {
         '<span style="min-width:0">' + (_bn ? '<b style="color:#991b1b">&#9889; Bill with the material</b>' + (String(c.status || "Draft") === "Draft" ? ' <span style="color:#b45309;font-weight:700">&middot; not passed yet</span>' : '') + '<br>' : '') + '<b>' + esc(c.challanNo || "") + '</b> &middot; ' + esc(dmy(String(c.createdAt || "").slice(0, 10))) + ' &middot; ' + clWithCode(c.customerName || "") +
         (c.site ? ' <span class="meta">&middot; ' + esc(c.site) + '</span>' : '') + ' <span class="meta">&middot; ' + esc(c.status || "") + '</span>' +
         (c.billTo ? '<br><span style="color:#b45309">Billing started &middot; ' + esc(c.billTo) + '</span>' : '') +
-        '<div style="margin-top:3px;color:#334155">' + chItemsSummary(c, 4) + '</div>' + billAskBox(billAskOf(c, _bam)) + '</span>' +   /* 6.9.1003 */
+        '<div style="margin-top:3px;color:#334155">' + chItemsSummary(c, 4) + '</div>' + (billAskOf(c, _bam) ? billAskBox(billAskOf(c, _bam), c) : billMarkLine(c, 1)) + '</span>' +   /* 6.9.1003 */
         '<button class="btn sm" data-act="bill-sheet" data-id="' + esc(c.id) + '" style="min-height:44px;flex:0 0 auto">' + (c.billTo ? 'Continue billing' : 'Open for billing') + '</button></div>';
     }).join("");
     if (L.length > lim) h += '<div class="acts"><button class="btn sm ghost" data-act="bd-all" style="min-height:44px">Show all ' + L.length + '</button></div>';
@@ -31547,7 +31634,7 @@ function viewCatalogue() {
       return '<div style="padding:7px 0;border-top:1px solid #e2e8f0;font-size:13.5px;line-height:1.4">' +
         '<b style="color:#0f766e">Bill ' + esc(c.billNo) + '</b>' + (c.billedAt ? ' &middot; ' + esc(dmy(String(c.billedAt).slice(0, 10))) : '') +
         ' &middot; <a href="#" data-act="ch-detail" data-id="' + esc(c.id) + '" style="color:#0b3b36;font-weight:700">' + esc(c.challanNo || "") + '</a> &middot; ' + clWithCode(c.customerName || "") +
-        '<br><span class="meta" style="font-size:12.5px">Billed to: ' + esc(c.billTo || "billing name not recorded") + (c.billedBy ? ' &middot; by ' + esc(c.billedBy) : '') + '</span>' +
+        '<br><span class="meta" style="font-size:12.5px">Billed to: ' + esc(c.billTo || "billing name not recorded") + (c.billedBy ? ' &middot; by ' + esc(c.billedBy) : '') + '</span>' + billMarkLine(c) +
         ' <button class="btn sm ghost" data-act="bill-sheet" data-id="' + esc(c.id) + '" style="min-height:44px;margin-left:4px">Billing sheet</button></div>';
     }).join("") + (L.length > show.length ? '<button class="btn sm ghost" data-act="bdn-all" style="min-height:44px;margin-top:6px">Show all ' + L.length + '</button>' : '');
   }
@@ -31563,9 +31650,9 @@ function viewCatalogue() {
     var out = [];
     out.push([{ v: "Billed challans – " + dmy(today()), s: XL.TITLE }]);
     out.push([]);
-    out.push(rsHead(["Bill no", "Bill date", "Challan no", "Challan date", "Client", "Billed to (name - GSTIN)", "Billed by"]));
-    billedRows().forEach(function (c) { out.push([String(c.billNo || ""), d10(c.billedAt), String(c.challanNo || ""), d10(c.createdAt), String(c.customerName || ""), String(c.billTo || ""), String(c.billedBy || "")]); });
-    dlXlsx("Billed_challans_" + today() + ".xlsx", "Billed", out, [14, 12, 22, 12, 28, 40, 16], { freeze: { r: 3, c: 0 } });
+    out.push(rsHead(["Bill no", "Bill date", "Challan no", "Challan date", "Client", "Billed to (name - GSTIN)", "Billed by", "Sent for billing by"]));
+    billedRows().forEach(function (c) { out.push([String(c.billNo || ""), d10(c.billedAt), String(c.challanNo || ""), d10(c.createdAt), String(c.customerName || ""), String(c.billTo || ""), String(c.billedBy || ""), billMarkSay(c)]); });
+    dlXlsx("Billed_challans_" + today() + ".xlsx", "Billed", out, [14, 12, 22, 12, 28, 40, 16, 34], { freeze: { r: 3, c: 0 } });
   }
   function billDoneHtml() {
     var h = "";
@@ -31573,7 +31660,7 @@ function viewCatalogue() {
       .sort(function (a, b) { return String(b.billedAt || b.createdAt || "").localeCompare(String(a.billedAt || a.createdAt || "")); }).slice(0, 15);
     if (done.length) h += '<div class="card" style="padding:10px 12px"><h3 style="margin:0 0 4px;font-size:15px">Billed lately</h3>' + done.map(function (c) {
       return '<div style="padding:6px 0;border-top:1px solid #e2e8f0;font-size:13px"><b>Bill ' + esc(c.billNo) + '</b> &middot; ' + esc(c.challanNo || "") + ' &middot; ' + clWithCode(c.customerName || "") +
-        '<br><span class="meta">' + esc(c.billTo || "billing name not recorded") + (c.billedAt ? ' &middot; ' + esc(dmy(String(c.billedAt).slice(0, 10))) : '') + (c.billedBy ? ' &middot; ' + esc(c.billedBy) : '') + '</span></div>';
+        '<br><span class="meta">' + esc(c.billTo || "billing name not recorded") + (c.billedAt ? ' &middot; ' + esc(dmy(String(c.billedAt).slice(0, 10))) : '') + (c.billedBy ? ' &middot; ' + esc(c.billedBy) : '') + '</span>' + billMarkLine(c) + '</div>';
     }).join("") + '</div>';
     return h;
   }
@@ -31594,7 +31681,7 @@ function viewCatalogue() {
     var c = (S.data.challans || []).filter(function (x) { return x.id === id; })[0];
     if (!c) return '<h2>Open for billing</h2><div class="empty">Challan not found.</div><div class="foot"><button class="btn" data-act="close">Close</button></div>';
     return '<h2>Open for billing</h2><p class="sub">' + esc(c.challanNo || "") + ' &middot; ' + clWithCode(c.customerName || "") + (c.site ? ' &middot; ' + esc(c.site) : '') + '</p>' +
-      '<div class="card" style="padding:8px 10px;font-size:13px"><b>What went</b><br>' + chItemsSummary(c, 30) + '</div>' + tkAtClientBar(c.customerName || "") +
+      '<div class="card" style="padding:8px 10px;font-size:13px"><b>What went</b><br>' + chItemsSummary(c, 30) + '</div>' + (billAskOf(c) ? billAskBox(billAskOf(c), c) : billMarkLine(c)) + tkAtClientBar(c.customerName || "") +
       '<div class="meta" style="font-size:13px;margin:6px 0">Choose the name this bill is made in. The prices at the client&rsquo;s preset discount open after that, and the bill number is entered there.</div>' +
       billFormHtml(c, true) +
       '<div class="foot"><button class="btn ghost" data-act="close">Cancel</button><button class="btn" data-act="bill-start-go" data-id="' + esc(c.id) + '">Open for billing</button></div>';
