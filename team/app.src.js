@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1211";   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1212";   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -17637,12 +17637,12 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
   /* v6.9.572 - every client who owes, most owed first, with the account's own limit and days boxes */
   /* 6.9.1200 - a limit worked out from what he buys: the monthly average of the last 90 days, up to the next 5,000, never under 25,000 */
   function limSuggest(name) {
-    var from = Date.now() - 90 * 86400000, k = dkey(name), t = 0;
+    var from = Date.now() - 90 * 86400000, k = {}, t = 0; [].concat(name).forEach(function (n) { k[dkey(n)] = 1; });   /* one name, or all the names of one account */
     dedupeChallans(S.data.challans || []).forEach(function (c) {
-      if (dkey(c.customerName) !== k || isCancelled("challans", c.id) || String(c.status || "Draft") === "Draft" || !(Date.parse(c.createdAt || "") >= from)) return;
+      if (!k[dkey(c.customerName)] || isCancelled("challans", c.id) || String(c.status || "Draft") === "Draft" || !(Date.parse(c.createdAt || "") >= from)) return;
       t += challanNet(c) + chFreight(c);
     });
-    return Math.max(25000, Math.ceil(t / 3 / 5000) * 5000);
+    return Math.max(HL_MIN, Math.ceil(t / 3 / 5000) * 5000);
   }
   function modalLimits() {
     var rows = [];
@@ -24626,7 +24626,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
        already been chosen (adding another brand, then changing your mind) - otherwise, on the
        very first brand pick, to Client. Cancel still discards the whole draft. */
     var backStep = z.step === 2 ? (z.brand ? 3 : 1) : (z.step - 1);
-    var h = (z.step > 1 && z.client ? hlBanner(z.client, "", hlHere(z.client)) : "") + '<div class="row">' + steps.map(function (nm, i) {
+    var h = hlRuleLine() + (z.step > 1 && z.client ? hlBanner(z.client, "", hlHere(z.client)) : "") + '<div class="row">' + steps.map(function (nm, i) {
       return '<span class="pill ' + (z.step === i + 1 ? "teal" : "") + '">' + (i + 1) + '. ' + nm + '</span>';
     }).join("") + '<div class="grow"></div>' +
       (z.step > 1 ? '<button class="btn sm ghost" data-act="qz-step" data-step="' + backStep + '">&larr; Back</button>' : '') +
@@ -33242,6 +33242,48 @@ function viewCatalogue() {
      The office CRM works it out and publishes it (audit "health:set", only what moved); every app reads that one answer. */
   var HL_WORD = { A: "Good", B: "Watch", C: "Poor", D: "Very Bad" };
   var HL_COL = { A: ["#dcfce7", "#166534"], B: ["#e0f2fe", "#075985"], C: ["#ffedd5", "#9a3412"], D: ["#b91c1c", "#ffffff"] };
+  var HL_RULE = { client: { amt: 100000, days: 60 }, trade: { amt: 200000, days: 120 } };   /* his figures, 27 Dec 2026 */
+  var HL_DAYS = 30, HL_MIN = 25000;   /* the company's credit days; the least limit suggested */
+  /* the days this account may hold money: its own, else its master account's, else the company's */
+  function hlDays(c) {
+    var d = Math.max(0, Number(c && c.creditDays) || 0); if (d) return d;
+    var up = dkey(c && c.billedThrough); if (!up) return HL_DAYS;
+    var m = ((S.data && S.data.clients) || []).filter(function (x) { return x && dkey(x.name) === up; })[0];
+    return Math.max(0, Number(m && m.creditDays) || 0) || HL_DAYS;
+  }
+  /* HIS WORDS: "mention standards for days here to everyone". The same lines on every card, in every app; his own rule is in bold */
+  function hlStd(h) {
+    var li = function (on, t) { return '<div style="margin-top:3px' + (on ? ';font-weight:700;color:#0f172a' : '') + '">' + t + '</div>'; };
+    var vb = function (k, who) { return li(h.k === k, HL_EMO.D + ' Very Bad, ' + who + ': ' + money(HL_RULE[k].amt) + ' or more older than ' + HL_RULE[k].days + ' days' + (h.k === k ? ' (his rule)' : '')); };
+    return '<div style="font-size:12.5px;color:#475569;margin-top:9px;padding:8px 10px;border-radius:9px;background:#f1f5f9"><b style="color:#0f172a">Our standard</b>' +
+      li(0, 'Credit days: ' + HL_DAYS + ' from delivery') + li(0, 'Credit limit: one month of his buying, at least ' + money(HL_MIN)) + vb("client", "client") + vb("trade", "builder / architect") +
+      li(0, 'Score: ' + HL_EMO.A + ' Good 75 and above, ' + HL_EMO.B + ' Watch 55 to 74, ' + HL_EMO.C + ' Poor below 55') + '</div>';
+  }
+  /* HIS WORDS: "show standard rule for credit limit and days for everyone, can be view by everyone in crm, challan, payment, visit and quote app".
+     No client and no figure of anybody's: one page of rules, the same in every app, a tap from every screen. */
+  function hlRuleLine() {
+    return '<button type="button" data-hlr="1" data-nohl="1" style="display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 8px;padding:6px 12px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#1e3a5f;font-size:13px;font-weight:700;text-align:left;cursor:pointer"><span>Credit rules: ' + HL_DAYS + ' days, and a limit</span><span style="white-space:nowrap">See all &rsaquo;</span></button>';
+  }
+  function hlRules() {
+    var o = document.getElementById("hlrules"); if (o) o.remove(); o = document.createElement("div"); o.id = "hlrules"; o.setAttribute("data-nohl", "1");
+    o.style.cssText = "position:fixed;inset:0;z-index:99996;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:14px";
+    var td = 'padding:8px 6px;border-top:1px solid #e2e8f0;vertical-align:top;text-align:left', C = HL_RULE.client, T = HL_RULE.trade;
+    var tr = function (a, b, c) { return '<tr><td style="' + td + ';color:#475569">' + a + '</td><td style="' + td + ';font-weight:700">' + b + '</td><td style="' + td + ';font-weight:700">' + c + '</td></tr>'; };
+    var li = function (t) { return '<li style="margin:5px 0">' + t + '</li>'; };
+    o.innerHTML = '<div role="dialog" aria-label="Credit rules" style="background:#fff;color:#0f172a;border-radius:14px;max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:16px;box-sizing:border-box"><div style="font-size:18px;font-weight:800">Credit rules</div><div style="font-size:13px;color:#475569;margin:2px 0 8px">Our standard for every client. For our team only.</div>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr style="font-size:12.5px;color:#475569"><th style="text-align:left;padding:4px 6px">Rule</th><th style="text-align:left;padding:4px 6px">Client</th><th style="text-align:left;padding:4px 6px">Builder / architect</th></tr>' +
+      tr("Credit days", HL_DAYS + " days from delivery", HL_DAYS + " days from delivery") +
+      tr("Credit limit", "One month of his buying, at least " + money(HL_MIN), "The same, for all his sites together") +
+      tr(HL_EMO.D + " Very Bad", money(C.amt) + " or more older than " + C.days + " days", money(T.amt) + " or more older than " + T.days + " days") + '</table>' +
+      '<div style="font-size:13px;margin-top:8px"><b>Score:</b> ' + HL_EMO.A + ' Good 75 and above &middot; ' + HL_EMO.B + ' Watch 55 to 74 &middot; ' + HL_EMO.C + ' Poor below 55</div>' +
+      '<div style="font-size:14px;font-weight:800;margin-top:12px">When a challan is stopped</div><ul style="font-size:13.5px;margin:4px 0 0;padding-left:20px">' +
+      li("Past his credit limit, or Very Bad: only the owner can approve it.") + li("Past his credit days: in the CRM it stops for the owner.") + li("A signed receipt is pending more than 10 days: upload that receiving first.") + li("When a challan is blocked, its card shows the payment needed and against which challans.") + '</ul>' +
+      '<div style="font-size:13px;color:#475569;margin-top:8px">One month of buying is the average of his last 90 days. The limit stops a challan only after the owner has saved it on the account. The owner can give a client other days or another limit; his health card shows them.</div>' +
+      '<button type="button" data-hlrx="1" style="min-height:46px;width:100%;margin-top:12px;border:0;border-radius:10px;background:#1e3a5f;color:#fff;font-size:15px;font-weight:700;cursor:pointer">Close</button></div>';
+    o.addEventListener("click", function (e) { e.stopPropagation(); if (e.target === o || (e.target.getAttribute && e.target.getAttribute("data-hlrx"))) o.remove(); });
+    document.body.appendChild(o);
+  }
+  try { document.addEventListener("click", function (e) { var t = e.target && e.target.closest ? e.target.closest("[data-hlr]") : null; if (t) { e.preventDefault(); e.stopPropagation(); hlRules(); } }, true); } catch (eHr) { }
   function hlRowMap() {
     var au = (S.data && S.data.audit) || [];
     if (_hlMap && _hlMap.src === au && _hlMap.n === au.length) return _hlMap.m;
@@ -33307,10 +33349,10 @@ function viewCatalogue() {
       (h.e != null && h.d - h.e > 500 ? row("Delivered, not finalised yet", money(h.d - h.e)) : "") +
       row("Past his credit days", money(h.v)) + row("Oldest unpaid bill", h.o ? h.o + " days" : "&mdash;") + row("Last payment", h.p ? hlDay(h.p) : "none recorded") +
       row("Usually pays in", h.a == null ? "not enough payments yet" : h.a + " days") + row("Payment dates missed", String(h.b || 0)) +
-      row("Credit limit", h.l ? money(h.l) : "not set") + '</table>' +
+      (h.t ? row("Credit days allowed", h.t + " days" + (h.t === HL_DAYS ? " (standard)" : "")) : "") + row("Credit limit", h.l ? money(h.l) : "not set") + '</table>' +
       '<div style="font-size:13px;margin-top:6px"><b>Why:</b> ' + (h.w && h.w.length ? h.w.map(esc).join(" &middot; ") : "Buying and paying well.") + '</div>' +
       (tr ? '<div style="font-size:13px;margin-top:4px"><b>Trend:</b> ' + esc(tr) + '</div>' : '') +
-      '<div style="font-size:13px;margin-top:4px"><b>Next step:</b> ' + esc(hlTip(h)) + '</div></div>';
+      '<div style="font-size:13px;margin-top:4px"><b>Next step:</b> ' + esc(hlTip(h)) + '</div>' + hlStd(h) + '</div>';
   }
   /* ===== A BLOCKED CHALLAN  (27 Dec 2026) =====
      HIS WORDS: "while blocking challan show to respective executive , how much payment needed to unblock and against which challan ,
@@ -33441,7 +33483,7 @@ function viewCatalogue() {
     var o = document.getElementById("hlpop"); if (o) o.remove(); o = document.createElement("div"); o.id = "hlpop"; o.setAttribute("data-nohl", "1");
     o.style.cssText = "position:fixed;inset:0;z-index:99995;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:14px";
     o.innerHTML = '<div style="background:#fff;color:#0f172a;border-radius:14px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:14px"><div style="font-size:17px;font-weight:800;margin-bottom:8px">' + esc(name) + '</div>' +
-      hlCard(h, h.n > 1 ? "all his accounts" : "") + '<button data-hlx="1" style="min-height:46px;width:100%;margin-top:10px;border:0;border-radius:10px;background:#1e3a5f;color:#fff;font-size:15px;font-weight:700;cursor:pointer">Close</button></div>';
+      hlCard(h, h.n > 1 ? "all his accounts" : "") + ((window.__hlTerms && window.__hlTerms(h)) || "") + '<button data-hlx="1" style="min-height:46px;width:100%;margin-top:10px;border:0;border-radius:10px;background:#1e3a5f;color:#fff;font-size:15px;font-weight:700;cursor:pointer">Close</button></div>';
     o.addEventListener("click", function (e) { e.stopPropagation(); if (e.target === o || (e.target.getAttribute && e.target.getAttribute("data-hlx"))) o.remove(); });
     document.body.appendChild(o);
   }
@@ -33476,7 +33518,6 @@ function viewCatalogue() {
   })(); } catch (eHp) { }
   /* ==EW-HEALTH:END== */
   /* ---- the office side of CLIENT HEALTH: works it out, publishes it, and holds the owner's choices ---- */
-  var HL_RULE = { client: { amt: 100000, days: 60 }, trade: { amt: 200000, days: 120 } };   /* his figures, 27 Dec 2026 */
   var _hlCalc = null, _hlPubAt = 0;
   function hlGroup(name) {
     var n = dupMainName(name), m = mstOf(n) || n, sites = mstSites(m).filter(function (x) { return dkey(x) !== dkey(m); });
@@ -33510,7 +33551,7 @@ function viewCatalogue() {
   }
   function hlCalc(name) {
     var g = hlGroup(name), term = hlTerm(g.key), kind = hlKind(g, term), rule = HL_RULE[kind], t0 = today();
-    var due = 0, over = 0, oldBig = 0, oldest = 0, lp = "", broken = 0, road = 0, rec = 0, pri = 0, billed = 0, ret = 0, items = [], lim = creditTerms(g.key).limit, yy = {}, led = 0, adv = 0, bounced = 0, calls = 0;
+    var due = 0, over = 0, oldBig = 0, oldest = 0, lp = "", broken = 0, road = 0, rec = 0, pri = 0, billed = 0, ret = 0, items = [], _tm = creditTerms(g.key), lim = _tm.limit, yy = {}, led = 0, adv = 0, bounced = 0, calls = 0;
     var fam = {};
     g.names.forEach(function (n) {
       var L = clientLedger(n) || {}, days = creditTerms(n).days; try { dupFamily(n).forEach(function (x) { fam[dkey(x)] = 1; }); } catch (e) { } fam[dkey(n)] = 1;
@@ -33551,7 +33592,7 @@ function viewCatalogue() {
     var vb = oldBig >= rule.amt;
     if (bounced) { w.unshift(plural(bounced, "cheque") + " returned"); sc = Math.min(sc, 54); }
     if (vb) { sc = Math.min(sc, 34); w.unshift(money(oldBig) + " is older than " + rule.days + " days"); } else sc = Math.max(35, sc);
-    return { r: vb ? "D" : sc >= 75 ? "A" : sc >= 55 ? "B" : "C", s: sc, d: Math.round(due), e: Math.round(Math.max(0, led)), v: Math.round(over), q: Math.round(oldBig), o: oldest, p: lp, a: avg, b: broken, l: Math.round(lim), n: g.names.length, k: kind, x: term.x ? 1 : 0, w: w.slice(0, 5), key: g.key, f: Math.round(need), u: u, m: more, g: g.names, y: Object.keys(yy).length ? yy : null };
+    return { r: vb ? "D" : sc >= 75 ? "A" : sc >= 55 ? "B" : "C", s: sc, d: Math.round(due), e: Math.round(Math.max(0, led)), v: Math.round(over), q: Math.round(oldBig), o: oldest, p: lp, a: avg, b: broken, l: Math.round(lim), t: _tm.days, n: g.names.length, k: kind, x: term.x ? 1 : 0, w: w.slice(0, 5), key: g.key, f: Math.round(need), u: u, m: more, g: g.names, y: Object.keys(yy).length ? yy : null };
   }
   /* every account once, worst first; kept until the book changes */
   function hlAll() {
@@ -33573,8 +33614,8 @@ function viewCatalogue() {
     var m = hlRowMap(), mv = [], mon = today().slice(0, 7);
     hlAll().forEach(function (h) {
       var o = m[dkey(h.key)];
-      if (!o && h.r === "A" && h.d < 500) return;
-      if (o && Math.abs((o.e == null ? -1 : o.e) - h.e) <= Math.max(2000, h.e * 0.05) && JSON.stringify(o.y || null) === JSON.stringify(h.y || null) && o.r === h.r && o.x === h.x && o.k === h.k && o.p === h.p && Math.abs(o.d - h.d) <= Math.max(2000, o.d * 0.05) && Math.abs((o.o || 0) - h.o) < 7 && Math.abs(o.s - h.s) < 4 && String(o.at).slice(0, 7) === mon) return;
+      if (!o && h.r === "A" && h.d < 500 && !h.l) return;
+      if (o && (o.l || 0) === h.l && o.t === h.t && Math.abs((o.e == null ? -1 : o.e) - h.e) <= Math.max(2000, h.e * 0.05) && JSON.stringify(o.y || null) === JSON.stringify(h.y || null) && o.r === h.r && o.x === h.x && o.k === h.k && o.p === h.p && Math.abs(o.d - h.d) <= Math.max(2000, o.d * 0.05) && Math.abs((o.o || 0) - h.o) < 7 && Math.abs(o.s - h.s) < 4 && String(o.at).slice(0, 7) === mon) return;
       mv.push(h);
     });
     for (var i = 0; i < mv.length; i += 90) {
@@ -33608,10 +33649,43 @@ function viewCatalogue() {
   function hlHere(name) { try { return roleAny(["admin", "accounts"]) ? hlNow(name) : hlOf(name); } catch (e) { return null; } }
   function hlFull(h) { if (!h) return h; var o = hlRowMap()[dkey(h.key)]; return Object.assign({}, h, { hist: ((o && o.hist) || []).concat([{ at: new Date().toISOString(), r: h.r, s: h.s }]) }); }
   try { window.__hlLive = function (n) { return hlFull(hlHere(n)); }; } catch (e) { }   /* the card opened from a name: worked out now, in the office */
+  /* HIS WORDS: "make provision to set credit limit here". On the card, the owner's alone; it writes the same creditLimit / creditDays
+     as the client form. A listener of its own, because the card stands above the page and stops its clicks. */
+  function hlTermsBox(h) {
+    if (!roleIs("admin") || !h || !clientByName(h.key)) return "";
+    var c = clientByName(h.key), sg = limSuggest(h.g || h.key), own = Math.max(0, Number(c.creditDays) || 0);
+    var bx = 'width:100%;min-height:46px;font-size:16px;font-weight:700;padding:6px 10px;border:1px solid #94a3b8;border-radius:9px;background:#fff;color:#0f172a;box-sizing:border-box';
+    return '<div class="hltb" data-n="' + esc(h.key) + '" style="margin-top:10px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:11px;background:#fff"><b style="font-size:14px">Set credit limit</b>' +
+      (h.n > 1 ? '<div style="font-size:12.5px;color:#475569">On ' + esc(h.key) + ', for all ' + h.n + ' accounts together</div>' : '') +
+      '<div style="display:flex;gap:8px;margin-top:7px"><label style="flex:2 1 0;min-width:0;font-size:12.5px;color:#475569;margin:0">Limit (Rs)<input class="hltb-l" inputmode="numeric" value="' + (h.l ? h.l : "") + '" placeholder="no limit" style="' + bx + '"/></label>' +
+      '<label style="flex:1 1 0;min-width:0;font-size:12.5px;color:#475569;margin:0">Credit days<input class="hltb-d" inputmode="numeric" value="' + (own || "") + '" placeholder="' + HL_DAYS + '" style="' + bx + '"/></label></div>' +
+      '<div style="font-size:12.5px;color:#475569;margin-top:6px">One month of his buying: ' + money(sg) + '. Blank limit = no limit. Blank days = ' + HL_DAYS + '.</div>' +
+      '<div class="hltb-e" style="color:#b91c1c;font-size:12.5px;font-weight:700"></div>' +
+      '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" data-hltb="s" data-v="' + sg + '" style="flex:1 1 0;min-height:46px;border:1px solid #94a3b8;border-radius:10px;background:#fff;color:#1e3a5f;font-size:14px;font-weight:700;cursor:pointer">Use ' + money(sg) + '</button>' +
+      '<button type="button" data-hltb="go" style="flex:1 1 0;min-height:46px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:14px;font-weight:700;cursor:pointer">Save</button></div></div>';
+  }
+  function hlTermsSave(w, b) {
+    if (!roleIs("admin")) return;
+    var n = w.getAttribute("data-n"), er = w.querySelector(".hltb-e"), a = String(w.querySelector(".hltb-l").value || "").replace(/[,\s\u20b9]/g, ""), d = String(w.querySelector(".hltb-d").value || "").trim();
+    if (a && !/^\d+(\.\d+)?$/.test(a)) { er.textContent = "Write the limit in figures only."; return; }
+    if (d && (!/^\d+$/.test(d) || Number(d) < 1 || Number(d) > 365)) { er.textContent = "Credit days: 1 to 365, or blank."; return; }
+    a = Number(a) > 0 ? String(Math.round(Number(a))) : ""; er.textContent = ""; b.disabled = true; b.textContent = "Saving\u2026";
+    Promise.resolve().then(function () { return saveCreditTerms(n, { creditLimit: a, creditDays: d }); }).then(function () {
+      bustCaches(); _hlCalc = null; try { hlPublish(true); } catch (e) { }
+      toast(n + ": " + (a ? "limit " + money(Number(a)) : "no limit") + ", " + (d || HL_DAYS) + " days.");
+      var pop = w.closest("#hlpop"); keepScroll = true; render(); if (pop && pop.isConnected) hlPop(n);
+    }, function (e) { b.disabled = false; b.textContent = "Save"; er.textContent = "Not saved: " + apiWhy(e); });
+  }
+  try { window.__hlTerms = hlTermsBox;
+    document.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-hltb]") : null, w = b && b.closest(".hltb"); if (!w) return;
+      e.preventDefault(); e.stopPropagation();
+      if (b.getAttribute("data-hltb") === "s") w.querySelector(".hltb-l").value = b.getAttribute("data-v"); else hlTermsSave(w, b);
+    }, true); } catch (eHt) { }
   function hlOwnerRow(h) {
     if (!roleIs("admin") || !h) return "";
     var b = function (k, t) { return '<button class="btn sm ghost" data-act="hl-term" data-k="' + k + '" data-n="' + esc(h.key) + '" style="min-height:44px">' + t + '</button>'; };
-    return '<div class="acts" style="flex-wrap:wrap;gap:6px;margin:6px 0 10px">' + b("x", h.x ? "Warn about him again" : "Exempt from warnings") +
+    return hlTermsBox(h) + '<div class="acts" style="flex-wrap:wrap;gap:6px;margin:6px 0 10px">' + b("x", h.x ? "Warn about him again" : "Exempt from warnings") +
       b("k", h.k === "trade" ? "Treat as a client (1 lakh, 60 days)" : "Treat as builder / architect (2 lakh, 120 days)") + '</div>';
   }
   function scHealthStyle(flag) {
@@ -43194,7 +43268,7 @@ function viewCatalogue() {
     var cl = clientByName(name) || {};
     return {
       limit: Math.max(0, Number(cl.creditLimit) || 0),
-      days: Math.max(0, Number(cl.creditDays) || 0) || CREDIT_DAYS
+      days: hlDays(cl)   /* 6.9.1212 - a site with no days of its own takes its master account's */
     };
   }
   /* Material already approved or dispatched but NOT yet signed for. The ledger cannot see it -
@@ -43241,6 +43315,12 @@ function viewCatalogue() {
     var road = chOnRoad(name, ch.id), now = challanNet(ch) + chFreight(ch);
     var exposure = ag.due + road + now, reasons = [], warns = [];
     if (t.limit > 0 && exposure > t.limit + 0.5) reasons.push("he goes past his credit limit");
+    /* 6.9.1212 - a limit set on the master account covers every account under it together */
+    var _gr = null, _gl = 0, _gx = 0; try { _gr = hlGroup(name); } catch (e) { }
+    if (_gr && _gr.names.length > 1 && (_gl = creditTerms(_gr.key).limit) > 0) {
+      _gx = now + _gr.names.reduce(function (a, n) { return a + clientAging(n).due + chOnRoad(n, ch.id); }, 0);
+      if (_gx > _gl + 0.5) reasons.push("all his accounts together stand at " + money(_gx) + " with this challan, past the " + money(_gl) + " limit on " + _gr.key);
+    }
     var _hl = hlHere(name);
     if (ag.overdue > 0.5 && ag.oldest > t.days && !(_hl && _hl.x)) reasons.push("he is holding money past " + t.days + " days");
       /* 6.9.1206 - HIS WORDS: "alert to me while approving challan, i can block" */
@@ -73665,6 +73745,7 @@ function viewCatalogue() {
          wrapped it onto a second line (run_crm_pass.mjs, 02_after_first.png). Face ID, the
          held PIN's Lock, PIN and Sign out now live on the account sheet - the Challan app's
          "This phone", brought across - and Refresh stays, because it is the one he taps. */
+      '<button class="btn sm ghost" data-hlr="1" title="Credit days, credit limit and when a challan is stopped">Credit rules</button>' +   /* 6.9.1212 - everybody */
       '<button class="btn sm ghost" data-act="account" title="This phone: Face ID, your PIN, Lock, Sign out">' +
         'Account' + (passPinHave() ? ' <span class="pill" style="background:#fef3c7;color:#92400e;margin-left:2px">PIN held</span>' : '') + '</button>' +
       '</div></div></div>';
