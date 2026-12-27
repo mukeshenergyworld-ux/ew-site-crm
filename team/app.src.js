@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1203";   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1204";   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -38339,6 +38339,7 @@ function viewCatalogue() {
   function admChallanStrip(c) {
     if (!roleIs("admin") || !c) return "";
     var cl = c.customerName || "";
+    if (!ownOn(dupMainName(cl)) && !ownOn(cl)) return ownBtn(dupMainName(cl));   /* 6.9.1204 - hidden until the owner opens it */
     var priced = pricedLines(c, cl);
     var stamp = chIncStamp(c);
     var line = stamp ? stamp.filter(function (x) { return x && x.on !== false; })
@@ -38383,6 +38384,7 @@ function viewCatalogue() {
   function admReturnStrip(r) {
     if (!roleIs("admin") || !r) return "";
     var cl = r.customerName || "";
+    if (!ownOn(dupMainName(cl)) && !ownOn(cl)) return ownBtn(dupMainName(cl));   /* 6.9.1204 */
     var lines = returnLines(r);
     var rCh = retChallan(r);
     var stamp = rCh ? chIncStamp(rCh) : null;
@@ -44274,6 +44276,63 @@ function viewCatalogue() {
       dlXlsx(name, "Items billed", out, cols, { heights: heights, freeze: { r: 3, c: 2 }, merges: merges, pics: pics, media: media });
     }).catch(function () { toast("Could not make the Excel."); });
   }
+  /* ===== 6.9.1204 - THE HISAB, SAFE TO SHOW A CLIENT (27 Dec 2026) =====
+     HIS WORDS: "the Hisab is safe and clean to show to clients, including on a projector screen ... any challan fully settled
+     under a separate heading Old Settled Account ... included only when Show old settled account is ticked ... owner-only
+     section hidden by default ... partner management not shown to clients".
+     OLD SETTLED ACCOUNT = what hisabFoldDefault already leaves off the statement: every delivery paid in full and the payments
+     and returns that paid it. The group adds up to nil, so the open lines walk from the same start to the same balance. */
+  function oldOn(cl) { return !!(S.miniOld && S.miniOld[cl]); }
+  function acctSplit(cl, m) {
+    m = m || hisabMiniRows(cl);
+    var f = hisabFoldDefault(cl), has = function (id) { id = String(id == null ? "" : id); return !!(id && (f.debts[id] || f.credits[id])); };
+    var open = [], old = [], opOld = has("OPENING"), run = 0;
+    m.rows.forEach(function (r) {
+      if (r.kind === "bf") { run = opOld ? 0 : (Number(r.bal) || 0); (opOld && Math.abs(Number(r.bal) || 0) >= 0.5 ? old : open).push(r); r._run = opOld ? null : run; return; }
+      if (has(r.id)) { r._run = null; old.push(r); return; }
+      run += (Number(r.debit) || 0) - (Number(r.credit) || 0); r._run = run; open.push(r);
+    });
+    return { open: open, old: old, bal: run, ok: Math.abs(run - (Number(m.bal) || 0)) < 1 };
+  }
+  /* the owner-only parts open for ONE client at a time, on the owner's tap; another client, another tab or a reload closes them */
+  function ownOn(cl) { return roleIs("admin") && !!S.ownerOpen && S.ownerOpen === dkey(cl); }
+  function ownBtn(cl) {
+    return !roleIs("admin") ? "" : '<div style="text-align:right;margin-top:4px"><button class="btn sm ghost" data-act="own-open" data-cl="' + esc(cl) + '" ' +
+      'style="min-height:44px;font-size:12px;color:#64748b;border-color:#e2e8f0" title="Rates, incentive and partners. Only you see this button.">&#128274; Owner only &#9656;</button></div>';
+  }
+  /* THE CLIENT VIEW: the statement and nothing else, large, for a client beside him or a projector */
+  function clientViewHtml(cl) {
+    var m = hisabMiniRows(cl), sp = acctSplit(cl, m), show = oldOn(cl), c = clientByName(cl) || {};
+    var th = function (x, r) { return '<th style="padding:12px 14px;text-align:' + (r ? 'right' : 'left') + ';font-size:17px;font-weight:700;white-space:nowrap">' + x + '</th>'; };
+    var row = function (r, i, old) {
+      var ret = r.kind === "ret", td = function (x, rt, ex) { return '<td style="padding:11px 14px;border-top:1px solid #cbd5e1;font-size:19px;' + (rt ? 'text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;' : '') + (ex || '') + '">' + x + '</td>'; };
+      var what = r.kind === "bf" ? "Balance brought forward" : (r.type || (r.kind === "pay" ? "Payment" : "Supply"));
+      return '<tr style="background:' + (i % 2 ? '#f1f5f9' : '#fff') + ';color:' + (ret ? '#b91c1c' : '#0f172a') + '">' + td(esc(r.date || ""), 0, 'white-space:nowrap;') +
+        td(r.kind === "ch" || ret ? '<b>' + esc(r.no || "") + '</b>' : "") + td('<b>' + esc(what) + '</b>' + (r.kind !== "bf" && r.ptrs ? '<div style="font-size:16px;color:#334155">' + esc(r.ptrs) + '</div>' : '')) +
+        td(r.debit ? money(r.debit) : "", 1) + td(r.credit ? money(r.credit) : "", 1, 'color:' + (ret ? '#b91c1c' : '#0f766e') + ';') +
+        td(old ? '<span style="color:#0f766e;font-size:16px">settled</span>' : '<b>' + (Math.abs(r._run) < 0.5 ? 'nil' : r._run < 0 ? money(-r._run) + ' advance' : money(r._run)) + '</b>', 1) + '</tr>';
+    };
+    var head = '<tr style="background:#0b3b36;color:#fff">' + th("Date") + th("Challan no") + th("Particulars") + th("Debit", 1) + th("Credit", 1) + th("Balance", 1) + '</tr>';
+    var bal = sp.bal, h = '<div id="cview" style="position:fixed;inset:0;z-index:9000;background:#fff;overflow:auto;color:#0f172a"><div style="max-width:1200px;margin:0 auto;padding:22px 26px 60px">' +
+      '<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:3px solid #0b3b36;padding-bottom:14px">' +
+      '<img src="' + LOGO + '" alt="" style="height:56px" onerror="this.style.display=\'none\'"/>' +
+      '<div style="flex:1 1 300px;min-width:0"><div style="font-size:30px;font-weight:800;line-height:1.2">' + esc(cl) + '</div>' +
+      '<div style="font-size:18px;color:#334155">Statement of account &middot; Energy World &middot; ' + esc(dmy(today())) + (c.code ? ' &middot; ' + esc(c.code) : '') + '</div></div>' +
+      '<div style="text-align:right"><div style="font-size:17px;color:#334155">' + (bal < -0.5 ? 'Advance with us' : 'Balance payable') + '</div>' +
+      '<div style="font-size:38px;font-weight:800;color:' + (bal > 0.5 ? '#b91c1c' : '#0f766e') + '">' + (Math.abs(bal) < 0.5 ? 'Nil' : money(Math.abs(bal))) + '</div></div></div>';
+    h += '<div style="font-size:22px;font-weight:800;margin:20px 0 8px">Current account</div>';
+    h += sp.open.length ? '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">' + head + sp.open.filter(function (r) { return !(r.kind === "bf" && Math.abs(Number(r._run) || 0) < 0.5 && sp.open.length > 1); }).map(function (r, i) { return row(r, i, false); }).join("") + '</table></div>'
+      : '<div style="font-size:19px;color:#334155;padding:10px 0">Nothing is open on this account.</div>';
+    if (sp.old.length) {
+      h += '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:26px 0 8px"><div style="font-size:22px;font-weight:800">Old Settled Account</div>' +
+        '<label style="display:flex;gap:10px;align-items:center;min-height:44px;font-size:18px;font-weight:600;text-transform:none;letter-spacing:0;color:#0f172a;margin:0;cursor:pointer">' +
+        '<input type="checkbox" data-act="mini-old" data-n="' + esc(cl) + '"' + (show ? ' checked' : '') + ' style="width:24px;height:24px"/> Show old settled account</label>' +
+        '<span style="font-size:17px;color:#334155">' + plural(sp.old.length, "entry", "entries") + ', paid in full</span></div>';
+      if (show) h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse">' + head + sp.old.map(function (r, i) { return row(r, i, true); }).join("") + '</table></div>';
+    }
+    return h + '<div style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-act="cview-off" style="min-height:48px;font-size:17px;padding:0 22px">&#10005; Close client view</button>' +
+      '<button class="btn ghost" data-act="bill-pdf" data-n="' + esc(cl) + '" data-pp="0"' + (show ? ' data-all="1"' : '') + ' style="min-height:48px;font-size:17px;padding:0 22px">&#8681; Statement PDF</button></div></div></div>';
+  }
   function hisabSummaryCard(cl) {
     var m = hisabMiniRows(cl);
     if (m.rows.length < 2 && !m.opening) return "";
@@ -44292,30 +44351,17 @@ function viewCatalogue() {
        want old account then can click and download pdf". Everything up to the LAST line where the running balance came
        to nil is folded into one line that says so; the lines after it (new business since) stay. Tap to show them, or
        take the full statement as a PDF. Nothing is removed from the account - only from this screen. */
-    var _cut = -1;
-    m.rows.forEach(function (r, i) { if (i > 0 && Math.abs(Number(r.bal) || 0) < 0.5) _cut = i; });
-    /* ===== 6.9.989 - THE MONEY CHECK READS THE WHOLE ACCOUNT, NOT THE FOLDED ONE =====
-       6.9.861 folds every line up to the last point the balance came to nil behind one
-       "Settled in full on ..." line, which is exactly what he asked for and is right on the
-       screen. The money check draws this very page and then asks "is every delivery and every
-       return on it" - and for a client who has ever settled in full, the answer was no, because
-       the rows were one tap away rather than absent. That is how 9 of his clients came up as
-       "Not on his HISAB" the morning after the two field apps were fixed: CL058 at nil, CL034,
-       CL061, CL004, CL044, CL037, LD074, CL120 and CL010 - every one of them an account that had
-       reached zero at some point. Not one rupee was wrong on any of them.
-       The check is a reader, so it opens the fold while it reads. A row still missing after this
-       is genuinely not drawn anywhere, which is the fault the check was written to find. */
-    var _showOld = _mcDrawing || !!(S.miniOld && S.miniOld[cl]);
-    if (_cut > 0) {
-      var _sr = m.rows[_cut];
-      h += '<tr style="background:#f0fdf4"><td colspan="' + MINI_HEAD2.length + '" style="padding:8px 6px;border-top:1px solid #bbf7d0;white-space:normal">' +
-        '<b style="color:#15803d">&#10003; Settled in full on ' + esc(_sr.date) + '</b>' +
-        ' <span style="color:#64748b">&middot; ' + plural(_cut + 1, "earlier line") + (_showOld ? ' shown below' : ' hidden') + '</span> ' +
-        '<button class="btn sm ghost" data-act="mini-old" data-n="' + esc(cl) + '" style="min-height:44px;margin-left:6px">' + (_showOld ? 'Hide them again' : 'Show them') + '</button> ' +
-        '<button class="btn sm ghost" data-act="bill-pdf" data-n="' + esc(cl) + '" data-all="1" data-pp="0" style="min-height:44px">&#8681; Old account PDF</button></td></tr>';
-    }
-    m.rows.forEach(function (r, i) {
-      if (_cut > 0 && i <= _cut && !_showOld) return;   /* 6.9.861 */
+    /* 6.9.1204 - open lines first with their own running balance; the settled ones under "Old Settled Account", shown on a tick.
+       The money check (6.9.989) still reads every line: it opens the fold while it reads. */
+    var _sp = acctSplit(cl, m), _showOld = _mcDrawing || oldOn(cl);
+    var _oldHead = !_sp.old.length ? '' : '<tr style="background:#f0fdf4"><td colspan="' + MINI_HEAD2.length + '" style="padding:8px 6px;border-top:2px solid #86efac;white-space:normal">' +
+        '<b style="color:#15803d;font-size:14px">Old Settled Account</b> <span style="color:#475569">&middot; ' + plural(_sp.old.length, "entry", "entries") + ', paid in full</span> ' +
+        '<label style="display:inline-flex;gap:7px;align-items:center;min-height:44px;margin:0 0 0 8px;font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;color:#0f172a;cursor:pointer">' +
+        '<input type="checkbox" data-act="mini-old" data-n="' + esc(cl) + '"' + (oldOn(cl) ? ' checked' : '') + ' style="width:20px;height:20px"/> Show old settled account</label></td></tr>';
+    var _rowsIn = _sp.open.concat(_showOld ? [{ _head: 1 }].concat(_sp.old) : []);
+    if (!_sp.ok) { _rowsIn = m.rows; m.rows.forEach(function (r) { r._run = r.bal; }); _oldHead = ''; }   /* never a wrong balance: the plain list instead */
+    _rowsIn.forEach(function (r, i) {
+      if (r._head) { h += _oldHead; return; }
       var bg = r.kind === "ret" ? "#fef2f2" : (r.kind === "bf" ? "#fff" : (i % 2 ? "#f8fafc" : "#fff"));
       var tone = r.kind === "ret" ? "#b91c1c" : (r.kind === "pay" ? "#0f766e" : "#0f172a");
       h += '<tr style="background:' + bg + '">' +
@@ -44367,7 +44413,7 @@ function viewCatalogue() {
           (r.debit == null ? "" : money(r.debit)) + '</td>' +
         '<td style="' + num + ';color:' + (r.kind === "ret" ? "#b91c1c" : "#0f766e") + '">' +
           (r.credit == null ? "" : money(r.credit)) + '</td>' +
-        '<td style="' + num + '"><b>' + balWordsHtml(r.bal) + '</b></td>' +   /* 6.9.1148 - "advance", not a minus sign */
+        '<td style="' + num + '">' + (r._run == null ? '<span style="color:#0f766e;font-size:12px">settled</span>' : '<b>' + balWordsHtml(r._run) + '</b>') + '</td>' +   /* 6.9.1148 - "advance", not a minus sign */
         '<td style="' + cell + ';font-size:12px;white-space:nowrap;color:' + (r.pend ? (r.pend.days > 30 ? '#b91c1c' : '#b45309') : '#94a3b8') + '">' + esc(pendWord(r)) + '</td></tr>';   /* 6.9.828 */
       /* ---- v6.9.478 - AND ITS CARD, UNDERNEATH, WHEN HE HAS OPENED IT ----
          The card is not built yet - viewBilling fills _acctCards AFTER it draws this table, which
@@ -44398,9 +44444,11 @@ function viewCatalogue() {
           '</div></td></tr>';
       }
     });
+    if (!_showOld) h += _oldHead;
     return '<div class="card" style="border-color:#cbd5e1;padding:10px 12px">' +
       '<div class="acts" style="align-items:baseline;margin:0 0 2px;gap:8px;flex-wrap:wrap">' +
       '<h3 style="margin:0;font-size:13.5px" class="grow">' + esc(cl) + ' — the account</h3>' +
+      '<button class="btn sm" data-act="cview-on" data-n="' + esc(cl) + '" style="min-height:44px" title="Only the statement, in large text: for a client beside you or a projector. No rates, incentive, partners or notes.">&#128421; Client view</button>' +
       '<span class="pill">' + nD + ' deliver' + (nD === 1 ? 'y' : 'ies') + '</span>' +
       (m.rets.length ? '<span class="pill" style="background:#fee2e2;color:#b91c1c">' + m.rets.length + ' return' + (m.rets.length === 1 ? '' : 's') + '</span>' : '') +
       (m.pays.length ? '<span class="pill teal">' + m.pays.length + ' payment' + (m.pays.length === 1 ? '' : 's') + '</span>' : '') +
@@ -45591,6 +45639,9 @@ function viewCatalogue() {
     if (!S.billSel) S.billSel = {};
     var _bcq = S.q && clientByCode(S.q); if (_bcq) S.q = _bcq.name;   /* 6.9.926 - a code typed in the box (CL061) is his name from here on */
     var cl = hisabResolve(S.q);
+    if (S.ownerOpen && S.ownerOpen !== dkey(cl)) S.ownerOpen = "";   /* 6.9.1204 - another client: closed again */
+    if (S.cview && S.cview !== cl) S.cview = "";
+    if (S.cview && cl) { try { return clientViewHtml(cl); } catch (eCv) { S.cview = ""; } }
     _acctCards = {};                                /* v6.9.451 - filled below, one card per received row */
     var billNames = hisabClientNames();
     if (!seesAllClients()) billNames = billNames.filter(function (n) { return isMineClient(n); });
@@ -47188,7 +47239,14 @@ function viewCatalogue() {
       /* the old book's number rides in the BOOK NO column of this row, through the row builder;
          the summary above names it in words. Rendered and seen: writing it into PTRS as well
          printed it twice and clipped the first. */
-      var mm = hisabRowsFrom(cl, chOn, rtOn, pyOn, bf, "");   /* the summary above says what it is made of */
+      /* 6.9.1204 - the full paper (old settled account ticked): the current account first, the Old Settled Account under its own heading */
+      var _fd = all ? hisabFoldDefault(cl) : null, _isOld = function (x) { var k = String(x.id); return !!(_fd && (_fd.debts[k] || _fd.credits[k])); }, _not = function (x) { return !_isOld(x); };
+      var _oCh = chOn.filter(_isOld), _oRt = rtOn.filter(_isOld), _oPy = pyOn.filter(_isOld), _opOld = !!(_fd && (_fd.debts.OPENING || _fd.credits.OPENING));
+      var _hasOld = _oCh.length + _oRt.length + _oPy.length > 0 && Math.abs((_opOld ? opening : 0) + sum(_oCh, chValue) - sum(_oRt, returnNet) - sum(_oPy, payAmt)) < 1;
+      var mm = _hasOld ? hisabRowsFrom(cl, chOn.filter(_not), rtOn.filter(_not), pyOn.filter(_not), _opOld ? 0 : bf, "") : hisabRowsFrom(cl, chOn, rtOn, pyOn, bf, "");   /* the summary above says what it is made of */
+      var _tblOpt = function () { return { L: L, R: R, y: y, F: F, RS: RS, RSs: RSs, limitOf: function () { return lim; },
+        cX: [L, L + 20, L + 57, L + 101, L + 126, L + 142, L + 161, R - 75, R - 48, R - 21, R - 19],
+        pageBreak: function () { var ny = pageMark("the account, continued"); lim = LIMITN; return ny + 4.4; } }; };
       y += 4.4;                                        /* the band is drawn 4.4mm above its baseline */
       y = drawAccountTable(doc, mm, { L: L, R: R, y: y, F: F, RS: RS, RSs: RSs, limitOf: function () { return lim; },
         cX: [L, L + 20, L + 57, L + 101, L + 126, L + 142, L + 161, R - 75, R - 48, R - 21, R - 19],   /* 6.9.674 - room for the larger type; 6.9.828 - + Pending since */
@@ -47205,6 +47263,13 @@ function viewCatalogue() {
       doc.text(bal < -0.5 ? "In credit  –  paid ahead, comes off the next delivery" : bal > 0.5 ? "Balance due" : "Settled in full", cP, y);
       doc.text(Math.abs(bal) < 0.5 ? "nil" : RSs(bal), cBl, y, { align: "right" });
       y += 6;
+      if (_hasOld) {
+        need(24);
+        F("bold"); doc.setFontSize(8.6); ink(TEAL);
+        doc.text("OLD SETTLED ACCOUNT  \u00b7  paid in full, shown for reference", L, y + 1); y += 5 + 4.4;
+        y = drawAccountTable(doc, hisabRowsFrom(cl, _oCh, _oRt, _oPy, _opOld ? opening : 0, ""), _tblOpt());
+        y += 5;
+      }
       if (perPage && since && _lastPay) {
         F("normal"); doc.setFontSize(6.9); ink(GREY);
         doc.text(sheets.length
@@ -60281,9 +60346,11 @@ function viewCatalogue() {
      The state is in S so it survives a repaint and follows him from client to client. */
   function admLedgerFold(cl) {
     if (!roleIs("admin")) return "";
-    if (S.ratesOpen) {
+    /* 6.9.1204 - closed, it names nobody and no figure: one grey button, and only the owner has it */
+    if (!ownOn(cl)) return '<div style="flex:1 1 100%;min-width:0">' + ownBtn(cl) + '</div>';
+    if (ownOn(cl)) {
       return '<div style="flex:1 1 100%;min-width:0">' +
-        '<div class="acts" style="margin:0 0 6px"><button class="btn sm ghost" data-act="rates-fold">▾ Hide rates &amp; who earns</button></div>' +
+        '<div class="acts" style="margin:0 0 6px"><button class="btn sm ghost" data-act="own-open" data-cl="">▾ Hide owner only</button></div>' +
         admLedgerPanel(cl) + '</div>';
     }
     var sp = admBrandSplit(cl), line = admLineup(cl);
@@ -74571,7 +74638,7 @@ function viewCatalogue() {
       if (!canFinalise()) { toast("Finalising is the owner\u2019s. The queue opens for him."); return; }
       chQueueEnter("hisab"); return;
     }
-    if (act === "tab") { navGo(t.getAttribute("data-tab")); return; }
+    if (act === "tab") { S.ownerOpen = ""; S.cview = ""; navGo(t.getAttribute("data-tab")); return; }
     if (act === "al-open") { var _ak = t.getAttribute("data-k") || ""; S.alOpen = S.alOpen === _ak ? "" : _ak; keepScroll = true; render(); return; }   /* 6.9.1150 */
     if (act === "att-d") {   /* 6.9.1150 - the day board's day */
       var _dk = t.getAttribute("data-k"), _dc = S.attD || today();
@@ -77756,6 +77823,9 @@ function viewCatalogue() {
       itfRepaint(t.getAttribute("data-cl") || ""); return;
     }
     if (act === "itf-xl") { itfXlsx(t.getAttribute("data-cl") || "", t.getAttribute("data-k") || "*"); return; }
+    if (act === "own-open") { var _oc = t.getAttribute("data-cl") || ""; S.ownerOpen = _oc ? dkey(_oc) : ""; keepScroll = true; render(); return; }   /* 6.9.1204 */
+    if (act === "cview-on") { S.cview = t.getAttribute("data-n") || ""; S.ownerOpen = ""; render(); return; }
+    if (act === "cview-off") { S.cview = ""; render(); return; }
     if (act === "rates-fold") { S.ratesOpen = !S.ratesOpen; keepScroll = true; render(); return; }
     if (act === "mini-xlsx") { hisabMiniXlsx(t.getAttribute("data-n") || ""); return; }
     /* v6.9.456 - the full hisab as cells; the statement-only Excel above is unchanged */
@@ -77834,6 +77904,7 @@ function viewCatalogue() {
     if (act === "bill-pdf") {
       var pcl = t.getAttribute("data-n") || hisabResolve(S.q);   /* v6.9.449 - the account's button names its client */
       var pAll = t.getAttribute("data-all") === "1";
+      if (pAll && !oldOn(pcl) && acctSplit(pcl).old.length) { toast("Tick \u201cShow old settled account\u201d first \u2014 the old settled account is left out of the statement until you do."); return; }   /* 6.9.1204 */
       /* v6.9.456 - data-pp says which paper; without it the device switch decides, as before */
       var _ppA = t.getAttribute("data-pp");
       var pPer = _ppA === "1" ? true : (_ppA === "0" ? false : undefined);
