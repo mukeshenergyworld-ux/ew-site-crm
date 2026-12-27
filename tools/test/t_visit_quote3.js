@@ -2,7 +2,7 @@
    Lifts the real viewQz / qzDisc / qzReview / qzReviewTable / qzTot / qzProducts and paints each step. */
 var H = require("./harness.js");
 var z = { step: 1, client: "Sharma Ji", items: [], brandDiscs: {}, brand: "", gst: false, noTotal: false, pq: "", cq: "" };
-var ctx = {
+var ctx = { hlBanner: function () { return ""; }, hlOf: function () { return null; },
   S: { qz: z, data: { quotes: [] } }, GST: 0.18, PRODUCTS: [],
   esc: function (s) { return String(s == null ? "" : s); }, money: function (n) { return "Rs " + n; }, lower: function (s) { return String(s || "").toLowerCase(); },
   dkey: function (s) { return String(s || "").trim().toLowerCase(); }, alpha: function (a, b) { return a < b ? -1 : 1; },
