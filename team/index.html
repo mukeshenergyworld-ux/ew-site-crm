@@ -268,6 +268,7 @@ main{max-width:1800px;padding:10px 14px}
 nav button.nvg,nav button.nvb,.nvhelp a{min-height:34px!important;padding-top:4px!important;padding-bottom:4px!important}
 nav .nvrow{padding:4px 0!important}nav .nvitems{padding-top:5px!important;padding-bottom:5px!important}.nvhelp{margin-top:-39px!important}
 }
+@media (min-width:700px){.ewfab .top{padding-right:66px!important}}
 /* ==EW-COMPACT:END== */
 </style>
 <script>
@@ -827,18 +828,23 @@ window.addEventListener("beforeinstallprompt", function (e) {
     /* 10 Dec 2026 - where the round button goes: half over the bottom edge of the app's own header (whatever is fixed or
        sticky at the very top, at the right edge), so it is in the corner of every app without covering its buttons */
     function ewtFabPlace() {
-      if (!fab || fab.style.display === "none") return;
-      var x = Math.max(0, window.innerWidth - 34), bot = 0;
+      if (!fab || fab.style.display === "none") { document.documentElement.classList.remove("ewfab"); return; }
+      var x = Math.max(0, window.innerWidth - 34), bot = 0, hd = null;
       try {
         var els = document.elementsFromPoint ? document.elementsFromPoint(x, 6) : [];
         for (var i = 0; i < els.length && !bot; i++) {
           var e = els[i]; if (e === fab || fab.contains(e) || (ov && ov.contains(e)) || e.id === "stkdot_tip") continue;
           for (var a = e; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
             var p = getComputedStyle(a).position;
-            if (p === "fixed" || p === "sticky") { var r = a.getBoundingClientRect(); if (r.top <= 8 && r.height < window.innerHeight * 0.4) bot = r.bottom; break; }
+            if (p === "fixed" || p === "sticky") { var r = a.getBoundingClientRect(); if (r.top <= 8 && r.height < window.innerHeight * 0.4) { bot = r.bottom; hd = a; } break; }
           }
         }
       } catch (er) { bot = 0; }
+      /* 27 Dec 2026 - the slimmer header: on a wide screen the button gets a place of its own in the bar; on a phone it stays below the buttons, never on them */
+      var lb = fab.querySelector(".l"), wide = !!hd && hd.classList.contains("top") && window.innerWidth >= 700 && hd.offsetHeight < 96;
+      document.documentElement.classList.toggle("ewfab", wide); if (lb) lb.style.display = wide ? "none" : "";
+      if (hd && !wide) Array.prototype.forEach.call(hd.querySelectorAll("button,a"), function (b) { var q = b.getBoundingClientRect(); if (q.width && q.right > window.innerWidth - 58) bot = Math.max(bot, q.bottom + 25); });
+      if (wide) { var hr = hd.getBoundingClientRect(); fab.style.top = Math.max(2, Math.round((hr.top + hr.bottom) / 2 - 23)) + "px"; return; }
       fab.style.top = bot ? Math.max(6, Math.round(bot - 23)) + "px" : "calc(env(safe-area-inset-top) + 8px)";
     }
     function draw() {
