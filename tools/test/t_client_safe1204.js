@@ -15,7 +15,7 @@ sp = F.acctSplit("X", { rows: rows, bal: 700 });
 H.ok("an old balance paid in full goes to the old settled account; the rest starts from nil", sp.old.length === 2 && sp.open.length === 1 && sp.open[0]._run === 700 && sp.ok);
 H.ok("owner-only opens for the one client he tapped, and no other", F.ownOn("X") && !F.ownOn("Y"));
 var AU = [];
-var G = H.lift("collect", ["oldSettled"], { S: { data: { get audit() { return AU; } } } }, []);
+var G = H.lift("collect", ["oldSettled"], { OLD_FIRST_FROM: "2026-12-27", S: { data: { get audit() { return AU; } } } }, []);
 var L = [{ debit: 1000, credit: 0, n: 1 }, { debit: 0, credit: 1000, n: 2 }, { debit: 700, credit: 0, n: 3 }, { debit: 0, credit: 200, n: 4 }];
 var o = G.oldSettled(0, L);
 H.eq("Payment app: the delivery paid exactly, and its payment", o.rows.map(function (x) { return x.n; }).join(), "1,2");
