@@ -3,7 +3,7 @@ var H = require("./harness.js"), fs = require("fs"), path = require("path");
 var rd = function (p) { return fs.readFileSync(path.join(__dirname, "..", "..", p), "utf8"); }, cut = function (s) { return s.slice(s.indexOf("/* ==EW-HEALTH:START== */"), s.indexOf("/* ==EW-HEALTH:END== */")); };
 var c = rd("team/app.src.js"), h = rd("challan/index.src.html"), p = rd("collect/index.src.html"), v = rd("visit/index.src.html");
 H.ok("the health block is the same in all four apps", cut(c).length > 5000 && cut(c) === cut(h) && cut(c) === cut(p) && cut(c) === cut(v));
-H.ok("his figures: client 1 lakh and 60 days, builder and architect 2 lakh and 120 days", /client: \{ amt: 100000, days: 60 \}, trade: \{ amt: 200000, days: 120 \}/.test(c));
+H.ok("his figures: client 1 lakh and 60 days, builder and architect 2 lakh and 120 days; the limits 1 and 2 lakh", /client: \{ amt: 100000, days: 60, lim: 100000 \}, trade: \{ amt: 200000, days: 120, lim: 200000 \}/.test(c));
 var A = [], P = [], ctx = { S: { data: { get audit() { return A; }, get payments() { return P; }, challans: [{ id: "w", status: "Draft" }, { id: "x", status: "Dispatched" }], clients: [{ name: "Site", billedThrough: "Boss" }, { name: "Boss" }] } },
   dkey: function (x) { return String(x || "").trim().toLowerCase(); }, dupFamily: function (n) { return [n]; }, isCancelled: function () { return false; }, money: function (n) { return "Rs " + n; }, esc: String };
 var F = H.lift("visit", ["hlRowMap", "hlOf", "hlBanner", "hlDay", "blkAll", "blkGot", "blkOf"], ctx, ["_hlMap"]);
