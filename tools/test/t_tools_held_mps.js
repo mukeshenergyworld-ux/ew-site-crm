@@ -31,7 +31,7 @@ H.ok("Visit: the plumber / architect lists say how many tools he has", /function
 H.ok("Apps page: every app folder carries a manifest, and the page knows its tile", ["team", "challan", "collect", "visit", "service", "saathi", "brand", "tooltrack", "complaint", "console", "social"].every(function (a) { var hub = fs.readFileSync(path.join(__dirname, "..", "..", "apps", "index.html"), "utf8"); return fs.existsSync(path.join(__dirname, "..", "..", a, "manifest.webmanifest")) && new RegExp("\\b" + a + ': \\["').test(hub); }));
 ["challan", "service", "collect", "visit"].forEach(function (a) {
   var t = fs.readFileSync(path.join(__dirname, "..", "..", a, "index.src.html"), "utf8");
-  H.ok(a + ": Mark your attendance, saved only with the location taken now", />Mark your attendance<\/button>/.test(t) && /enableHighAccuracy: true, timeout: 15000, maximumAge: 0/.test(t) && /if \(!attGeoOk\(\)\) return;/.test(t) && /id="att_geo"/.test(t));
+  H.ok(a + ": Mark your attendance, saved only with the location taken now", />Mark your attendance<\/span><span class="ewrs">Attendance<\/span><\/button>/.test(t) && /enableHighAccuracy: true, timeout: 15000, maximumAge: 0/.test(t) && /if \(!attGeoOk\(\)\) return;/.test(t) && /id="att_geo"/.test(t));
   H.ok(a + ": an update is offered only when it is NEWER", /!ewNewer\(v, APP_VERSION\)/.test(t) || a === "visit");
 });
 H.ok("CRM: Mark your attendance, with the location now", />Mark your attendance<\/button>/.test(S) && /if \(!attGeoOk\(\)\) return;/.test(S));
