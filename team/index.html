@@ -243,6 +243,32 @@ html,body,body *:not([data-ff]):not(svg *){font-family:'EW Plex','EW Plex Hindi'
   html[data-ewdark="1"] .top{filter:none !important}   /* 6.9.744 - the CRM bar is white, so it turns dark with the page */
   input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(201,162,74,.22)}
   :root{--muted:#5E6875;--bg:#F4F6F9;--line:#DCE3EA}
+/* ==EW-COMPACT:START== 27 Dec 2026 - HIS GOAL: "screen space is used efficiently everywhere and users have to scroll as little as possible".
+   700 px and wider. The 44px tap stays on a phone and an iPad; with a mouse a button may be 34px. Nothing is removed. */
+@media (min-width:700px){
+.card{padding:9px 12px;margin-top:6px;margin-bottom:6px}
+.stat{padding:7px 12px;display:flex;align-items:baseline;gap:3px 9px;flex-wrap:wrap}
+.stat .n{font-size:20px;line-height:1.15}.stat .l{margin-top:0}
+.acts{margin-top:6px}.empty{padding:14px}
+.ew2{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:8px;align-items:stretch;margin:6px 0}.ew2>*{margin:0!important;min-width:0}
+.ewl{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}.ewl>div{margin-top:0!important}
+}
+@media (min-width:700px) and (pointer:fine){
+.btn.sm,.chip{min-height:34px;padding-top:4px;padding-bottom:4px}
+input:not([type=checkbox]):not([type=radio]),select{min-height:36px;padding-top:6px;padding-bottom:6px;font-size:14.5px}
+.btn.full{padding-top:8px;padding-bottom:8px;min-height:40px;font-size:15px}
+}
+@media (min-width:700px){
+main{max-width:1800px;padding:10px 14px}
+.top{padding:6px 14px}.row{margin-bottom:8px}.cards{gap:8px;margin-bottom:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.modal h2{margin-top:0}
+}
+@media (min-width:1000px){.top .who{display:flex;align-items:center;gap:8px;white-space:nowrap}.top .who>div{margin-top:0!important}.top .who b{display:inline}}
+@media (min-width:700px) and (pointer:fine){
+nav button.nvg,nav button.nvb,.nvhelp a{min-height:34px!important;padding-top:4px!important;padding-bottom:4px!important}
+nav .nvrow{padding:4px 0!important}nav .nvitems{padding-top:5px!important;padding-bottom:5px!important}.nvhelp{margin-top:-39px!important}
+}
+/* ==EW-COMPACT:END== */
 </style>
 <script>
 /* ===== ewmach - SEVERAL MACHINES OF ONE BRAND IN ONE GO (12 Oct 2026) =====
