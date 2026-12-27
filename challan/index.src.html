@@ -284,7 +284,7 @@ body{background:#F4F6F9}
      an approval is a row added, not a row changed.
      ========================================================================== */
 
-  var APP_VERSION = "1.203.0";   /* 1.203.0 (27 Dec 2026) - a partner changed later from an earlier day takes over from that day (one rule with the CRM). */ /* before: */   /* 1.202.0 (27 Dec 2026) - toilets and seat covers of a TOTO challan are checked against each other on Save and in the challan details. */ /* before: */   /* 1.201.0 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name on every item table. */ /* before: */   /* 1.200.0 (27 Dec 2026) - "apply all suggestions": an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); App trouble no longer counts a second tab as a restart. */ /* before: */   /* 1.199.0 (26 Dec 2026) - "apply all suggestions": a return that looks wrong says so in red while it is being made and asks once before it is registered - a client with no delivery, items he was never given, more than he was given, the same items just returned on another name. Nothing is blocked. */ /* before: */   /* 1.198.0 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 1.197.0 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable". A tool is charged like any item; the owner has "Mark returnable" / "Charge it" on the line. */ /* before: */   /* 1.196.0 (24 Dec 2026) - with CRM 6.9.1186: a tool of ours put on a challan carries no charge and reads "our tool, to be returned"; it comes back with no credit. Editing a challan keeps an item marked delivered only. */ /* before: */   /* 1.194.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.193.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.192.0 (22 Dec 2026) - a driver entered on the challan is never dropped: the register row is matched loosely, and the name as entered is kept when there is no row (accounts was being asked for the driver again at billing). */ /* before: */     /* 1.190.0 (20 Dec 2026) - Geberit is stored at MRP + 18% GST (his choice). The finalise GST tick on Geberit now says it adds 18% a second time. */ /* before: */     /* 1.189.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.187.0 (17 Dec 2026) - HIS WORDS: "challan alert for godown: while a challan is being made, if any item's available stock is below ..."; his choice: more than the FREE stock. Save says which items are more than the free stock (asked, free) and goes on only on a yes. Same block as CRM 6.9.1145. */ /* before: */   /* 1.186.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.185.0 (13 Dec 2026) - HIS WORDS: "remove complain qr". The complaint QR is no longer printed; only the receipt QR remains (the CRM chPrint150, letter for letter). */  /* before: */ /*   /* 1.184.0 (13 Dec 2026)   /* 1.184.0 (13 Dec 2026) - HIS WORDS: "print qr just below item total counts, it will be more comfortable". "Total items: N" after the last item and the receipt QR beside it (the CRM chPrint150, letter for letter). */  /* before: */ /*   /* 1.183.0 (13 Dec 2026)   /* 1.183.0 (13 Dec 2026) - HIS WORDS: "yes add, so that it can be scanned to upload". The printed challan now carries the same QR in its receiving block as the CRM's print (since 6.9.1018): the complaint link with the challan number in it. The CRM (6.9.1132) scans that QR in a receipt photo posted in the Telegram group and attaches the receipt to exactly that delivery. qrMatrix and pdfQr are the CRM's, letter for letter; chPrint150 is again the same in both apps. */  /* before: */ /*   /* 1.182.0 (11 Dec 2026)   /* 1.182.0 (11 Dec 2026) - the owner's standing partner ticks (CRM 6.9.1125 Partner review, audit inc:partnerSet): an unticked partner earns nothing on that client from that day, and Add to HISAB starts with his choice. */  /* before: */ /*   /* 1.181.0 (11 Dec 2026) - as CRM 6.9.1121: from deliveries of 15 Dec the plumber earns at most 5% (outside the limit), architect / PMC / builder shares count inside the brand\'s discount limit, nobody earns on Accessory / Drain Chambers / Net Price Items; Add to HISAB shows the discount limit check and refuses a line over the limit without the owner\'s reason; a client registered from 11 Dec starts with nobody ticked. */  /* before: */ /*   /* 1.180.0 (10 Dec 2026) - HIS WORDS: "Show the tick in the Challan app at the time of finalizing it". Add to HISAB shows "GST extra (add 18%) - this delivery", a tick per brand (admin / accounts), the same audit rows as the CRM (hisab:gstx; a client preset hisab:gstxPreset from the CRM\'s Discounts counts from its moment on). Ticked, the challan value, statement and balance carry 18% on that brand. */  /* before: */ /*   /* 1.179.0 (10 Dec 2026) - HIS WORDS: "if vehicle no once added for a driver, why its asking everytime to enter, fix this". A driver's vehicle known (his register, else his latest challan) is shown with Change vehicle and not asked; the box shows only when nothing is known or Change is tapped; the first vehicle typed for a driver with an empty register row goes onto his register when the challan is saved (admin / accounts). ALSO: HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.178.1 (10 Dec 2026) - the shared stock block carries the office-copy page (used by the quote apps; nothing changes here). */  /* before: */   /* 1.178.0 (10 Dec 2026) - stock in a small circle on every product picture of the picker (the free stock, ==EW-STKDOT==, the CRM's own); the Tools button round, top right, red pulse when a tool is held too long. */  /* before: */   /* 1.177.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row, the tool page, the challan line and the Excel show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.176.0 - 1.176.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". (1) A challan still to be delivered shows our tools at that client / site, so the driver brings them back on the same trip. (2) Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.175.0 - 1.175.0 (7 Dec 2026) - HIS WORDS: "apply all suggestion". The Tools sheet now does Take / Give itself: take it (it is with me), back to godown, or give it to a plumber (and site), a site or a staff member picked from the Tool Tracking names - the same move record the Tool Tracking app writes. 1.174.0 - 1.174.0 (7 Dec 2026) - HIS WORDS: "when Ashish is making a challan or entering a return on his mobile and a call comes in between, the pending challan goes blank - fix this permanently for Android and iOS". The screen was kept only in sessionStorage and only on pagehide; a phone call sends the app to the background, and iOS / Android may then kill it without pagehide, and a home-screen app loses sessionStorage with it. Now: the box being typed in is committed, and the whole screen (the challan or the return, every typed box) is written to localStorage the moment the app is hidden, on pagehide and freeze, and every second while he types; it comes back on the next open. A return now has its own saved draft and Continue / Discard banner, like a challan. HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.173.1 - 1.173.1 (6 Dec 2026) - a document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.173.0 - 1.173.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Every open challan shows the SITE LOCATION with a Navigate button for the godown and the driver (amber "No site location yet" with a pasted-Maps-link box and an "I am at the site" button when nobody has set it). The signed-receipt PDF is 1280px (was 1600), the receipt photo goes up at the same time as the PDF instead of after it, and big uploads use four lanes on a good line (was three). 1.172.0 - 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
+  var APP_VERSION = "1.204.0";   /* 1.204.0 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 1.203.0 (27 Dec 2026) - a partner changed later from an earlier day takes over from that day (one rule with the CRM). */ /* before: */   /* 1.202.0 (27 Dec 2026) - toilets and seat covers of a TOTO challan are checked against each other on Save and in the challan details. */ /* before: */   /* 1.201.0 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name on every item table. */ /* before: */   /* 1.200.0 (27 Dec 2026) - "apply all suggestions": an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); App trouble no longer counts a second tab as a restart. */ /* before: */   /* 1.199.0 (26 Dec 2026) - "apply all suggestions": a return that looks wrong says so in red while it is being made and asks once before it is registered - a client with no delivery, items he was never given, more than he was given, the same items just returned on another name. Nothing is blocked. */ /* before: */   /* 1.198.0 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 1.197.0 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable". A tool is charged like any item; the owner has "Mark returnable" / "Charge it" on the line. */ /* before: */   /* 1.196.0 (24 Dec 2026) - with CRM 6.9.1186: a tool of ours put on a challan carries no charge and reads "our tool, to be returned"; it comes back with no credit. Editing a challan keeps an item marked delivered only. */ /* before: */   /* 1.194.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.193.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.192.0 (22 Dec 2026) - a driver entered on the challan is never dropped: the register row is matched loosely, and the name as entered is kept when there is no row (accounts was being asked for the driver again at billing). */ /* before: */     /* 1.190.0 (20 Dec 2026) - Geberit is stored at MRP + 18% GST (his choice). The finalise GST tick on Geberit now says it adds 18% a second time. */ /* before: */     /* 1.189.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.187.0 (17 Dec 2026) - HIS WORDS: "challan alert for godown: while a challan is being made, if any item's available stock is below ..."; his choice: more than the FREE stock. Save says which items are more than the free stock (asked, free) and goes on only on a yes. Same block as CRM 6.9.1145. */ /* before: */   /* 1.186.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.185.0 (13 Dec 2026) - HIS WORDS: "remove complain qr". The complaint QR is no longer printed; only the receipt QR remains (the CRM chPrint150, letter for letter). */  /* before: */ /*   /* 1.184.0 (13 Dec 2026)   /* 1.184.0 (13 Dec 2026) - HIS WORDS: "print qr just below item total counts, it will be more comfortable". "Total items: N" after the last item and the receipt QR beside it (the CRM chPrint150, letter for letter). */  /* before: */ /*   /* 1.183.0 (13 Dec 2026)   /* 1.183.0 (13 Dec 2026) - HIS WORDS: "yes add, so that it can be scanned to upload". The printed challan now carries the same QR in its receiving block as the CRM's print (since 6.9.1018): the complaint link with the challan number in it. The CRM (6.9.1132) scans that QR in a receipt photo posted in the Telegram group and attaches the receipt to exactly that delivery. qrMatrix and pdfQr are the CRM's, letter for letter; chPrint150 is again the same in both apps. */  /* before: */ /*   /* 1.182.0 (11 Dec 2026)   /* 1.182.0 (11 Dec 2026) - the owner's standing partner ticks (CRM 6.9.1125 Partner review, audit inc:partnerSet): an unticked partner earns nothing on that client from that day, and Add to HISAB starts with his choice. */  /* before: */ /*   /* 1.181.0 (11 Dec 2026) - as CRM 6.9.1121: from deliveries of 15 Dec the plumber earns at most 5% (outside the limit), architect / PMC / builder shares count inside the brand\'s discount limit, nobody earns on Accessory / Drain Chambers / Net Price Items; Add to HISAB shows the discount limit check and refuses a line over the limit without the owner\'s reason; a client registered from 11 Dec starts with nobody ticked. */  /* before: */ /*   /* 1.180.0 (10 Dec 2026) - HIS WORDS: "Show the tick in the Challan app at the time of finalizing it". Add to HISAB shows "GST extra (add 18%) - this delivery", a tick per brand (admin / accounts), the same audit rows as the CRM (hisab:gstx; a client preset hisab:gstxPreset from the CRM\'s Discounts counts from its moment on). Ticked, the challan value, statement and balance carry 18% on that brand. */  /* before: */ /*   /* 1.179.0 (10 Dec 2026) - HIS WORDS: "if vehicle no once added for a driver, why its asking everytime to enter, fix this". A driver's vehicle known (his register, else his latest challan) is shown with Change vehicle and not asked; the box shows only when nothing is known or Change is tapped; the first vehicle typed for a driver with an empty register row goes onto his register when the challan is saved (admin / accounts). ALSO: HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.178.1 (10 Dec 2026) - the shared stock block carries the office-copy page (used by the quote apps; nothing changes here). */  /* before: */   /* 1.178.0 (10 Dec 2026) - stock in a small circle on every product picture of the picker (the free stock, ==EW-STKDOT==, the CRM's own); the Tools button round, top right, red pulse when a tool is held too long. */  /* before: */   /* 1.177.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row, the tool page, the challan line and the Excel show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.176.0 - 1.176.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". (1) A challan still to be delivered shows our tools at that client / site, so the driver brings them back on the same trip. (2) Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.175.0 - 1.175.0 (7 Dec 2026) - HIS WORDS: "apply all suggestion". The Tools sheet now does Take / Give itself: take it (it is with me), back to godown, or give it to a plumber (and site), a site or a staff member picked from the Tool Tracking names - the same move record the Tool Tracking app writes. 1.174.0 - 1.174.0 (7 Dec 2026) - HIS WORDS: "when Ashish is making a challan or entering a return on his mobile and a call comes in between, the pending challan goes blank - fix this permanently for Android and iOS". The screen was kept only in sessionStorage and only on pagehide; a phone call sends the app to the background, and iOS / Android may then kill it without pagehide, and a home-screen app loses sessionStorage with it. Now: the box being typed in is committed, and the whole screen (the challan or the return, every typed box) is written to localStorage the moment the app is hidden, on pagehide and freeze, and every second while he types; it comes back on the next open. A return now has its own saved draft and Continue / Discard banner, like a challan. HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.173.1 - 1.173.1 (6 Dec 2026) - a document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.173.0 - 1.173.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Every open challan shows the SITE LOCATION with a Navigate button for the godown and the driver (amber "No site location yet" with a pasted-Maps-link box and an "I am at the site" button when nobody has set it). The signed-receipt PDF is 1280px (was 1600), the receipt photo goes up at the same time as the PDF instead of after it, and big uploads use four lanes on a good line (was three). 1.172.0 - 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -6168,7 +6168,7 @@ function rnLines(r) {
           'Ask the office to check what your name is allowed to see.</div>' +
           '<div class="acts" style="margin-top:10px">' +
           '<button class="btn sm ghost" data-act="refresh">Try pulling again</button></div></div>') +
-        searchBox() + dayCard() + statBar() + rcptGateCard() + chChips();
+        blkCards() + searchBox() + dayCard() + statBar() + rcptGateCard() + chChips();
       if (f === "reg") return h + viewRegister();   /* 1.63.0 - before the 60-day empty branch */
       if (!list.length) {
         return h + '<div class="empty">Nothing here' +
@@ -6239,6 +6239,7 @@ function rnLines(r) {
         '</div>';
     }
     h += clientPicker(z, cl);
+    if (z.client) h += hlBanner(z.client, '<input type="checkbox" id="hl_ok" data-act="hl-ok"' + (z.hlOk === z.client ? ' checked' : '') + ' style="width:22px;height:22px"/>');   /* 1.204.0 - client health */
 
     /* v1.24.0 - "challan app challan making process should be exact like crm".
        The CRM's order is: client, MANUAL CHALLAN NO, products, freight, DISCOUNT, driver,
@@ -10768,6 +10769,160 @@ function rnLines(r) {
   var _sccCache = null;
   var SCC_ORDER = ["A", "B", "C", "D", "–"];
   var SCC_BUY = [300000, 100000, 25000];     /* 90-day goods for 40 / 30 / 20 points; tuned on his book */
+  /* ==EW-HEALTH:START== */
+  /* ===== CLIENT HEALTH  (27 Dec 2026) =====
+     HIS WORDS: "Client Health ... based on payment pattern and other necessary patterns ... a clear warning when a challan or a quote
+     is being made"; "alert to me while approving challan, i can block"; "very bad threshold - client 1 lac - 60 days, builder and
+     arch - 2 lac 120 days"; "consider master account"; "executives can see score card of their clients".
+     ONE RATING PER MAN: a builder and every site billed through him are one account. A Good, B Watch, C Poor, D Very Bad.
+     Very Bad is only his own rule: that much money older than that many days. The score (100) ranks everybody else.
+     The office CRM works it out and publishes it (audit "health:set", only what moved); every app reads that one answer. */
+  var HL_WORD = { A: "Good", B: "Watch", C: "Poor", D: "Very Bad" };
+  var HL_COL = { A: ["#dcfce7", "#166534"], B: ["#e0f2fe", "#075985"], C: ["#ffedd5", "#9a3412"], D: ["#b91c1c", "#ffffff"] };
+  function hlRowMap() {
+    var au = (S.data && S.data.audit) || [];
+    if (_hlMap && _hlMap.src === au && _hlMap.n === au.length) return _hlMap.m;
+    var m = {}, hist = {};
+    au.forEach(function (a) {
+      if (!a || a.action !== "health:set") return;
+      var d = null; try { d = JSON.parse(a.detail || "{}"); } catch (e) { return; }
+      var at = String((d && d.at) || a.createdAt || ""), L = (d && d.L) || {};
+      Object.keys(L).forEach(function (k) {
+        var v = L[k]; if (!v) return;
+        (hist[k] = hist[k] || []).push({ at: at, r: v.r, s: v.s });
+        if (!m[k] || at >= m[k].at) m[k] = Object.assign({ at: at }, v);
+      });
+    });
+    Object.keys(m).forEach(function (k) { m[k].hist = hist[k].sort(function (a, b) { return a.at.localeCompare(b.at); }); });
+    _hlMap = { src: au, n: au.length, m: m };
+    return m;
+  }
+  var _hlMap = null;
+  /* the published answer for a client: his own row, or the builder's he is billed through */
+  function hlOf(name) {
+    var m = hlRowMap(), k = dkey(name), c = null;
+    if (m[k]) return m[k];
+    try { var mn = dupFamily(name)[0]; if (mn && m[dkey(mn)]) return m[dkey(mn)]; } catch (e) { }
+    ((S.data && S.data.clients) || []).some(function (x) { if (dkey(x.name) === k) { c = x; return true; } return false; });
+    var up = c ? dkey(c.billedThrough) : "";
+    return (up && m[up]) || null;
+  }
+  function hlChip(h) {
+    if (!h || !HL_WORD[h.r]) return "";
+    var c = HL_COL[h.r];
+    return '<span style="display:inline-block;background:' + c[0] + ';color:' + c[1] + ';border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap">' + HL_WORD[h.r] + '</span>';
+  }
+  function hlDay(d) { d = String(d || "").slice(0, 10); return d ? d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4) : ""; }
+  /* what staff see, a customer may be standing beside them: polite, two figures, no rating word */
+  function hlBanner(name, tick, given) {
+    var h = given === undefined ? hlOf(name) : given; if (!h || h.x || (h.r !== "D" && h.r !== "C")) return "";
+    var red = h.r === "D";
+    return '<div style="border:1px solid ' + (red ? '#fca5a5' : '#fcd34d') + ';background:' + (red ? '#fef2f2' : '#fffbeb') + ';border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13.5px;line-height:1.5;color:#0f172a">' +
+      '<b style="color:' + (red ? '#b91c1c' : '#92400e') + '">&#9888; Payment pending' + (red ? ' &mdash; please check before proceeding' : '') + '</b><br>' +
+      'Outstanding <b>' + money(h.d) + '</b>' + (h.o ? ' &middot; oldest bill ' + h.o + ' days' : '') + (h.p ? ' &middot; last payment ' + hlDay(h.p) : '') +
+      (red && tick ? '<label style="display:flex;gap:10px;align-items:center;min-height:44px;margin:4px 0 0;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;color:#0f172a;cursor:pointer">' + tick + ' I have informed the office</label>' : '') + '</div>';
+  }
+  function hlTrend(h) {
+    var by = {}; (h.hist || []).forEach(function (x) { by[String(x.at).slice(0, 7)] = x; });
+    var ks = Object.keys(by).sort().slice(-4), MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return ks.map(function (k) { return MN[Number(k.slice(5, 7))] + " " + HL_WORD[by[k].r] + " " + by[k].s; }).join(" \u2192 ");
+  }
+  function hlTip(h) {
+    return h.x ? "Exempt from warnings." : h.r === "D" ? "Collect " + money(h.v) + " overdue before the next delivery."
+      : h.r === "C" ? "Call for payment of " + money(h.v) + " and fix a date." : h.r === "B" ? "Remind him of " + money(h.v) + " overdue." : "Paying well: offer him more brands.";
+  }
+  /* the full card: the owner, accounts, and an executive on his own clients */
+  function hlCard(h, name) {
+    if (!h) return "";
+    var c = HL_COL[h.r], row = function (k, v) { return '<tr style="border-top:1px solid #e2e8f0"><td style="padding:6px 0;color:#475569">' + k + '</td><td style="padding:6px 0;text-align:right;font-weight:700">' + v + '</td></tr>'; };
+    var tr = hlTrend(h);
+    return '<div class="card" style="padding:11px 13px;border-left:5px solid ' + (h.r === "D" ? c[0] : c[1]) + '"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">' +
+      '<b style="font-size:14.5px">Client health' + (name ? ' &mdash; ' + esc(name) : '') + '</b><span>' + hlChip(h) + ' <b style="font-size:15px">' + h.s + '</b><span style="color:#64748b;font-size:12.5px"> / 100</span></span></div>' +
+      (h.x ? '<div style="font-size:12.5px;color:#475569;margin-top:3px">Exempt from warnings</div>' : '') +
+      '<table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px">' + row("Owes", money(h.d) + (h.n > 1 ? ' <span style="color:#64748b;font-weight:500">(' + h.n + ' accounts)</span>' : '')) +
+      row("Past his credit days", money(h.v)) + row("Oldest unpaid bill", h.o ? h.o + " days" : "&mdash;") + row("Last payment", h.p ? hlDay(h.p) : "none recorded") +
+      row("Usually pays in", h.a == null ? "not enough payments yet" : h.a + " days") + row("Payment dates missed", String(h.b || 0)) +
+      row("Credit limit", h.l ? money(h.l) : "not set") + '</table>' +
+      '<div style="font-size:13px;margin-top:6px"><b>Why:</b> ' + (h.w && h.w.length ? h.w.map(esc).join(" &middot; ") : "Buying and paying well.") + '</div>' +
+      (tr ? '<div style="font-size:13px;margin-top:4px"><b>Trend:</b> ' + esc(tr) + '</div>' : '') +
+      '<div style="font-size:13px;margin-top:4px"><b>Next step:</b> ' + esc(hlTip(h)) + '</div></div>';
+  }
+  /* ===== A BLOCKED CHALLAN  (27 Dec 2026) =====
+     HIS WORDS: "while blocking challan show to respective executive , how much payment needed to unblock and against which challan ,
+     have to followup this payment system strictly ... so that executive can show to client that challan is blocked for what reason".
+     The owner's block is one fact (challan:block): the challan, the payment needed, the unpaid challans it is needed against. It stands
+     while the challan is still waiting; money received after the block counts towards it by itself. */
+  function blkAll() {
+    var m = {}, C = {}, out = [];
+    ((S.data && S.data.challans) || []).forEach(function (c) { if (c && c.id) C[String(c.id)] = c; });
+    ((S.data && S.data.audit) || []).forEach(function (a) {
+      if (!a || a.action !== "challan:block") return;
+      var d = null; try { d = JSON.parse(a.detail || "{}"); } catch (e) { return; }
+      var k = String((d && d.ch) || ""); if (!k) return;
+      var at = String(a.createdAt || d.at || ""); if (!m[k] || at >= m[k].at) m[k] = Object.assign({}, d, { at: at });
+    });
+    Object.keys(m).forEach(function (k) {
+      var b = m[k], c = C[k]; if (b.off || !c || String(c.status || "Draft") !== "Draft" || isCancelled("challans", c.id)) return;
+      b.c = c; b.since = blkGot(b); b.left = Math.max(0, Math.round((Number(b.need) || 0) - b.since)); out.push(b);
+    });
+    return out.sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); });
+  }
+  function blkGot(b) {
+    var P = (S.data && S.data.payments) || [], fam = {}, t = 0; if (!P.length) return Number(b.got) || 0;
+    (b.names || [b.client]).forEach(function (n) { fam[dkey(n)] = 1; });
+    P.forEach(function (p) { if (p && fam[dkey(p.client)] && String(p.createdAt || p.date || "") > String(b.t0 || b.at) && !isCancelled("payments", p.id) && !/adjust|discount/i.test(String(p.mode || ""))) t += Number(String(p.amount).replace(/,/g, "")) || 0; });
+    return Math.max(0, Math.round(t), 0);
+  }
+  function blkOf(chId) { return blkAll().filter(function (b) { return String(b.ch) === String(chId); })[0] || null; }
+  function blkBills(b, big) {
+    var fs = big ? 18 : 13, pd = big ? '11px 12px' : '6px 8px', td = function (x, r) { return '<td style="padding:' + pd + ';border-top:1px solid #cbd5e1;font-size:' + fs + 'px;text-align:' + (r ? 'right' : 'left') + '">' + x + '</td>'; };
+    var L = b.bills || []; if (!L.length) return "";
+    return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;background:#fff"><tr style="background:#0b3b36;color:#fff">' + ["Challan no", "Date", "Pending", "Days"].map(function (x, i) { return '<th style="padding:' + pd + ';font-size:' + (big ? 16 : 12) + 'px;text-align:' + (i > 1 ? 'right' : 'left') + '">' + x + '</th>'; }).join("") + '</tr>' +
+      L.map(function (x) { return '<tr>' + td('<b>' + esc(x[0] || "Old account balance") + '</b>') + td(x[1] ? hlDay(x[1]) : "&mdash;") + td('<b>' + money(x[2]) + '</b>', 1) + td(x[3] ? x[3] : "", 1) + '</tr>'; }).join("") + '</table></div>' +
+      (b.more ? '<div style="font-size:' + (big ? 16 : 12.5) + 'px;color:#475569;margin-top:4px">and ' + money(b.more) + ' on other challans</div>' : '');
+  }
+  function blkCard(b) {
+    var paid = b.left < 1, B = function (a, t, cls) { return '<button class="btn sm ' + (cls || 'gry ghost') + '" data-act="' + a + '" data-id="' + esc(b.ch) + '" style="min-height:44px">' + t + '</button>'; };
+    return '<div class="card" style="border:1px solid ' + (paid ? '#86efac' : '#fca5a5') + ';border-left:5px solid ' + (paid ? '#16a34a' : '#b91c1c') + ';padding:11px 13px"><div style="font-size:14.5px;font-weight:800">' +
+      (paid ? '&#10003; Payment received &mdash; ask the owner to pass it' : '&#9940; Challan blocked for payment') + '</div>' +
+      '<div style="font-size:13.5px;margin-top:3px"><b>' + esc(b.client) + '</b> &middot; challan ' + esc(b.no || "") + ' &middot; ' + money(b.val) + '</div>' +
+      '<div style="font-size:15px;margin:6px 0">Payment needed <b>' + money(b.need) + '</b>' + (b.since ? ' &middot; received since <b style="color:#166534">' + money(b.since) + '</b>' : '') + (paid ? '' : ' &middot; still needed <b style="color:#b91c1c">' + money(b.left) + '</b>') + '</div>' +
+      blkBills(b) + (b.note ? '<div style="font-size:13px;margin-top:5px"><b>Owner:</b> ' + esc(b.note) + '</div>' : '') +
+      '<div style="font-size:12.5px;color:#475569;margin-top:4px">Blocked by ' + esc(b.by || "") + ' on ' + hlDay(b.t0 || b.at) + '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">' + B("blk-show", "Show to client", " ") + '</div></div>';
+  }
+  function blkCards(mine) {
+    var L = blkAll().filter(function (b) { return !mine || mine(b); }); if (!L.length) return "";
+    var s = L.reduce(function (a, b) { return a + b.left; }, 0);
+    return '<div style="font-weight:800;font-size:15px;margin:10px 2px 6px;color:#b91c1c">Blocked challans &middot; ' + L.length + (s > 0 ? ' &middot; ' + money(s) + ' to collect' : '') + '</div>' + L.map(blkCard).join("");
+  }
+  function blkText(b) {
+    return "Energy World\nChallan " + (b.no || "") + " (" + money(b.val) + ") for " + b.client + " is on hold.\n\nPayment needed to release it: " + money(b.left || b.need) + "\nPending against:\n" +
+      (b.bills || []).map(function (x) { return "- " + (x[0] || "Old account balance") + (x[1] ? " dated " + hlDay(x[1]) : "") + ": " + money(x[2]); }).join("\n") + (b.more ? "\n- other challans: " + money(b.more) : "") + "\n\nThe material will be sent once the payment is received. Thank you.";
+  }
+  /* full screen, for the client to read: what is on hold, how much, against which challans. No rating, no internal word */
+  function blkShow(id) {
+    var b = blkOf(id); if (!b) return; var o = document.getElementById("blkview"); if (o) o.remove();
+    var cl = ((S.data && S.data.clients) || []).filter(function (c) { return dkey(c.name) === dkey(b.client); })[0] || {}, mob = String(cl.mobile || "").replace(/\D/g, "").slice(-10);
+    o = document.createElement("div"); o.id = "blkview"; o.style.cssText = "position:fixed;inset:0;z-index:99990;background:#fff;color:#0f172a;overflow:auto";
+    var bt = 'min-height:48px;font-size:16px;padding:0 18px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;';
+    o.innerHTML = '<div style="max-width:760px;margin:0 auto;padding:22px 18px 50px"><div style="font-size:16px;color:#334155">Energy World &middot; ' + hlDay(new Date().toISOString()) + '</div>' +
+      '<div style="font-size:26px;font-weight:800;line-height:1.25;margin-top:4px">' + esc(b.client) + '</div><div style="font-size:19px;margin-top:10px">Challan <b>' + esc(b.no || "") + '</b> of ' + money(b.val) + ' is on hold.</div>' +
+      '<div style="border:2px solid #0b3b36;border-radius:12px;padding:14px 16px;margin:16px 0"><div style="font-size:17px;color:#334155">Payment needed to release it</div><div style="font-size:36px;font-weight:800">' + money(b.left || b.need) + '</div>' +
+      (b.since ? '<div style="font-size:16px;color:#166534">Received: ' + money(b.since) + ' &mdash; thank you</div>' : '') + '</div><div style="font-size:19px;font-weight:800;margin-bottom:6px">Pending against</div>' + blkBills(b, true) +
+      '<div style="font-size:17px;margin-top:16px">The material will be sent once the payment is received. Thank you.</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">' +
+      '<button data-blk="x" style="' + bt + 'background:#1e3a5f;color:#fff;border:0">Close</button><button data-blk="c" style="' + bt + 'background:#fff;color:#0f172a;border:1px solid #94a3b8">Copy message</button>' +
+      '<a target="_blank" rel="noopener" href="https://wa.me/' + (mob.length === 10 ? "91" + mob : "") + '?text=' + encodeURIComponent(blkText(b)) + '" style="' + bt + 'background:#fff;color:#166534;border:1px solid #86efac">Open in WhatsApp</a></div></div>';
+    o.addEventListener("click", function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute("data-blk"); e.stopPropagation();
+      if (k === "x") o.remove(); if (k === "c") { try { navigator.clipboard.writeText(blkText(b)); e.target.textContent = "Copied"; } catch (x) { } } });
+    document.body.appendChild(o);
+  }
+  try { document.addEventListener("click", function (e) { var t = e.target && e.target.closest ? e.target.closest('[data-act="blk-show"]') : null; if (t) blkShow(t.getAttribute("data-id")); }); } catch (eBk) { }
+  /* what the block writes: need = what he set, the bills oldest first */
+  function blkFact(ch, h, need, note, val) {
+    return { ch: String(ch.id), no: ch.challanNo || "", client: ch.customerName || "", val: Math.round(val), need: Math.round(need), bills: (h && h.u) || [], more: (h && h.m) || 0, names: (h && h.g) || [ch.customerName], note: note || "", by: S.user || "", t0: new Date().toISOString() };
+  }
+  /* ==EW-HEALTH:END== */
   function sccCanSee() { return roleIs("admin") || roleIs("sales"); }
   function sccGoods(ch) {
     var ls = pricedLines(ch, ch.customerName), gross = ls.reduce(function (a, x) { return a + x.amt; }, 0);
@@ -10836,6 +10991,7 @@ function rnLines(r) {
       brands: bl.map(function (b) { return { brand: b, amt: Math.round(brands[b]), disc: clientDiscountOn(c.name, b, t) }; }),
       cross: (top || []).filter(function (b) { return !brands[b]; }).slice(0, 5) };
     var g = sccGrade(m); m.grade = g.grade; m.score = g.score; m.why = g.why; m.parts = g.parts; m.tip = g.tip;
+    var _h = hlOf(c.name); if (_h && m.deliveries) { m.grade = _h.r; m.score = _h.s; if (_h.w && _h.w.length) m.why = _h.w.map(function (x) { return x + "."; }); m.tip = hlTip(_h); m.h = _h; }   /* 27 Dec 2026 - client health: one rating in every app */
     return m;
   }
   function sccGrade(m) {
@@ -10956,6 +11112,7 @@ function rnLines(r) {
       '<div style="font-size:12.5px;color:#475569">' + (m.deliveries ? 'Score <b>' + m.score + '</b> of 100' : 'Not graded yet') + (m.owner ? ' &middot; ' + esc(m.owner) : '') + '</div>' +
       '<div style="font-size:12.5px;margin-top:4px">' + m.why.map(esc).join(" ") + '</div></div></div>';
     if (m.tip) h += '<div class="card" style="padding:10px 12px;margin-bottom:8px;background:#f0fdfa;border-color:#99f6e4;font-size:13.5px"><b>Next step:</b> ' + esc(m.tip) + '</div>';
+    if (m.h) h += hlCard(m.h, m.h.n > 1 ? "builder and his sites" : "");
     h += box("Buying", m.parts[0], 40,
       row("Last 90 days", money(Math.round(m.recent))) + row("The 90 days before", money(Math.round(m.prior))) +
       row("Trend", sccTrend(m.trend)) + row("All his deliveries", money(Math.round(m.total)) + ' &middot; ' + m.deliveries) +
@@ -12270,6 +12427,23 @@ function rnLines(r) {
       if (_sv) _sv.click(); else toast("Tap Create the challan again — it will save with no freight.");
       return;
     }
+    if (act === "hl-ok") { if (S.ch) S.ch.hlOk = t.checked ? S.ch.client : ""; return; }
+    if (act === "hl-block") {
+      var _bc = chFind(t.getAttribute("data-no")), _bn2 = Math.round(Number(String(val("hl_need") || "").replace(/[^0-9.]/g, "")) || 0); if (!_bc || !roleIs("admin")) return;
+      if (!(_bn2 > 0)) { var _bnn = el("hl_why_note"); if (_bnn) _bnn.textContent = "Type the payment needed first."; return; }
+      var _bf = blkFact(_bc, hlOf(_bc.customerName), _bn2, String(val("hl_why") || "").trim(), chValue(_bc)), _br = { id: "HB-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), createdAt: _bf.t0, actor: S.user || "", action: "challan:block", target: String(_bc.challanNo || _bc.id), detail: JSON.stringify(_bf) };
+      S.data.audit = ((S.data && S.data.audit) || []).concat([_br]); saveRow("audit", _br); S.sheet = null; render(); toast("Blocked. His executive sees the payment needed and the challans."); return;
+    }
+    if (act === "hl-go") {   /* 1.204.0 - the owner approves a Very Bad client with one line why */
+      var _gw = String(val("hl_why") || "").trim(), _gc = chFind(t.getAttribute("data-no")); if (!_gc) return;
+      if (!_gw) { var _gn = el("hl_why_note"); if (_gn) _gn.textContent = "Write one line first, or press Block it."; return; }
+      S.hlPass = String(_gc.id); var _gh = hlOf(_gc.customerName) || {};
+      saveRow("audit", { id: "HA-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), createdAt: new Date().toISOString(), actor: S.user || "", action: "credit:override", target: String(_gc.challanNo || _gc.id) + " / " + String(_gc.customerName || ""),
+        detail: JSON.stringify({ due: _gh.d, challan: Math.round(chValue(_gc)), oldest: _gh.o, overdue: _gh.v, why: "his client health is Very Bad", health: "D" + _gh.s, note: _gw }) });
+      S.sheet = null;
+      if (!passPinHave()) { _passAsk = String(_gc.id || ""); _passAskAct = "ch-approve"; S.sheet = sheetPassPin(_gc, "ch-approve"); render(); return; }
+      render(); doPass(_gc, passPinGet()); return;
+    }
     if (act === "ch-save") {
       if (!canMake()) { toast("Making a challan is done by the godown or the office."); return; }
       var z = S.ch || {};
@@ -12287,6 +12461,8 @@ function rnLines(r) {
       /* v1.37.0 - "product" was right until job work existed. A challan for labour alone is a
          real thing and this message would have turned it away. */
       if (!lines.length) { toast("Add at least one line — material or job work."); return; }
+      var _hlc = hlOf(cObj.name);   /* 1.204.0 */
+      if (_hlc && _hlc.r === "D" && !_hlc.x && z.hlOk !== z.client) { toast("Payment pending on this client \u2014 tick \u201cI have informed the office\u201d first."); var _hb = el("hl_ok"); if (_hb) _hb.scrollIntoView({ block: "center" }); return; }
       if (!zeroRateOk(lines, z, roleIs("admin"))) return;   /* 1.200.0 */
       if (!totoPairOk(lines, tpKb(), z)) return;   /* 1.202.0 */
       if (!stkShortOk(lines, "challan", z, z.editId || z.id || "")) return;   /* 1.187.0 - more than the free stock: say so, go on only on a yes */
@@ -12568,6 +12744,9 @@ function rnLines(r) {
             }
           } else _list.push(saved);
           var shown = String(saved.challanNo || no || "");
+          /* 1.204.0 - one line to the owner's Telegram when a challan waits for a Very Bad client. Best effort: never holds the save */
+          try { var _ht = _editRow ? null : hlOf(cObj.name);
+            if (_ht && _ht.r === "D" && !_ht.x) api("tgSend", { bot: "TG_REMIND", text: "<b>Challan waiting: " + esc(shown) + "</b>\n" + esc(cObj.name) + " \u00b7 " + money(chValue(saved)) + "\nClient health VERY BAD: owes " + money(_ht.d) + ", oldest bill " + _ht.o + " days\nMade by " + esc(S.user || "") }, 30000).catch(function () { }); } catch (eHt) { }
           /* 1.140.0 - billing required: the bill:now fact, written once the challan has its id. Only when the answer
              CHANGED, so re-saving an edit does not write the same fact again. */
           try {
@@ -12846,6 +13025,7 @@ function rnLines(r) {
       if (!c2) return;
       var pg2 = passGate(c2);   /* 1.80.0 - at the door, not only on the button */
       if (!pg2.ok) { toast(pg2.why); return; }
+      var _bl = blkOf(c2.id); if (_bl && !roleIs("admin")) { toast("Blocked by the owner: " + money(_bl.left) + " is still needed. Only he can pass it."); return; }   /* 1.204.0 */
       /* v1.10.0 - a challan still held on this phone has no row on the server to move, and
          an approval is the one thing this app will not queue: replaying it later would mean
          keeping his PIN on the device to replay it with. */
@@ -12869,6 +13049,18 @@ function rnLines(r) {
          app's own sheet up; every one after that goes straight through. window.prompt is gone:
          a system dialog on a phone is slow to appear, blocks every other event while it is up,
          and is the easiest thing on a small screen to mis-tap. */
+      var _ph = hlOf(c2.customerName);   /* 1.204.0 - HIS WORDS: "show client health warning to admin while approving challan also" */
+      if (_ph && _ph.r === "D" && !_ph.x && S.hlPass !== String(c2.id)) {
+        S.sheet = '<h2>Client health: Very Bad</h2><div class="muted" style="margin-bottom:8px"><b>' + esc(String(c2.challanNo || "")) + '</b> &mdash; ' + esc(String(c2.customerName || "")) + '</div>' + hlCard(_ph, _ph.n > 1 ? "builder and his sites" : "") +
+          '<div style="font-size:14px;margin:8px 0">This challan <b>' + money(chValue(c2)) + '</b> &middot; he will owe <b>' + money((_ph.d || 0) + chValue(c2)) + '</b></div>' +
+          (roleIs("admin")
+            ? (_ph.u && _ph.u.length ? '<div style="font-weight:800;margin:10px 0 5px">Payment is pending against</div>' + blkBills({ bills: _ph.u, more: _ph.m }) : '') +
+              '<label for="hl_need">Payment needed to unblock (Rs)</label><input id="hl_need" inputmode="numeric" value="' + esc(String(_ph.f || "")) + '"/><label for="hl_why">Your note (needed to approve)</label><input id="hl_why" maxlength="160" placeholder="e.g. he pays 1 lakh on Monday"/><div id="hl_why_note" style="color:#b91c1c;font-size:13px;min-height:18px"></div>' +
+              '<div class="acts"><button class="btn gry" data-act="hl-block" data-no="' + esc(String(c2.challanNo || "")) + '" style="background:#b91c1c;color:#fff">Block it</button><button class="btn" data-act="hl-go" data-no="' + esc(String(c2.challanNo || "")) + '">Approve</button></div>'
+            : '<div style="font-weight:700;color:#991b1b">Only the owner can pass this one. It stays in his queue.</div><div class="acts"><button class="btn gry" data-act="close">Close</button></div>');
+        render(); return;
+      }
+      S.hlPass = "";
       if (!passPinHave()) { _passAsk = String(c2.id || ""); _passAskAct = "ch-approve"; S.sheet = sheetPassPin(c2, "ch-approve"); render(); return; }
       doPass(c2, passPinGet());
       return;
