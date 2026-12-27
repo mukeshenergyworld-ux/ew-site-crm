@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1199";   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1200";   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -17599,6 +17599,34 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     return list;
   }
   /* v6.9.572 - every client who owes, most owed first, with the account's own limit and days boxes */
+  /* 6.9.1200 - a limit worked out from what he buys: the monthly average of the last 90 days, up to the next 5,000, never under 25,000 */
+  function limSuggest(name) {
+    var from = Date.now() - 90 * 86400000, k = dkey(name), t = 0;
+    dedupeChallans(S.data.challans || []).forEach(function (c) {
+      if (dkey(c.customerName) !== k || isCancelled("challans", c.id) || String(c.status || "Draft") === "Draft" || !(Date.parse(c.createdAt || "") >= from)) return;
+      t += challanNet(c) + chFreight(c);
+    });
+    return Math.max(25000, Math.ceil(t / 3 / 5000) * 5000);
+  }
+  function modalLimits() {
+    var rows = [];
+    (S.data.clients || []).forEach(function (c) {
+      if (!c || !c.name || !isClient(c.name) || rcptExempt(c.name) || Number(c.creditLimit) > 0) return;
+      var due = 0; try { due = regBalances(c.name).due; } catch (e) { due = 0; }
+      if (due > 0.5) rows.push({ n: c.name, due: due, s: limSuggest(c.name) });
+    });
+    rows.sort(function (a, b) { return b.due - a.due; });
+    if (!rows.length) return '<h2>Credit limits</h2><div class="empty">Every client who owes has a limit.</div><div class="foot"><button class="btn" data-act="close">Close</button></div>';
+    var over = rows.filter(function (r) { return r.due > r.s; }).length;
+    return '<h2>Suggested credit limits</h2><p class="sub">One month\u2019s average buying over the last 90 days, at least ' + money(25000) + '. Change any figure, untick who you want to leave, then save.</p>' +
+      '<div class="card" style="border-color:#fca5a5;background:#fef2f2;padding:8px 10px;font-size:13px;color:#991b1b"><b>' + over + ' of ' + rows.length + '</b> already owe more than this figure (in red). Their next challan will stop at the credit check until they pay or you pass it.</div>' +
+      '<div style="overflow:auto;max-height:52vh"><table style="border-collapse:collapse;width:100%;font-size:13px"><tr style="color:#64748b;font-size:12px"><th></th><th style="text-align:left">Client</th><th style="text-align:right">Owes now</th><th style="text-align:right">Limit</th></tr>' +
+      rows.map(function (r, i) {
+        return '<tr style="border-top:1px solid #e2e8f0"><td><label style="display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0"><input type="checkbox" class="limtick" data-i="' + i + '" checked style="width:20px;height:20px"/></label></td>' +
+          '<td style="padding:4px 6px;font-weight:700">' + esc(r.n) + '</td><td style="padding:4px 6px;text-align:right;color:' + (r.due > r.s ? '#b91c1c' : '#0f172a') + '">' + money(r.due) + '</td>' +
+          '<td style="padding:4px 6px;text-align:right"><input class="limamt" data-i="' + i + '" data-n="' + esc(r.n) + '" inputmode="numeric" value="' + r.s + '" style="width:100px;text-align:right;min-height:44px;font-size:14px"/></td></tr>';
+      }).join("") + '</table></div><div class="foot"><button class="btn ghost" data-act="close">Not now</button><button class="btn" data-act="lim-save">Save the ticked limits</button></div>';
+  }
   function credLimCard() {
     if (!roleIs("admin")) return "";
     var rows = [];
@@ -17614,7 +17642,8 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       '<button class="btn sm ghost" data-act="lim-fold">' + (S.limOpen ? '\u25be' : '\u25b8') + ' Credit limits</button>' +
       '<span class="meta" style="font-size:12.5px">' + (none
         ? '<b style="color:#b45309">' + none + ' of ' + rows.length + '</b> clients who owe money have no limit'
-        : 'every one of the ' + rows.length + ' clients who owe money has a limit') + '</span></div>';
+        : 'every one of the ' + rows.length + ' clients who owe money has a limit') + '</span>' +
+      (none ? '<button class="btn sm" data-act="lim-suggest" style="min-height:44px">Suggest limits</button>' : '') + '</div>';
     if (!S.limOpen) return head + '</div>';
     var td = 'padding:5px 6px;border-top:1px solid #e2e8f0';
     var box = 'padding:2px 6px;font-size:12.5px;font-weight:700;font-family:inherit;border-radius:6px;';
@@ -24390,6 +24419,12 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       ' title="Send this to ' + esc(ex.name) + ' on WhatsApp">\u2192 ' + esc(String(ex.name).split(" ")[0]) + '</button>';
   }
 
+  /* 6.9.1200 - opened on the client's own WhatsApp (not the executive's copy): the quote is Sent, so the follow-up list picks it up */
+  function quoteWentOut(q) {
+    if (!q || String(q.status || "Draft") !== "Draft") return;
+    q.status = "Sent"; save("quotes", q, true);
+    try { auditFact("quote:shared", String(q.id), { no: String(q.quoteNo || ""), client: q.client || "", how: "whatsapp" }); } catch (e) { }
+  }
   function waShareQuote(id, t) {
     var wq = (S.data.quotes || []).filter(function (x) { return x.id === id; })[0];
     if (!wq) return;
@@ -24403,6 +24438,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     var wr = waRoute(t, wq.client, wnum, wmsg, "quotation " + qNo(wq)); if (!wr.ok) return;
     var qtpl = (wr.num === wnum) ? { template: "quotation", vars: [wq.client, String(qNo(wq) || "")], note: "quotation " + qNo(wq), client: wq.client } : null;   /* v6.9.548 */
     waShareDoc(quotePdf(wq), fname, wr.num, wr.msg, qtpl);
+    if (wnum && wr.num === wnum) quoteWentOut(wq);   /* 6.9.1200 */
   }
 
   /* ---- SENDING THE PROPOSAL ----
@@ -34449,7 +34485,11 @@ function viewCatalogue() {
      is PROVED once the goods are booked in at the godown: the material on our floor is the paper. */
   function frIsReturn(r)   { return !!(r && String(r.returnNo || "").trim()); }
   function frHasReceipt(r) { if (!frIsReturn(r) && rcptNone(r)) return frWent(r);   /* 6.9.1040 - our own godown: the trip is proved once it has gone */
-    return frIsReturn(r) ? chStatus(r) === "Received" : String((r && r.receiptReceived) || "").toUpperCase() === "Y"; }
+    if (frIsReturn(r)) return chStatus(r) === "Received";
+    if (String((r && r.receiptReceived) || "").toUpperCase() !== "Y") return false;
+    return localDay(r.createdAt) < FR_PAPER_FROM || chProofAny(r).has; }
+  /* 6.9.1200 - from this day a trip is proved by the signed paper on file, not by a tick. Older trips stay as they were counted: some are already paid. */
+  var FR_PAPER_FROM = "2026-12-27";
   function frWent(r)       { return frIsReturn(r) ? (chStatus(r) === "Picked up" || chStatus(r) === "Received") : FR_DONE.indexOf(chStatus(r)) >= 0; }
   function frAmt(r)        { return num(r && r.freight); }
   function frToClient(r)   { return lower((r && r.freightTo) || "") === "client"; }
@@ -45016,6 +45056,37 @@ function viewCatalogue() {
      writes audit "app:err" when it hits an error or starts over by itself. The last 7 days, one line per person,
      app and kind, newest first. */
   var HT_SAY = { error: "an error on screen", "crash-reload": "closed and started over while on screen", "bg-reload": "started over when he came back to it", reload: "reloaded by hand" };
+  /* ===== 6.9.1200 - TALLY'S SALES REGISTER, ASKED FOR EVERY MONTH from the 5th, for the month before ===== */
+  function salesRegDue(day) {
+    var t = day || today(), y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7)) - 1;
+    if (Number(t.slice(8, 10)) < 5) return "";
+    if (m < 1) { m = 12; y -= 1; }
+    var mon = y + "-" + String(m).padStart(2, "0");
+    return srBills().some(function (b) { return String(b.d || "").slice(0, 7) === mon; }) ? "" : "Sales Register " + tlMonLabel(mon);
+  }
+  function salesRegCard() {
+    var d = salesRegDue(); if (!d) return "";
+    return '<div class="card" style="border-color:#fca5a5;background:#fef2f2;font-size:13px;line-height:1.5"><b style="color:#991b1b">' + esc(d) + ' is not uploaded</b><br>Until it is, nobody can say which delivered challans are truly not billed.<br>' +
+      'Tally: Display More Reports \u2192 Account Books \u2192 <b>Sales Register</b> \u2192 the month \u2192 Export (Excel).<div class="acts" style="margin-top:8px"><button class="btn sm" data-act="del-sub" data-s="bill" style="min-height:44px">Upload it in Billing</button></div></div>';
+  }
+  /* what is missing on his own clients (the owner sees everyone's): a mobile, and the signed paper after 7 days */
+  function fixRows() {
+    return { mob: (S.data.clients || []).filter(function (c) { return c && String(c.name || "").trim() && !dgMob(c.mobile) && isMineClient(c.name); }),
+      pap: dedupeChallans(S.data.challans || []).filter(function (c) { return !isCancelled("challans", c.id) && isMineClient(c.customerName) && chNoPaper(c) && (regDaysOld(c) || 0) > 7; }).sort(function (a, b) { return (regDaysOld(b) || 0) - (regDaysOld(a) || 0); }) };
+  }
+  function fixCard() {
+    var x = fixRows(); if (!x.mob.length && !x.pap.length) return "";
+    var all = seesAllClients(), who = function (n) { return all ? ' <span style="color:#64748b;font-size:12px">' + esc(execForClient(n) || "no executive") + '</span>' : ""; };
+    var h = '<div class="card" style="font-size:13px">';
+    if (all) {
+      var by = {}; x.mob.forEach(function (c) { var e = execForClient(c.name) || "No executive"; (by[e] = by[e] || [0, 0])[0]++; }); x.pap.forEach(function (c) { var e = execForClient(c.customerName) || "No executive"; (by[e] = by[e] || [0, 0])[1]++; });
+      h += '<table style="border-collapse:collapse;margin-bottom:8px"><tr style="font-size:12px;color:#64748b"><th style="text-align:left;padding:3px 8px 3px 0">Executive</th><th style="padding:3px 8px">No mobile</th><th style="padding:3px 8px">No signed paper</th></tr>' +
+        Object.keys(by).sort().map(function (e) { return '<tr><td style="padding:3px 8px 3px 0;font-weight:700">' + esc(e) + '</td><td style="text-align:center">' + by[e][0] + '</td><td style="text-align:center">' + by[e][1] + '</td></tr>'; }).join("") + '</table><div class="meta">Each executive sees his own part on his login.</div>';
+    }
+    if (x.mob.length) h += '<b>No mobile number (' + x.mob.length + ')</b><div style="max-height:40vh;overflow:auto">' + x.mob.map(function (c) { return '<div style="display:flex;gap:8px;align-items:center;margin-top:4px"><span style="flex:1">' + esc(c.name) + who(c.name) + '</span><input class="clbx" data-id="' + esc(c.id) + '" data-f="mobile" inputmode="numeric" placeholder="10 digits" style="width:130px;min-height:44px;font-size:14px"/></div>'; }).join("") + '</div>';
+    if (x.pap.length) h += '<div style="margin-top:10px"><b>Signed paper not in after 7 days (' + x.pap.length + ')</b><div style="max-height:40vh;overflow:auto">' + x.pap.map(function (c) { return '<div style="padding:4px 0;border-top:1px solid #e2e8f0"><b>' + esc(c.challanNo || "") + '</b> \u00b7 ' + esc(c.customerName || "") + ' \u00b7 <span style="color:#b91c1c">' + regDaysOld(c) + ' days</span>' + who(c.customerName) + '</div>'; }).join("") + '</div></div>';
+    return h + '</div>';
+  }
   function appTroubleCard() {
     var since = Date.now() - 7 * 864e5, g = {}, n = 0, bad = false;
     (S.data.audit || []).forEach(function (a) {
@@ -48535,11 +48606,11 @@ function viewCatalogue() {
       if (!r || String(r.action || "") !== "payment:verify") return;
       var d = {};
       try { d = JSON.parse(r.detail || "{}") || {}; } catch (e) { return; }
-      if (!d.payId) return;
-      var prev = m[d.payId];
-      if (!prev || String(r.createdAt || "") >= String(prev.at || "")) {
-        m[d.payId] = { at: r.createdAt || "", by: r.actor || d.by || "", off: !!d.off };
-      }
+      (d.payIds || [d.payId]).forEach(function (pid) {   /* 6.9.1200 - one row may check many */
+        if (!pid) return;
+        var prev = m[pid];
+        if (!prev || String(r.createdAt || "") >= String(prev.at || "")) m[pid] = { at: r.createdAt || "", by: r.actor || d.by || "", off: !!d.off };
+      });
     });
     _pvCache = m;
     return m;
@@ -48613,6 +48684,116 @@ function viewCatalogue() {
   }
 
   /* The section itself. Accounts and the owner only - his words, "for accounts only". */
+  /* ===== 6.9.1200 - PAYMENTS AGAINST THE BANK STATEMENT, MANY AT ONCE =====
+     The statement is read in this browser and never leaves it; only "these receipts were checked" is written. A receipt
+     is ticked by itself only when there is ONE answer: the reference is on the line, or the client's name is, or the amount
+     fits one credit and one receipt only. Everything else waits for his eye. Money in the bank with no receipt is listed too. */
+  function bankDate(v) { return tallyDate(v instanceof Date ? v : String(v == null ? "" : v).trim().replace(/[ T]\d{1,2}:\d.*$/, "").replace(/,/g, "")); }
+  function bankParse(rows) {
+    var hdr = -1, C = {}, low = function (x) { return String(x == null ? "" : x).replace(/\s+/g, " ").trim().toLowerCase(); };
+    for (var r = 0; r < Math.min(rows.length, 60) && hdr < 0; r++) {
+      var R = (rows[r] || []).map(low), at = function (re) { for (var j = 0; j < R.length; j++) if (re.test(R[j])) return j; return -1; };
+      var d = at(/^(txn|tran|transaction|posting|post)\.? ?(date|dt)\.?$|^date$/); if (d < 0) d = at(/date|\bdt\b/);
+      var c = at(/deposit|credit|^cr\.?( ?amount| ?amt\.?)?$/), a = at(/^(transaction |txn )?(amount|amt)\b/), t = at(/^(dr ?\/ ?cr|cr ?\/ ?dr|type|transaction type|debit ?\/ ?credit)/);
+      if (c === t) c = -1;
+      if (d < 0 || (c < 0 && (a < 0 || t < 0))) continue;
+      hdr = r; C = { d: d, c: c, a: a, t: t, n: at(/narration|description|particular|remark|detail/), f: at(/ref|chq|cheque|utr/) };
+    }
+    if (hdr < 0) return null;
+    var out = [];
+    for (var q = hdr + 1; q < rows.length; q++) {
+      var row = rows[q] || [], day = bankDate(row[C.d]); if (!day) continue;
+      var amt = C.c >= 0 ? tallyNum(row[C.c]) : (/^c/i.test(String(row[C.t] || "").trim()) ? tallyNum(row[C.a]) : 0);
+      if (!(amt > 0)) continue;
+      out.push({ k: q, d: day, a: Math.round(amt * 100) / 100, n: [C.n >= 0 ? row[C.n] : "", C.f >= 0 ? row[C.f] : ""].map(function (x) { return String(x == null ? "" : x).trim(); }).filter(Boolean).join(" \u00b7 ") });
+    }
+    return out;
+  }
+  function bankMode(p) { return !/cash|adjust|discount/i.test(String((p && p.mode) || "")); }
+  function bankMatch(L, pays) {
+    var dn = function (x) { return Math.round(Date.parse(x + "T00:00:00Z") / 86400000); }, sure = [], used = {}, got = {}, STOP = { bank: 1, transfer: 1, enterprises: 1, traders: 1, plumbing: 1, energy: 1, world: 1, site: 1, neft: 1, imps: 1, rtgs: 1 };
+    var P = pays.filter(function (p) { return bankMode(p) && payAmt(p) > 0; }).map(function (p) {
+      var cl = clientByName(p.client) || {};
+      return { p: p, a: Math.round(payAmt(p)), d: dn(String(p.date || p.createdAt || "").slice(0, 10)),
+        ref: (String(p.ref || "") + " " + String(p.notes || "")).match(/[A-Za-z]*\d{6,}/g) || [],
+        nm: (String(p.client || "") + " " + String(cl.firm || cl.billName || "")).toLowerCase().split(/[^a-z]+/).filter(function (w) { return w.length >= 4 && !STOP[w]; }) };
+    });
+    var fits = function (x, l) { return Math.round(l.a) === x.a && dn(l.d) - x.d >= -4 && dn(l.d) - x.d <= 7; };
+    var pass = function (why, test) {
+      P.forEach(function (x) {
+        if (got[x.p.id]) return;
+        var c = L.filter(function (l) { return !used[l.k] && fits(x, l) && test(x, l); }); if (c.length !== 1) return;
+        var o = P.filter(function (y) { return !got[y.p.id] && fits(y, c[0]) && test(y, c[0]); }); if (o.length !== 1) return;
+        used[c[0].k] = 1; got[x.p.id] = 1; sure.push({ p: x.p, l: c[0], why: why });
+      });
+    };
+    pass("reference", function (x, l) { var n = l.n.replace(/\s+/g, "").toLowerCase(); return x.ref.some(function (f) { return n.indexOf(f.toLowerCase()) >= 0; }); });
+    pass("name", function (x, l) { var n = l.n.toLowerCase(); return x.nm.some(function (w) { return n.indexOf(w) >= 0; }); });
+    pass("only one of this amount", function () { return true; });
+    var ds = L.map(function (l) { return dn(l.d); }), lo = Math.min.apply(null, ds), hi = Math.max.apply(null, ds), maybe = [], none = [];
+    P.forEach(function (x) {
+      if (got[x.p.id] || payVerified(x.p) || x.d < lo || x.d > hi) return;
+      var c = L.filter(function (l) { return !used[l.k] && fits(x, l); });
+      if (c.length) maybe.push({ p: x.p, L: c }); else none.push({ p: x.p });
+    });
+    return { sure: sure.filter(function (o) { return !payVerified(o.p); }), maybe: maybe, none: none,
+      extra: L.filter(function (l) { return !used[l.k] && !P.some(function (x) { return !got[x.p.id] && fits(x, l); }); }), n: L.length };
+  }
+  function payVerifyMany(P, how) {
+    var chain = Promise.resolve(), now = new Date().toISOString();
+    for (var i = 0; i < P.length; i += 60) (function (part) {
+      chain = chain.then(function () { return save("audit", { id: mintId("PV"), createdAt: now, actor: S.user || "", action: "payment:verify", target: plural(part.length, "receipt") + " / " + how,
+        detail: JSON.stringify({ payIds: part.map(function (p) { return p.id; }), n: part.length, amount: Math.round(part.reduce(function (a, p) { return a + payAmt(p); }, 0)), how: how, by: S.user || "", at: now }) }, true); });
+    })(P.slice(i, i + 60));
+    return chain.then(function () { _pvCache = null; });
+  }
+  function bankRead(files) {
+    var f = files && files[0]; if (!f) return;
+    toast("Reading " + f.name + "\u2026");
+    xlsxReady().then(function (X) {
+      if (!X) { toast("The Excel reader did not load \u2014 check the connection and pick the file again."); return; }
+      var csv = /\.(csv|txt)$/i.test(f.name), rd = new FileReader();
+      rd.onerror = function () { toast("That file could not be read."); };
+      rd.onload = function () {
+        var L = null;
+        try {
+          var wb = csv ? X.read(String(rd.result || ""), { type: "string", raw: true }) : X.read(new Uint8Array(rd.result), { type: "array", cellDates: true });
+          (wb.SheetNames || []).forEach(function (nm) { var o = bankParse(X.utils.sheet_to_json(wb.Sheets[nm], { header: 1, defval: "", raw: true })); if (o && o.length && !L) L = o; });
+        } catch (e) { L = null; }
+        if (!L || !L.length) { toast("No credits found in " + f.name + ". Open it in Excel, save as .xlsx, and pick it again."); return; }
+        S.bank = { file: f.name, L: L }; keepScroll = true; render(); toast(plural(L.length, "credit") + " read from " + f.name + ".");
+      };
+      if (csv) rd.readAsText(f); else rd.readAsArrayBuffer(f);
+    });
+  }
+  function pvTable(rows) {
+    return '<div style="overflow:auto;max-height:55vh;margin-top:6px"><table style="border-collapse:collapse;width:100%;font-size:13px">' + rows.map(function (o) {
+      return '<tr style="border-top:1px solid #e2e8f0' + (o.bad ? ';background:#fef2f2' : '') + '"><td style="padding:2px"><label style="display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0"><input type="checkbox" class="' + o.cls + '" value="' + esc(o.p.id) + '"' + (o.on ? ' checked' : '') + ' style="width:20px;height:20px"/></label></td>' +
+        '<td style="padding:4px 6px"><b>' + esc(o.p.client || "") + '</b><div style="font-size:12px;color:#64748b">' + esc(d10(o.p.date)) + ' \u00b7 ' + esc(o.p.mode || "") + ' \u00b7 entered by ' + esc(o.p.createdBy || "") + '</div>' + (o.sub ? '<div style="font-size:12px;color:' + (o.bad ? '#b91c1c' : '#0f766e') + '">' + o.sub + '</div>' : '') + '</td>' +
+        '<td style="padding:4px 6px;text-align:right;white-space:nowrap;font-weight:700">' + money(payAmt(o.p)) + '</td></tr>';
+    }).join("") + '</table></div>';
+  }
+  function bankCard() {
+    var line = function (l) { return esc(d10(l.d)) + ' \u00b7 ' + esc(String(l.n).slice(0, 90)); };
+    var h = '<div class="card" style="border-color:#93c5fd"><h3 style="margin:0">Check many at once</h3>' +
+      '<div class="meta" style="font-size:12.5px;margin:4px 0 8px">Download the statement from net banking as Excel or CSV and pick it here. It is read on this device only. Matching receipts come ticked; you confirm.</div>' +
+      '<label class="btn sm" style="min-height:44px;display:inline-flex;align-items:center;cursor:pointer">\u2191 Bank statement<input type="file" id="bank_file" accept=".xlsx,.csv,.txt,.xls" style="display:none"/></label>' +
+      (S.bank ? ' <button class="btn sm ghost" data-act="bank-off" style="min-height:44px">Remove ' + esc(S.bank.file) + '</button>' : '');
+    if (S.bank) {
+      var M = bankMatch(S.bank.L, S.data.payments || []);
+      h += '<div style="margin-top:10px"><b>' + plural(M.sure.length, "receipt") + ' found in the bank</b>' + (M.sure.length ? pvTable(M.sure.map(function (o) { return { p: o.p, cls: "pvbank", on: 1, sub: line(o.l) + ' (' + esc(o.why) + ')' }; })) +
+        '<button class="btn sm" data-act="pv-many" data-c="pvbank" data-how="bank statement" style="min-height:44px;margin-top:8px">Mark ticked as checked</button>' : '<div class="meta">None left to check from this statement.</div>') + '</div>';
+      if (M.maybe.length) h += '<div style="margin-top:12px"><b style="color:#b45309">' + M.maybe.length + ' with more than one possible line</b>' + pvTable(M.maybe.map(function (o) { return { p: o.p, cls: "pvmay", sub: o.L.slice(0, 3).map(line).join("<br>") }; })) +
+        '<button class="btn sm" data-act="pv-many" data-c="pvmay" data-how="bank statement, by eye" style="min-height:44px;margin-top:8px">Mark ticked as checked</button></div>';
+      if (M.none.length) h += '<div style="margin-top:12px"><b style="color:#b91c1c">' + M.none.length + ' entered here but not in this statement</b><div style="font-size:13px;margin-top:4px">' + M.none.map(function (o) { return esc(d10(o.p.date)) + ' \u00b7 <b>' + esc(o.p.client || "") + '</b> \u00b7 ' + money(payAmt(o.p)); }).join("<br>") + '</div></div>';
+      if (M.extra.length) h += '<div style="margin-top:12px"><b style="color:#b91c1c">' + plural(M.extra.length, "credit") + ' in the bank with no receipt here (' + money(M.extra.reduce(function (a, l) { return a + l.a; }, 0)) + ')</b><div style="font-size:13px;margin-top:4px;max-height:40vh;overflow:auto">' + M.extra.map(function (l) { return line(l) + ' \u00b7 <b>' + money(l.a) + '</b>'; }).join("<br>") + '</div></div>';
+    }
+    var cash = payUnverifiedList().filter(function (p) { return !bankMode(p); });
+    if (cash.length) h += '<div style="margin-top:12px"><button class="btn sm ghost" data-act="pv-cash" style="min-height:44px">' + (S.pvCash ? "\u25be" : "\u25b8") + ' Cash and others (' + cash.length + ')</button>' + (S.pvCash ?
+      pvTable(cash.map(function (p) { var t = payDupOf(p).length; return { p: p, cls: "pvcash", bad: t, sub: t ? "same client, day and amount entered twice" : "" }; })) +
+      '<div class="acts" style="margin-top:8px"><button class="btn sm" data-act="pv-many" data-c="pvcash" data-how="cash book" style="min-height:44px">Mark ticked as checked</button><button class="btn sm ghost" data-act="pv-all" style="min-height:44px">Tick all except the red ones</button></div>' : '') + '</div>';
+    return h + '</div>';
+  }
   function payVerifyHtml() {
     if (!canVerifyPay()) return "";
     var list = payUnverifiedList();
@@ -48636,6 +48817,7 @@ function viewCatalogue() {
               'day, same amount, same mode. Look at those first.' : '') +
       '</div></div>';
 
+    h += bankCard();   /* 6.9.1200 */
     list.slice(0, 60).forEach(function (p) {
       var twins = payDupOf(p);
       h += '<div class="card" style="padding:9px 11px' + (twins.length ? ';border-color:#fca5a5' : '') + '">' +
@@ -62972,7 +63154,17 @@ function viewCatalogue() {
     /* q-unsent is the Quotes screen's OWN door, extended to carry the tab. A second act name
        for the same thing is how hsb-open got invented. */
     return h + '<div class="acts" style="margin-top:9px">' +
-      '<button class="btn sm" data-act="q-unsent">Work through them</button></div></div>';
+      '<button class="btn sm" data-act="q-unsent">Work through them</button>' +
+      '<button class="btn sm ghost" data-act="q-went" style="min-height:44px">Some went out already? Tick them</button></div></div>';
+  }
+  /* 6.9.1200 - the old ones that did go out: ticked and marked Sent together */
+  function modalQuotesWent() {
+    var L = unsentQuotes();
+    return '<h2>Which of these did reach the client?</h2><p class="sub">Tick them and they move to Sent. The rest stay on the never-sent list.</p>' +
+      '<div style="overflow:auto;max-height:60vh"><table style="border-collapse:collapse;width:100%;font-size:13px">' + L.map(function (q) {
+        return '<tr style="border-top:1px solid #e2e8f0"><td style="padding:4px"><label style="display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0"><input type="checkbox" class="qwent" value="' + esc(q.id) + '" style="width:20px;height:20px"/></label></td>' +
+          '<td style="padding:4px 6px"><b>' + esc(q.client || "") + '</b><div style="font-size:12px;color:#64748b">' + esc(qNo(q)) + ' \u00b7 ' + qAgeDays(q) + ' days old</div></td><td style="padding:4px 6px;text-align:right;white-space:nowrap">' + money(Number(q.net) || 0) + '</td></tr>';
+      }).join("") + '</table></div><div class="foot"><button class="btn ghost" data-act="close">Close</button><button class="btn" data-act="q-went-go">Mark ticked as Sent</button></div>';
   }
 
   /* ===== BILLED ABOVE THE RATE ON FILE  (v6.9.520, 19 September 2026) =====
@@ -70501,6 +70693,24 @@ function viewCatalogue() {
     return Object.keys(want).filter(function (k) { var x = m[k]; return x && want[k] > Math.max(0, x.free) + 1e-9; })
       .map(function (k) { var x = m[k]; return { code: k, desc: nm[k], want: want[k], free: x.free > 0 ? Math.round(x.free * 10) / 10 : 0 }; });
   }
+  /* (27 Dec 2026) - "Save stops on any Rs 0 item": the same function, letter for letter, in the CRM, Challan and Visit. A line delivered
+     without charge, job work and a hand-worked amount are meant to be so. Only the owner's login may go on, as free goods. */
+  function zeroRateOk(lines, holder, owner) {
+    var L = (lines || []).filter(function (l) {
+      if (!l || l.incl || l.job || l.lump || l.manual) return false;
+      var v = (l.rate != null && l.rate !== "") ? l.rate : l.price;
+      return Number(String(v == null ? "" : v).replace(/,/g, "")) === 0 || isNaN(Number(String(v == null ? "" : v).replace(/,/g, "")));
+    });
+    if (!L.length) return true;
+    var sig = L.map(function (l) { return String(l.code || l.desc || ""); }).join("|");
+    if (holder && holder._zeroOk === sig) return true;
+    var names = L.slice(0, 5).map(function (l) { return "\u2022 " + String(l.desc || l.code || "").replace(/\s+/g, " ").slice(0, 60); }).join("\n") + (L.length > 5 ? "\n\u2026 and " + (L.length - 5) + " more" : "");
+    var head = L.length + (L.length === 1 ? " item has" : " items have") + " no price:\n\n" + names + "\n\n";
+    var ok = false;
+    try { if (owner) ok = window.confirm(head + "Are these free goods? OK saves them at Rs 0. Cancel goes back to set the price."); else window.alert(head + "Nothing was saved. Ask the owner to set the MRP in Products, then add the item again."); } catch (e) { ok = false; }
+    if (ok && holder) holder._zeroOk = sig;
+    return ok;
+  }
   function stkShortOk(lines, what, holder, skip) {
     var L = stkShortOf(lines, skip); if (!L.length) return true;
     var sig = L.map(function (x) { return x.code + ":" + x.want; }).join("|");
@@ -72814,6 +73024,8 @@ function viewCatalogue() {
     var _mw = ""; try { _mw = moneyWaitStrip(); } catch (eMw) { _mw = ""; }   /* 6.9.723 */
     var _alTop = [], _alT = function (k, tone, label, fn) { try { var x = fn(); if (x) _alTop.push({ k: k, tone: tone, label: label, html: x }); } catch (eT) { } };   /* 6.9.1150 */
     _alT("svccash", "yellow", "Service cash" + (function () { try { var n = svcGiven().filter(function (r) { return r.st === "given" && dkey(r.eng) !== dkey(S.user); }).length; return n ? " \u00b7 " + n : ""; } catch (e) { return ""; } })(), svcWaitCard);   /* 6.9.1183 */
+    if (canBill() && /^(dash|billing|challans|register|payments)$/.test(S.tab)) _alT("salesreg", "red", (function () { try { return salesRegDue() || ""; } catch (e) { return ""; } })() + " not uploaded", salesRegCard);   /* 6.9.1200 */
+    if (S.tab === "dash") _alT("fixlist", "black", "Missing on clients" + (function () { try { var x = fixRows(); return " \u00b7 " + (x.mob.length + x.pap.length); } catch (e) { return ""; } })(), fixCard);
     if (S.tab === "dash" && canBill()) _alT("billask", "yellow", "Sent for billing", billAskDayCard);
     if (S.tab === "dash" || S.tab === "billing" || S.tab === "challans") _alT("billnow", "red", "Bill now", billNowCard);
     if (S.tab === "dash" && roleIs("admin")) _alT("msask", "yellow", "New sites to open", msAskCard);
@@ -73457,6 +73669,7 @@ function viewCatalogue() {
     var mtf = el("mt_file");   /* 6.9.662 - Tally's Sundry Debtors */
     if (mtf) mtf.addEventListener("change", function (e) { mtReadFile(e.target.files && e.target.files[0]); });
     try { pdfTwins(); } catch (ePt) { }   /* 6.9.897 - a PDF beside every Excel */
+    var bkf = el("bank_file"); if (bkf) bkf.addEventListener("change", function (e) { bankRead(e.target.files); });   /* 6.9.1200 */
     var srf = el("sr_file");   /* 6.9.892 - the sales register */
     if (srf) srf.addEventListener("change", function (e) { srReadFiles(e.target.files); });
     var impf = el("imp_file");
@@ -76459,6 +76672,7 @@ function viewCatalogue() {
          so waShareDoc is called BEFORE the modal is torn down */
       waShareDoc(quotePresPdf(qw2), presFileName(qw2), wnum2, presMsg(qw2, wrole, wname));
       presLog(qw2, "WhatsApp to " + wrole + " " + wname);
+      if (/^client$/i.test(wrole) && wnum2) quoteWentOut(qw2);   /* 6.9.1200 */
       S.modal = null; render();
       return;
     }
@@ -79177,6 +79391,7 @@ function viewCatalogue() {
     if (act === "qz-save") {
       var z = S.qz;
       if (!z.items.length) { toast("Add at least one product."); return; }
+      if (!zeroRateOk(z.items, z, roleIs("admin"))) return;   /* 6.9.1200 */
       if (!stkShortOk(z.items, "quote", z, "")) return;   /* 6.9.1145 */
 
       /* Save is optimistic and instant. The only thing that ever made "Save quote" feel
@@ -81145,6 +81360,42 @@ function viewCatalogue() {
     /* ---- A SECOND PAIR OF EYES  (v6.9.470) ----
        Checked at the moment of the tap and not only when the button was drawn: a screen can be
        built once and pressed later, which is how the bad hisab stamp of v6.9.259 got written. */
+    /* ---- 6.9.1200 ---- */
+    if (act === "bank-off") { S.bank = null; keepScroll = true; render(); return; }
+    if (act === "pv-cash") { S.pvCash = !S.pvCash; keepScroll = true; render(); return; }
+    if (act === "pv-all") {
+      Array.prototype.forEach.call(document.querySelectorAll("input.pvcash"), function (x) { var p = (S.data.payments || []).filter(function (y) { return y.id === x.value; })[0]; x.checked = !!p && !payDupOf(p).length; });
+      return;
+    }
+    if (act === "pv-many") {
+      if (!canVerifyPay()) { toast("Only accounts or the owner checks a receipt."); return; }
+      var _pm = {}; Array.prototype.forEach.call(document.querySelectorAll("input." + t.getAttribute("data-c") + ":checked"), function (x) { _pm[x.value] = 1; });
+      var _pl = (S.data.payments || []).filter(function (p) { return _pm[p.id] && !payVerified(p); });
+      if (!_pl.length) { toast("Nothing is ticked."); return; }
+      t.disabled = true; t.textContent = "Saving\u2026";
+      payVerifyMany(_pl, t.getAttribute("data-how") || "").then(function () { toast(plural(_pl.length, "receipt") + " checked."); keepScroll = true; render(); }, function (e) { toast("Not saved \u2014 " + apiWhy(e) + "."); render(); });
+      return;
+    }
+    if (act === "q-went") { S.modal = modalQuotesWent(); render(); return; }
+    if (act === "q-went-go") {
+      var _qw = {}; Array.prototype.forEach.call(document.querySelectorAll("input.qwent:checked"), function (x) { _qw[x.value] = 1; });
+      var _ql2 = (S.data.quotes || []).filter(function (q) { return _qw[q.id] && String(q.status || "Draft") === "Draft"; });
+      if (!_ql2.length) { toast("Tick the ones that reached the client."); return; }
+      _ql2.reduce(function (c, q) { return c.then(function () { q.status = "Sent"; return save("quotes", q, true); }); }, Promise.resolve()).then(function () { toast(plural(_ql2.length, "quote") + " marked Sent."); renderBg(); }, function (e) { toast("Not all saved \u2014 " + apiWhy(e) + "."); });
+      _ql2.forEach(function (q) { q.status = "Sent"; });
+      S.modal = null; render(); toast("Marking " + plural(_ql2.length, "quote") + " as Sent. Keep this page open for a moment."); return;
+    }
+    if (act === "lim-suggest") { if (!roleIs("admin")) return; S.modal = modalLimits(); render(); return; }
+    if (act === "lim-save") {
+      if (!roleIs("admin")) { toast("Only the owner sets a credit limit."); return; }
+      var _on = {}, _lm = []; Array.prototype.forEach.call(document.querySelectorAll("input.limtick:checked"), function (x) { _on[x.getAttribute("data-i")] = 1; });
+      Array.prototype.forEach.call(document.querySelectorAll("input.limamt"), function (x) { var v = Math.round(nAmt(x.value)); if (_on[x.getAttribute("data-i")] && v > 0) _lm.push({ n: x.getAttribute("data-n"), v: v }); });
+      if (!_lm.length) { toast("Nothing is ticked."); return; }
+      S.modal = null; render(); toast("Saving " + plural(_lm.length, "limit") + ". Keep this page open.");
+      var _li = 0, _lb = 0, _lgo = function () { if (_li >= _lm.length) return Promise.resolve(); var o = _lm[_li++]; return Promise.resolve(saveCreditTerms(o.n, { creditLimit: String(o.v) })).then(null, function () { _lb++; }).then(_lgo); };
+      Promise.all([_lgo(), _lgo(), _lgo()]).then(function () { toast(plural(_lm.length - _lb, "limit") + " saved" + (_lb ? "; " + _lb + " will go up when the line is back" : "") + "."); renderBg(); });
+      return;
+    }
     if (act === "pay-verify" || act === "pay-unverify") {
       var pvId = t.getAttribute("data-p") || "";
       var pvP = (S.data.payments || []).filter(function (x) { return x.id === pvId; })[0];
@@ -83703,6 +83954,7 @@ function viewCatalogue() {
          its brands Won (challanWonBrands / clientDelivered below count any delivery on the book). */
       var lines = (S.ch && S.ch.items) || [];
       if (!lines.length) { toast("Add at least one line \u2014 material, job work, or an item not in the price list."); return; }
+      if (!zeroRateOk(lines, S.ch, roleIs("admin"))) return;   /* 6.9.1200 */
       if (!stkShortOk(lines, "challan", S.ch, (S.ch && (S.ch.editId || S.ch.id)) || "")) return;   /* 6.9.1145 - more than the free stock: say so, go on only on his yes */
       /* v6.9.366 - the fare, asked for once. See chFreightBar(). This sits ahead of
          saveClientStage(), ahead of the driver record, and a long way ahead of the challan
