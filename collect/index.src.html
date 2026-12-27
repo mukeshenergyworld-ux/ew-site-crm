@@ -209,7 +209,7 @@ table.ct td.wd{white-space:nowrap}
      Anyone else is refused at the door.
      ========================================================================== */
 
-  var APP_VERSION = "1.99.0";   /* 1.99.0 (27 Dec 2026) - the statement leaves the Old Settled Account out unless "Show old settled account" is ticked; ticked, it is printed under its own heading. */ /* before: */   /* 1.98.0 (27 Dec 2026) - the item code on the statement PDF. */ /* before: */   /* 1.97.0 (27 Dec 2026) - App trouble no longer counts a second tab as a restart. */ /* before: */   /* 1.96.0 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 1.95.0 (24 Dec 2026) - with CRM 6.9.1186: a tool of ours on a challan reads "our tool, to be returned" and "Returnable". */ /* before: */   /* 1.92.0 (24 Dec 2026) - with CRM 6.9.1181: every payment line says the whole amount received, how much went to which site, and the remark written on it. */ /* before: */   /* 1.91.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.90.0 (22 Dec 2026) - with CRM 6.9.1177: a brand he ticked GST extra on a delivery (or in the client preset) carries its 18% here too. This app never read the tick, so it showed less than the account. */ /* before: */   /* 1.89.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.88.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.86.1 (17 Dec 2026) - GHP+ logo line now WATER & AIR SYSTEMS (was HOT WATER & PLUMBING) on PDFs, quotes, challans and QR centres */   /* 1.86.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.85.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.84.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 1.83.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.82.0 - 1.82.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app". The Tools button: every tool (where it is, counted, value, condition, make, serial, photo, full hand-over and damage history), Take / Give, damage / loss with photo, WhatsApp reminder for a tool held too long. 1.81.1 - 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
+  var APP_VERSION = "1.100.0";   /* 1.100.0 (27 Dec 2026) - the Old Settled Account is worked out by the CRM's own rule, so both apps leave the same entries off. */ /* before: */   /* 1.99.0 (27 Dec 2026) - the statement leaves the Old Settled Account out unless "Show old settled account" is ticked; ticked, it is printed under its own heading. */ /* before: */   /* 1.98.0 (27 Dec 2026) - the item code on the statement PDF. */ /* before: */   /* 1.97.0 (27 Dec 2026) - App trouble no longer counts a second tab as a restart. */ /* before: */   /* 1.96.0 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 1.95.0 (24 Dec 2026) - with CRM 6.9.1186: a tool of ours on a challan reads "our tool, to be returned" and "Returnable". */ /* before: */   /* 1.92.0 (24 Dec 2026) - with CRM 6.9.1181: every payment line says the whole amount received, how much went to which site, and the remark written on it. */ /* before: */   /* 1.91.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.90.0 (22 Dec 2026) - with CRM 6.9.1177: a brand he ticked GST extra on a delivery (or in the client preset) carries its 18% here too. This app never read the tick, so it showed less than the account. */ /* before: */   /* 1.89.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.88.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.86.1 (17 Dec 2026) - GHP+ logo line now WATER & AIR SYSTEMS (was HOT WATER & PLUMBING) on PDFs, quotes, challans and QR centres */   /* 1.86.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.85.0 (10 Dec 2026) - HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.84.0 (10 Dec 2026) - the Tools button is round, top right on the edge of the header (it sat bottom left on the lists), red pulse when a tool with you is held too long. */  /* before: */   /* 1.83.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row and the tool page show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.82.0 - 1.82.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app". The Tools button: every tool (where it is, counted, value, condition, make, serial, photo, full hand-over and damage history), Take / Give, damage / loss with photo, WhatsApp reminder for a tool held too long. 1.81.1 - 1.81.1 (6 Dec 2026) - HIS SCREEN: "1 of 8 parts up - 478 KB - 9s". A document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.81.0 - 1.81.0 (1 Dec 2026) - HIS RULE: "mobile no first ... device contacts ... name initials will suggest names". Find any client also finds a name by its initials and a mobile typed with +91 or 0; a Contacts button beside the box (Android). 1.80.2 - 1.80.2 (30 Nov 2026) - a typed PIN is a fresh sign-in: the saved token is dropped first, and a refused sign-in drops the token too. The CRM showed "Loading your book" for ever on 30 Nov because a dead token stayed in memory after the server refused it (CRM 6.9.1071); this app had the same leftover - a man typing his PIN after a refusal still sent the dead token beside it. */
   /* ===== MOBILE FIRST, ONE SEARCH  (CRM 6.9.1084 / Service 4.6.0 / Challan 1.172.0 / Collect 1.81.0, 1 Dec 2026) =====
      HIS WORDS: "make a standard rule that while registering anything or selecting anything it must be mobile no first to
      check duplicate entry strictly; can it be possible to take access of device contacts to select mobile no from them;
@@ -4989,17 +4989,66 @@ function cancelMap() {
      when Show old settled account is ticked". Oldest first: the longest run of deliveries (the old balance before them) that the
      earliest returns and payments pay EXACTLY. What is left walks from nil to the same balance. */
   window.__hsOld = function (v) { S.hisabOld = !!v; };
+  /* 1.100.0 - THE CRM'S OWN RULE (settleWalk + hisabFoldDefault), so both apps leave the same entries off: money pays the oldest
+     bill first, a payment pointed at particular challans (pay:alloc) pays those first; a delivery is old when it is paid in full
+     by credits that are themselves used up on old deliveries only. */
   function oldSettled(opening, rows) {
-    var D = [], C = [], op = Number(opening) || 0;
-    if (op > 0.4) D.push({ op: 1, v: op }); else if (op < -0.4) C.push({ op: 1, v: -op });
-    (rows || []).forEach(function (x) { var v = (Number(x.debit) || 0) - (Number(x.credit) || 0); if (v > 0.4) D.push({ x: x, v: v }); else if (v < -0.4) C.push({ x: x, v: -v }); });
-    var i = 0, j = 0, sd = 0, sc = 0, bi = 0, bj = 0;
-    while (i < D.length || j < C.length) {
-      if (sd <= sc && i < D.length) sd += D[i++].v; else if (j < C.length) sc += C[j++].v; else break;
-      if (i && j && Math.abs(sd - sc) < 0.5) { bi = i; bj = j; }
+    var op = Number(opening) || 0, ev = [], alc = {};
+    ((S.data && S.data.audit) || []).forEach(function (r) {
+      if (!r || String(r.action || "") !== "pay:alloc") return;
+      var d = {}; try { d = JSON.parse(r.detail || "{}") || {}; } catch (e) { return; }
+      var pid = String(d.pay || ""); if (!pid) return;
+      if (!alc[pid] || String(r.createdAt || "") >= alc[pid].at) alc[pid] = { ids: (d.ids || []).map(String), at: String(r.createdAt || "") };
+    });
+    if (op > 0.4) ev.push({ k: "D", d: "", ord: 0, amt: op, id: "OPENING" }); else if (op < -0.4) ev.push({ k: "C", d: "", ord: 0, amt: -op, id: "OPENING" });
+    (rows || []).forEach(function (x, i) {
+      var v = (Number(x.debit) || 0) - (Number(x.credit) || 0), o = x.ch || x.rt || x.pay || {};
+      if (Math.abs(v) <= 0.4) return;
+      ev.push({ k: v > 0 ? "D" : "C", d: String(x.ymd || ""), ord: x.ch ? 1 : 2, amt: Math.abs(v), id: String(o.id || "row" + i), x: x, pay: !!x.pay });
+    });
+    ev = ev.map(function (e, i) { e.i = i; return e; }).sort(function (a, b) { return a.d === b.d ? (a.ord - b.ord || a.i - b.i) : a.d.localeCompare(b.d); });
+    var debts = [], credits = [], byId = {}, q = [], pot = [];
+    ev.forEach(function (e) { if (e.k === "D") { var r = { id: e.id, amt: e.amt, open: e.amt, from: [], x: e.x }; debts.push(r); byId[e.id] = r; } });
+    var hit = function (src, row, t) { row.open -= t; src.hits.push({ id: row.id, amt: t }); row.from.push(src.id); };
+    var drain = function () {
+      var g = 0;
+      while (pot.length && q.length && g++ < 9000) {
+        var c = pot[0], h = q[0];
+        if (c.amt <= 0.4) { pot.shift(); continue; }
+        if (h.open <= 0.4) { h.open = 0; q.shift(); continue; }
+        var t = Math.min(c.amt, h.open); c.amt -= t; hit(c.src, h, t);
+        if (c.amt <= 0.4) pot.shift();
+        if (h.open <= 0.4) { h.open = 0; q.shift(); }
+      }
+    };
+    ev.forEach(function (e) {
+      if (e.k === "D") { var d = byId[e.id]; if (d && d.open > 0.4) { q.push(d); drain(); } return; }
+      var src = { id: e.id, amt: e.amt, hits: [], x: e.x }, rest = e.amt, ids = e.pay && alc[e.id] ? alc[e.id].ids : null;
+      credits.push(src);
+      (ids || []).forEach(function (cid) {
+        var row = byId[String(cid)]; if (!row || row.open <= 0.4 || rest <= 0.4) return;
+        var t = Math.min(rest, row.open); hit(src, row, t); rest -= t;
+        if (row.open <= 0.4) { row.open = 0; var ix = q.indexOf(row); if (ix >= 0) q.splice(ix, 1); }
+      });
+      if (rest > 0.4) pot.push({ src: src, amt: rest });
+      drain();
+    });
+    var D = {}, C = {}, g2 = 0, ch = true;
+    debts.forEach(function (r) { if (r.amt > 0.4 && r.open <= 0.4) D[r.id] = true; });
+    while (ch && g2++ < 60) {
+      ch = false; C = {};
+      credits.forEach(function (c) {
+        var used = c.hits.reduce(function (a, x) { return a + x.amt; }, 0);
+        if (!c.hits.length || c.amt - used > 0.4) return;
+        if (c.hits.every(function (x) { return D[x.id]; })) C[c.id] = true;
+      });
+      debts.forEach(function (r) { if (D[r.id] && !r.from.every(function (f) { return C[f]; })) { delete D[r.id]; ch = true; } });
     }
-    var set = [], opOld = false;
-    D.slice(0, bi).concat(C.slice(0, bj)).forEach(function (e) { if (e.op) opOld = true; else set.push(e.x); });
+    var set = [], sum = 0, opOld = !!(D.OPENING || C.OPENING);
+    debts.forEach(function (r) { if (D[r.id]) { sum += r.amt; if (r.x) set.push(r.x); } });
+    credits.forEach(function (c) { if (C[c.id]) { sum -= c.amt; if (c.x) set.push(c.x); } });
+    if (Math.abs(sum) >= 1) return { rows: [], opening: false, n: 0 };   /* it must add up to nil, or nothing is left off */
+    set.sort(function (a, b) { return rows.indexOf(a) - rows.indexOf(b); });
     return { rows: set, opening: opOld, n: set.length + (opOld ? 1 : 0) };
   }
   function sheetHisabDl(name) {
