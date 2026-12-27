@@ -18,7 +18,7 @@ var ctx = { S: { user: "Mukesh Verma", data: { challans: [
   hisabStamp: function (c) { return stamps[c.id] || null; },
   hisabStampSave: function (c, set, ign, x) { written.push({ id: c.id, set: set, ign: ign, x: x }); return Promise.resolve(1); },
   save: function (tab, row) { audits.push(row); return Promise.resolve(row); }, bustCaches: function () { }, incRoleLabel: function (r) { return r; }, esc: function (x) { return String(x); } };
-var F = H.lift("team", ["ptnStartDay", "ptnStampedCount", "ptnPassOn"], ctx, ["_hsbCache"]);
+var F = H.lift("team", ["ptnStartDay", "ptnStampedCount", "ptnRelines", "ptnPassOn"], ctx, ["_hsbCache"]);
 H.eq("the start is the client's first delivery day, merged names included", F.ptnStartDay("Nitin Jain"), "2026-08-03");
 H.eq("finalised deliveries of the family: three carry a line-up", F.ptnStampedCount("Nitin Jain", "architect"), 3);
 F.ptnPassOn("Nitin Jain", "architect", "Roshan Lal", "Roshan Lal - Radiant").then(function (n) {
