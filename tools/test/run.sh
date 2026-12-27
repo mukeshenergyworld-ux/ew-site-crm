@@ -29,6 +29,7 @@ node tools/test/t_money_agrees.js || fail=1
 node tools/test/t_nav_order.js || fail=1
 node tools/test/t_proforma.js || fail=1
 node tools/test/t_ret_log1195.js || fail=1
+node tools/test/t_eight1200.js || fail=1
 node tools/test/t_stockorder.js || fail=1
 node tools/test/t_quote_sent.js || fail=1
 node tools/test/t_driver_payouts.js || fail=1
