@@ -869,6 +869,7 @@ window.addEventListener("beforeinstallprompt", function (e) {
         document.body.appendChild(fab);
         var plc = 0; window.addEventListener("scroll", function () { if (!plc) plc = setTimeout(function () { plc = 0; ewtFabPlace(); }, 120); }, { passive: true });
         window.addEventListener("resize", function () { ewtFabPlace(); });
+        setInterval(function () { if (!document.hidden) ewtFabPlace(); }, 1200);   /* 27 Dec 2026 - the bar is drawn after the button on a fresh load */
         ov = document.createElement("div"); ov.id = "ewtOv"; ov.style.cssText = "position:fixed;inset:0;z-index:9000;background:rgba(15,23,42,.5);display:none;align-items:flex-end;justify-content:center";
         ov.innerHTML = '<div id="ewtIn" style="background:#fff;width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box;font-family:inherit;color:#0f172a"></div>';
         document.body.appendChild(ov);
