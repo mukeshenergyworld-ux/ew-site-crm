@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1216";   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1218";   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -18782,14 +18782,21 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
   }
   /* The button itself, drawn for every challan the owner has not yet stamped - live when it
      will work, outlined when it will explain. Same act, same place, always there. */
+  /* 6.9.1217 - HIS YES to "stop Finalise for any challan that has not been passed". One had got through (never passed, finalised). */
+  function hisabPassed(c) { return !!String((c && c.approvedBy) || "").trim(); }
+  function modalNotPassed(c) {
+    return '<h2>Not passed yet &mdash; ' + esc(c.challanNo || "") + '</h2><p class="sub">' + esc(c.customerName || "") + ' &middot; ' + money(chValue(c)) + '</p>' +
+      '<div class="card" style="border-color:#fca5a5;background:#fef2f2;font-size:14px;color:#7f1d1d">Nobody passed this challan, so it cannot be finalised. ' + (roleIs("admin") ? 'Record the pass, then press Finalise.' : 'The owner records the pass first.') + '</div>' +
+      '<div class="foot"><button class="btn ghost" data-act="close">Not now</button>' + (roleIs("admin") ? '<button class="btn" data-act="ch-passlate" data-id="' + esc(c.id) + '">Record the pass</button>' : '') + '</div>';
+  }
   function hisabAddBtn(c) {
     if (!c || !canFinalise() || inHisab(c)) return "";
-    var live = hisabCounts(c);
+    var live = hisabCounts(c) && hisabPassed(c);
     /* v6.9.487 - a class, not an inline style, on his word "show all button in color". The
        dashed outline still means "this will explain rather than work" - it is the same two
        looks, said in the stylesheet where the other six stage colours live. */
     return '<button class="btn sm act-hisab' + (live ? '' : ' dash') + '" data-act="ch-hisabadd" data-id="' + esc(c.id) + '"' +
-      (live ? '' : ' title="Not counted yet \u2014 this delivery is not marked received."') +
+      (live ? '' : ' title="Not yet \u2014 it is not passed, or not marked received."') +
       '>Finalise</button>';
   }
   /* A delivery that is waiting for the owner's eye: received, paper in, not stamped. */
@@ -24624,7 +24631,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
        already been chosen (adding another brand, then changing your mind) - otherwise, on the
        very first brand pick, to Client. Cancel still discards the whole draft. */
     var backStep = z.step === 2 ? (z.brand ? 3 : 1) : (z.step - 1);
-    var h = hlRuleLine() + (z.step > 1 && z.client ? hlBanner(z.client, "", hlHere(z.client)) : "") + '<div class="row">' + steps.map(function (nm, i) {
+    var h = (z.step > 1 && z.client ? hlBanner(z.client, "", hlHere(z.client)) : "") + '<div class="row">' + steps.map(function (nm, i) {
       return '<span class="pill ' + (z.step === i + 1 ? "teal" : "") + '">' + (i + 1) + '. ' + nm + '</span>';
     }).join("") + '<div class="grow"></div>' +
       (z.step > 1 ? '<button class="btn sm ghost" data-act="qz-step" data-step="' + backStep + '">&larr; Back</button>' : '') +
@@ -33624,8 +33631,8 @@ function viewCatalogue() {
     var f = m >= 45 ? 0x1F550 + h % 12 : (m >= 15 ? 0x1F55C : 0x1F550) + (h + 11) % 12;
     return '<span aria-hidden="true">' + String.fromCodePoint(f) + '</span> ' + ((h + 11) % 12 + 1) + ":" + String(m).padStart(2, "0") + " " + (h < 12 ? "AM" : "PM");
   }
-  function chNo2(day, serial, at, pre, full) {
-    var c = chClock(at); return '<span class="chn" data-chn="1"' + (full ? ' title="' + esc(full) + '"' : '') + '><span class="cht">' + esc(day) + (c ? ' &middot; ' + c : '') + '</span><b>' + (pre || "CH") + ' ' + esc(String(serial)) + '</b></span>';
+  function chNo2(day, serial, at, pre, full, tail) {
+    var c = chClock(at); return '<span class="chn" data-chn="1"' + (full ? ' title="' + esc(full) + '"' : '') + '><span class="cht">' + esc(day) + (c ? ' &middot; ' + c : '') + '</span>' + (tail ? '<span class="chl2">' : '') + '<b>' + (pre || "CH") + ' ' + esc(String(serial)) + '</b>' + (tail ? '<span class="cht2">' + tail + '</span></span>' : '') + '</span>';
   }
   /* HIS WORDS: "auto give challan no with RET for return material challan". The delivery the goods came out on: of this client's challans up
      to that day, the one holding the most of the returned items; if equal, the newest. Nothing found: null, and nothing is guessed. */
@@ -33653,11 +33660,13 @@ function viewCatalogue() {
     return (_chAt = { c: C, n: C.length, q: Q.length, m: m, r: r, on: on });
   }
   /* any challan or return number as he reads it; anything else comes back as it is */
-  function chNoHtml(no) {
+  /* HIS WORDS: "27/12/2026 11.39 / CH 642 | Ashish / Mukesh ... more compact". tail = who made it and who passed it, on the number's line */
+  function chNoHtml(no, tail) {
+    var old = function (x) { return tail ? '<span class="chn" data-chn="1"><b>' + esc(x) + '</b><span class="cht">' + tail + '</span></span>' : esc(x); };
     var s = String(no || "").trim(), M = chAtMap(), m = s.match(/^(\d\d\/\d\d\/\d{4})\/(\d{1,5})$/), r = M.r[s];
-    if (r) { var n = M.on[s], o = s.match(/\/(R\d+)$/), d = localDay(r.createdAt || ""); if (!n && !o) return esc(s); return chNo2(d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4), n || o[1], r.createdAt, "RET", s); }
-    if (!m) return esc(s);
-    var at = M.m[s] || "", dd = localDay(at); return chNo2(m[1], m[2], dd && dd.slice(8, 10) + "/" + dd.slice(5, 7) + "/" + dd.slice(0, 4) === m[1] ? at : "", "CH", s);
+    if (r) { var n = M.on[s], o = s.match(/\/(R\d+)$/), d = localDay(r.createdAt || ""); if (!n && !o) return old(s); return chNo2(d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4), n || o[1], r.createdAt, "RET", s, tail); }
+    if (!m) return old(s);
+    var at = M.m[s] || "", dd = localDay(at); return chNo2(m[1], m[2], dd && dd.slice(8, 10) + "/" + dd.slice(5, 7) + "/" + dd.slice(0, 4) === m[1] ? at : "", "CH", s, tail);
   }
   try { (function () {
     var RX = /^\s*(\d\d\/\d\d\/\d{4}\/\d{1,5}|[A-Z][A-Z0-9.]*\/\d{6}\/R\d+)\s*([\u25b4\u25b2\u25be\u25bc]?)\s*$/, on = false;
@@ -33668,7 +33677,7 @@ function viewCatalogue() {
     var tag = function (r) { if (!r || !S.data) return; if (r.nodeType === 3) { one(r); return; } if (r.nodeType !== 1) return; var w = document.createTreeWalker(r, 4, null), t, L = []; while ((t = w.nextNode())) if (t.nodeValue && t.nodeValue.indexOf("/") > 0) L.push(t); L.forEach(one); };
     var go = function () {
       if (!document.body) { setTimeout(go, 50); return; }
-      var s = document.createElement("style"); s.textContent = ".chn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.25;text-align:left;vertical-align:middle}.chn .cht{font-size:12px;font-weight:600;color:#64748b;white-space:nowrap;letter-spacing:0}.chn b{font-size:14.5px;font-weight:800;color:#0b3b36;white-space:nowrap;letter-spacing:.01em}.chw{display:inline-flex;align-items:center;gap:6px}.cha{color:#64748b}"; document.head.appendChild(s);
+      var s = document.createElement("style"); s.textContent = ".chn{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.25;text-align:left;vertical-align:middle}.chn .cht{font-size:12px;font-weight:600;color:#64748b;white-space:nowrap;letter-spacing:0}.chn b{font-size:14.5px;font-weight:800;color:#0b3b36;white-space:nowrap;letter-spacing:.01em}.chw{display:inline-flex;align-items:center;gap:6px}.cha{color:#64748b}.chl2{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 7px}.cht2{font-size:12.5px;font-weight:600;color:#475569}.cht2:before{content:'';display:inline-block;width:1px;height:11px;background:#cbd5e1;margin-right:7px;vertical-align:-1px}button.btn.btn.sm.chbt.chbt{border:0!important;background:none!important;box-shadow:none!important;padding:2px 0!important;text-align:left;justify-content:flex-start;white-space:normal!important}"; document.head.appendChild(s);
       tag(document.body); new MutationObserver(function (L) { L.forEach(function (x) { for (var i = 0; i < x.addedNodes.length; i++) if (x.addedNodes[i].isConnected) tag(x.addedNodes[i]); }); }).observe(document.body, { childList: true, subtree: true });
     }; go();
   })(); } catch (eCh) { }
@@ -33685,7 +33694,7 @@ function viewCatalogue() {
   (function () {
     if (window.__ewFit) return; window.__ewFit = 1;
     var MIN = 700, FIG = /^[\s\u20b9Rs.,\d%()+\-\u2212\u2013\u2014\/:]+$/, DATE = /^\s*\d{1,2}([\/\-. ])(\d{1,2}|[A-Za-z]{3,9})\1?\d{0,4}\s*$/;
-    var MONEY = /\b(due|total|amount|amt|owe[sd]?|balance|pending|net|value|still to pay|to pay|payable|debit|credit|limit|profit|stock|qty)\b/i;
+    var MONEY = /\b(to collect|due|total|amount|amt|owe[sd]?|balance|pending|net|value|still to pay|to pay|payable|debit|credit|limit|profit|stock|qty)\b/i;
     var NAME = /^(client|customer|name|staff name|site|product|item|particulars|code \/ product|description|partner|tool|party|what)/i;
     var css = document.createElement("style"); css.id = "ewfit";
     css.textContent = "@media (min-width:700px){" +
@@ -33736,7 +33745,7 @@ function viewCatalogue() {
           var h = K[P.host], box = null; for (var q = h.lastElementChild; q; q = q.previousElementSibling) if (q.classList.contains("fitx")) { box = q; break; }
           if (!box) { box = document.createElement("div"); box.className = "fitx"; h.appendChild(box); }
           var s = document.createElement("span"); if (P.C[j].h) { var k = document.createElement("span"); k.className = "fk"; k.textContent = P.C[j].h.charAt(0).toUpperCase() + P.C[j].h.slice(1).toLowerCase() + ":"; s.appendChild(k); }
-          var v = document.createElement("span"); while (c.firstChild) v.appendChild(c.firstChild); s.appendChild(v); s.__at = +j; var after = null; Array.prototype.forEach.call(box.children, function (z) { if (after === null && z.__at > +j) after = z; }); box.insertBefore(s, after);
+          var v = document.createElement("span"); while (c.firstChild) v.appendChild(c.firstChild); s.appendChild(v); s.__at = +j; s.__c = c; s.__v = v; var after = null; Array.prototype.forEach.call(box.children, function (z) { if (after === null && z.__at > +j) after = z; }); box.insertBefore(s, after);
         });
       });
     }
@@ -33760,7 +33769,16 @@ function viewCatalogue() {
       }
       if (over(t, w)) { P.stop = 1; t.parentElement.style.overflowX = "auto"; }   /* never cut off: the last resort can be slid */
     }
+    var WAS = window.innerWidth;
+    function undo(t) {   /* the window got wider (an iPad turned, a window pulled open): every column goes back to its own place, then it is fitted afresh */
+      var P = t.__fit; if (!P || P.m) return; t.__fit = null; t.classList.remove("fit1");
+      rowsOf(t).forEach(function (r) {
+        Array.prototype.slice.call(r.querySelectorAll(".fitx")).forEach(function (b) { if (b.closest("table") !== t) return; Array.prototype.slice.call(b.children).forEach(function (s) { if (s.__c) while (s.__v.firstChild) s.__c.appendChild(s.__v.firstChild); }); b.parentNode.removeChild(b); });
+        kids(r).forEach(function (c) { c.classList.remove("fgone"); }); r.__fd = null; if (r === P.hr) r.cells[P.host].style.width = "";
+      });
+    }
     function all() {
+      if (window.innerWidth !== WAS) { if (window.innerWidth > WAS) Array.prototype.forEach.call(document.querySelectorAll("table.fit1"), function (t) { try { undo(t); } catch (e) { } }); WAS = window.innerWidth; }
       if (window.innerWidth < MIN) return; if (!css.isConnected) document.head.appendChild(css);
       var L = document.querySelectorAll("table"), i; for (i = 0; i < L.length; i++) { try { if (L[i].offsetWidth && !L[i].closest("[data-nofit]")) fit(L[i]); } catch (e) { } }
       L = document.querySelectorAll('.chips,[style*="overflow-x:auto"],[style*="overflow-x: auto"],[data-strip]'); for (i = 0; i < L.length; i++) { var e = L[i]; if (e.classList.contains("ewstrip") || e.scrollWidth <= e.clientWidth + 2 || e.querySelector("table")) continue; if (getComputedStyle(e).display === "flex") e.classList.add("ewstrip"); }
@@ -35092,7 +35110,7 @@ function viewCatalogue() {
     var why = String(x.reason || "").trim();
     var note = String(x.note || "").trim();
     return '<tr style="background:#fff1f2"><td style="' + regCell(";font-weight:800;color:#b91c1c;text-decoration:line-through") + '">' + chNo2(regDMY(regDate(c)), n, c.createdAt, "CH", c.challanNo) + '</td>' +
-      '<td colspan="6" style="' + regCell(";color:#b91c1c;white-space:normal") + '">' +
+      '<td colspan="5" style="' + regCell(";color:#b91c1c;white-space:normal") + '">' +
       '<div style="max-width:300px;font-size:12.5px"><b style="text-decoration:line-through">' +
       esc(c.challanNo || "no number") + '</b> &middot; ' + esc(c.customerName || "\u2014") +
       ' &middot; made by ' + esc(regFirst(c.createdBy) || "\u2014") +
@@ -35103,7 +35121,7 @@ function viewCatalogue() {
   }
   function regHiddenRow(n, c) {
     return '<tr style="background:#f8fafc"><td style="' + regCell(";font-weight:700;color:#94a3b8") + '">' + chNo2(regDMY(regDate(c)), n, c.createdAt, "CH", c.challanNo) + '</td>' +
-      '<td colspan="6" style="' + regCell(";color:#94a3b8;white-space:normal") + '">' +
+      '<td colspan="5" style="' + regCell(";color:#94a3b8;white-space:normal") + '">' +
       '<div style="max-width:250px">Another executive&rsquo;s client &mdash; the number is used.' +
       '</div></td></tr>';
   }
@@ -35169,8 +35187,8 @@ function viewCatalogue() {
          off the edge. His order is kept exactly; three pairs now share a cell, one over the
          other: the challan number over its date, the maker over the passer, the receipt over
          the hisab stamp. Nothing is dropped and every day stays beside its name. */
-      '<td style="' + regCell(";line-height:1.35") + '"><button class="btn sm ghost" data-act="ch-detail" data-id="' + esc(c.id) + '" ' +
-        'style="padding:1px 8px;font-size:12.5px;font-weight:700">' + (c.challanNo ? chNoHtml(c.challanNo) : "no number") +
+      '<td style="' + regCell(";line-height:1.35") + '"><button class="btn sm ghost chbt" data-act="ch-detail" data-id="' + esc(c.id) + '" ' +
+        'style="font-size:12.5px;font-weight:700">' + chNoHtml(c.challanNo || "no number", (function () { var pd = regDMY(localDay(c.approvedAt || "")), cd = regDMY(regDate(c)); return (regFirst(c.createdBy) ? sk(('<span style="color:' + whoInk(c.createdBy)[0] + '">' + esc(regFirst(c.createdBy)) + '</span>')) : "\u2014") + ' / ' + (String(c.approvedBy || "").trim() ? sk(('<span style="color:' + whoInk(c.approvedBy)[0] + '">' + esc(regFirst(c.approvedBy)) + '</span>')) + (pd !== cd && pd.length === 10 ? ' ' + pd.slice(0, 5) : '') : '<span style="color:#b91c1c">not passed</span>'); })()) +
         ' ' + (open ? "▴" : "▾") + '</button>' + (dup ? ' <span style="font-size:12px;color:#b45309">twice</span>' : '') +
       /* v6.9.496 - two digits of the year; the full date is on the row's own card */
       /* 6.9.675 - HIS WORDS, 2 Oct 2026, over the register: "earlier its in single line, now consuming
@@ -35193,9 +35211,6 @@ function viewCatalogue() {
         '</td>' +
       /* one line where the screen has room; on a narrower laptop these two cells wrap instead of the
          table scrolling sideways (his 6.9.596 rule: no scrolling left or right on a laptop) */
-      '<td' + (n === null ? '' : ' class="regwrap"') + ' style="' + regCell(";line-height:1.6;white-space:normal") + '">' + sk(whoChip(c.createdBy)) + regDay(c.createdAt) + ' <span style="color:#cbd5e1">&middot;</span> ' +
-        /* 6.9.675 - the passing day only when it is not the making day: one line has to fit a laptop */
-        (String(c.approvedBy || "").trim() ? sk(whoChip(c.approvedBy)) + (String(c.approvedAt || "").slice(0, 10) === String(c.createdAt || "").slice(0, 10) ? "" : regDay(c.approvedAt)) : '<span style="color:#b91c1c;font-size:12px">not passed</span>') + '</td>' +
       '<td style="' + regCell(";line-height:1.6;white-space:normal") + '">' +
         (pf ? sk('✓ <span style="font-size:12px;color:#64748b">' + esc(regFirst(pf.actor || pf.by)) + '</span>') + regDay(pf.at || c.receiptAt)
             : (canAttachProof()
@@ -35216,7 +35231,7 @@ function viewCatalogue() {
                  : '<span style="font-size:12px">not set</span>') + '</td></tr>';
 
     if (open) {
-      h += '<tr style="background:' + bg + '"><td colspan="7" style="padding:2px 6px 10px;border-top:0">' +
+      h += '<tr style="background:' + bg + '"><td colspan="6" style="padding:2px 6px 10px;border-top:0">' +
         challanCardHtml(c) + '</td></tr>';
     }
     return h;
@@ -35245,8 +35260,8 @@ function viewCatalogue() {
     /* v6.9.566 - HISAB sits between the date and the client (his ask), not at the far right */
     /* v6.9.570 - his order, 22 Sep: S.No, Challan No, Date, Client, Made by, Passed by, Receipt, Hisab, Amt, Bal. after, Limit */
     /* v6.9.596 - the same order, eight headings: the pairs that share a cell share a heading */
-    return '<tr style="background:#0b3b36">' + TH("CHALLAN") + TH("CLIENT") +
-      TH("MADE / PASSED BY") + TH("RECEIPT / HISAB") +
+    return '<tr style="background:#0b3b36">' + TH("CHALLAN \u00b7 MADE / PASSED BY") + TH("CLIENT") +
+      TH("RECEIPT / HISAB") +
       TH("AMT", 1) + TH("BAL. AFTER", 1) + TH("LIMIT", 1) + '</tr>';
   }
 
@@ -36294,19 +36309,17 @@ function viewCatalogue() {
       return '<button class="btn sm' + (fill ? '' : ' ghost') + '" data-act="' + a + '" data-id="' + esc(r.id) + '"' + (extra || '') + ' style="min-height:44px;padding:2px 10px;font-size:12.5px;font-weight:700' + (fill ? ';background:' + fill + ';border-color:' + fill : '') + '">' + label + '</button>';
     };
     var h = '<tr style="background:' + bg + '">' +
-      '<td style="' + regCell(";line-height:1.35") + '">' + act("regx-ret", (r.returnNo ? chNoHtml(r.returnNo) : "RET no number") + (open ? " \u25b4" : " \u25be")) + '</td>' +
+      '<td style="' + regCell(";line-height:1.35") + '">' + act("regx-ret", chNoHtml(r.returnNo || "RET no number", esc(regFirst(r.createdBy) || "\u2014") + ' / ' + (need !== "app" ? esc(regFirst(r.receivedBy) || "\u2014") : '<span style="color:#b91c1c">not approved</span>')) + (open ? " \u25b4" : " \u25be")).replace('class="btn sm', 'class="btn sm chbt') +
+        (need === "app" && canApprove() ? ' ' + act("rt-move", "Approve", "#b45309", ' data-to="Received"') : '') + (String(r.status) === "Picked up" ? ' <span style="font-size:12px;color:#64748b">picked up</span>' : '') + '</td>' +
       '<td style="' + regCell(";min-width:120px;max-width:200px;white-space:normal;line-height:1.3") + '"><a href="#" data-act="ch-hisab" data-cl="' + esc(r.customerName || "") + '" style="font-weight:700;color:#0b3b36;text-decoration:none;word-break:break-word">' + esc(r.customerName || "\u2014") + '</a>' +
         (need ? retWarn(r).map(function (x) { return '<div style="font-size:12px;color:#b91c1c;font-weight:600;margin-top:2px">\u26a0 ' + esc(x) + '</div>'; }).join("") : '') + '</td>' +   /* 6.9.1197 */
-      '<td style="' + regCell(";line-height:1.6;white-space:normal") + '">' + whoChip(r.createdBy) + regDay(r.createdAt) + ' <span style="color:#cbd5e1">&middot;</span> ' +
-        (need !== "app" ? whoChip(r.receivedBy) : canApprove() ? act("rt-move", "Approve", "#b45309", ' data-to="Received"') : '<span style="color:#b91c1c;font-size:12px">not approved</span>') +
-        (String(r.status) === "Picked up" ? ' <span style="font-size:12px;color:#64748b">picked up</span>' : '') + '</td>' +
       '<td style="' + regCell(";line-height:1.6;white-space:normal") + '">' +
         (pf ? '\u2713 <span style="font-size:12px;color:#64748b">slip in</span>' : need === "app" ? '<span style="font-size:12px;color:#64748b">slip after approval</span>' : canAttachProof() ? act("ch-proof", "Attach") : '<span style="color:#b45309">none</span>') + ' ' +
         (retStamp(r) ? retStampPill(r) : need === "fin" ? (canFinalise() ? act("rt-final", "Finalise", "#0f766e") : '<span style="color:#b45309;font-size:12px">not finalised</span>') : '') + (need ? ' ' + regCx("returns", r.id) : '') + '</td>' +
       '<td style="' + regCell(";text-align:right;font-weight:700;color:#0f766e") + '">' + moneySgn(-returnNet(r)) + '</td>' +
       '<td style="' + regCell(";text-align:right;color:" + regBalColor(bal.due)) + '">' + moneySgn(bal.due) + (need === "app" ? ' <span style="font-size:12px;color:#b45309" title="this return is not on his account yet">*</span>' : '') + '</td>' +
       '<td style="' + regCell(";text-align:right;color:#64748b") + '">' + (lim > 0 ? moneySgn(lim) : '<span style="font-size:12px">not set</span>') + '</td></tr>';
-    if (open) h += '<tr style="background:' + bg + '"><td colspan="7" style="padding:2px 6px 10px;border-top:0">' + regRetOpen(r) + '</td></tr>';
+    if (open) h += '<tr style="background:' + bg + '"><td colspan="6" style="padding:2px 6px 10px;border-top:0">' + regRetOpen(r) + '</td></tr>';
     return h;
   }
   function regRetOpen(r) {
@@ -36597,7 +36610,7 @@ function viewCatalogue() {
       '<div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><table class="regtbl" style="border-collapse:collapse;min-width:100%">' + regHead() +
       L.map(function (x, i) {
         var d = regDaysOld(x.c), row = regRow(x.n, x.c, i % 2 === 1, x.dup);
-        return d === null ? row : row.replace('</td>', '<div style="font-size:12px;font-weight:700;white-space:nowrap;color:' + (d >= 8 ? '#b91c1c' : d >= 4 ? '#b45309' : '#64748b') + '">' + (d ? d + (d === 1 ? ' day' : ' days') : 'today') + '</div></td>');   /* 6.9.1199 - under the serial number */
+        return d === null ? row : row.replace('</td>', '<span style="margin-left:9px;font-size:12px;font-weight:700;white-space:nowrap;color:' + (d >= 8 ? '#b91c1c' : d >= 4 ? '#b45309' : '#64748b') + '">' + (d ? d + (d === 1 ? ' day' : ' days') : 'today') + '</span></td>');   /* 6.9.1199 - under the serial number */
       }).join("") + '</table></div></div>';
   }
   function viewRegister() {
@@ -82842,6 +82855,7 @@ function viewCatalogue() {
          toast that scrolls away. A button is not a rule: this is the same test made where the
          writing actually happens. */
       if (!hisabCounts(_hc)) { S.modal = modalHisabNotYet(_hid); render(); return; }
+      if (!hisabPassed(_hc)) { S.modal = modalNotPassed(_hc); render(); return; }
       S.modal = modalAddToHisab(_hid); render(); return;
     }
     if (act === "drv-scan") {
@@ -82906,6 +82920,7 @@ function viewCatalogue() {
       var hc = (S.data.challans || []).filter(function (x) { return x.id === hid; })[0];
       if (!hc) { toast("That challan is not on this device yet - pull down to refresh."); return; }
       if (!canFinalise()) { toast("Only the owner finalises a delivery."); return; }
+      if (!hisabPassed(hc)) { S.modal = modalNotPassed(hc); render(); return; }
       var hOwn = roleIs("admin");
       /* checked again at the moment of writing: the status can change between opening this
          screen and pressing the button, and that is exactly how the bad stamp got written */
@@ -85440,6 +85455,7 @@ function viewCatalogue() {
     if (act === "ch-passlate") {   /* 6.9.1070 - a delivery that skipped the pass: the owner records it, with an audit row */
       if (!roleIs("admin")) { toast("Only the owner records a pass."); return; }
       var _pl = (S.data.challans || []).filter(function (x) { return x.id === id; })[0]; if (!_pl) return;
+      if (S.modal) { S.modal = null; render(); }   /* 6.9.1217 - opened from "Not passed yet" */
       askSheet({ title: "Record the pass on " + esc(_pl.challanNo || "") + "?", yes: "Record it", no: "Not now",
         body: "This delivery went to <b>" + esc(_pl.status || "") + "</b> without being passed. Recording it puts <b>your name</b> as the one who passed it, today, and writes an audit row. Nothing else changes &mdash; not the items, not the money." })
       .then(function (y) {
