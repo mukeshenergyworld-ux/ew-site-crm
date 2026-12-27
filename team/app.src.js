@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1202";   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1203";   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -3075,12 +3075,19 @@
           are left out of the comparison - they are what differ between two taps. */
   var _tapSeq = 0, _tapCur = null, _tapInflight = {}, _newRows = [];
   var NEWROW_SAME_MS = 8000;
+  /* 6.9.1203 - keys in order at EVERY depth. The old way (a list of the top keys) dropped everything inside a list or an inner
+     object, so two different line-ups written on one delivery within 8 seconds read as the same row and the second was not saved. */
+  function stableJson(v) {
+    if (Array.isArray(v)) return "[" + v.map(stableJson).join(",") + "]";
+    if (v && typeof v === "object") return "{" + Object.keys(v).sort().map(function (k) { return JSON.stringify(k) + ":" + stableJson(v[k]); }).join(",") + "}";
+    return JSON.stringify(v === undefined ? null : v);
+  }
   function rowPrint(tab, row) {
     var o = {}, ks = Object.keys(row || {}).sort();
     ks.forEach(function (k) {
       if (k === "id" || k === "createdAt" || k === "updatedAt" || k === "_lid") return;
       var v = row[k]; if (v === "" || v == null) return;
-      if (k === "detail" && typeof v === "string") { try { var d = JSON.parse(v); if (d && typeof d === "object") { delete d.at; delete d._at; v = JSON.stringify(d, Object.keys(d).sort()); } } catch (e) { } }
+      if (k === "detail" && typeof v === "string") { try { var d = JSON.parse(v); if (d && typeof d === "object") { delete d.at; delete d._at; v = stableJson(d); } } catch (e) { } }
       /* a made-up serial (EW-M<date>-<n>) differs between two taps by design; the real one is kept */
       if (/serial/i.test(k) && /^EW-M\d{6}-\d+$/.test(String(v))) return;
       if (k === "productsJson" && typeof v === "string") v = v.replace(/"serial":"EW-M\d{6}-\d+"/g, '"serial":""');
@@ -4506,6 +4513,12 @@ window.addEventListener("beforeunload", function (ev) {
     var t = ev && ev.target;
     if (!t || !t.getAttribute || !t.getAttribute("data-ppk-role") || !t.id) return;
     var w = document.querySelector('.ppk-who[data-for="' + t.id + '"]'); if (w) w.innerHTML = ppkWhoHtml(t.value);
+  });
+  /* 6.9.1203 - the change-a-partner sheet: what moves, redrawn on a new name, day or choice; touching the date picks "from a date" */
+  document.addEventListener("change", function (ev) {
+    var t = ev && ev.target; if (!t || !el("crl_prev")) return;
+    if (t.id === "crl_on") { var r = document.querySelector('input[name="crl_mode"][value="date"]'); if (r) r.checked = true; }
+    if (t.id === "crl_on" || t.id === "crl_new" || t.name === "crl_mode") ptnPrevDraw();
   });
   /* 6.9.1074 - the partner's mobile checked as it is typed */
   document.addEventListener("input", function (ev) {
@@ -14613,9 +14626,24 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     Object.keys(by).forEach(function (k) {
       by[k].sort(function (x, y) { return x.on < y.on ? -1 : x.on > y.on ? 1 : (x.at < y.at ? -1 : x.at > y.at ? 1 : 0); });
     });
-    return (_incHist = { src: src, n: src.length, by: by });
+    /* 27 Dec 2026 - "change, add, remove partner, from date or from starting": a change made LATER whose day is EARLIER (or the
+       same) takes over everything from its day - the older changes after that day no longer decide who held the role. Before the
+       first day left standing, the man is the one the first change replaced. `raw` keeps every change, for the history. */
+    var raw = by; by = {};
+    Object.keys(raw).forEach(function (k) {
+      var st = [];
+      raw[k].map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) { return a.x.at < b.x.at ? -1 : a.x.at > b.x.at ? 1 : a.i - b.i; }).forEach(function (o) {
+        var cut = null, y = { on: o.x.on, was: o.x.was, now: o.x.now, at: o.x.at };
+        while (st.length && st[st.length - 1].on >= y.on) cut = st.pop();
+        if (cut && !st.length) y.was = cut.was;
+        st.push(y);
+      });
+      by[k] = st;
+    });
+    return (_incHist = { src: src, n: src.length, by: by, raw: raw });
   }
   function incChanges(clName, role) { return incHist().by[dkey(clName) + "|" + String(role).toLowerCase()] || []; }
+  function incChangesAll(clName, role) { return (incHist().raw || {})[dkey(clName) + "|" + String(role).toLowerCase()] || []; }   /* every change ever made, for the history screens */
   function incHolderOn(clName, role, day) {
     var cl = clientByName(clName) || {};
     var now = String((role === "exec" ? (cl.ownedBy || cl.createdBy) : cl[role]) || "").trim();
@@ -37413,12 +37441,14 @@ function viewCatalogue() {
     var fam = {}; try { dupFamily(cn).forEach(function (n) { fam[dkey(n)] = 1; }); } catch (e) { } fam[dkey(cn)] = 1;
     return (S.data.challans || []).filter(function (c) { return fam[dkey(c.customerName)] && chIncStamp(c) !== null; }).length;
   }
-  function ptnPassOn(cn, role, was, now) {
+  /* 6.9.1203 - the finalised deliveries whose line-up has to be written again when `now` holds `role` from `from` ("" = from the
+     start), each with its new line-up. Read only: the sheet's preview and ptnPassOn use the same list. */
+  function ptnRelines(cn, role, now, from) {
     role = String(role || "").toLowerCase(); now = String(now || "").trim();
-    var fam = {}; try { dupFamily(cn).forEach(function (n) { fam[dkey(n)] = 1; }); } catch (e) { } fam[dkey(cn)] = 1;
-    var moved = [], jobs = [];
+    var fam = {}, out = []; try { dupFamily(cn).forEach(function (n) { fam[dkey(n)] = 1; }); } catch (e) { } fam[dkey(cn)] = 1;
     (S.data.challans || []).forEach(function (c) {
       if (!fam[dkey(c.customerName)]) return;
+      if (from && rateDayOf(c) < from) return;
       var st = hisabStamp(c); if (!st || !st.inc || st.inc.length === undefined) return;
       var inc = st.inc.map(function (x) { return Object.assign({}, x); }), hit = false, changed = false;
       inc.forEach(function (x) {
@@ -37428,16 +37458,126 @@ function viewCatalogue() {
         else if (x.on !== false) { x.on = false; changed = true; }
       });
       if (!hit && now) { inc.push({ role: role, name: now }); changed = true; }
-      if (!changed) return;
-      moved.push(String(c.challanNo || c.id || ""));
-      jobs.push(hisabStampSave(c, st.set, st.ignored, { inc: inc, extra: st.extra, extraNote: st.extraNote, noProof: st.noProof, offBrand: st.offBrand }));
+      if (changed) out.push({ c: c, st: st, inc: inc });
+    });
+    return out;
+  }
+  function ptnPassOn(cn, role, was, now, from) {
+    role = String(role || "").toLowerCase(); now = String(now || "").trim();
+    var list = ptnRelines(cn, role, now, from), moved = [], jobs = [];
+    list.forEach(function (x) {
+      var st = x.st;
+      moved.push(String(x.c.challanNo || x.c.id || ""));
+      jobs.push(hisabStampSave(x.c, st.set, st.ignored, { inc: x.inc, extra: st.extra, extraNote: st.extraNote, noProof: st.noProof, offBrand: st.offBrand }));
     });
     if (moved.length) {
       try { save("audit", { id: "", createdAt: new Date().toISOString(), actor: S.user || "", action: "ptn:passon", target: cn,
-        detail: JSON.stringify({ client: cn, role: role, was: String(was || ""), now: now, from: ptnStartDay(cn), challans: moved }), ip: "" }, true); } catch (e) { }
+        detail: JSON.stringify({ client: cn, role: role, was: String(was || ""), now: now, from: from || ptnStartDay(cn), challans: moved }), ip: "" }, true); } catch (e) { }
     }
     _hsbCache = null; try { bustCaches(); } catch (e) { }
     return Promise.all(jobs).then(function () { try { saathiSyncSoon(); } catch (e) { } return moved.length; });   /* 6.9.1030 */
+  }
+  /* ===== 6.9.1203 - CHANGE, ADD OR REMOVE A PARTNER, FROM A DATE OR FROM THE START =====
+     HIS WORDS (27 Dec 2026), over the client's "Who earns" table: "make provision to change , add , remove partner, from date
+     or from starting". Until now a day in the past moved only the deliveries not yet finalised, and an empty role could only be
+     named. ptnExtraRows is what the client save does not write by itself: a role named for the first time FROM A DAY (else he
+     would earn from the start), the same man given an earlier or later day, and his incentive tick where it is needed. */
+  function ptnExtraRows(cl, role, was, now, on, fromStart, why) {
+    var out = [], same = dkey(was) === dkey(now), had = incChanges(cl.name, role).length;
+    var prev = same ? (function () { var d = new Date(on + "T12:00:00"); d.setDate(d.getDate() - 1);
+      return incHolderOn(cl.name, role, d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0")); })() : was;
+    if ((same && had) || (!was && !had && !fromStart)) {
+      out.push({ action: "ptn:change", target: cl.name, detail: JSON.stringify({ client: cl.name, role: role, was: prev, now: now, on: on, why: why || "" }) });
+    }
+    if (now && role !== "exec" && (incNewClient(cl.name) || ((S.data && S.data.audit) || []).some(function (a) {
+      if (!a || a.action !== "inc:partnerSet") return false;
+      var d = {}; try { d = JSON.parse(a.detail || "{}") || {}; } catch (e) { return false; }
+      return !d.on && dkey(d.client) === dkey(cl.name) && String(d.role).toLowerCase() === role && dkey(d.name) === dkey(now);
+    }))) out.push({ action: "inc:partnerSet", recId: cl.name, detail: JSON.stringify({ client: cl.name, role: role, name: now, on: true, from: on, src: "named by the owner on the client" }) });
+    return out;
+  }
+  /* what the change would do, worked out by the books themselves: the same rows the save writes are laid on a copy of the data,
+     both books are read, and the copy is dropped. Nothing is saved and nothing on the screen moves. */
+  function ptnPreview(cn, role, now, from) {
+    var cl = clientByName(cn); if (!cl) return null;
+    var fromStart = !from, on = from || ptnStartDay(cl.name), was = crlHolder(cl, role), names = {}, open = 0, all = 0;
+    var kind = role === "exec" ? "exec" : "partner", list = ptnRelines(cl.name, role, now, from);
+    var fam = {}; try { dupFamily(cl.name).forEach(function (n) { fam[dkey(n)] = 1; }); } catch (e) { } fam[dkey(cl.name)] = 1;
+    var put = function (n, k) { n = String(n || "").trim(); if (n) names[k + "|" + dkey(n)] = { name: n, kind: k }; };
+    list.forEach(function (x) { x.st.inc.forEach(function (m) { if (m && m.on !== false && String(m.role || "").toLowerCase() === role) put(m.name, kind); }); });
+    (S.data.challans || []).forEach(function (c) {
+      if (!fam[dkey(c.customerName)] || rateDayOf(c) < on) return;
+      all++;
+      if (chIncStamp(c) !== null) return;
+      var h = incHolderOn(cl.name, role, rateDayOf(c));
+      if (dkey(h) !== dkey(now)) { open++; put(h, kind); }
+    });
+    put(was, kind); put(now, kind);
+    if (role !== "exec") put(execForClient(cl.name), "exec");
+    var keys = Object.keys(names);
+    var read = function () {
+      var o = {};
+      keys.forEach(function (k) {
+        var m = names[k], b = bookFor(m.name, m.kind), s = admEarnedOnClient(cl.name, m.name, m.kind);
+        o[k] = { here: s ? s.earned || 0 : 0, pending: b.pending || 0, paid: b.paid || 0 };
+      });
+      return o;
+    };
+    var over = function (inc, c) { var p = pricedLines(c, c.customerName); return incGiveOver(c, p, inc.filter(function (m) { return m && m.on !== false; })).length; };
+    var hold = S.data, before = read(), wasOver = list.map(function (x) { return over(x.st.inc, x.c); }), after = null, nowOver = 0;
+    try {
+      var t0 = new Date().toISOString(), rows = [];
+      if (dkey(was) !== dkey(now) && (was || incChanges(cl.name, role).length)) rows.push({ action: "ptn:change", createdAt: t0, target: cl.name, detail: JSON.stringify({ client: cl.name, role: role, was: was, now: now, on: on }) });
+      ptnExtraRows(cl, role, was, now, on, fromStart).forEach(function (r) { rows.push(Object.assign({ createdAt: t0 }, r)); });
+      list.forEach(function (x) { rows.push({ action: "challan:hisab", createdAt: t0, detail: JSON.stringify({ chId: x.c.id, set: x.st.set, ignored: x.st.ignored, inc: x.inc, extra: x.st.extra, extraNote: x.st.extraNote, noProof: x.st.noProof, offBrand: x.st.offBrand }) }); });
+      var row = Object.assign({}, cl); row[role === "exec" ? "ownedBy" : role] = now;
+      S.data = Object.assign({}, hold, { audit: (hold.audit || []).concat(rows), clients: (hold.clients || []).map(function (c) { return c === cl ? row : c; }) });
+      _hsbCache = null; _incPsC = null; bustCaches();
+      after = read();
+      list.forEach(function (x, i) { if (over(x.inc, x.c) && !wasOver[i]) nowOver++; });
+    } finally { S.data = hold; _hsbCache = null; _incPsC = null; _incHist = null; bustCaches(); }
+    return { all: all, fin: list.length, open: open, over: nowOver, on: on,
+      rows: keys.map(function (k) { return { name: names[k].name, kind: names[k].kind, a: before[k], b: after[k] }; })
+        .filter(function (r) { return r.kind === kind || Math.abs(r.a.here - r.b.here) >= 1; }) };
+  }
+  function ptnPreviewHtml(p, role) {
+    if (!p) return "";
+    var th = function (x, r) { return '<th style="padding:6px 8px;font-size:12px;text-align:' + (r ? 'right' : 'left') + '">' + x + '</th>'; };
+    var td = function (x, r, s) { return '<td style="padding:7px 8px;text-align:' + (r ? 'right;white-space:nowrap' : 'left') + (s || '') + '">' + x + '</td>'; };
+    var h = '<div style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:10px;padding:9px 10px;margin-top:8px"><div style="font-size:13px;font-weight:700;color:#0f766e;margin-bottom:5px">' +
+      (p.fin + p.open ? plural(p.fin + p.open, "delivery", "deliveries") + ' move' + (p.fin + p.open === 1 ? 's' : '') + (p.fin ? ' (' + p.fin + ' already finalised)' : '') + ', from ' + esc(dmy(p.on))
+        : 'No delivery so far moves. It counts from the next one.') + '</div>';
+    if (p.fin + p.open) {
+      h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;background:#fff"><tr style="background:#0f766e;color:#fff">' +
+        th('Name') + th('This client, now', 1) + th('After', 1) + th('Due to him after', 1) + '</tr>' +
+        p.rows.map(function (r) {
+          var up = r.b.here - r.a.here;
+          return '<tr style="border-top:1px solid #e2e8f0">' + td('<b>' + esc(r.name) + '</b>' + (r.kind === "exec" && role !== "exec" ? '<div style="font-size:12px;color:#64748b">executive</div>' : '')) +
+            td(money(Math.round(r.a.here)), 1) + td('<b>' + money(Math.round(r.b.here)) + '</b>', 1, ';color:' + (up > 0.5 ? '#0f766e' : up < -0.5 ? '#b91c1c' : '#334155')) +
+            td(r.b.pending < -0.5 ? '<b style="color:#b91c1c">' + money(Math.round(-r.b.pending)) + ' paid extra</b>' : money(Math.round(r.b.pending)), 1) + '</tr>';
+        }).join("") + '</table></div>';
+      var ex = p.rows.filter(function (r) { return r.b.pending < -0.5 && r.b.pending < r.a.pending - 0.5; });
+      if (ex.length) h += '<div style="margin-top:7px;background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;padding:7px 9px;font-size:13px;color:#7f1d1d"><b>Already paid:</b> ' +
+        ex.map(function (r) { return esc(r.name) + ' has been paid ' + money(Math.round(-r.b.pending)) + ' more than he will have earned'; }).join("; ") + '. The payment stays in his ledger and is cut from his next incentive.</div>';
+      if (p.over) h += '<div style="margin-top:7px;background:#fee2e2;border:1px solid #fca5a5;border-radius:8px;padding:7px 9px;font-size:13px;color:#7f1d1d"><b>Over the discount limit:</b> ' + plural(p.over, "delivery", "deliveries") + ' would go over it with this incentive added.</div>';
+    }
+    return h + '</div>';
+  }
+  /* the sheet's preview follows the picker, the choice of start or day, and the date */
+  function ptnPrevDraw() {
+    var box = el("crl_prev"), P = S.crlPend || {}; if (!box) return;
+    var cl = clientByName(P.n || ""), now = P.mode === "remove" ? "" : (el("crl_new") ? String(el("crl_new").value || "").trim() : "");
+    if (now === "__new__") now = "";
+    if (!cl || (!now && P.mode !== "remove")) { box.innerHTML = '<div class="meta" style="font-size:12.5px;margin-top:6px">Pick the name to see what moves.</div>'; return; }
+    var mq = document.querySelector('input[name="crl_mode"]:checked'), d = el("crl_on") ? String(el("crl_on").value || "").slice(0, 10) : "";
+    var from = mq && mq.value === "start" ? "" : (/^\d{4}-\d{2}-\d{2}$/.test(d) && d <= today() ? d : today());
+    box.innerHTML = '<div class="meta" style="font-size:12.5px;margin-top:6px">Working out what moves\u2026</div>';
+    clearTimeout(S._ptnPv);
+    S._ptnPv = setTimeout(function () {
+      var b2 = el("crl_prev"); if (!b2) return;
+      try { b2.innerHTML = ptnPreviewHtml(ptnPreview(cl.name, P.role, now, from), P.role); }
+      catch (e) { b2.innerHTML = '<div class="meta" style="font-size:12.5px;margin-top:6px;color:#b91c1c">The amounts could not be worked out here. The change itself still works.</div>'; }
+    }, 60);
   }
   /* the question, asked wherever the owner changes a partner on a client that already has deliveries:
      resolves "start" / "today" / null (closed - the caller writes nothing) */
@@ -37469,7 +37609,7 @@ function viewCatalogue() {
   }
   /* every client this man appears on in a change, as the old or the new holder */
   function incHistClients(nmLower, exec) {
-    var out = {}, H = incHist().by, nm = dkey(nmLower);
+    var out = {}, H = incHist().raw, nm = dkey(nmLower);
     if (!nm) return out;
     Object.keys(H).forEach(function (k) {
       var p = k.lastIndexOf("|"), role = k.slice(p + 1);
@@ -38086,13 +38226,25 @@ function viewCatalogue() {
   /* Who earns, and what he has actually earned on this client - through incentiveBook itself, so
      this and his incentive card can never print two different figures for one man. */
   function admEarnRows(cl) {
-    var line = admLineup(cl), h = "";
-    if (line.length) {
-      h += '<div style="overflow-x:auto;margin-top:9px"><table style="width:100%;border-collapse:collapse;font-size:12px">' +
-        '<tr style="color:#475569"><th style="text-align:left;font-weight:600;padding:2px 6px 4px 0">Who earns</th>' +
-        '<th style="text-align:right;font-weight:600;padding:2px 0 4px 6px">Earned on this client</th></tr>';
-      var _brs = admClientBrands(cl);
-      line.forEach(function (m) {
+    var line = admLineup(cl), h = "", rec = clientByName(cl) || {}, adm = roleIs("admin"), taken = {};
+    line.forEach(function (m) { taken[m.role] = 1; });
+    /* 6.9.1203 - HIS WORDS: "make provision to change , add , remove partner, from date or from starting". Every role has its own
+       row: Change and Remove on a man, Add on an empty one. Each opens the one sheet that asks from when, and shows what moves. */
+    var btn = function (role, m, txt, red) {
+      return !adm ? "" : '<button class="btn sm ghost" data-act="crl-edit" data-id="' + esc(rec.id || "") + '" data-n="' + esc(cl) + '" data-r="' + esc(role) + '" data-m="' + m + '" ' +
+        'style="min-height:44px;padding:2px 10px;font-size:12.5px;margin:2px 0 2px 5px' + (red ? ';color:#b91c1c;border-color:#fecaca' : '') + '">' + txt + '</button>'; };
+    h += '<div style="overflow-x:auto;margin-top:9px"><table style="width:100%;border-collapse:collapse;font-size:12.5px">' +
+      '<tr style="color:#475569"><th style="text-align:left;font-weight:600;padding:2px 6px 4px 0">Who earns</th>' +
+      '<th style="text-align:right;font-weight:600;padding:2px 0 4px 6px">Earned on this client</th>' + (adm ? '<th></th>' : '') + '</tr>';
+    var _brs = admClientBrands(cl);
+    var past = ptnPast(cl);
+    INC_ROLES.concat(["exec"]).forEach(function (role) {
+      var men = line.filter(function (m) { return m.role === role; });
+      if (!men.length) {
+        h += '<tr style="border-top:1px solid #e2e8f0"><td style="padding:4px 6px 4px 0"><b>' + esc(incRoleLabel(role)) + '</b> <span style="color:#64748b">nobody</span></td><td></td>' +
+          (adm ? '<td style="text-align:right">' + btn(role, "add", "+ Add") + '</td>' : '') + '</tr>';
+      }
+      men.forEach(function (m) {
         var bk = admEarnedOnClient(cl, m.name, m.role === "exec" ? "exec" : "partner");
         var amt = bk ? Math.round(bk.earned || 0) : 0;
         /* v6.9.344 - A CONFIDENT ZERO IS THE ONE THING THIS PANEL MUST NOT PRINT. "Rs.0" reads
@@ -38102,42 +38254,36 @@ function viewCatalogue() {
         var rated = _brs.some(function (b) { return admRateOf(cl, b, m.role) > 0; });
         var cell = !bk ? "\u2014"
                  : (!rated ? '<span style="color:#b45309">no rate set</span>' : money(amt));
+        var ch = incChanges(cl, m.role), l = ch[ch.length - 1];
         h += '<tr style="border-top:1px solid #e2e8f0">' +
           '<td style="padding:4px 6px 4px 0"><b>' + esc(incRoleLabel(m.role)) + '</b> ' +
-          '<span style="color:#475569">' + esc(m.name) + '</span></td>' +
+          '<span style="color:#475569">' + esc(m.name) + '</span>' + (l && l.on > ptnStartDay(cl) ? '<div style="font-size:12px;color:#64748b">from ' + esc(dmy(l.on)) + '</div>' : '') + '</td>' +
           '<td style="padding:4px 0 4px 6px;text-align:right;font-weight:700;color:' +
-          (amt > 0 && rated ? '#0f766e' : '#94a3b8') + '">' + cell + '</td></tr>';
+          (amt > 0 && rated ? '#0f766e' : '#64748b') + '">' + cell + '</td>' +
+          (adm ? '<td style="text-align:right;white-space:nowrap">' + btn(m.role, "change", "Change") + (m.role === "exec" ? "" : btn(m.role, "remove", "Remove", 1)) + '</td>' : '') + '</tr>';
       });
-      h += '</table></div>';
-      try { h += ogapNote(cl); } catch (eOg) { }   /* 6.9.1079 */
-    }
-    var taken = {};
-    line.forEach(function (m) { taken[m.role] = 1; });
-    var free = INC_ROLES.concat(["exec"]).filter(function (r) { return !taken[r]; });
-    if (free.length) {
-      var assoc = (S.data.associates || []).map(function (a) { return String(a.name || "").trim(); })
-        .filter(Boolean).sort(function (a, b) { return a.localeCompare(b); });
-      var execs = execTeam().map(function (u) { return String(u.name || "").trim(); }).filter(Boolean);
-      h += '<div style="border-top:1px dashed #cbd5e1;margin-top:9px;padding-top:8px">' +
-        '<div class="meta" style="font-size:12px;color:#475569">Nobody is named as ' +
-        free.map(incRoleLabel).map(function (x) { return x.toLowerCase(); }).join(", ") +
-        ' on this client. Naming one here is <b>permanent</b> \u2014 it is his role on every future ' +
-        'delivery. It does not touch a delivery already finalised, which froze its own line-up.</div>';
-      free.forEach(function (r) {
-        var list = (r === "exec") ? execs : assoc;
-        h += '<div class="row" style="gap:8px;align-items:center;margin:7px 0 0">' +
-          '<span style="flex:0 0 84px;font-weight:600;font-size:12px">' + esc(incRoleLabel(r)) + '</span>' +
-          (r === "exec"
-            ? '<select class="admpick" data-role="' + esc(r) + '" style="flex:1 1 150px;min-width:140px;font-size:12px;padding:4px 6px">' +
-              '<option value="">\u2014 nobody \u2014</option>' +
-              list.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join("") +
-              '</select>'
-            : ppkHtml({ id: "admpk_" + r, cls: "admpick", role: r, district: (clientByName(cl) || {}).location || "", add: true, empty: "\u2014 nobody \u2014", style: "font-size:12px;padding:4px 6px" })) + '</div>';
+      past.filter(function (p) { return p.role === role; }).forEach(function (p) {   /* a man no longer on the client keeps what he earned: say so */
+        h += '<tr><td style="padding:2px 6px 4px 12px;color:#64748b;font-size:12px">earlier: ' + esc(p.name) + '</td>' +
+          '<td style="padding:2px 0 4px 6px;text-align:right;color:#64748b;font-size:12px">' + money(Math.round(p.amt)) + '</td>' + (adm ? '<td></td>' : '') + '</tr>';
       });
-      h += '<div class="acts" style="margin-top:7px;gap:6px"><div class="grow"></div>' +
-        '<button class="btn sm ghost" data-act="adm-name" data-cl="' + esc(cl) + '">Name them</button></div></div>';
-    }
+    });
+    h += '</table></div>';
+    if (line.length) { try { h += ogapNote(cl); } catch (eOg) { } }   /* 6.9.1079 */
     return h;
+  }
+  /* 6.9.1203 - men who earned on this client in a role they no longer hold: from the finalised line-ups and the dated changes */
+  function ptnPast(cl) {
+    var fam = {}, seen = {}, out = []; try { dupFamily(cl).forEach(function (n) { fam[dkey(n)] = 1; }); } catch (e) { } fam[dkey(cl)] = 1;
+    var nowOn = {}; admLineup(cl).forEach(function (m) { nowOn[(m.role === "exec" ? "x" : "p") + dkey(m.name)] = 1; });
+    var add = function (role, name) {
+      role = String(role || "").toLowerCase(); name = String(name || "").trim(); if (!name) return;
+      var k = (role === "exec" ? "x" : "p") + dkey(name); if (nowOn[k] || seen[k]) return; seen[k] = 1;
+      var b = admEarnedOnClient(cl, name, role === "exec" ? "exec" : "partner");
+      if (b && b.earned >= 1) out.push({ role: role, name: name, amt: b.earned });
+    };
+    (S.data.challans || []).forEach(function (c) { if (fam[dkey(c.customerName)]) (chIncStamp(c) || []).forEach(function (x) { if (x && x.on !== false) add(x.role, x.name); }); });
+    INC_ROLES.concat(["exec"]).forEach(function (role) { incChanges(cl, role).forEach(function (x) { add(role, x.was); add(role, x.now); }); });
+    return out;
   }
   /* The banner. Red, and it says the word CLIENT: the whole risk of this panel is somebody
      photographing the ledger and sending it on. */
@@ -60392,7 +60538,7 @@ function viewCatalogue() {
       var cl = isClient(c.name), won = cl ? clientWonBrands(c.name) : [];
       var why = !cl ? "lead" : (won.length ? won.slice(0, 2).join(", ") + " won" : "took a delivery");
       var ch = [];
-      CRL_ROLES.forEach(function (r) { incChanges(c.name, r[0]).forEach(function (x) { ch.push({ role: r[0], on: x.on, was: x.was, now: x.now, at: x.at }); }); });
+      CRL_ROLES.forEach(function (r) { incChangesAll(c.name, r[0]).forEach(function (x) { ch.push({ role: r[0], on: x.on, was: x.was, now: x.now, at: x.at }); }); });
       ch.sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : 0; });
       return { c: c, client: cl, why: why, exec: crlHolder(c, "exec"), ch: ch,
         hay: [c.code, c.oldCode, c.name, c.mobile, c.mobile2, c.area, c.location, crlHolder(c, "exec"), c.plumber, c.architect, c.builder, c.pmc].join(" ").toLowerCase() };
@@ -60459,35 +60605,40 @@ function viewCatalogue() {
     return h + xlTable("crlog", cols, out, "all four partners and the last change");
   }
   /* the sheet: who instead, from which day, why, and his PIN */
-  function sheetCrlEdit(c, role, note) {
-    var lab = incRoleLabel(role), was = crlHolder(c, role), pick;
-    if (role === "exec") {
+  function sheetCrlEdit(c, role, note, mode) {
+    var lab = incRoleLabel(role), low = lab.toLowerCase(), was = crlHolder(c, role), pick;
+    mode = mode === "remove" && role !== "exec" && was ? "remove" : was ? "change" : "add";   /* 6.9.1203 */
+    S.crlPend = { id: c.id, n: c.name, role: role, mode: mode };
+    if (mode === "remove") pick = "";
+    else if (role === "exec") {
       var names = [];
       (S.data.team || []).filter(function (t) { return String(t.active).toUpperCase() !== "N" && t.name; })
         .forEach(function (t) { if (names.indexOf(t.name) < 0) names.push(t.name); });
-      pick = '<select id="crl_new"><option value="">— pick the executive —</option>' + names.map(function (n) {
+      pick = '<label>Executive</label><select id="crl_new"><option value="">— pick the executive —</option>' + names.map(function (n) {
         return '<option value="' + esc(n) + '"' + (n === was ? " selected" : "") + '>' + esc(n) + '</option>'; }).join("") + '</select>';
     } else {
-      pick = ppkHtml({ id: "crl_new", role: role, cur: was, district: c.location || "", add: false, empty: "— nobody —", mode: "client" });
+      pick = '<label>' + (mode === "add" ? 'The ' + esc(low) : 'New ' + esc(low)) + '</label>' + ppkHtml({ id: "crl_new", role: role, cur: was, district: c.location || "", add: true, empty: "— pick a name —", mode: "client" });
     }
-    return '<h2>Change the ' + esc(lab.toLowerCase()) + '</h2>' +
-      '<p class="sub"><b>' + esc(c.name) + '</b><br>Now: <b>' + esc(was || "nobody") + '</b></p>' +
-      '<label>' + esc(lab) + ' from now on</label>' + pick +
-      /* 6.9.1026 - from the start (finalised deliveries re-lined too) or from a day */
+    var first = ptnStartDay(c.name), rad = function (v, on, txt) {
+      return '<label style="display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500;text-transform:none;letter-spacing:0;font-size:14px;color:#0f172a"><input type="radio" name="crl_mode" value="' + v + '"' + (on ? " checked" : "") + ' style="width:20px;height:20px;flex:0 0 auto"/> <span>' + txt + '</span></label>'; };
+    setTimeout(ptnPrevDraw, 0);
+    return '<h2>' + (mode === "add" ? 'Add ' + (/^[aeiou]/i.test(lab) ? 'an ' : 'a ') : mode === "remove" ? 'Remove the ' : 'Change the ') + esc(low) + '</h2>' +
+      '<p class="sub"><b>' + esc(c.name) + '</b><br>Now: <b>' + esc(was || "nobody") + '</b>' + (mode === "remove" ? ' &mdash; after this, nobody is the ' + esc(low) + '.' : '') + '</p>' + pick +
       '<label>From when</label>' +
-      '<label style="display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500"><input type="radio" name="crl_mode" value="start" style="width:20px;height:20px"/> From the start \u2014 every delivery of this client, finalised ones included, goes to the new ' + esc(lab.toLowerCase()) + '</label>' +
-      '<label style="display:flex;gap:8px;align-items:center;min-height:44px;font-weight:500"><input type="radio" name="crl_mode" value="date" checked style="width:20px;height:20px"/> From this day</label>' +
-      '<input id="crl_on" type="date" value="' + today() + '" max="' + today() + '"/>' +
-      '<div class="meta" style="font-size:12.5px;margin-top:4px">From a day: deliveries from it are the new man\u2019s for incentive; before it they stay ' + esc(was || "as they are") + (was ? "\u2019s" : "") + '. From the start: ' + ptnStampedCount(c.name, role) + ' finalised deliveries are re-lined as well; the old line-ups stay in the record.</div>' +
-      '<label>Why (kept in the record)</label><input id="crl_why" placeholder="e.g. site handed over to Imran"/>' +
+      rad("date", true, '<b>From a date</b> \u2014 deliveries on or after it, finalised ones too') +
+      '<input id="crl_on" type="date" value="' + today() + '" max="' + today() + '" min="' + first + '" style="min-height:44px"/>' +
+      rad("start", false, '<b>From the start</b> \u2014 every delivery of this client since ' + esc(dmy(first))) +
+      '<div id="crl_prev"></div>' +
+      '<label>Why (kept in the record)</label><input id="crl_why" placeholder="e.g. client changed his plumber"/>' +
       '<label>Your PIN</label>' +
       '<input id="crl_pin" type="password" inputmode="numeric" autocomplete="off" style="font-size:18px;letter-spacing:.3em;text-align:center" placeholder="••••"/>' +
       '<div id="crl_pin_note" class="meta" style="font-size:12.5px;margin-top:6px;color:#b91c1c">' + esc(note || "") + '</div>' +
-      '<div class="foot"><button class="btn" data-act="crl-go">Change it</button><button class="btn ghost" data-act="close">Cancel</button></div>';
+      '<div class="foot"><button class="btn" data-act="crl-go">' + CRL_GO[mode] + '</button><button class="btn ghost" data-act="close">Cancel</button></div>';
   }
+  var CRL_GO = { add: "Add him", change: "Change", remove: "Remove him" };
   function sheetCrlHist(name) {
     var c = clientByName(name) || { name: name }, all = [];
-    CRL_ROLES.forEach(function (r) { incChanges(c.name, r[0]).forEach(function (x) { all.push({ role: r[0], on: x.on, was: x.was, now: x.now, at: x.at }); }); });
+    CRL_ROLES.forEach(function (r) { incChangesAll(c.name, r[0]).forEach(function (x) { all.push({ role: r[0], on: x.on, was: x.was, now: x.now, at: x.at }); }); });
     all.sort(function (a, b) { return a.at < b.at ? 1 : -1; });
     var by = {};
     ((S.data && S.data.audit) || []).forEach(function (a) {
@@ -76218,7 +76369,7 @@ function viewCatalogue() {
       var _cc = (S.data.clients || []).filter(function (x) { return (_cid && String(x.id) === _cid) || (!_cid && x.name === _cn); })[0];
       if (!_cc) { toast("That client is no longer on this screen."); return; }
       S.crlPend = { id: _cc.id, n: _cc.name, role: _cr };
-      S.modal = sheetCrlEdit(_cc, _cr); render(); return;
+      S.modal = sheetCrlEdit(_cc, _cr, "", t.getAttribute("data-m") || ""); render(); return;
     }
     if (act === "crl-go") {
       var _p = S.crlPend || {};
@@ -76230,31 +76381,38 @@ function viewCatalogue() {
       var _on = el("crl_on") ? String(el("crl_on").value || "").slice(0, 10) : today();
       if (!/^\d{4}-\d{2}-\d{2}$/.test(_on) || _on > today()) _on = today();
       var _mq = document.querySelector('input[name="crl_mode"]:checked'), _fromStart = !!(_mq && _mq.value === "start");   /* 6.9.1026 */
-      if (_fromStart) _on = ptnStartDay(_c.name);
+      if (_fromStart || _on < ptnStartDay(_c.name)) _on = ptnStartDay(_c.name);
       var _why = el("crl_why") ? String(el("crl_why").value || "").trim() : "";
       var _pin = el("crl_pin") ? String(el("crl_pin").value || "").trim() : "";
       if (_role === "exec" && !_nw) { pinNote("crl_pin", "Pick the executive. A client is always on somebody’s book."); return; }
-      if (dkey(_nw) === dkey(_was)) { pinNote("crl_pin", "That is who it already is. Nothing changed."); return; }
+      var _md = _p.mode || "change", _lbl = CRL_GO[_md] || "Change"; if (_md === "remove") _nw = "";
+      if (_md !== "remove" && !_nw) { pinNote("crl_pin", "Pick the name first. Nothing was changed."); return; }
+      /* 6.9.1203 - the same man may be given an earlier day or the start; only a change that moves nothing is refused */
+      if (dkey(_nw) === dkey(_was)) { var _pv = ptnPreview(_c.name, _role, _nw, _fromStart ? "" : _on); if (!_pv || !(_pv.fin + _pv.open)) { pinNote("crl_pin", "That is who it already is. Nothing changed."); return; } }
       if (!_pin) { pinNote("crl_pin", "Type your PIN first. Nothing was changed."); return; }
       var _b = t; if (_b) { _b.disabled = true; _b.textContent = "Checking…"; }
       api("teamAuth", { pin: _pin, ua: navigator.userAgent }).then(function (r) {
-        if (!r || !r.ok) { if (_b) { _b.disabled = false; _b.textContent = "Change it"; } pinNote("crl_pin", (r && r.error) || "Wrong PIN. Nothing was changed."); return; }
+        if (!r || !r.ok) { if (_b) { _b.disabled = false; _b.textContent = _lbl; } pinNote("crl_pin", (r && r.error) || "Wrong PIN. Nothing was changed."); return; }
         if (String((r.user && r.user.role) || "").toLowerCase().indexOf("admin") < 0) {
-          if (_b) { _b.disabled = false; _b.textContent = "Change it"; }
+          if (_b) { _b.disabled = false; _b.textContent = _lbl; }
           pinNote("crl_pin", "The server says this sign-in is not the owner’s. Nothing was changed."); return;
         }
         /* the trail first, then the name - nothing is deleted, both names stay in the audit row */
         save("audit", { id: "", createdAt: new Date().toISOString(), actor: S.user, action: "client:reassign", target: _c.name,
           detail: JSON.stringify({ client: _c.name, role: _role, was: _was, now: _nw, on: _on, why: _why }), ip: "" });
         var _row = Object.assign({}, _c); _row[_role === "exec" ? "ownedBy" : _role] = _nw;
+        var _xr = ptnExtraRows(_c, _role, _was, _nw, _on, _fromStart, _why), _nm = _c.name;   /* 6.9.1203 - read before the save, while the old name still stands */
         _ptnOn = _on;
         try { save("clients", _row); } finally { _ptnOn = ""; }
+        _xr.forEach(function (x) { save("audit", Object.assign({ id: "", createdAt: new Date().toISOString(), actor: S.user || "", ip: "" }, x), true); });
         S.crlPend = null; S.modal = null;
-        toast(incRoleLabel(_role) + " on " + _c.name + ": " + (_was || "nobody") + " → " + (_nw || "nobody") + (_fromStart ? ", from the start" : _was ? ", from " + dmy(_on) : "") + ".");
-        if (_fromStart && _role !== "exec") ptnPassOn(_c.name, _role, _was, _nw).then(function (n) { if (n) toast(plural(n, "finalised delivery") + " re-lined: " + (_nw || "nobody") + " is the " + incRoleLabel(_role).toLowerCase() + " on them now."); render(); });   /* 6.9.1026 */
+        var _when = _fromStart ? ", from the start" : ", from " + dmy(_on);
+        toast(incRoleLabel(_role) + " on " + _nm + ": " + (_was || "nobody") + " \u2192 " + (_nw || "nobody") + _when + ".");
+        /* 6.9.1026, and from a day too since 6.9.1203 - the finalised deliveries from that day are re-lined */
+        ptnPassOn(_nm, _role, _was, _nw, _fromStart ? "" : _on).then(function (n) { if (n) toast(plural(n, "finalised delivery", "finalised deliveries") + " re-lined" + _when + ": " + (_nw || "nobody") + " is the " + incRoleLabel(_role).toLowerCase() + "."); render(); });
         render();
       }, function (e) {
-        if (_b) { _b.disabled = false; _b.textContent = "Change it"; }
+        if (_b) { _b.disabled = false; _b.textContent = _lbl; }
         pinNote("crl_pin", "The server did not answer — " + apiWhy(e) + ". Nothing was changed.");
       });
       return;
@@ -77419,41 +77577,6 @@ function viewCatalogue() {
           admOvr.map(function (o) { return '<tr><td style="padding:4px 6px">' + esc(o.brand) + '</td><td style="padding:4px 6px">' + esc(incRoleLabel(o.role)) + '</td><td style="padding:4px 6px">' + esc(o.pre) + '%</td><td style="padding:4px 6px">' + (o.was === null ? esc(o.pre) + '% (card)' : esc(o.was) + '%') + '</td><td style="padding:4px 6px;font-weight:800;color:' + (o.now === null ? '#0f766e' : '#b91c1c') + '">' + (o.now === null ? 'back to card ' + esc(o.pre) + '%' : esc(o.now) + '%') + '</td></tr>'; }).join("") + '</table>' +
           '<div class="meta" style="margin-top:6px">It shows with a red &#9888; on this client\u2019s card and in Incentives &rsaquo; Sites with a changed preset. Next you choose from which date it applies.</div>'
       }).then(function (yes) { if (!yes) { toast("Nothing was saved."); formBack(admHold); return; } admAsk(); });
-      return;
-    }
-    /* Naming a partner or an executive ON THE CLIENT RECORD - permanent, and the screen says so.
-       It deliberately does NOT touch a delivery already stamped: that froze its own line-up, and
-       rewriting it would move money that has already been counted. */
-    if (act === "adm-name") {
-      if (!roleIs("admin")) { toast("Naming a partner is the owner\u2019s."); return; }
-      var anCl = t.getAttribute("data-cl") || "";
-      var anRec = clientByName(anCl);
-      if (!anRec) { toast("That client is not on this device yet - pull down to refresh."); return; }
-      var anSet = {}, anWords = [];
-      document.querySelectorAll(".admpick").forEach(function (elx) {
-        var nm = String(elx.value || "").trim(); if (!nm) return;
-        var role = String(elx.getAttribute("data-role") || "").toLowerCase();
-        anSet[role] = nm; anWords.push(incRoleLabel(role) + " " + nm);
-      });
-      if (!anWords.length) { toast("Pick a name first. Nothing was saved."); return; }
-      var anRow = { id: anRec.id, name: anRec.name };
-      var anEx = anSet.exec; delete anSet.exec;
-      Object.keys(anSet).forEach(function (r) { anRow[r] = anSet[r]; });
-      if (anEx) anRow.ownedBy = anEx;
-      /* 6.9.1026 - a partner role changed on a client with finalised deliveries: from the start, or from today? */
-      var anChg = Object.keys(anSet).filter(function (r) { return dkey(anRec[r]) !== dkey(anSet[r]); });
-      var anWrite = function (fromStart) {
-        _ptnOn = fromStart ? ptnStartDay(anRec.name) : "";
-        try { save("clients", anRow, true); } finally { _ptnOn = ""; }
-        toast("Set on " + anCl + ": " + anWords.join(", ") + (fromStart ? ". From the start." : ". It applies from the next delivery."));
-        if (fromStart) Promise.all(anChg.map(function (r) { return ptnPassOn(anRec.name, r, anRec[r], anSet[r]); })).then(function (ns) { var n = ns.reduce(function (a, b) { return a + b; }, 0); if (n) toast(plural(n, "finalised delivery") + " re-lined."); render(); });
-        setTimeout(render, 120);
-      };
-      if (anChg.length === 1 && ptnStampedCount(anRec.name, anChg[0])) {
-        ptnAskFrom(anRec.name, anChg[0], anRec[anChg[0]], anSet[anChg[0]]).then(function (pick) { if (!pick) { toast("Nothing was changed."); return; } anWrite(pick === "start"); });
-        return;
-      }
-      anWrite(false);
       return;
     }
     /* ---- 6.9.1030 - brand executives ---- */
