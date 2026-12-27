@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1205";   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1207";   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -7121,6 +7121,7 @@ window.addEventListener("beforeunload", function (ev) {
       lastPay: lastPay, daysSincePay: lastPay ? -daysTo(lastPay) : -1, avgPay: null,
       retRate: billed > 0 ? (Number(led.returned) || 0) / billed : 0, terms: creditTerms(nm).days, cross: [] };
     var g = sccGrade(m); m.grade = g.grade; m.score = g.score; m.why = g.why; m.tip = g.tip; m.parts = g.parts;
+    var _h = hlHere(nm); if (_h && m.deliveries) { m.grade = _h.r; m.score = _h.s; if (_h.w && _h.w.length) m.why = _h.w; m.tip = hlTip(_h); }   /* 6.9.1206 - one rating in every report */
     return m;
   }
   function rsClientData() {
@@ -22741,7 +22742,8 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
           '<button class="btn sm" data-act="ms-open" data-m="' + esc(x.master) + '" data-s="' + esc(x.site) + '" style="min-height:44px">Open it</button></div>';
       }).join("") + '</div>';
   }
-  function presetFlashHtml(name) {
+  function presetFlashHtml(name) { var _hb = ''; try { _hb = hlBanner(name, '', hlHere(name)); } catch (e) { } return _hb + presetFlash0(name); }   /* 6.9.1206 */
+  function presetFlash0(name) {
     var c = clientByName(name); if (!c) return '';
     /* v6.9.207: ONE chip per brand. Where history left two rows for the same brand this shows the
        winning one - the very row billing will use - so the card can never promise a different
@@ -24624,7 +24626,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
        already been chosen (adding another brand, then changing your mind) - otherwise, on the
        very first brand pick, to Client. Cancel still discards the whole draft. */
     var backStep = z.step === 2 ? (z.brand ? 3 : 1) : (z.step - 1);
-    var h = '<div class="row">' + steps.map(function (nm, i) {
+    var h = (z.step > 1 && z.client ? hlBanner(z.client, "", hlHere(z.client)) : "") + '<div class="row">' + steps.map(function (nm, i) {
       return '<span class="pill ' + (z.step === i + 1 ? "teal" : "") + '">' + (i + 1) + '. ' + nm + '</span>';
     }).join("") + '<div class="grow"></div>' +
       (z.step > 1 ? '<button class="btn sm ghost" data-act="qz-step" data-step="' + backStep + '">&larr; Back</button>' : '') +
@@ -33230,6 +33232,324 @@ function viewCatalogue() {
       return age >= toDaysAgo && age < fromDaysAgo;
     }).reduce(function (a, c) { return a + chValue(c); }, 0);
   }
+  /* ==EW-HEALTH:START== */
+  /* ===== CLIENT HEALTH  (27 Dec 2026) =====
+     HIS WORDS: "Client Health ... based on payment pattern and other necessary patterns ... a clear warning when a challan or a quote
+     is being made"; "alert to me while approving challan, i can block"; "very bad threshold - client 1 lac - 60 days, builder and
+     arch - 2 lac 120 days"; "consider master account"; "executives can see score card of their clients".
+     ONE RATING PER MAN: a builder and every site billed through him are one account. A Good, B Watch, C Poor, D Very Bad.
+     Very Bad is only his own rule: that much money older than that many days. The score (100) ranks everybody else.
+     The office CRM works it out and publishes it (audit "health:set", only what moved); every app reads that one answer. */
+  var HL_WORD = { A: "Good", B: "Watch", C: "Poor", D: "Very Bad" };
+  var HL_COL = { A: ["#dcfce7", "#166534"], B: ["#e0f2fe", "#075985"], C: ["#ffedd5", "#9a3412"], D: ["#b91c1c", "#ffffff"] };
+  function hlRowMap() {
+    var au = (S.data && S.data.audit) || [];
+    if (_hlMap && _hlMap.src === au && _hlMap.n === au.length) return _hlMap.m;
+    var m = {}, hist = {};
+    au.forEach(function (a) {
+      if (!a || a.action !== "health:set") return;
+      var d = null; try { d = JSON.parse(a.detail || "{}"); } catch (e) { return; }
+      var at = String((d && d.at) || a.createdAt || ""), L = (d && d.L) || {};
+      Object.keys(L).forEach(function (k) {
+        var v = L[k]; if (!v) return;
+        (hist[k] = hist[k] || []).push({ at: at, r: v.r, s: v.s });
+        if (!m[k] || at >= m[k].at) m[k] = Object.assign({ at: at }, v);
+      });
+    });
+    Object.keys(m).forEach(function (k) { m[k].hist = hist[k].sort(function (a, b) { return a.at.localeCompare(b.at); }); });
+    _hlMap = { src: au, n: au.length, m: m };
+    return m;
+  }
+  var _hlMap = null;
+  /* the published answer for a client: his own row, or the builder's he is billed through */
+  function hlOf(name) {
+    var m = hlRowMap(), k = dkey(name), c = null;
+    if (m[k]) return m[k];
+    try { var mn = dupFamily(name)[0]; if (mn && m[dkey(mn)]) return m[dkey(mn)]; } catch (e) { }
+    ((S.data && S.data.clients) || []).some(function (x) { if (dkey(x.name) === k) { c = x; return true; } return false; });
+    var up = c ? dkey(c.billedThrough) : "";
+    return (up && m[up]) || null;
+  }
+  function hlChip(h) {
+    if (!h || !HL_WORD[h.r]) return "";
+    var c = HL_COL[h.r];
+    return '<span style="display:inline-block;background:' + c[0] + ';color:' + c[1] + ';border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap">' + HL_WORD[h.r] + '</span>';
+  }
+  function hlDay(d) { d = String(d || "").slice(0, 10); return d ? d.slice(8, 10) + "/" + d.slice(5, 7) + "/" + d.slice(0, 4) : ""; }
+  /* what staff see, a customer may be standing beside them: polite, two figures, no rating word */
+  function hlBanner(name, tick, given) {
+    var h = given === undefined ? hlOf(name) : given; if (!h || h.x || (h.r !== "D" && h.r !== "C")) return "";
+    var red = h.r === "D";
+    return '<div style="border:1px solid ' + (red ? '#fca5a5' : '#fcd34d') + ';background:' + (red ? '#fef2f2' : '#fffbeb') + ';border-radius:10px;padding:10px 12px;margin:8px 0;font-size:13.5px;line-height:1.5;color:#0f172a">' +
+      '<b style="color:' + (red ? '#b91c1c' : '#92400e') + '">&#9888; Payment pending' + (red ? ' &mdash; please check before proceeding' : '') + '</b><br>' +
+      'Outstanding <b>' + money(h.d) + '</b>' + (h.o ? ' &middot; oldest bill ' + h.o + ' days' : '') + (h.p ? ' &middot; last payment ' + hlDay(h.p) : '') +
+      (red && tick ? '<label style="display:flex;gap:10px;align-items:center;min-height:44px;margin:4px 0 0;font-size:14px;font-weight:600;text-transform:none;letter-spacing:0;color:#0f172a;cursor:pointer">' + tick + ' I have informed the office</label>' : '') + '</div>';
+  }
+  function hlTrend(h) {
+    var by = {}; (h.hist || []).forEach(function (x) { by[String(x.at).slice(0, 7)] = x; });
+    var ks = Object.keys(by).sort().slice(-4), MN = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return ks.map(function (k) { return MN[Number(k.slice(5, 7))] + " " + HL_WORD[by[k].r] + " " + by[k].s; }).join(" \u2192 ");
+  }
+  function hlTip(h) {
+    return h.x ? "Exempt from warnings." : h.r === "D" ? "Collect " + money(h.v) + " overdue before the next delivery."
+      : h.r === "C" ? "Call for payment of " + money(h.v) + " and fix a date." : h.r === "B" ? "Remind him of " + money(h.v) + " overdue." : "Paying well: offer him more brands.";
+  }
+  /* the full card: the owner, accounts, and an executive on his own clients */
+  function hlCard(h, name) {
+    if (!h) return "";
+    var c = HL_COL[h.r], row = function (k, v) { return '<tr style="border-top:1px solid #e2e8f0"><td style="padding:6px 0;color:#475569">' + k + '</td><td style="padding:6px 0;text-align:right;font-weight:700">' + v + '</td></tr>'; };
+    var tr = hlTrend(h);
+    return '<div class="card" style="padding:11px 13px;border-left:5px solid ' + (h.r === "D" ? c[0] : c[1]) + '"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">' +
+      '<b style="font-size:14.5px">Client health' + (name ? ' &mdash; ' + esc(name) : '') + '</b><span>' + hlChip(h) + ' <b style="font-size:15px">' + h.s + '</b><span style="color:#64748b;font-size:12.5px"> / 100</span></span></div>' +
+      (h.x ? '<div style="font-size:12.5px;color:#475569;margin-top:3px">Exempt from warnings</div>' : '') +
+      '<table style="width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px">' + row("Owes", money(h.d) + (h.n > 1 ? ' <span style="color:#64748b;font-weight:500">(' + h.n + ' accounts)</span>' : '')) +
+      row("Past his credit days", money(h.v)) + row("Oldest unpaid bill", h.o ? h.o + " days" : "&mdash;") + row("Last payment", h.p ? hlDay(h.p) : "none recorded") +
+      row("Usually pays in", h.a == null ? "not enough payments yet" : h.a + " days") + row("Payment dates missed", String(h.b || 0)) +
+      row("Credit limit", h.l ? money(h.l) : "not set") + '</table>' +
+      '<div style="font-size:13px;margin-top:6px"><b>Why:</b> ' + (h.w && h.w.length ? h.w.map(esc).join(" &middot; ") : "Buying and paying well.") + '</div>' +
+      (tr ? '<div style="font-size:13px;margin-top:4px"><b>Trend:</b> ' + esc(tr) + '</div>' : '') +
+      '<div style="font-size:13px;margin-top:4px"><b>Next step:</b> ' + esc(hlTip(h)) + '</div></div>';
+  }
+  /* ===== A BLOCKED CHALLAN  (27 Dec 2026) =====
+     HIS WORDS: "while blocking challan show to respective executive , how much payment needed to unblock and against which challan ,
+     have to followup this payment system strictly ... so that executive can show to client that challan is blocked for what reason".
+     The owner's block is one fact (challan:block): the challan, the payment needed, the unpaid challans it is needed against. It stands
+     while the challan is still waiting; money received after the block counts towards it by itself. */
+  function blkAll() {
+    var m = {}, C = {}, out = [];
+    ((S.data && S.data.challans) || []).forEach(function (c) { if (c && c.id) C[String(c.id)] = c; });
+    ((S.data && S.data.audit) || []).forEach(function (a) {
+      if (!a || a.action !== "challan:block") return;
+      var d = null; try { d = JSON.parse(a.detail || "{}"); } catch (e) { return; }
+      var k = String((d && d.ch) || ""); if (!k) return;
+      var at = String(a.createdAt || d.at || ""); if (!m[k] || at >= m[k].at) m[k] = Object.assign({}, d, { at: at });
+    });
+    Object.keys(m).forEach(function (k) {
+      var b = m[k], c = C[k]; if (b.off || !c || String(c.status || "Draft") !== "Draft" || isCancelled("challans", c.id)) return;
+      b.c = c; b.since = blkGot(b); b.left = Math.max(0, Math.round((Number(b.need) || 0) - b.since)); out.push(b);
+    });
+    return out.sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); });
+  }
+  function blkGot(b) {
+    var P = (S.data && S.data.payments) || [], fam = {}, t = 0; if (!P.length) return Number(b.got) || 0;
+    (b.names || [b.client]).forEach(function (n) { fam[dkey(n)] = 1; });
+    P.forEach(function (p) { if (p && fam[dkey(p.client)] && String(p.createdAt || p.date || "") > String(b.t0 || b.at) && !isCancelled("payments", p.id) && !/adjust|discount/i.test(String(p.mode || ""))) t += Number(String(p.amount).replace(/,/g, "")) || 0; });
+    return Math.max(0, Math.round(t), 0);
+  }
+  function blkOf(chId) { return blkAll().filter(function (b) { return String(b.ch) === String(chId); })[0] || null; }
+  function blkBills(b, big) {
+    var fs = big ? 18 : 13, pd = big ? '11px 12px' : '6px 8px', td = function (x, r) { return '<td style="padding:' + pd + ';border-top:1px solid #cbd5e1;font-size:' + fs + 'px;text-align:' + (r ? 'right' : 'left') + '">' + x + '</td>'; };
+    var L = b.bills || []; if (!L.length) return "";
+    return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;background:#fff"><tr style="background:#0b3b36;color:#fff">' + ["Challan no", "Date", "Pending", "Days"].map(function (x, i) { return '<th style="padding:' + pd + ';font-size:' + (big ? 16 : 12) + 'px;text-align:' + (i > 1 ? 'right' : 'left') + '">' + x + '</th>'; }).join("") + '</tr>' +
+      L.map(function (x) { return '<tr>' + td('<b>' + esc(x[0] || "Old account balance") + '</b>') + td(x[1] ? hlDay(x[1]) : "&mdash;") + td('<b>' + money(x[2]) + '</b>', 1) + td(x[3] ? x[3] : "", 1) + '</tr>'; }).join("") + '</table></div>' +
+      (b.more ? '<div style="font-size:' + (big ? 16 : 12.5) + 'px;color:#475569;margin-top:4px">and ' + money(b.more) + ' on other challans</div>' : '');
+  }
+  function blkCard(b) {
+    var paid = b.left < 1, B = function (a, t, cls) { return '<button class="btn sm ' + (cls || 'gry ghost') + '" data-act="' + a + '" data-id="' + esc(b.ch) + '" style="min-height:44px">' + t + '</button>'; };
+    return '<div class="card" style="border:1px solid ' + (paid ? '#86efac' : '#fca5a5') + ';border-left:5px solid ' + (paid ? '#16a34a' : '#b91c1c') + ';padding:11px 13px"><div style="font-size:14.5px;font-weight:800">' +
+      (paid ? '&#10003; Payment received &mdash; ask the owner to pass it' : '&#9940; Challan blocked for payment') + '</div>' +
+      '<div style="font-size:13.5px;margin-top:2px"><b>Reason:</b> ' + esc(b.why || "payment pending on earlier challans") + '</div>' +
+      '<div style="font-size:13.5px;margin-top:3px"><b>' + esc(b.client) + '</b> &middot; challan ' + esc(b.no || "") + ' &middot; ' + money(b.val) + '</div>' +
+      '<div style="font-size:15px;margin:6px 0">Payment needed <b>' + money(b.need) + '</b>' + (b.since ? ' &middot; received since <b style="color:#166534">' + money(b.since) + '</b>' : '') + (paid ? '' : ' &middot; still needed <b style="color:#b91c1c">' + money(b.left) + '</b>') + '</div>' +
+      blkBills(b) + (b.note ? '<div style="font-size:13px;margin-top:5px"><b>Owner:</b> ' + esc(b.note) + '</div>' : '') +
+      '<div style="font-size:12.5px;color:#475569;margin-top:4px">Blocked by ' + esc(b.by || "") + ' on ' + hlDay(b.t0 || b.at) + '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">' + B("blk-show", "Show to client", " ") + '</div></div>';
+  }
+  function blkCards(mine) {
+    var L = blkAll().filter(function (b) { return !mine || mine(b); }); if (!L.length) return "";
+    var s = L.reduce(function (a, b) { return a + b.left; }, 0);
+    return '<div style="font-weight:800;font-size:15px;margin:10px 2px 6px;color:#b91c1c">Blocked challans &middot; ' + L.length + (s > 0 ? ' &middot; ' + money(s) + ' to collect' : '') + '</div>' + L.map(blkCard).join("");
+  }
+  function blkText(b) {
+    return "Energy World\nChallan " + (b.no || "") + " (" + money(b.val) + ") for " + b.client + " is on hold.\n\nPayment needed to release it: " + money(b.left || b.need) + "\nPending against:\n" +
+      (b.bills || []).map(function (x) { return "- " + (x[0] || "Old account balance") + (x[1] ? " dated " + hlDay(x[1]) : "") + ": " + money(x[2]); }).join("\n") + (b.more ? "\n- other challans: " + money(b.more) : "") + "\n\nThe material will be sent once the payment is received. Thank you.";
+  }
+  /* full screen, for the client to read: what is on hold, how much, against which challans. No rating, no internal word */
+  function blkShow(id) {
+    var b = blkOf(id); if (!b) return; var o = document.getElementById("blkview"); if (o) o.remove();
+    var cl = ((S.data && S.data.clients) || []).filter(function (c) { return dkey(c.name) === dkey(b.client); })[0] || {}, mob = String(cl.mobile || "").replace(/\D/g, "").slice(-10);
+    o = document.createElement("div"); o.id = "blkview"; o.style.cssText = "position:fixed;inset:0;z-index:99990;background:#fff;color:#0f172a;overflow:auto";
+    var bt = 'min-height:48px;font-size:16px;padding:0 18px;border-radius:10px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;';
+    o.innerHTML = '<div style="max-width:760px;margin:0 auto;padding:22px 18px 50px"><div style="font-size:16px;color:#334155">Energy World &middot; ' + hlDay(new Date().toISOString()) + '</div>' +
+      '<div style="font-size:26px;font-weight:800;line-height:1.25;margin-top:4px">' + esc(b.client) + '</div><div style="font-size:19px;margin-top:10px">Challan <b>' + esc(b.no || "") + '</b> of ' + money(b.val) + ' is on hold.</div>' +
+      '<div style="border:2px solid #0b3b36;border-radius:12px;padding:14px 16px;margin:16px 0"><div style="font-size:17px;color:#334155">Payment needed to release it</div><div style="font-size:36px;font-weight:800">' + money(b.left || b.need) + '</div>' +
+      (b.since ? '<div style="font-size:16px;color:#166534">Received: ' + money(b.since) + ' &mdash; thank you</div>' : '') + '</div><div style="font-size:19px;font-weight:800;margin-bottom:6px">Pending against</div>' + blkBills(b, true) +
+      '<div style="font-size:17px;margin-top:16px">The material will be sent once the payment is received. Thank you.</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">' +
+      '<button data-blk="x" style="' + bt + 'background:#1e3a5f;color:#fff;border:0">Close</button><button data-blk="c" style="' + bt + 'background:#fff;color:#0f172a;border:1px solid #94a3b8">Copy message</button>' +
+      '<a target="_blank" rel="noopener" href="https://wa.me/' + (mob.length === 10 ? "91" + mob : "") + '?text=' + encodeURIComponent(blkText(b)) + '" style="' + bt + 'background:#fff;color:#166534;border:1px solid #86efac">Open in WhatsApp</a></div></div>';
+    o.addEventListener("click", function (e) { var k = e.target && e.target.getAttribute && e.target.getAttribute("data-blk"); e.stopPropagation();
+      if (k === "x") o.remove(); if (k === "c") { try { navigator.clipboard.writeText(blkText(b)); e.target.textContent = "Copied"; } catch (x) { } } });
+    document.body.appendChild(o);
+  }
+  try { document.addEventListener("click", function (e) { var t = e.target && e.target.closest ? e.target.closest('[data-act="blk-show"]') : null; if (t) blkShow(t.getAttribute("data-id")); }); } catch (eBk) { }
+  /* what the block writes: need = what he set, the bills oldest first */
+  function blkFact(ch, h, need, note, val) {
+    return { ch: String(ch.id), no: ch.challanNo || "", client: ch.customerName || "", val: Math.round(val), need: Math.round(need), bills: (h && h.u) || [], more: (h && h.m) || 0, names: (h && h.g) || [ch.customerName], note: note || "", why: h && h.r === "D" && h.q ? money(h.q) + " is pending for " + (h.k === "trade" ? 120 : 60) + " days or more" : h && h.v > 500 ? money(h.v) + " is past the credit days" : "", by: S.user || "", t0: new Date().toISOString() };
+  }
+  /* ===== BLOCKED ACCOUNT, AND OLD ATTACHED HISAB  (27 Dec 2026) =====
+     HIS WORDS: "a separate section for Blocked Accounts ... the reason for the block, the payment needed to unblock it ... a separate
+     section for Old Attached Hisab ... apply the payment to Old Attached Hisab first. Only after that is cleared, apply any remaining
+     amount to other challans". Old attached hisab = the balance brought from the old books, with the old statement attached to it.
+     A payment clears it first even when it was pointed at a challan - for payments dated from OLD_FIRST_FROM. */
+  var OLD_FIRST_FROM = "2026-12-27";
+  function oaDocs(name) {
+    var fam = {}, ids = {}, gone = {}, out = [];
+    try { dupFamily(name).forEach(function (n) { fam[dkey(n)] = 1; }); } catch (e) { } fam[dkey(name)] = 1;
+    ((S.data && S.data.clients) || []).forEach(function (c) { if (c && c.id && fam[dkey(c.name)]) ids[String(c.id)] = 1; });
+    var L = []; ((S.data && S.data.audit) || []).forEach(function (a) { if (!a || a.action !== "client:hisab") return; var d = {}; try { d = JSON.parse(a.detail || "{}") || {}; } catch (e) { return; }
+      if (d.url && d.removed) gone[d.url] = 1; else if (d.url && ids[String(d.clientId)]) L.push({ url: String(d.url), at: String(a.createdAt || "") }); });
+    L.forEach(function (x) { if (!gone[x.url]) out.push(x); });
+    return out.sort(function (a, b) { return b.at.localeCompare(a.at); });
+  }
+  function oaCard(name, given) {
+    var h = given || hlOf(name), y = h && h.y ? h.y[dkey(name)] || (h.n > 1 ? null : h.y[Object.keys(h.y)[0]]) : null, D = oaDocs(name); if (!y && !D.length) return "";
+    var a = y ? y[0] : 0, l = y ? y[1] : 0;
+    return '<div class="card" style="border-left:5px solid ' + (l > 0.5 ? '#d97706' : '#16a34a') + ';padding:11px 13px"><div style="font-size:14.5px;font-weight:800">Old Attached Hisab</div>' +
+      (y ? '<div style="font-size:14px;margin-top:4px">Old balance <b>' + money(a) + '</b> &middot; cleared <b style="color:#166534">' + money(Math.max(0, a - l)) + '</b> &middot; ' + (l > 0.5 ? 'still pending <b style="color:#b91c1c">' + money(l) + '</b>' : '<b style="color:#166534">fully cleared</b>') + '</div>' +
+        (l > 0.5 ? '<div style="font-size:12.5px;color:#475569;margin-top:3px">Every payment clears this first, then the challans, oldest first.</div>' : '') : '') +
+      (given ? '' : '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px">' + (D.length ? D.slice(0, 4).map(function (x, i) { return '<a class="btn sm" href="' + esc(x.url) + '" target="_blank" rel="noopener" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">Open old hisab' + (D.length > 1 ? ' ' + (i + 1) : '') + ' &#8599;</a>'; }).join("")
+        : '<span style="font-size:12.5px;color:#92400e">Old hisab not attached yet &mdash; ask the office</span>') + '</div>') + '</div>';
+  }
+  /* the blocked challans of this account: a builder and his sites are one account */
+  function blkAcct(name) {
+    var k = dkey(name), fam = {}; try { dupFamily(name).forEach(function (n) { fam[dkey(n)] = 1; }); } catch (e) { } fam[k] = 1;
+    var L = blkAll().filter(function (b) { return fam[dkey(b.client)] || (b.names || []).some(function (n) { return fam[dkey(n)]; }); });
+    return L.length ? '<div style="font-weight:800;font-size:15px;margin:10px 2px 6px;color:#b91c1c">Blocked Account</div>' + L.map(blkCard).join("") : "";
+  }
+  /* ==EW-HEALTH:END== */
+  /* ---- the office side of CLIENT HEALTH: works it out, publishes it, and holds the owner's choices ---- */
+  var HL_RULE = { client: { amt: 100000, days: 60 }, trade: { amt: 200000, days: 120 } };   /* his figures, 27 Dec 2026 */
+  var _hlCalc = null, _hlPubAt = 0;
+  function hlGroup(name) {
+    var n = dupMainName(name), m = mstOf(n) || n, sites = mstSites(m).filter(function (x) { return dkey(x) !== dkey(m); });
+    return { key: m, names: [m].concat(sites), sites: sites.length };
+  }
+  function hlTerm(key) {   /* the owner's own choice: exempt, or which rule */
+    var best = null;
+    ((S.data && S.data.audit) || []).forEach(function (a) {
+      if (!a || a.action !== "health:term" || dkey(a.target) !== dkey(key)) return;
+      if (!best || String(a.createdAt) >= String(best.at)) { var d = {}; try { d = JSON.parse(a.detail || "{}") || {}; } catch (e) { } best = { at: a.createdAt, x: !!d.x, k: String(d.k || ""), why: d.why || "" }; }
+    });
+    return best || { x: /modern\s*plumbing/i.test(key), k: "", why: "" };   /* our own firm */
+  }
+  function hlKind(g, term) {
+    if (term.k === "client" || term.k === "trade") return term.k;
+    var c = clientByName(g.key) || {};
+    return g.sites || /^(builder|architect|contractor)$/i.test(String(c.type || "")) || /^\s*ar[.\s]/i.test(g.key) ? "trade" : "client";
+  }
+  function hlAvgPay(names) {
+    var w = 0, s = 0;
+    names.forEach(function (n) {
+      var k = settleWalk(n), day = {}; k.rows.forEach(function (r) { day[r.id] = r.date; });
+      k.credits.forEach(function (c) { if (c.kind !== "pay" || c.disc || !c.date) return;
+        c.hits.forEach(function (h) { var d0 = day[h.id]; if (!d0) return; s += h.amt * Math.max(0, (new Date(c.date) - new Date(d0)) / 864e5); w += h.amt; }); });
+    });
+    return w > 5000 ? Math.round(s / w) : null;
+  }
+  function hlCalc(name) {
+    var g = hlGroup(name), term = hlTerm(g.key), kind = hlKind(g, term), rule = HL_RULE[kind], t0 = today();
+    var due = 0, over = 0, oldBig = 0, oldest = 0, lp = "", broken = 0, road = 0, rec = 0, pri = 0, billed = 0, ret = 0, items = [], lim = creditTerms(g.key).limit, yy = {}, adv = 0, bounced = 0, calls = 0;
+    var fam = {};
+    g.names.forEach(function (n) {
+      var L = clientLedger(n) || {}, days = creditTerms(n).days; try { dupFamily(n).forEach(function (x) { fam[dkey(x)] = 1; }); } catch (e) { } fam[dkey(n)] = 1;
+      if ((L.due || 0) < -0.5) adv += -L.due;
+      agingItems(n).forEach(function (it) { if (it.amt > 0.5) items.push({ age: it.age >= 99999 ? 120 : it.age, amt: it.amt, days: days, id: it.id || "" }); });
+      try { settleWalk(n).rows.forEach(function (r) { if (r.id === "OPENING" && r.kind === "open") yy[dkey(n)] = [Math.round(r.amt), Math.round(r.open)]; }); } catch (e) { }
+      billed += L.billed || 0; ret += L.returned || 0; road += chOnRoad(n, ""); var _ch = collectHistory(n); broken += _ch.broken; calls += _ch.calls;
+      rec += scClientSales(n, 90, 0); pri += scClientSales(n, 180, 90);
+      famPays(n).forEach(function (p) { var d = String(p.date || p.createdAt || "").slice(0, 10); if (payAmt(p) > 0 && !isCancelled("payments", p.id) && !/adjust|discount/i.test(String(p.mode || "")) && d > lp) lp = d; });
+    });
+    /* money the builder holds with us clears his sites' oldest bills first */
+    items.sort(function (a, b) { return b.age - a.age; });
+    if (g.sites && adv > 0.5) items.forEach(function (it) { var u = Math.min(adv, it.amt); it.amt -= u; adv -= u; });
+    items.forEach(function (it) { if (it.amt <= 0.5) return; due += it.amt; if (it.age > it.days) over += it.amt; if (it.age >= rule.days) oldBig += it.amt; if (it.age > oldest && it.amt >= 500) oldest = it.age; });
+    ((S.data && S.data.audit) || []).forEach(function (a) { if (!a || a.action !== "pay:bounced") return; var d = {}; try { d = JSON.parse(a.detail || "{}"); } catch (e) { return; }
+      if (d.off || !fam[dkey(d.client)] || -daysTo(String(a.createdAt).slice(0, 10)) > 90) return; bounced++; });
+    /* the bills a payment is needed against: past the Very Bad days, or - when he is not that - past his credit days */
+    var hot = oldBig >= rule.amt, U = items.filter(function (it) { return it.amt > 0.5 && (hot ? it.age >= rule.days : it.age > it.days); }), need = U.reduce(function (a, it) { return a + it.amt; }, 0), cx = {};
+    (S.data.challans || []).forEach(function (c) { if (c && c.id) cx[String(c.id)] = c; });
+    var u = U.slice(0, 8).map(function (it) { var c = cx[it.id] || {}; return [String(c.challanNo || ""), String(c.createdAt || "").slice(0, 10), Math.round(it.amt), c.challanNo ? it.age : 0]; });
+    var more = Math.round(U.slice(8).reduce(function (a, it) { return a + it.amt; }, 0));
+    var dsp = lp ? -daysTo(lp) : -1, avg = null; try { avg = hlAvgPay(g.names); } catch (e) { }
+    var last = 99999; (S.data.challans || []).forEach(function (c) { if (fam[dkey(c.customerName)]) { var d = -daysTo(String(c.createdAt || "").slice(0, 10)); if (d >= 0 && d < last) last = d; } });
+    var w = [], P = [35, 25, 15, 10, 10, 5];
+    if (over > 500) {
+      var af = oldest > 90 ? 1 : oldest > 60 ? 0.75 : 0.45; P[0] = 35 * (1 - Math.min(1, over / due) * af); if (over < 10000) P[0] = Math.max(P[0], 25);
+      w.push(money(over) + " past his credit days");
+    }
+    if (avg != null) { if (avg > 90) P[1] -= 12; else if (avg > 60) P[1] -= 8; else if (avg > 45) P[1] -= 4; if (avg > 45) w.push("usually pays in " + avg + " days"); }
+    if (due > 500) { if (dsp < 0) { P[1] -= over > 500 ? 10 : 0; if (over > 500) w.push("no payment recorded"); } else if (dsp > 90) { P[1] -= 10; w.push("no payment for " + dsp + " days"); } else if (dsp > 45) { P[1] -= 6; w.push("no payment for " + dsp + " days"); } }
+    if (broken) { P[2] = Math.max(0, 15 - 5 * broken); w.push(plural(broken, "payment date") + " missed"); }
+    if (lim > 0) { var ex = due + road; if (ex > lim) { P[3] = 0; w.push("over his credit limit"); } else if (ex > lim * 0.8) P[3] = 5; }
+    if (last > 90 && last < 9000 && pri + rec + billed > 0) { P[4] = 3; w.push("no order in " + last + " days"); } else if (pri > 0 && rec < pri * 0.6) { P[4] = 5; w.push("buying less than before"); }
+    var rr = billed > 0 ? ret / billed : 0; if (rr > 0.02) P[5] = rr <= 0.05 ? 3 : rr <= 0.1 ? 1 : 0; if (rr > 0.1) w.push(Math.round(rr * 100) + "% of goods returned");
+    var mx = 100 - (lim > 0 ? 0 : 10) - (calls ? 0 : 15);   /* a part with nothing behind it (no limit set, never rung) is left out, not given full marks */
+    var sc = Math.round((P[0] + Math.max(0, P[1]) + (calls ? P[2] : 0) + (lim > 0 ? P[3] : 0) + P[4] + P[5]) / mx * 100);
+    var vb = oldBig >= rule.amt;
+    if (bounced) { w.unshift(plural(bounced, "cheque") + " returned"); sc = Math.min(sc, 54); }
+    if (vb) { sc = Math.min(sc, 34); w.unshift(money(oldBig) + " is older than " + rule.days + " days"); } else sc = Math.max(35, sc);
+    return { r: vb ? "D" : sc >= 75 ? "A" : sc >= 55 ? "B" : "C", s: sc, d: Math.round(due), v: Math.round(over), q: Math.round(oldBig), o: oldest, p: lp, a: avg, b: broken, l: Math.round(lim), n: g.names.length, k: kind, x: term.x ? 1 : 0, w: w.slice(0, 5), key: g.key, f: Math.round(need), u: u, m: more, g: g.names, y: Object.keys(yy).length ? yy : null };
+  }
+  /* every account once, worst first; kept until the book changes */
+  function hlAll() {
+    var D = S.data || {}, au = D.audit || [], k = [(D.challans || []).length, (D.payments || []).length, (D.returns || []).length, au.length, (D.clients || []).length].join("|");
+    if (_hlCalc && _hlCalc.src === D.challans && _hlCalc.k === k && Date.now() - _hlCalc.at < 600000) return _hlCalc.list;
+    var seen = {}, out = [];
+    (hisabClientNames() || []).forEach(function (n) { var key = hlGroup(n).key, kk = dkey(key); if (!kk || seen[kk]) return; seen[kk] = 1; try { out.push(hlCalc(key)); } catch (e) { } });
+    var ord = { D: 0, C: 1, B: 2, A: 3 };
+    out.sort(function (a, b) { return ord[a.r] - ord[b.r] || b.d - a.d; });
+    _hlCalc = { src: D.challans, k: k, at: Date.now(), list: out };
+    return out;
+  }
+  function hlNow(name) { var key = dkey(hlGroup(name).key); return hlAll().filter(function (x) { return dkey(x.key) === key; })[0] || null; }
+  /* what moved since the last published answer, in rows of at most 90 accounts. A new rating, or money moved by 5% and Rs 2,000 */
+  function hlPublish(force) {
+    if (!roleAny(["admin", "accounts"]) || !S.data || !(S.data.challans || []).length || !(S.data.payments || []).length || !hisabBookReady()) return 0;
+    if (!force && Date.now() - _hlPubAt < 1800000) return 0;
+    _hlPubAt = Date.now();
+    var m = hlRowMap(), mv = [], mon = today().slice(0, 7);
+    hlAll().forEach(function (h) {
+      var o = m[dkey(h.key)];
+      if (!o && h.r === "A" && h.d < 500) return;
+      if (o && JSON.stringify(o.y || null) === JSON.stringify(h.y || null) && o.r === h.r && o.x === h.x && o.k === h.k && o.p === h.p && Math.abs(o.d - h.d) <= Math.max(2000, o.d * 0.05) && Math.abs((o.o || 0) - h.o) < 7 && Math.abs(o.s - h.s) < 4 && String(o.at).slice(0, 7) === mon) return;
+      mv.push(h);
+    });
+    for (var i = 0; i < mv.length; i += 90) {
+      var L = {}; mv.slice(i, i + 90).forEach(function (h) { var v = Object.assign({}, h); delete v.key; if (v.r === "A" || v.r === "B") { delete v.u; delete v.g; delete v.m; } L[dkey(h.key)] = v; });
+      auditFact("health:set", "clients", { L: L });
+    }
+    /* money that came after a block, for a phone that holds no payments */
+    blkAll().forEach(function (b) { if (Math.abs((Number(b.got) || 0) - b.since) > 1) { var d = Object.assign({}, b, { got: b.since }); delete d.c; delete d.since; delete d.left; delete d.at; auditFact("challan:block", b.no || b.ch, d); } });
+    return mv.length;
+  }
+  /* the owner blocks a challan: the fact, and a follow-up for the client's own executive from today */
+  function blkWrite(ch, h, need, note) {
+    var f = blkFact(ch, h, need, note, challanNet(ch) + chFreight(ch));
+    auditFact("challan:block", ch.challanNo || ch.id, f);
+    var ex = rvOwner(ch.customerName), cl = clientByName(ch.customerName) || {};
+    if (ex) save("followups", { id: "", createdBy: ex, customerId: cl.id || "", customerName: ch.customerName, dueDate: today(), note: "Collect " + money(need) + " to release blocked challan " + (ch.challanNo || ""), status: "Open" }, true);
+    toast("Blocked. " + (ex || "The executive") + " sees that " + money(need) + " is needed, and against which challans.");
+  }
+  var _cst = null;
+  function creditSheet(g, ch, warn) {   /* the owner's sheet: the figures, then Approve or Block */
+    var h = g.health, vb = !!(h && h.r === "D" && !h.x), need = _cst && _cst.need != null ? _cst.need : Math.round((h && h.f) || g.ag.overdue || 0);
+    return '<h2>' + (vb ? 'Client health: Very Bad' : 'Credit stop') + ' &mdash; ' + esc(g.name) + '</h2><p class="sub">' + esc(String(ch.challanNo || "")) + (ch.site ? ' &middot; ' + esc(ch.site) : '') + '</p>' + creditGateHtml(g, ch) +
+      (h && h.u && h.u.length ? '<div style="font-weight:800;font-size:13.5px;margin:12px 0 5px">Payment is pending against</div>' + blkBills({ bills: h.u, more: h.m }) : '') +
+      '<div class="grid2" style="margin-top:10px"><div><label>Payment needed to unblock (Rs)</label><input id="cst_need" inputmode="numeric" value="' + esc(String(need || "")) + '"/></div>' +
+      '<div><label>Your note' + (vb ? ' (needed to approve)' : '') + '</label><input id="cst_note" maxlength="160" value="' + esc((_cst && _cst.note) || "") + '" placeholder="e.g. he pays 1 lakh on Monday"/></div></div>' +
+      '<div style="color:#b91c1c;font-size:13px;min-height:18px">' + esc(warn || "") + '</div>' +
+      '<div class="meta" style="font-size:12.5px">Block: his executive sees the payment needed and the challans, with a page to show the client. The note goes to him too.</div>' +
+      '<div class="foot" style="flex-wrap:wrap"><button class="btn ghost" data-act="close">Decide later</button><button class="btn" data-act="cst-go">Approve</button><button class="btn danger" data-act="cst-block" style="background:#b91c1c;border-color:#b91c1c;color:#fff">Block it</button></div>';
+  }
+  /* in the office the figure is worked out now; a man who does not hold the whole book reads the published one */
+  function hlHere(name) { try { return roleAny(["admin", "accounts"]) ? hlNow(name) : hlOf(name); } catch (e) { return null; } }
+  function hlFull(h) { if (!h) return h; var o = hlRowMap()[dkey(h.key)]; return Object.assign({}, h, { hist: ((o && o.hist) || []).concat([{ at: new Date().toISOString(), r: h.r, s: h.s }]) }); }
+  function hlOwnerRow(h) {
+    if (!roleIs("admin") || !h) return "";
+    var b = function (k, t) { return '<button class="btn sm ghost" data-act="hl-term" data-k="' + k + '" data-n="' + esc(h.key) + '" style="min-height:44px">' + t + '</button>'; };
+    return '<div class="acts" style="flex-wrap:wrap;gap:6px;margin:6px 0 10px">' + b("x", h.x ? "Warn about him again" : "Exempt from warnings") +
+      b("k", h.k === "trade" ? "Treat as a client (1 lakh, 60 days)" : "Treat as builder / architect (2 lakh, 120 days)") + '</div>';
+  }
   function scHealthStyle(flag) {
     if (flag === "At risk") return { bg: "#fee2e2", c: "#b91c1c" };
     if (flag === "Gone quiet") return { bg: "#ffedd5", c: "#9a3412" };
@@ -33257,43 +33577,24 @@ function viewCatalogue() {
       return { name: nm, owner: String(cl.ownedBy || cl.createdBy || "").trim() || "Unassigned", flag: flag, sev: sev, reason: reason, recent: recent, prior: prior, overdue: overdue, due: due, lastDays: lastDays };
     }).sort(function (a, b) { return (b.sev - a.sev) || (b.overdue - a.overdue) || (b.due - a.due); });
   }
-  function viewScHealth() {
-    var list = scClientHealth();
-    var nRisk = list.filter(function (r) { return r.flag === "At risk"; }).length;
-    var nQuiet = list.filter(function (r) { return r.flag === "Gone quiet" || r.flag === "Shrinking"; }).length;
-    var nGrow = list.filter(function (r) { return r.flag === "Growing"; }).length;
-    S.sc = S.sc || {}; var f = S.sc.hFilter || "watch";
-    var h = '<div class="cards" style="margin-bottom:4px">' +
-      '<div class="stat ' + (nRisk ? "alert" : "") + '"><div class="n">' + nRisk + '</div><div class="l">At risk (overdue)</div></div>' +
-      '<div class="stat"><div class="n">' + nQuiet + '</div><div class="l">Quiet / shrinking</div></div>' +
-      '<div class="stat"><div class="n">' + nGrow + '</div><div class="l">Growing</div></div>' +
-      '<div class="stat"><div class="n">' + list.length + '</div><div class="l">Clients tracked</div></div></div>';
-    var filters = [["watch", "Needs attention"], ["all", "All"], ["Growing", "Growing"]];
-    h += '<div class="row" style="gap:6px;flex-wrap:wrap">' + filters.map(function (o) {
-      return '<button class="btn sm ' + (f === o[0] ? "" : "ghost") + '" data-act="sc-hfilter" data-k="' + o[0] + '">' + o[1] + '</button>';
-    }).join("") + '</div>';
-    var shown = list.filter(function (r) {
-      if (f === "all") return true;
-      if (f === "Growing") return r.flag === "Growing";
-      return r.sev >= 2;   /* "watch" = at risk / quiet / shrinking */
-    });
-    if (!shown.length) h += '<div class="empty">Nothing here.</div>';
-    shown.forEach(function (r) {
-      var st = scHealthStyle(r.flag);
-      var trend = r.prior > 0 ? (r.recent >= r.prior ? "&#9650;" : "&#9660;") : "";
-      var trendCol = r.recent >= r.prior ? "#16a34a" : "#dc2626";
-      h += '<div class="card" style="padding:10px 13px;margin-bottom:7px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">' +
-        '<div style="flex:1 1 200px;min-width:0"><b style="font-size:14px">' + esc(r.name) + '</b> ' +
-        '<span class="pill" style="background:' + st.bg + ';color:' + st.c + ';font-weight:700">' + esc(r.flag) + '</span>' +
-        '<div class="meta" style="font-size:12px">' + esc(r.reason) + ' &middot; <span style="color:#94a3b8">' + esc(r.owner) + '</span></div></div>' +
-        '<div style="text-align:right;font-size:12px;flex:0 0 auto">' +
-        'Last 90d <b>' + money(r.recent) + '</b> <span style="color:' + trendCol + '">' + trend + '</span>' +
-        '<br><span style="color:#94a3b8">prev ' + money(r.prior) + '</span>' +
-        (r.overdue > 0.5 ? '<br><span style="color:#dc2626;font-weight:700">overdue ' + money(r.overdue) + '</span>' : (r.due > 0.5 ? '<br><span style="color:#334155">due ' + money(r.due) + '</span>' : '')) +
-        '</div></div>' +
-        '<div class="acts" style="margin-top:6px"><button class="btn sm ghost" data-act="ch-hisab" data-cl="' + esc(r.name) + '">Open HISAB</button></div></div>';
-    });
-    h += '<div class="meta" style="margin-top:6px;color:#94a3b8">Ranked worst-first. “Growing/shrinking” compares the last 90 days of orders with the 90 before. Payment risk uses the HISAB overdue figure.</div>';
+  function viewScHealth() {   /* 6.9.1206 - the one rating every app reads */
+    var _bk = blkCards(function (b) { return seesAllClients() || isMineClient(b.client); });
+    var all = hlAll().filter(function (h) { return seesAllClients() || isMineClient(h.key); });
+    S.sc = S.sc || {}; var f = S.sc.hlF || "D", n = function (r) { return all.filter(function (h) { return h.r === r; }); };
+    var sum = function (L) { return L.reduce(function (a, h) { return a + h.d; }, 0); };
+    var h = _bk + '<div class="cards" style="margin-bottom:4px">' + ["D", "C", "B", "A"].map(function (r) { var L = n(r);
+      return '<div class="stat ' + (r === "D" && L.length ? "alert" : "") + '" data-act="hl-f" data-k="' + r + '" style="cursor:pointer' + (f === r ? ';outline:2px solid #0f766e' : '') + '"><div class="n">' + L.length + '</div><div class="l">' + HL_WORD[r] + ' &middot; ' + money(sum(L)) + '</div></div>'; }).join("") + '</div>' +
+      '<div class="meta" style="font-size:12.5px;margin:4px 0 8px"><b>Very Bad</b>: a client with ' + money(HL_RULE.client.amt) + ' or more older than ' + HL_RULE.client.days + ' days; a builder or architect with ' + money(HL_RULE.trade.amt) + ' or more older than ' + HL_RULE.trade.days + ' days. A builder and all his sites are one account. Tap a name for his card.</div>';
+    var L = n(f);
+    if (!L.length) return h + '<div class="empty">Nobody is ' + HL_WORD[f] + '.</div>';
+    h += '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;background:#fff"><tr style="background:#0b3b36;color:#fff">' +
+      ["Client", "Executive", "Score", "Owes", "Past his days", "Oldest", "Last payment"].map(function (x, k) { return '<th style="padding:7px 8px;font-size:12px;text-align:' + (k > 1 ? 'right' : 'left') + '">' + x + '</th>'; }).join("") + '</tr>' +
+      L.map(function (x, k) {
+        var o = S.sc.hlOpen === x.key, td = function (v, r) { return '<td style="padding:7px 8px;border-top:1px solid #e2e8f0;white-space:nowrap;text-align:' + (r ? 'right' : 'left') + '">' + v + '</td>'; };
+        return '<tr style="background:' + (k % 2 ? '#f8fafc' : '#fff') + '"><td style="padding:3px 8px;border-top:1px solid #e2e8f0"><button class="btn sm ghost" data-act="hl-open" data-n="' + esc(x.key) + '" style="min-height:44px;text-align:left;white-space:normal;font-weight:700">' + esc(x.key) + (x.n > 1 ? ' <span style="font-weight:500;color:#475569">(' + x.n + ' accounts)</span>' : '') + (x.x ? ' <span class="pill">exempt</span>' : '') + '</button></td>' +
+          td(whoChip(rvOwner(x.key) || "Unassigned")) + td('<b>' + x.s + '</b>', 1) + td(money(x.d), 1) + td(money(x.v), 1) + td(x.o ? x.o + ' d' : '&mdash;', 1) + td(x.p ? hlDay(x.p) : 'none', 1) + '</tr>' +
+          (o ? '<tr><td colspan="7" style="padding:6px 8px;background:#f8fafc">' + hlCard(hlFull(x)) + hlOwnerRow(x) + '<button class="btn sm ghost" data-act="ch-hisab" data-cl="' + esc(x.key) + '" style="min-height:44px">Open HISAB</button></td></tr>' : '');
+      }).join("") + '</table></div>';
     return h;
   }
   /* ---- Part 4: Leading indicators — activity + pitch funnel ----
@@ -34245,13 +34546,13 @@ function viewCatalogue() {
   function regScoreMap() {
     if (_regScore) return _regScore;
     var m = {};
-    try { (scClientHealth() || []).forEach(function (r) { if (r && r.name) m[String(r.name)] = String(r.flag || ""); }); }
+    try { var _hk = {}; hlAll().forEach(function (h) { _hk[dkey(h.key)] = HL_WORD[h.r]; }); (S.data.clients || []).forEach(function (c) { var w = _hk[dkey(hlGroup(c.name).key)]; if (w) m[String(c.name)] = w; }); }
     catch (e) { m = {}; }
     return (_regScore = m);
   }
   var REG_SLABS = [["d0", "Pending 0-30 days"], ["d30", "Pending 31-60 days"],
     ["d60", "Pending 61-90 days"], ["d90", "Pending 90+ days"], ["clear", "Nothing pending"]];
-  var REG_SCORES = ["At risk", "Gone quiet", "Shrinking", "Steady", "Growing"];
+  var REG_SCORES = ["Very Bad", "Poor", "Watch", "Good"];   /* 6.9.1206 */
 
   function regF(k) { return String((((S || {}).reg) || {})[k] || ""); }
   function regAnyFilter() {
@@ -34321,7 +34622,7 @@ function viewCatalogue() {
       regSelect("plumber", "Plumber", regOpts("plumber", "(none named)")) +
       regSelect("arch", "Architect", regOpts("architect", "(none named)")) +
       regSelect("slab", "Payment slab", REG_SLABS) +
-      regSelect("score", "Score card", REG_SCORES) +
+      regSelect("score", "Client health", REG_SCORES) +
       /* v6.9.485c - regx-, not reg-: the brand register has owned data-act="reg-clear" since
          6.9.458 and mine sat EARLIER in the handler chain, so it would have swallowed every tap
          on that screen's Clear from the day this shipped. t_dead_taps named it. */
@@ -39396,6 +39697,7 @@ function viewCatalogue() {
     if (!force && Date.now() - _xsnapAt < 1800000) return;   /* at most every 30 minutes */
     _xsnapAt = Date.now();
     try { if (PRODUCTS && PRODUCTS.length) xpRulesPublish(); } catch (eR) { }
+    try { hlPublish(false); } catch (eHl) { }   /* 6.9.1206 */
     try { xpRemindStoreOnce(); } catch (eRs) { }
     var ym = xYm(today());
     execTeam().forEach(function (u) {
@@ -42876,6 +43178,8 @@ function viewCatalogue() {
     var exposure = ag.due + road + now, reasons = [], warns = [];
     if (t.limit > 0 && exposure > t.limit + 0.5) reasons.push("he goes past his credit limit");
     if (ag.overdue > 0.5 && ag.oldest > t.days) reasons.push("he is holding money past " + t.days + " days");
+    var _hl = hlHere(name);   /* 6.9.1206 - HIS WORDS: "alert to me while approving challan, i can block" */
+    if (_hl && _hl.r === "D" && !_hl.x) reasons.push("his client health is Very Bad");
     /* 6.9.834 - HIS WORDS: "if receipt of any client is pending from more than 5 days and godown is making new
        challan, remind them that earlier receipt pending; more than 10 days, block that account and ask him to
        upload previous receiving first. Modern Plumbing Solution is exempted." */
@@ -42888,7 +43192,7 @@ function viewCatalogue() {
     return {
       name: name, limit: t.limit, days: t.days, ag: ag, road: road, now: now,
       exposure: exposure, over: Math.max(0, exposure - t.limit),
-      reasons: reasons, warns: warns, paper: paper, stop: reasons.length > 0
+      reasons: reasons, warns: warns, paper: paper, stop: reasons.length > 0, health: _hl
     };
   }
   /* Written as a statement of account, not a warning, because a man about to release sixty
@@ -45794,6 +46098,7 @@ function viewCatalogue() {
         return { v: { name: r.name, exec: r.owner || "Unassigned", age: r.ag ? r.ag.oldest : 0, net: r.net, paid: r.paid, due: r.due, tags: dueTagChips(r).replace(/<[^>]+>/g, '') },
           cells: {
             name: '<b data-act="bill-open" data-n="' + esc(r.name) + '" style="cursor:pointer;color:' + (dim ? '#94a3b8' : '#0d766c') + '">' + esc(r.name) + '</b>' +
+                  (function () { var _h = hlHere(r.name); return _h && (_h.r === "D" || _h.r === "C") ? ' ' + hlChip(_h) : ''; })() +   /* 6.9.1206 */
                   (_mob ? ' <span style="font-size:12px;color:#94a3b8">' + esc(_mob) + '</span>' : '') +
                   (r.sites ? ' <span class="pill" style="background:#e0e7ff;color:#312e81;font-size:12px">builder &middot; ' + plural(r.sites.length, "site") + '</span>' +   /* 6.9.692 */
                     r.sites.map(function (x) { return '<div data-act="bill-open" data-n="' + esc(x.name) + '" style="font-size:12px;color:#475569;cursor:pointer;white-space:nowrap">\u21b3 ' + esc(x.name) + ' &middot; <b style="color:#b91c1c">' + money(x.due) + '</b>' + (x.ag && x.ag.oldest ? ' &middot; ' + x.ag.oldest + 'd' : '') +
@@ -45898,6 +46203,8 @@ function viewCatalogue() {
        delivery he has not finalised has to be visible for him to finalise it. */
     _offPre = {};   /* 6.9.1015 - filled before the account table draws its rows */
     if (roleIs("admin")) chs.forEach(function (c) { _offPre[c.id] = offPresetLines(c, cl); });   /* 6.9.1016 - [] = checked, all at preset */
+    h += blkAcct(cl);   /* 6.9.1207 */
+    try { var _yh = hlNow(cl); if (_yh && _yh.y && _yh.y[dkey(cl)] && _yh.y[dkey(cl)][1] > 0.5) h += oaCard(cl, _yh); } catch (eOa) { }
     var _acct = hisabSummaryCard(cl);           /* v6.9.424 - the account, before the cards */
     if (mstSites(cl).length) {                  /* 6.9.1149 - a master opens on the whole account */
       h += mstCard(cl, "top");
@@ -47900,6 +48207,8 @@ function viewCatalogue() {
       var src = { id: e.id, no: e.no, kind: e.kind, date: e.d, amt: e.amt, hits: [], row: e.row, disc: !!e.disc };
       credits.push(src); byPay[e.id] = src;
       var rest = e.amt, ids = e.kind === "pay" ? allocFor(e.id) : null;
+      /* 6.9.1207 - HIS RULE: the old attached hisab first, even for a payment pointed at a challan */
+      if (ids && ids.length && !e.disc && e.d >= OLD_FIRST_FROM && byId.OPENING && byId.OPENING.open > 0.4) ids = ["OPENING"].concat(ids);
       /* HIS OVERRIDE. He asked for oldest-first "and you can override": a payment pointed at
          particular deliveries pays those first, in the order he listed them, and whatever is
          left of it falls back to oldest-first like every other rupee - so an override can
@@ -49198,6 +49507,10 @@ function viewCatalogue() {
       /* v6.9.427 - the owner can correct HOW it came in. Not the amount: that is a cancel. */
       if (p.id && roleIs("admin")) {
         h += '<button class="btn sm ghost" data-act="pay-fix" data-p="' + esc(p.id) + '">Correct mode / ref</button>';
+      }
+      if (p.id && /^che/i.test(String(p.mode || "")) && canVerifyPay()) {   /* 6.9.1206 */
+        h += (S.data.audit || []).some(function (a) { return a && a.action === "pay:bounced" && String(a.target) === String(p.id); }) ? '<span class="pill due">cheque returned</span>'
+          : '<button class="btn sm ghost" data-act="pay-bounce" data-p="' + esc(p.id) + '" style="color:#b91c1c;border-color:#fecaca">Cheque returned</button>';
       }
       /* v6.9.470 - and the second pair of eyes, on the receipt itself. Accounts and the owner
          only; an un-check is the owner's alone, and it writes a row rather than removing one. */
@@ -60270,7 +60583,7 @@ function viewCatalogue() {
       return '<tr><td style="padding:3px 0;color:#475569">' + k + '</td>' +
         '<td style="padding:3px 0 3px 10px;text-align:right;white-space:nowrap' + (strong ? ';font-weight:800' : '') + '">' + v + '</td></tr>';
     };
-    var h = '<table style="width:100%;border-collapse:collapse;font-size:13px">' +
+    var h = (g.health && !g.health.x && (g.health.r === "D" || g.health.r === "C") ? hlCard(hlFull(g.health), g.health.n > 1 ? g.health.key : "") : '') + '<table style="width:100%;border-collapse:collapse;font-size:13px">' +
       row('Already owing (delivered, unpaid)', money(g.ag.due)) +
       (g.ag.oldest ? row('Oldest unpaid money', g.ag.oldest + ' days') : '') +
       (g.ag.overdue > 0.5 ? row('Past ' + g.days + ' days', money(g.ag.overdue)) : '') +
@@ -60307,7 +60620,7 @@ function viewCatalogue() {
         due: Math.round(g.ag.due), onRoad: Math.round(g.road),
         challan: Math.round(g.now), exposure: Math.round(g.exposure),
         limit: g.limit, days: g.days, oldest: g.ag.oldest,
-        overdue: Math.round(g.ag.overdue), why: g.reasons.join(" + ")
+        overdue: Math.round(g.ag.overdue), why: g.reasons.join(" + "), health: g.health ? g.health.r + g.health.s : "", note: g.why2 || ""
       }), ip: ""
     }, true);
   }
@@ -60330,12 +60643,7 @@ function viewCatalogue() {
         yes: 'Hold it', no: 'Close', danger: false
       }).then(function () { return false; });
     }
-    return askSheet({
-      title: 'Credit stop — ' + esc(g.name),
-      sub: esc(String(ch.challanNo || "")) + (ch.site ? ' &middot; ' + esc(ch.site) : ''),
-      body: creditGateHtml(g, ch),
-      yes: 'Release anyway', no: 'Hold it', danger: true
-    });
+    return new Promise(function (res) { if (_cst) { var o = _cst; _cst = null; o.res(false); } _cst = { g: g, ch: ch, res: res }; S.modal = creditSheet(g, ch); render(); });   /* 6.9.1206 */
   }
 
   /* ================= CREDIT TERMS, ON THE ACCOUNT  (v6.9.449) =================
@@ -60381,6 +60689,7 @@ function viewCatalogue() {
     if (ownOn(cl)) {
       return '<div style="flex:1 1 100%;min-width:0">' +
         '<div class="acts" style="margin:0 0 6px"><button class="btn sm ghost" data-act="own-open" data-cl="">▾ Hide owner only</button></div>' +
+        (function () { try { var _h = hlNow(cl); return _h ? hlCard(hlFull(_h), _h.n > 1 ? _h.key + " and his sites" : "") + hlOwnerRow(_h) : ""; } catch (e) { return ""; } })() +   /* 6.9.1206 */
         admLedgerPanel(cl) + '</div>';
     }
     var sp = admBrandSplit(cl), line = admLineup(cl);
@@ -77304,6 +77613,33 @@ function viewCatalogue() {
       return;
     }
     if (act === "sc-pick") { S.sc = S.sc || {}; S.sc.exec = t.getAttribute("data-n"); render(); return; }
+    if (act === "cst-go" || act === "cst-block") {
+      if (!_cst || !roleIs("admin")) return;
+      var _cg = _cst.g, _cc2 = _cst.ch; _cst.note = String(val("cst_note") || "").trim(); _cst.need = Math.round(Number(String(val("cst_need") || "").replace(/[^0-9.]/g, "")) || 0);
+      if (act === "cst-go" && _cg.health && _cg.health.r === "D" && !_cg.health.x && !_cst.note) { S.modal = creditSheet(_cg, _cc2, "Write one line why before you approve, or press Block it."); render(); return; }
+      if (act === "cst-block" && !(_cst.need > 0)) { S.modal = creditSheet(_cg, _cc2, "Type the payment needed first."); render(); return; }
+      var _cs = _cst; _cst = null; S.modal = null; render();
+      if (act === "cst-go") { _cg.why2 = _cs.note; _cs.res(true); return; }
+      _cs.res(false); blkWrite(_cc2, _cg.health, _cs.need, _cs.note); render(); return;
+    }
+    if (act === "hl-f") { S.sc = S.sc || {}; S.sc.hlF = t.getAttribute("data-k"); S.sc.hlOpen = ""; keepScroll = true; render(); return; }   /* 6.9.1206 */
+    if (act === "hl-open") { S.sc = S.sc || {}; var _hn = t.getAttribute("data-n"); S.sc.hlOpen = S.sc.hlOpen === _hn ? "" : _hn; keepScroll = true; render(); return; }
+    if (act === "hl-term") {
+      if (!roleIs("admin")) { toast("That is the owner\u2019s."); return; }
+      var _hk = t.getAttribute("data-n"), _hx = hlNow(_hk), _ho = hlTerm(_hk), _hw = t.getAttribute("data-k"); if (!_hx) return;
+      var _hd = { x: _hw === "x" ? (_hx.x ? 0 : 1) : (_hx.x ? 1 : 0), k: _hw === "k" ? (_hx.k === "trade" ? "client" : "trade") : (_ho.k || "") };
+      auditFact("health:term", _hk, _hd); _hlCalc = null; try { hlPublish(true); } catch (e) { }
+      toast(_hw === "x" ? (_hd.x ? _hk + " is exempt: no warning on his quotes and challans." : _hk + " is warned about again.") : _hk + " is now judged as a " + (_hd.k === "trade" ? "builder / architect." : "client.")); keepScroll = true; render(); return;
+    }
+    if (act === "pay-bounce") {
+      if (!canVerifyPay()) { toast("Accounts or the owner marks a returned cheque."); return; }
+      var _pb = (S.data.payments || []).filter(function (x) { return x.id === t.getAttribute("data-p"); })[0]; if (!_pb) return;
+      askSheet({ title: "Cheque returned?", danger: true, yes: "Yes, it was returned", no: "Go back",
+        sub: "<b>" + esc(_pb.client || "") + "</b> &middot; " + money(payAmt(_pb)) + " &middot; " + esc(fullDate(_pb.date)),
+        body: "It is counted against his health for 90 days. <b>The money still stands on his account</b>: cancel this receipt too, so that he owes it again." }).then(function (y) {
+        if (!y) return; auditFact("pay:bounced", _pb.id, { payId: _pb.id, client: _pb.client, amount: payAmt(_pb) }); _hlCalc = null; try { hlPublish(true); } catch (e) { } toast("Marked as returned. Now cancel the receipt."); render(); });
+      return;
+    }
     if (act === "sc-tab") { S.sc = S.sc || {}; S.sc.tab = t.getAttribute("data-k") || "exec"; render(); return; }
     if (act === "sc-ppick") { S.sc = S.sc || {}; S.sc.partner = t.getAttribute("data-n"); render(); return; }
     if (act === "sc-hfilter") { S.sc = S.sc || {}; S.sc.hFilter = t.getAttribute("data-k") || "watch"; render(); return; }
@@ -77917,6 +78253,8 @@ function viewCatalogue() {
         : [].slice.call(document.querySelectorAll(".pachk"))
             .filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
       allocWrite(_pp, _ids);
+      var _opn = settleWalk(String(_pp.client || "")).by.OPENING;
+      if (_ids.length && _opn && _opn.amt > 0.5 && String(_pp.date || _pp.createdAt || "").slice(0, 10) >= OLD_FIRST_FROM) { S.modal = null; toast("Saved. The old attached hisab is cleared first; what is left goes to the challans you ticked."); render(); return; }
       toast(_ids.length
         ? "Saved. This payment now goes to the " + _ids.length + " deliver" +
           (_ids.length === 1 ? "y" : "ies") + " you ticked first. The balance has not moved."
@@ -84708,6 +85046,7 @@ function viewCatalogue() {
       if (!pc) return;
       var pgate = passGate(pc);   /* v6.9.553 - his rule on who may pass whose challan */
       if (!pgate.ok) { toast(pgate.why || "Your role cannot pass a challan."); return; }
+      var _bl = blkOf(pc.id); if (_bl && !roleIs("admin")) { toast("Blocked by the owner: " + money(_bl.left) + " is still needed. Only he can pass it."); return; }   /* 6.9.1206 */
       /* v6.9.387 - a card is a drawing; this is the door. Guarding only the button leaves a
          stale screen, a second tab and every other caller able to do the thing anyway. */
       if (chArrived(pc)) { toast("The receipt for " + pc.challanNo + " is already in \u2014 this delivery has arrived."); return; }
@@ -84730,7 +85069,7 @@ function viewCatalogue() {
            in red, Hold it / Release anyway. He is never blocked; a release is written under his
            own name before the pass runs, exactly as the dialog's OK was. */
         askCreditStop(pg, pc).then(function (yes) {
-          if (!yes) { toast("Held. Nothing was passed."); return; }
+          if (!yes) { if (!blkOf(pc.id)) toast("Held. Nothing was passed."); return; }
           creditOverrideRow(pg, pc);
           goPass();
         });
@@ -84839,7 +85178,7 @@ function viewCatalogue() {
           if (cgate.stop) {
             /* v6.9.448 - the same sheet as the pass's; see askCreditStop */
             askCreditStop(cgate, ch2).then(function (yes) {
-              if (!yes) { toast("Held. Nothing was approved."); return; }
+              if (!yes) { if (!blkOf(ch2.id)) toast("Held. Nothing was approved."); return; }
               creditOverrideRow(cgate, ch2);
               goMove();
             });
