@@ -42,4 +42,8 @@ var ls = new Function("S", "dkey", "dedupeChallans", "isCancelled", "challanNet"
 H.eq("a month's average of 90 days, up to the next 5,000", ls("A"), 70000); H.eq("never under 25,000", ls("B"), 25000);
 /* 7 - restarts */
 ["challan", "collect", "visit"].forEach(function (a) { var raw = require("fs").readFileSync(require("path").join(__dirname, "..", "..", a, "index.src.html"), "utf8"); H.ok(a + ": how it last stood is kept by the tab", /sessionStorage\.getItem\(SK\)/.test(raw) && !/ls\(SK/.test(raw)); });
+/* 6.9.1201 - "must show every item code highlighted" */
+var tag = new Function("esc", fn("cdTag") + " return cdTag;")(String);
+H.ok("the code is on a chip; typed by hand says so; job work and hand amounts have none", />TC123</.test(tag({ code: "TC123" })) && /no code/.test(tag({ code: "X-179" })) && !tag({ job: true }) && !tag({ code: "M-1797000000000" }));
+H.ok("the same in the Challan app", fn("cdTag", "challan") === fn("cdTag"));
 H.done();
