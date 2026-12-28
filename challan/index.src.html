@@ -332,7 +332,7 @@ html{background:#F4F6F9}
      an approval is a row added, not a row changed.
      ========================================================================== */
 
-  var APP_VERSION = "1.217.0";   /* 1.215.0 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 1.214.0 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 1.213.0 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 1.212.0 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 1.211.0 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 1.210.0 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 1.209.0 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 1.208.0 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 1.207.0 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 1.206.0 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 1.205.0 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 1.204.0 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 1.203.0 (27 Dec 2026) - a partner changed later from an earlier day takes over from that day (one rule with the CRM). */ /* before: */   /* 1.202.0 (27 Dec 2026) - toilets and seat covers of a TOTO challan are checked against each other on Save and in the challan details. */ /* before: */   /* 1.201.0 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name on every item table. */ /* before: */   /* 1.200.0 (27 Dec 2026) - "apply all suggestions": an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); App trouble no longer counts a second tab as a restart. */ /* before: */   /* 1.199.0 (26 Dec 2026) - "apply all suggestions": a return that looks wrong says so in red while it is being made and asks once before it is registered - a client with no delivery, items he was never given, more than he was given, the same items just returned on another name. Nothing is blocked. */ /* before: */   /* 1.198.0 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 1.197.0 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable". A tool is charged like any item; the owner has "Mark returnable" / "Charge it" on the line. */ /* before: */   /* 1.196.0 (24 Dec 2026) - with CRM 6.9.1186: a tool of ours put on a challan carries no charge and reads "our tool, to be returned"; it comes back with no credit. Editing a challan keeps an item marked delivered only. */ /* before: */   /* 1.194.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.193.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.192.0 (22 Dec 2026) - a driver entered on the challan is never dropped: the register row is matched loosely, and the name as entered is kept when there is no row (accounts was being asked for the driver again at billing). */ /* before: */     /* 1.190.0 (20 Dec 2026) - Geberit is stored at MRP + 18% GST (his choice). The finalise GST tick on Geberit now says it adds 18% a second time. */ /* before: */     /* 1.189.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.187.0 (17 Dec 2026) - HIS WORDS: "challan alert for godown: while a challan is being made, if any item's available stock is below ..."; his choice: more than the FREE stock. Save says which items are more than the free stock (asked, free) and goes on only on a yes. Same block as CRM 6.9.1145. */ /* before: */   /* 1.186.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.185.0 (13 Dec 2026) - HIS WORDS: "remove complain qr". The complaint QR is no longer printed; only the receipt QR remains (the CRM chPrint150, letter for letter). */  /* before: */ /*   /* 1.184.0 (13 Dec 2026)   /* 1.184.0 (13 Dec 2026) - HIS WORDS: "print qr just below item total counts, it will be more comfortable". "Total items: N" after the last item and the receipt QR beside it (the CRM chPrint150, letter for letter). */  /* before: */ /*   /* 1.183.0 (13 Dec 2026)   /* 1.183.0 (13 Dec 2026) - HIS WORDS: "yes add, so that it can be scanned to upload". The printed challan now carries the same QR in its receiving block as the CRM's print (since 6.9.1018): the complaint link with the challan number in it. The CRM (6.9.1132) scans that QR in a receipt photo posted in the Telegram group and attaches the receipt to exactly that delivery. qrMatrix and pdfQr are the CRM's, letter for letter; chPrint150 is again the same in both apps. */  /* before: */ /*   /* 1.182.0 (11 Dec 2026)   /* 1.182.0 (11 Dec 2026) - the owner's standing partner ticks (CRM 6.9.1125 Partner review, audit inc:partnerSet): an unticked partner earns nothing on that client from that day, and Add to HISAB starts with his choice. */  /* before: */ /*   /* 1.181.0 (11 Dec 2026) - as CRM 6.9.1121: from deliveries of 15 Dec the plumber earns at most 5% (outside the limit), architect / PMC / builder shares count inside the brand\'s discount limit, nobody earns on Accessory / Drain Chambers / Net Price Items; Add to HISAB shows the discount limit check and refuses a line over the limit without the owner\'s reason; a client registered from 11 Dec starts with nobody ticked. */  /* before: */ /*   /* 1.180.0 (10 Dec 2026) - HIS WORDS: "Show the tick in the Challan app at the time of finalizing it". Add to HISAB shows "GST extra (add 18%) - this delivery", a tick per brand (admin / accounts), the same audit rows as the CRM (hisab:gstx; a client preset hisab:gstxPreset from the CRM\'s Discounts counts from its moment on). Ticked, the challan value, statement and balance carry 18% on that brand. */  /* before: */ /*   /* 1.179.0 (10 Dec 2026) - HIS WORDS: "if vehicle no once added for a driver, why its asking everytime to enter, fix this". A driver's vehicle known (his register, else his latest challan) is shown with Change vehicle and not asked; the box shows only when nothing is known or Change is tapped; the first vehicle typed for a driver with an empty register row goes onto his register when the challan is saved (admin / accounts). ALSO: HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.178.1 (10 Dec 2026) - the shared stock block carries the office-copy page (used by the quote apps; nothing changes here). */  /* before: */   /* 1.178.0 (10 Dec 2026) - stock in a small circle on every product picture of the picker (the free stock, ==EW-STKDOT==, the CRM's own); the Tools button round, top right, red pulse when a tool is held too long. */  /* before: */   /* 1.177.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row, the tool page, the challan line and the Excel show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.176.0 - 1.176.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". (1) A challan still to be delivered shows our tools at that client / site, so the driver brings them back on the same trip. (2) Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.175.0 - 1.175.0 (7 Dec 2026) - HIS WORDS: "apply all suggestion". The Tools sheet now does Take / Give itself: take it (it is with me), back to godown, or give it to a plumber (and site), a site or a staff member picked from the Tool Tracking names - the same move record the Tool Tracking app writes. 1.174.0 - 1.174.0 (7 Dec 2026) - HIS WORDS: "when Ashish is making a challan or entering a return on his mobile and a call comes in between, the pending challan goes blank - fix this permanently for Android and iOS". The screen was kept only in sessionStorage and only on pagehide; a phone call sends the app to the background, and iOS / Android may then kill it without pagehide, and a home-screen app loses sessionStorage with it. Now: the box being typed in is committed, and the whole screen (the challan or the return, every typed box) is written to localStorage the moment the app is hidden, on pagehide and freeze, and every second while he types; it comes back on the next open. A return now has its own saved draft and Continue / Discard banner, like a challan. HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.173.1 - 1.173.1 (6 Dec 2026) - a document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.173.0 - 1.173.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Every open challan shows the SITE LOCATION with a Navigate button for the godown and the driver (amber "No site location yet" with a pasted-Maps-link box and an "I am at the site" button when nobody has set it). The signed-receipt PDF is 1280px (was 1600), the receipt photo goes up at the same time as the PDF instead of after it, and big uploads use four lanes on a good line (was three). 1.172.0 - 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
+  var APP_VERSION = "1.218.0";   /* 1.218.0 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 1.215.0 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 1.214.0 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 1.213.0 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 1.212.0 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 1.211.0 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 1.210.0 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 1.209.0 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 1.208.0 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 1.207.0 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 1.206.0 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 1.205.0 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 1.204.0 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 1.203.0 (27 Dec 2026) - a partner changed later from an earlier day takes over from that day (one rule with the CRM). */ /* before: */   /* 1.202.0 (27 Dec 2026) - toilets and seat covers of a TOTO challan are checked against each other on Save and in the challan details. */ /* before: */   /* 1.201.0 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name on every item table. */ /* before: */   /* 1.200.0 (27 Dec 2026) - "apply all suggestions": an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); App trouble no longer counts a second tab as a restart. */ /* before: */   /* 1.199.0 (26 Dec 2026) - "apply all suggestions": a return that looks wrong says so in red while it is being made and asks once before it is registered - a client with no delivery, items he was never given, more than he was given, the same items just returned on another name. Nothing is blocked. */ /* before: */   /* 1.198.0 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 1.197.0 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable". A tool is charged like any item; the owner has "Mark returnable" / "Charge it" on the line. */ /* before: */   /* 1.196.0 (24 Dec 2026) - with CRM 6.9.1186: a tool of ours put on a challan carries no charge and reads "our tool, to be returned"; it comes back with no credit. Editing a challan keeps an item marked delivered only. */ /* before: */   /* 1.194.0 (22 Dec 2026) - with CRM 6.9.1178: goods returned from a delivery that carried GST 18% are credited with it. */ /* before: */   /* 1.193.0 (22 Dec 2026) - with CRM 6.9.1176: an item marked delivered only (included in the project) is named so, counts as no amount, and coming back is credited as no amount. */ /* before: */   /* 1.192.0 (22 Dec 2026) - a driver entered on the challan is never dropped: the register row is matched loosely, and the name as entered is kept when there is no row (accounts was being asked for the driver again at billing). */ /* before: */     /* 1.190.0 (20 Dec 2026) - Geberit is stored at MRP + 18% GST (his choice). The finalise GST tick on Geberit now says it adds 18% a second time. */ /* before: */     /* 1.189.0 (20 Dec 2026) - HIS WORDS: "not stable while working on them". The app now reports its own errors and every time it starts over by itself (on screen, or while he was away in the camera or WhatsApp), with how many boxes still held typing - audit app:err, seen on the owner's Today. Nothing on this screen changes. */ /* before: */     /* 1.187.0 (17 Dec 2026) - HIS WORDS: "challan alert for godown: while a challan is being made, if any item's available stock is below ..."; his choice: more than the FREE stock. Save says which items are more than the free stock (asked, free) and goes on only on a yes. Same block as CRM 6.9.1145. */ /* before: */   /* 1.186.0 (16 Dec 2026) - HIS WORDS: "on downloading statement in android showing this txt file, pdf not downloaded, fix this for all". The "Save to... / Send" button on the download panel shared the PDF WITH a title; on Android a Save target took the title as text and wrote an empty "Text share_<date>" file instead of the PDF. The file is now shared alone, in every app. */ /* before: */   /* 1.185.0 (13 Dec 2026) - HIS WORDS: "remove complain qr". The complaint QR is no longer printed; only the receipt QR remains (the CRM chPrint150, letter for letter). */  /* before: */ /*   /* 1.184.0 (13 Dec 2026)   /* 1.184.0 (13 Dec 2026) - HIS WORDS: "print qr just below item total counts, it will be more comfortable". "Total items: N" after the last item and the receipt QR beside it (the CRM chPrint150, letter for letter). */  /* before: */ /*   /* 1.183.0 (13 Dec 2026)   /* 1.183.0 (13 Dec 2026) - HIS WORDS: "yes add, so that it can be scanned to upload". The printed challan now carries the same QR in its receiving block as the CRM's print (since 6.9.1018): the complaint link with the challan number in it. The CRM (6.9.1132) scans that QR in a receipt photo posted in the Telegram group and attaches the receipt to exactly that delivery. qrMatrix and pdfQr are the CRM's, letter for letter; chPrint150 is again the same in both apps. */  /* before: */ /*   /* 1.182.0 (11 Dec 2026)   /* 1.182.0 (11 Dec 2026) - the owner's standing partner ticks (CRM 6.9.1125 Partner review, audit inc:partnerSet): an unticked partner earns nothing on that client from that day, and Add to HISAB starts with his choice. */  /* before: */ /*   /* 1.181.0 (11 Dec 2026) - as CRM 6.9.1121: from deliveries of 15 Dec the plumber earns at most 5% (outside the limit), architect / PMC / builder shares count inside the brand\'s discount limit, nobody earns on Accessory / Drain Chambers / Net Price Items; Add to HISAB shows the discount limit check and refuses a line over the limit without the owner\'s reason; a client registered from 11 Dec starts with nobody ticked. */  /* before: */ /*   /* 1.180.0 (10 Dec 2026) - HIS WORDS: "Show the tick in the Challan app at the time of finalizing it". Add to HISAB shows "GST extra (add 18%) - this delivery", a tick per brand (admin / accounts), the same audit rows as the CRM (hisab:gstx; a client preset hisab:gstxPreset from the CRM\'s Discounts counts from its moment on). Ticked, the challan value, statement and balance carry 18% on that brand. */  /* before: */ /*   /* 1.179.0 (10 Dec 2026) - HIS WORDS: "if vehicle no once added for a driver, why its asking everytime to enter, fix this". A driver's vehicle known (his register, else his latest challan) is shown with Change vehicle and not asked; the box shows only when nothing is known or Change is tapped; the first vehicle typed for a driver with an empty register row goes onto his register when the challan is saved (admin / accounts). ALSO: HIS WORDS: "apply all suggestion" (Take / Give in every app saved at once). The Tools sheet's Take / Give is shown at once (hourglass on the row) and goes up from this phone's outbox, one at a time, retried by itself (3 s ... 1 min) - "Saving…" no longer waits on the server (1.5 s to over 40 s) and no signal no longer loses it. The whole tool list is read when the sheet opens (if older than 10 min), and at app start only if older than 30 min; a hung call is given up after 2.5 min. */  /* before: */   /* 1.178.1 (10 Dec 2026) - the shared stock block carries the office-copy page (used by the quote apps; nothing changes here). */  /* before: */   /* 1.178.0 (10 Dec 2026) - stock in a small circle on every product picture of the picker (the free stock, ==EW-STKDOT==, the CRM's own); the Tools button round, top right, red pulse when a tool is held too long. */  /* before: */   /* 1.177.0 (7 Dec 2026) - HIS WORDS: "everywhere show with tool pic" - every tool row, the tool page, the challan line and the Excel show the tool's photo. Also: HIS WORDS: "apply 1 and 3 suggestion". Tools sheet: Monthly report (Excel) - a real .xlsx made on the phone: Summary (where, value, who holds what, oldest days, held too long, damage to recover / recovered), every tool, the month's hand-overs, damage & loss. 1.176.0 - 1.176.0 (7 Dec 2026) - HIS WORDS: "every detail to everyone, nothing hidden regarding tool to anyone, a complete tool tracking and transfer in every app" - the Tools sheet lists EVERY tool (counted by where it is, value, condition, make, serial, photo, whole hand-over and damage history). Also: HIS WORDS: "apply all suggestion". (1) A challan still to be delivered shows our tools at that client / site, so the driver brings them back on the same trip. (2) Tools sheet: report damage / loss (Damaged or Lost, what happened, amount to recover, from whom, photo) and a WhatsApp reminder for a plumber or site holding a tool too long. 1.175.0 - 1.175.0 (7 Dec 2026) - HIS WORDS: "apply all suggestion". The Tools sheet now does Take / Give itself: take it (it is with me), back to godown, or give it to a plumber (and site), a site or a staff member picked from the Tool Tracking names - the same move record the Tool Tracking app writes. 1.174.0 - 1.174.0 (7 Dec 2026) - HIS WORDS: "when Ashish is making a challan or entering a return on his mobile and a call comes in between, the pending challan goes blank - fix this permanently for Android and iOS". The screen was kept only in sessionStorage and only on pagehide; a phone call sends the app to the background, and iOS / Android may then kill it without pagehide, and a home-screen app loses sessionStorage with it. Now: the box being typed in is committed, and the whole screen (the challan or the return, every typed box) is written to localStorage the moment the app is hidden, on pagehide and freeze, and every second while he types; it comes back on the next open. A return now has its own saved draft and Continue / Discard banner, like a challan. HIS WORDS: "club tool tracing with visit & quote, challan and service app, so that it will be easy for everyone to always track tools". A Tools button (bottom left): the tools with you, the tools at the client / site / plumber on screen, a search of every tool (who has it, how many days, held too long in red) and Hand over, which opens that tool in Tool Tracking. 1.173.1 - 1.173.1 (6 Dec 2026) - a document in parts goes four at a time unless the first part took over 20 s (was 8 s, then one at a time), two at a time even then. 1.173.0 - 1.173.0 (6 Dec 2026) - HIS WORDS: "document uploading is very slow". Every open challan shows the SITE LOCATION with a Navigate button for the godown and the driver (amber "No site location yet" with a pasted-Maps-link box and an "I am at the site" button when nobody has set it). The signed-receipt PDF is 1280px (was 1600), the receipt photo goes up at the same time as the PDF instead of after it, and big uploads use four lanes on a good line (was three). 1.172.0 - 1.172.0 (1 Dec 2026) - HIS RULE: "while registering anything or selecting anything it must be mobile no first ... take access of device contacts ... if typing name initials will suggest names". Who is it for? finds a mobile however it was saved and a name by its initials, best match first; a Contacts button beside it (Android); New on the book asks the mobile first and takes a typed number as the mobile. 1.171.0 - 1.171.0 (30 Nov 2026) - HIS WORDS: "while making challan, if anyone want challan with item pic, show option to tick and generate with pic, sometimes it needed". A "With pictures" tick beside Challan PDF on every challan: ticked, the PDF (and the WhatsApp copy) is an A4 sheet with each line's product photo, name, code, unit and quantity (chPicPdf, the same function as the CRM). The 15 x 21 sheet and the Telegram copy are unchanged. */
   /* ==EW-TOOLS ctx== 7 Dec 2026 - the client / site / plumber on this screen, for the Tools sheet's "At this client" table */
   window.ewToolsCtx = function () {
     var out = [];
@@ -6758,7 +6758,7 @@ function rnLines(r) {
     return String(c.challanNo || "Challan") + " \u2014 " + String(c.customerName || "") +
       (c.site ? " (" + c.site + ")" : "") + "\n" + money(chValue(c)) + " \u00b7 " +
       chLines(c).length + " line" + (chLines(c).length === 1 ? "" : "s") +
-      (chExec(c) ? "\nExecutive: " + chExec(c) : "");
+      (chExec(c) ? "\nExecutive: " + chExec(c) : "") + hardCap(c);
   }
 
   /* ---- APPROVE BY READING IT, NOT BY DOWNLOADING IT (20 Aug 2026) ----
@@ -7639,7 +7639,7 @@ function rnLines(r) {
           (pf ? ' <span class="pill grn">Receipt attached</span>'
               : (canAttachYet(st) ? ' <span class="pill red">RECEIPT PENDING</span>'
                                   : ' <span class="pill amb">No receipt yet</span>')) +
-          (tgSent(c) ? ' <span class="pill grn">Sent to Telegram</span>' : '') +
+          (tgSent(c) ? ' <span class="pill grn">Sent to Telegram</span>' : '') + hardPill(c) +
         '</div></div>' +
         '<div style="text-align:right"><div class="big">' + money(chValue(c)) + '</div>' +
         '<div class="muted">' + chLines(c).length + ' line' + (chLines(c).length === 1 ? '' : 's') + '</div></div>' +
@@ -7848,11 +7848,11 @@ function rnLines(r) {
       '</div></div>';
     h += showAllBar(hidden, 'than 60 days');
     if (!list.length) return h + '<div class="empty">Nothing waiting' +
-      (hidden ? ' in the last 60 days.' : '. Every challan on the book has been passed.') + '</div>';
+      (hidden ? ' in the last 60 days.' : '. Every challan on the book has been passed.') + '</div>' + hardCard();
     var val2 = list.reduce(function (a, c) { return a + chValue(c); }, 0);
     h += mpCard();   /* 1.107.0 */
     h += '<div class="muted" style="margin:10px 2px 4px">' + money(val2) + ' of material, oldest first</div>';
-    return h + execBands(list.slice().reverse());
+    return h + execBands(list.slice().reverse()) + hardCard();   /* 1.218.0 */
   }
 
   /* ===== PASS SEVERAL AT ONCE  (1.107.0, 26 Sep 2026) =====
@@ -8021,7 +8021,9 @@ function rnLines(r) {
     b.got = {}; b.why = "";
     if (out.length) toast(out.join(" "));
   }
-  function doPass(c2, pin2) {
+  function doPass(c2, pin2, hard) {
+    /* 1.218.0 - the last door. Every way of passing ends here, so a challan past the credit rules cannot go round the hard approval */
+    if (!hard) { if (hardBlind()) { toast(HARD_WAIT); return; } if (hardNeed(c2).length) { toast("Payment is pending: " + String(c2.challanNo || "this challan") + " needs a hard approval."); return; } hardClear(c2); }
     /* ---- PAINT FIRST, CONFIRM BEHIND  (v1.49.0) ----
        "make it fast and effective". It cannot be made fast: this backend's CHEAPEST call is
        ~2.1s from his machine, and a pass was TWO of them one after the other. What can be
@@ -8042,6 +8044,7 @@ function rnLines(r) {
       /* v1.51.0 - if it was the PIN the server refused, the held one is wrong and every later
          tap would fail against it in silence. Forget it, so the next tap asks again. */
       if (/pin/i.test(String(msg || ""))) passPinClear();
+      if (hard) hard.no(msg);
       pDone(); bust(); render(); say("back", msg || "The server refused it — nothing changed.");
     };
     var pHalf = function (msg) {
@@ -8060,7 +8063,7 @@ function rnLines(r) {
     if (!(S.dispatchSent && S.dispatchSent[c2.id])) tgPdfEarly(c2);   /* 1.191.0 - drawn while the pass is in the air */
     api("challanMove", { id: c2.id, to: "Approved", approvePin: pin2, andDispatch: 1, noTg: 1 }).then(function (r) {
       if (!r || !r.ok) { pBack((r && r.error) || "The server refused it. Nothing changed."); return; }
-      c2.approvedBy = (r && r.by) || S.user;
+      c2.approvedBy = (r && r.by) || S.user; if (hard) hard.ok();
       if (String(r.status || "") === "Dispatched") {      /* the server did both - nothing more to send */
         pDone(); chMoveRemember(c2.id, "Dispatched", r.by || S.user); bust(); render();
         S.dispatchSent = S.dispatchSent || {};
@@ -8142,7 +8145,7 @@ function rnLines(r) {
     }).catch(function () {
       /* v1.49.0 - the row stays moved, for the same reason as above: the server may well
          have done it. The memory holds it for five minutes and the next pull tells the truth. */
-      pDone();
+      pDone(); if (hard) hard.ok();
       say("unsure", "Sent, but the server did not answer in time. It may already be done — do NOT " +
             "do it again. The next refresh will show the truth.");
     });
@@ -8250,9 +8253,10 @@ function rnLines(r) {
      sheet meant finding that button in the DOM and clicking it synthetically. If the list had
      moved under him there was no button, and he was told to press it AGAIN. He asked for one
      click. This takes the button as an optional argument and works without one. */
-  function doDispatch(cd, dpin, btn) {
+  function doDispatch(cd, dpin, btn, hard) {
     if (!cd) return;
     if (!dpin) { toast("Nothing was changed."); return; }
+    if (!hard && !hardOf(cd)) { if (hardBlind()) { toast(HARD_WAIT); return; } if (hardNeed(cd).length) { toast("Payment is pending: " + String(cd.challanNo || "this challan") + " needs a hard approval."); return; } }   /* 1.218.0 */
     var dOff = function (label) { if (btn) { btn.disabled = false; btn.textContent = label; } };
     if (btn) { btn.disabled = true; btn.textContent = "Sending\u2026"; }
     api("challanMove", { id: cd.id, to: "Dispatched", approvePin: dpin }).then(function (r) {
@@ -8263,16 +8267,18 @@ function rnLines(r) {
            one is wrong and every later tap would fail against it in silence, writing another
            "Wrong PIN" audit row each time. Forget it, so the next tap asks again. */
         if (/pin/i.test(String(dm))) passPinClear();
+        if (hard) hard.no(dm);
         toast(dm || "The server refused it. Nothing changed.");
         return;
       }
-      cd.status = "Dispatched";
+      cd.status = "Dispatched"; if (hard) hard.ok();
       /* 1.102.0 - review C: remembered, as the pass is, so a pull that left the server a moment
          before this answer cannot put the Dispatch button back under his thumb */
       chMoveRemember(cd.id, "Dispatched", (r && r.by) || S.user);
       bust(); render();
       toast(String(cd.challanNo || "The challan") + " dispatched \u2014 the receipt can go on now.");
     }).catch(function (err) {
+      if (hard) { if (/no signal/i.test(String((err && err.message) || ""))) hard.no("no signal"); else hard.ok(); }   /* no answer: it may have gone, so the mark stays */
       dOff("Dispatch");
       var why = (err && err.message) || "";
       toast(/no signal/i.test(why) ? "No signal \u2014 nothing was changed. Try again."
@@ -8527,6 +8533,7 @@ function rnLines(r) {
         doc.text("NOT PASSED YET - material must not leave on this challan.", L + 2, y + 4.5);
         y += 8;
       }
+      var hz = hardOf(c); if (hz) y += hardPdf(doc, F, hz, L, y - 0.5, CW, 10) + 1;   /* 6.9.1220 / 1.218.0 */
       return y + 2;
     };
     var colHead = function (y) {
@@ -8727,6 +8734,7 @@ function rnLines(r) {
         doc.setTextColor(185, 28, 28); F("bold"); doc.setFontSize(10);
         doc.text("NOT PASSED YET - material must not leave on this challan.", L + 2, y + 4.8); y += 9;
       }
+      if (m.hard) y += hardPdf(doc, F, m.hard, L, y, CW, 10) + 2;   /* 6.9.1220 / 1.218.0 */
       return y + 2;
     };
     var colHead = function (y) {
@@ -8835,7 +8843,7 @@ function rnLines(r) {
     var s = String(c.createdAt || "").slice(0, 10);
     return { no: c.challanNo, date: /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : s,
       book: manualNoFor(c), client: c.customerName, addr: cl.address || "", site: c.site || "", vehicle: c.vehicle || "", driver: c.driver || "",
-      by: c.createdBy || "", passedBy: c.approvedBy || "", draft: chStatus(c) === "Draft" };
+      by: c.createdBy || "", passedBy: c.approvedBy || "", draft: chStatus(c) === "Draft", hard: hardOf(c) };
   }
   function chalPicPdf(c) {
     var rows = chPicRows(c);
@@ -10867,7 +10875,7 @@ function rnLines(r) {
       tr(HL_EMO.D + " Very Bad", money(C.amt) + " or more older than " + C.days + " days", money(T.amt) + " or more older than " + T.days + " days") + '</table>' +
       '<div style="font-size:13px;margin-top:8px"><b>Score:</b> ' + HL_EMO.A + ' Good 75 and above &middot; ' + HL_EMO.B + ' Watch 55 to 74 &middot; ' + HL_EMO.C + ' Poor below 55</div>' +
       '<div style="font-size:14px;font-weight:800;margin-top:12px">When a challan needs the owner</div><ul style="font-size:13.5px;margin:4px 0 0;padding-left:20px">' +
-      li("A challan can always be made. Past his credit limit, past his credit days, or Very Bad: the owner is warned, and only he can approve it.") + li("His executive is told on Telegram when it is made, and gets a follow-up to collect when it is approved.") + li("A signed receipt is pending more than 10 days: upload that receiving first.") + li("When a challan is blocked, its card shows the payment needed and against which challans.") + '</ul>' +
+      li("A challan can always be made. Past his credit limit, past his credit days, or Very Bad: it can go only by a hard approval. An admin, or the client&rsquo;s own executive, sees his payment status and types his PIN twice.") + li("A hard approved challan says so on its paper, with the days his payment is pending. When the owner stops hard approvals, such a challan waits for the payment.") + li("His executive is told on Telegram when it is made, and gets a follow-up to collect when it is approved.") + li("A signed receipt is pending more than 10 days: upload that receiving first.") + li("When a challan is blocked, its card shows the payment needed and against which challans.") + '</ul>' +
       '<div style="font-size:13px;color:#475569;margin-top:8px">The limit comes from the client&rsquo;s type by itself. The owner can give one client other days or another limit; his health card shows them. An exempt account has no limit unless the owner sets one.</div>' +
       '<button type="button" data-hlrx="1" style="min-height:46px;width:100%;margin-top:12px;border:0;border-radius:10px;background:#1e3a5f;color:#fff;font-size:15px;font-weight:700;cursor:pointer">Close</button></div>';
     o.addEventListener("click", function (e) { e.stopPropagation(); if (e.target === o || (e.target.getAttribute && e.target.getAttribute("data-hlrx"))) o.remove(); });
@@ -10895,7 +10903,7 @@ function rnLines(r) {
   function hlMadeText(no, client, val, h) {
     var w = hlWhy(h, val), ex = hlExec(client); if (!w.length) return "";
     return "<b>Challan past credit: " + esc(no) + "</b>\n" + esc(client) + " \u00b7 " + money(val) + "\n" + w.map(function (x) { return "- " + esc(x); }).join("\n") +
-      "\n" + (ex ? hlAt(ex) + ", please collect " : "Collect ") + "<b>" + money(hlNeed(h, val)) + "</b>. It waits for the owner's approval.\nMade by " + esc(S.user || "");
+      "\n" + (ex ? hlAt(ex) + ", please collect " : "Collect ") + "<b>" + money(hlNeed(h, val)) + "</b>. It goes only when he pays, or by a hard approval.\nMade by " + esc(S.user || "");
   }
   function hlTellMade(no, client, val, h) { var t = hlMadeText(no, client, val, h); if (t) api("tgSend", { bot: "TG_REMIND", text: t }, 30000).catch(function () { }); return !!t; }
   /* the executive's follow-up when it is approved: none when he approved it himself, or when one for this client is still open */
@@ -11204,6 +11212,141 @@ function rnLines(r) {
   }
   try { hlPdfHook(); document.addEventListener("load", hlPdfHook, true); document.addEventListener("DOMContentLoaded", hlPdfHook); } catch (eHp) { }
   /* ==EW-HEALTH:END== */
+  /* what the shared block below needs from this app */
+  var HARD_AT = "Approve";
+  function hardPut(action, target, d) {
+    var row = { id: "HD-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), createdAt: new Date().toISOString(), actor: S.user || "", action: action, target: String(target || ""), detail: JSON.stringify(d) };
+    S.data.audit = ((S.data && S.data.audit) || []).concat([row]); return saveRow("audit", row);
+  }
+  /* ==EW-HARD:START== */
+  /* ===== HARD APPROVAL  (28 Dec 2026) =====
+     HIS WORDS: "make a provision to hard approve with twice pin that challan approval even if payment pending as per standard rules,
+     make provision to mention on challan that it's hard approved as payment pending from last that days, so that material sending
+     don't be completely stopped, just to control the things and will completely stop after some days"; "Admin and executive both can
+     hard approve, so that they will know what is status of client"; "Executive can view and approve their client only".
+     MEASURED that day: 131 of 181 rated accounts are past the standard rules, so this is the everyday way out, not a rare one.
+     Before it, one PIN held since the morning passed such a challan, and closing the PIN sheet and pressing Pass again skipped the warning.
+     - The PIN is typed in two boxes, every time. The held PIN is never used and what is typed here is never held.
+     - The mark is one audit row, challan:hard. NOT credit:override: the server sends that kind to admins alone, so the godown's print
+       would not have carried the line. No money is in it, because every phone receives it.
+     - Written before the server is asked, so a phone closed at that moment cannot send the material without the mark. A refusal, or a
+       later ordinary pass, writes the row that takes it off.
+     - hard:allow is the owner's switch: allowed, allowed up to a date, or stopped. THE SAME IN THE CRM AND THE CHALLAN APP. */
+  var _hardM = null;
+  function hardMap() {
+    var au = (S.data && S.data.audit) || [];
+    if (_hardM && _hardM.src === au && _hardM.n === au.length) return _hardM;
+    var m = {}, sw = null;
+    au.forEach(function (a) {
+      if (!a || (a.action !== "challan:hard" && a.action !== "hard:allow")) return;
+      var d = null; try { d = JSON.parse(a.detail || "{}"); } catch (e) { return; } if (!d) return;
+      var at = String(a.createdAt || "");
+      if (a.action === "hard:allow") { if (!sw || at >= sw.at) sw = { at: at, by: String(a.actor || ""), on: Number(d.on) === 1, till: String(d.till || "") }; return; }
+      var k = String(d.ch || ""); if (k && (!m[k] || at >= m[k].at)) m[k] = Object.assign({}, d, { at: at, by: String(d.by || a.actor || "") });
+    });
+    return (_hardM = { src: au, n: au.length, m: m, sw: sw });
+  }
+  /* the mark a challan carries: only once it has been passed, and only while the newest row still says so */
+  function hardOf(c) {
+    var f = c && c.id ? hardMap().m[String(c.id)] : null;
+    return f && !f.off && !/^(draft|cancelled)$/i.test(String(c.status || "Draft")) ? f : null;
+  }
+  function hardSw() {
+    var s = hardMap().sw; if (!s) return { on: true, till: "", at: "", by: "" };
+    return { on: s.on && !(s.till && today() > s.till), till: s.till, at: s.at, by: s.by };
+  }
+  function hardOwn(name) { var x = dkey(hlExec(name)); return !!x && x === dkey(S.user); }
+  /* an admin any client; an executive his own, and never one the owner has blocked */
+  function hardCan(c) { return !!c && (roleIs("admin") || (roleIs("sales") && hardOwn(c.customerName) && !blkOf(c.id))); }
+  /* the days: from the date of his oldest unpaid delivery to today. The published figure can be up to a week old, so the days since are
+     added. A balance from the old books has no date; it is counted as 120, and the plus says "or more". */
+  function hardAge(h) {
+    if (!h || !(h.o > 0)) return { d: 0, plus: 0 };
+    var old = 0, g = 0; Object.keys(h.y || {}).forEach(function (k) { if (Number((h.y[k] || [])[1]) > 500) old = 1; });
+    if (h.at && !(old && h.o === 120)) { var a = new Date(h.at), b = new Date(); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); g = Math.max(0, Math.round((b - a) / 864e5)) || 0; }
+    return { d: h.o + g, plus: old, g: g };
+  }
+  /* the challans the money is pending against, their days brought up to today as well */
+  function hardBills(h) { var g = hardAge(h).g || 0; return blkBills({ bills: (h.u || []).map(function (x) { return [x[0], x[1], x[2], x[3] ? x[3] + g : 0]; }), more: h.m }); }
+  function hardWhy(f) { return f.days > 0 ? "payment pending for " + f.days + (f.plus ? "+" : "") + (f.days === 1 ? " day" : " days") : "past his credit limit"; }
+  function hardSay(f) { return "HARD APPROVED by " + f.by + " on " + hlDay(f.day) + " - " + hardWhy(f); }
+  function hardPill(c) {
+    var f = hardOf(c); return f ? ' <span class="pill" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;white-space:normal" title="' + esc(hardSay(f)) + '">Hard approved &middot; ' + esc(hardWhy(f)) + '</span>' : "";
+  }
+  function hardCap(c) { var f = hardOf(c); return f ? "\n" + hardSay(f) : ""; }
+  /* the two boxes, or in one sentence why they are not there */
+  function hardBox(c, h, vb) {
+    var bx = function (t, b) { return '<div style="border:2px solid ' + b + ';border-radius:12px;padding:12px;margin:12px 0 6px;background:#fffbeb">' + t + '</div>'; }, sw = hardSw(), ex = hlExec(c.customerName);
+    if (!sw.on) return bx('<b style="color:#991b1b">Hard approval is stopped.</b><div style="font-size:13.5px;margin-top:3px">This challan can go only after his payment comes.' + (roleIs("admin") ? ' An admin can allow it again on the ' + HARD_AT + ' screen.' : '') + '</div>', '#fca5a5');
+    if (!hardCan(c)) return bx('<b style="color:#991b1b">This needs a hard approval.</b><div style="font-size:13.5px;margin-top:3px">Only ' + (ex ? esc(ex) + ', his executive, or an admin' : 'an admin') + ' can do it. It stays in the queue.</div>', '#fca5a5');
+    var a = hardAge(h), f = { by: S.user || "", day: today(), days: a.d, plus: a.plus }, id = esc(String(c.id)),
+      pin = function (n, l) { return '<div style="flex:1 1 130px;min-width:0"><label for="' + n + '">' + l + '</label><input id="' + n + '" type="password" inputmode="numeric" autocomplete="off" style="width:100%;min-height:46px;font-size:18px;letter-spacing:.3em;text-align:center" placeholder="••••"/></div>'; };
+    return bx('<div style="font-weight:800;font-size:15.5px;color:#92400e">Hard approve</div><div style="font-size:13px;color:#475569;margin:2px 0 6px">Material goes though payment is pending. The challan will say:</div>' +
+      '<div style="font-size:13px;font-weight:700;color:#7c2d12;background:#fde68a;border-radius:8px;padding:7px 9px">' + esc(hardSay(f)) + '</div>' +
+      '<label for="hard_note">Your note' + (vb ? ' (needed)' : '') + '</label><input id="hard_note" maxlength="160" placeholder="e.g. he pays 1 lakh on Monday"/>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' + pin("hard_p1", "Your PIN") + pin("hard_p2", "Your PIN again") + '</div>' +
+      '<div id="hard_err" role="alert" style="color:#b91c1c;font-size:13px;font-weight:700;min-height:20px;margin-top:4px"></div>' +
+      '<button class="btn" data-act="hard-go" data-id="' + id + '" style="width:100%;min-height:46px;background:#b45309;border-color:#b45309;color:#fff">' + (String(c.status) === "Approved" ? 'Hard approve and dispatch' : 'Hard approve') + '</button>', '#f59e0b');
+  }
+  /* what was typed: { pin, note }, or null with the reason said under the boxes. The PIN goes to the caller and nowhere else. */
+  function hardRead(c, vb) {
+    var g = function (n) { var e = document.getElementById(n); return e ? String(e.value || "").trim() : ""; }, a = g("hard_p1"), b = g("hard_p2"), note = g("hard_note"), clr = false, m = "";
+    if (!hardSw().on) m = "Hard approval is stopped.";
+    else if (!hardCan(c)) m = "Only his executive or an admin can hard approve this one.";
+    else if (vb && !note) m = "Write one line why first.";
+    else if (!a || !b) m = "Type your PIN in both boxes.";
+    else if (a !== b) { m = "The two PINs are not the same. Type both again."; clr = true; }
+    if (!m) return { pin: a, note: note };
+    var e = document.getElementById("hard_err"); if (e) e.textContent = m; else toast(m);
+    if (clr) ["hard_p1", "hard_p2"].forEach(function (n, i) { var x = document.getElementById(n); if (x) { x.value = ""; if (!i) x.focus(); } });
+    return null;
+  }
+  /* the mark goes down first; the answer decides whether it stays. ok = landed, or no answer came and it may have; no = refused */
+  function hardStart(c, h, done) {
+    var a = hardAge(h), said = 0, f = { ch: String(c.id), no: String(c.challanNo || ""), client: String(c.customerName || ""), days: a.d, plus: a.plus, day: today(), by: S.user || "" };
+    hardPut("challan:hard", f.no || f.ch, f);
+    return { f: f, ok: function () { if (said++) return; try { if (done) done(); } catch (e) { } }, no: function (m) { if (said++) return; hardPut("challan:hard", f.no || f.ch, Object.assign({}, f, { off: 1, why: "not approved: " + String(m || "refused").slice(0, 120) })); } };
+  }
+  /* passed the ordinary way after all (he paid, or it was edited): an earlier mark must not print */
+  function hardClear(c) { var f = hardMap().m[String(c.id)]; if (f && !f.off) hardPut("challan:hard", f.no || f.ch, { ch: f.ch, no: f.no, client: f.client, off: 1, why: "passed within his credit" }); }
+  /* one amber line on the paper, as wide as the sheet, the letters no bigger than fit. Returns the height it took */
+  function hardPdf(doc, F, f, x, y, w, sz) {
+    var t = String(hardSay(f)).replace(/[^\x20-\x7e]/g, " "), s = sz; F("bold"); doc.setFontSize(s); while (s > 5 && doc.getTextWidth(t) > w - 4) doc.setFontSize(s -= 0.25);
+    var hh = sz * 0.62; doc.setFillColor(253, 230, 138); doc.rect(x, y, w, hh, "F"); doc.setTextColor(124, 45, 18); doc.text(t, x + 2, y + hh * 0.7); return hh;
+  }
+  /* the owner's switch */
+  function hardCard() {
+    if (!roleIs("admin")) return "";
+    var s = hardSw(), bt = function (a, t, r) { return '<button class="btn sm" data-act="' + a + '" style="min-height:44px;' + (r ? 'background:#b91c1c;border-color:#b91c1c;color:#fff' : 'background:#fff;border:1px solid #94a3b8;color:#0f172a') + '">' + t + '</button>'; };
+    return '<div class="card" style="padding:11px 13px;border-left:5px solid ' + (s.on ? '#f59e0b' : '#b91c1c') + '"><div style="font-weight:800;font-size:14.5px">Hard approval is ' + (s.on ? '<span style="color:#b45309">allowed' + (s.till ? ' up to ' + hlDay(s.till) : '') + '</span>' : '<span style="color:#b91c1c">stopped</span>') + '</div>' +
+      '<div style="font-size:13px;color:#475569;margin-top:3px">' + (s.on ? 'A challan past the credit rules can go when an admin, or the client&rsquo;s own executive, types his PIN twice. When you stop it, such a challan waits for the payment.' : 'A challan past the credit rules waits for the payment. Nobody can pass it.') + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px">' + (s.on ? bt("hard-off", "Stop now", 1) : bt("hard-on", "Allow again")) +
+      '<div style="flex:1 1 150px;min-width:0"><label for="hard_till" style="margin:0">Allow up to</label><input id="hard_till" type="date" min="' + today() + '" value="' + esc(s.on ? s.till : "") + '" style="min-height:44px"/></div>' + bt("hard-till", "Set date") + '</div>' +
+      (s.at ? '<div style="font-size:12.5px;color:#475569;margin-top:6px">Last changed by ' + esc(s.by || "?") + ' on ' + hlDay(s.at) + '</div>' : '') + '</div>';
+  }
+  function hardSet(act) {
+    if (!roleIs("admin")) { toast("Only an admin can change this."); return false; }
+    var e = document.getElementById("hard_till"), d = act === "hard-till" ? String((e && e.value) || "") : "";
+    if (act === "hard-till" && !(/^\d{4}-\d{2}-\d{2}$/.test(d) && d >= today())) { toast("Pick the last day it is allowed."); return false; }
+    hardPut("hard:allow", "firm", { on: act === "hard-off" ? 0 : 1, till: d });
+    toast(act === "hard-off" ? "Hard approval is stopped. A challan past the credit rules now waits for the payment." : d ? "Hard approval is allowed up to " + hlDay(d) + ", then it stops by itself." : "Hard approval is allowed.");
+    return true;
+  }
+  /* ==EW-HARD:END== */
+  /* why this one needs a hard approval, by the standard rules; none = the ordinary pass. The audit trail carries the payment status and
+     comes in the second half of the book: with none on this phone yet, nobody can say he is clear. */
+  function hardNeed(c) { return hlWhy(hlOf(c.customerName), chValue(c)); }
+  function hardBlind() { return !((S.data && S.data.audit) || []).length; }
+  var HARD_WAIT = "The payment status is still loading. Try again in a moment.";
+  function hardSheet(c) {
+    var h = hlOf(c.customerName), v = chValue(c), w = hardNeed(c), vb = h.r === "D" && !h.x, lx = h.l > 0 && (h.d || 0) + v > h.l + 0.5, a = hardAge(h);
+    return '<h2>' + (vb ? 'Client health: Very Bad' : lx ? 'Past his credit limit' : 'Past his credit days') + '</h2><div class="muted" style="margin-bottom:8px"><b>' + esc(String(c.challanNo || "")) + '</b> &mdash; ' + esc(String(c.customerName || "")) + '</div>' + hlCard(Object.assign({}, h, { o: a.d }), h.n > 1 ? "builder and his sites" : "") +
+      '<div style="font-size:14px;margin:8px 0">This challan <b>' + money(v) + '</b> &middot; he will owe <b>' + money((h.d || 0) + v) + '</b>' + (lx ? ', past his limit of <b>' + money(h.l) + '</b>' : '') + '</div><div style="font-size:13.5px;margin:0 0 8px;color:#991b1b"><b>Why you are warned:</b> ' + esc(w.join("; ")) + '.</div>' +
+      (h.u && h.u.length ? '<div style="font-weight:800;margin:10px 0 5px">Payment is pending against</div>' + hardBills(h) : '') + hardBox(c, h, vb) +
+      (roleIs("admin") && chStatus(c) === "Draft"
+        ? '<div style="border-top:1px solid #cbd5e1;margin-top:12px;padding-top:4px"><label for="hl_need">Or block it. Payment needed to unblock (Rs)</label><input id="hl_need" inputmode="numeric" value="' + esc(String(hlNeed(h, v) || "")) + '"/><div id="hl_why_note" style="color:#b91c1c;font-size:13px;min-height:18px"></div></div>' : '') +
+      '<div class="acts"><button class="btn gry" data-act="close">Close</button>' + (roleIs("admin") && chStatus(c) === "Draft" ? '<button class="btn gry" data-act="hl-block" data-no="' + esc(String(c.challanNo || "")) + '" style="color:#b91c1c;border-color:#b91c1c">Block it</button>' : '') + '</div>';
+  }
   /* ==EW-CHNO:START== */
   /* ===== CH 642, WITH ITS DATE AND TIME ABOVE IT  (27 Dec 2026) =====
      HIS WORDS: "we can merge these 2, challan no itself is serial no, for return just add RET with challan no. Use date and time above
@@ -12551,6 +12694,7 @@ function rnLines(r) {
       if (!canApprove()) { toast("Passing a challan is done by the accounts desk."); return; }
       var _ids = mpList().filter(function (c) { return (S.mp || {})[c.id]; }).map(function (c) { return String(c.id); });
       if (!_ids.length) { toast("Tick the challans to pass first."); return; }
+      if (hardBlind()) { toast(HARD_WAIT); return; }   /* 1.218.0 */
       if (!passPinHave()) { _passAsk = _ids.join("|"); _passAskAct = "ch-approve-many"; S.sheet = sheetPassPin(null, "ch-approve"); render(); return; }
       mpRun(_ids); return;
     }
@@ -12883,20 +13027,21 @@ function rnLines(r) {
     if (act === "hl-block") {
       var _bc = chFind(t.getAttribute("data-no")), _bn2 = Math.round(Number(String(val("hl_need") || "").replace(/[^0-9.]/g, "")) || 0); if (!_bc || !roleIs("admin")) return;
       if (!(_bn2 > 0)) { var _bnn = el("hl_why_note"); if (_bnn) _bnn.textContent = "Type the payment needed first."; return; }
-      var _bf = blkFact(_bc, hlOf(_bc.customerName), _bn2, String(val("hl_why") || "").trim(), chValue(_bc)), _br = { id: "HB-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), createdAt: _bf.t0, actor: S.user || "", action: "challan:block", target: String(_bc.challanNo || _bc.id), detail: JSON.stringify(_bf) };
+      var _bf = blkFact(_bc, hlOf(_bc.customerName), _bn2, String(val("hard_note") || "").trim(), chValue(_bc)), _br = { id: "HB-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), createdAt: _bf.t0, actor: S.user || "", action: "challan:block", target: String(_bc.challanNo || _bc.id), detail: JSON.stringify(_bf) };
       S.data.audit = ((S.data && S.data.audit) || []).concat([_br]); saveRow("audit", _br); S.sheet = null; render(); toast("Blocked. His executive sees the payment needed and the challans."); return;
     }
-    if (act === "hl-go") {   /* 1.204.0 - the owner approves a Very Bad client with one line why */
-      var _gw = String(val("hl_why") || "").trim(), _gc = chFind(t.getAttribute("data-no")); if (!_gc) return;
-      var _g0 = hlOf(_gc.customerName) || {};
-      if (!_gw && _g0.r === "D" && !_g0.x) { var _gn = el("hl_why_note"); if (_gn) _gn.textContent = "Write one line first, or press Block it."; return; }
-      S.hlPass = String(_gc.id); var _gh = hlOf(_gc.customerName) || {};
-      saveRow("audit", { id: "HA-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), createdAt: new Date().toISOString(), actor: S.user || "", action: "credit:override", target: String(_gc.challanNo || _gc.id) + " / " + String(_gc.customerName || ""),
-        detail: JSON.stringify({ due: _gh.d, challan: Math.round(chValue(_gc)), oldest: _gh.o, overdue: _gh.v, why: hlWhy(_gh, chValue(_gc)).join(" + "), health: String(_gh.r || "") + _gh.s, note: _gw }) });
-      try { var _gf = hlFollow(String(_gc.challanNo || ""), _gc.customerName, chValue(_gc), _gh); if (_gf) { _gf.id = "FC-" + Date.now() + "-" + Math.floor(Math.random() * 1e6); _gf.createdAt = new Date().toISOString(); S.data.followups = (S.data.followups || []).concat([_gf]); saveRow("followups", _gf); } } catch (eGf) { }   /* 1.211.0 */
-      S.sheet = null;
-      if (!passPinHave()) { _passAsk = String(_gc.id || ""); _passAskAct = "ch-approve"; S.sheet = sheetPassPin(_gc, "ch-approve"); render(); return; }
-      render(); doPass(_gc, passPinGet()); return;
+    if (act === "hard-off" || act === "hard-on" || act === "hard-till") { if (hardSet(act)) render(); return; }
+    if (act === "hard-go") {   /* 1.218.0 - it took the place of hl-go, whose Approve used the PIN held since the morning */
+      var _gc = chFind(t.getAttribute("data-id")); if (!_gc || chHeld(_gc) || !/^(Draft|Approved)$/.test(chStatus(_gc))) { S.sheet = null; render(); return; }
+      var _gh = hlOf(_gc.customerName) || {}, _gv = chValue(_gc), _gw = hardNeed(_gc), _in = hardRead(_gc, _gh.r === "D" && !_gh.x); if (!_in) return;
+      var _hd = hardStart(_gc, _gh, function () {   /* once it has gone: the owner's own record with the money, and his executive's follow-up */
+        saveRow("audit", { id: "HA-" + Date.now() + "-" + Math.floor(Math.random() * 1e6), createdAt: new Date().toISOString(), actor: S.user || "", action: "credit:override", target: String(_gc.challanNo || _gc.id) + " / " + String(_gc.customerName || ""),
+          detail: JSON.stringify({ due: _gh.d, challan: Math.round(_gv), oldest: _gh.o, overdue: _gh.v, why: _gw.join(" + "), health: String(_gh.r || "") + _gh.s, note: _in.note, hard: 1 }) });
+        var _gf = hlFollow(String(_gc.challanNo || ""), _gc.customerName, _gv, _gh); if (_gf) { _gf.id = "FC-" + Date.now() + "-" + Math.floor(Math.random() * 1e6); _gf.createdAt = new Date().toISOString(); S.data.followups = (S.data.followups || []).concat([_gf]); saveRow("followups", _gf); }   /* 1.211.0 */
+      });
+      S.sheet = null; render();
+      if (chStatus(_gc) === "Approved") doDispatch(_gc, _in.pin, null, _hd); else doPass(_gc, _in.pin, _hd);
+      return;
     }
     if (act === "ch-save") {
       if (!canMake()) { toast("Making a challan is done by the godown or the office."); return; }
@@ -13465,6 +13610,8 @@ function rnLines(r) {
       if (chStatus(cd) !== "Approved") { toast("Only a passed challan can be dispatched."); return; }
       /* v1.51.0 - the same held PIN. A challan sitting at Approved is dispatched with one tap
          too, once the PIN has been given for this app opening. */
+      if (hardBlind()) { toast(HARD_WAIT); return; }
+      if (!hardOf(cd) && hardNeed(cd).length) { S.sheet = hardSheet(cd); render(); return; }   /* 1.218.0 - passed before the rule, or his credit ran out since */
       if (!passPinHave()) { _passAsk = String(cd.id || ""); _passAskAct = "ch-dispatch"; S.sheet = sheetPassPin(cd, "ch-dispatch"); render(); return; }
       doDispatch(cd, passPinGet(), t);
       return;
@@ -13503,19 +13650,9 @@ function rnLines(r) {
          app's own sheet up; every one after that goes straight through. window.prompt is gone:
          a system dialog on a phone is slow to appear, blocks every other event while it is up,
          and is the easiest thing on a small screen to mis-tap. */
-      var _ph = hlOf(c2.customerName);   /* 1.204.0 - HIS WORDS: "show client health warning to admin while approving challan also" */
-      var _pw = hlWhy(_ph, chValue(c2)), _vb = _ph && _ph.r === "D" && !_ph.x, _lx = _ph && _ph.l > 0 && (_ph.d || 0) + chValue(c2) > _ph.l + 0.5;   /* 1.210.0 - the credit limit the owner set stops it here too, as in the CRM */
-      if (_ph && _pw.length && S.hlPass !== String(c2.id)) {
-        S.sheet = '<h2>' + (_vb ? 'Client health: Very Bad' : _lx ? 'Past his credit limit' : 'Past his credit days') + '</h2><div class="muted" style="margin-bottom:8px"><b>' + esc(String(c2.challanNo || "")) + '</b> &mdash; ' + esc(String(c2.customerName || "")) + '</div>' + hlCard(_ph, _ph.n > 1 ? "builder and his sites" : "") +
-          '<div style="font-size:14px;margin:8px 0">This challan <b>' + money(chValue(c2)) + '</b> &middot; he will owe <b>' + money((_ph.d || 0) + chValue(c2)) + '</b>' + (_lx ? ', past his limit of <b>' + money(_ph.l) + '</b>' : '') + '</div><div style="font-size:13.5px;margin:0 0 8px;color:#991b1b"><b>Why you are warned:</b> ' + esc(_pw.join("; ")) + '.</div>' +
-          (roleIs("admin")
-            ? (_ph.u && _ph.u.length ? '<div style="font-weight:800;margin:10px 0 5px">Payment is pending against</div>' + blkBills({ bills: _ph.u, more: _ph.m }) : '') +
-              '<label for="hl_need">Payment needed to unblock (Rs)</label><input id="hl_need" inputmode="numeric" value="' + esc(String(hlNeed(_ph, chValue(c2)) || "")) + '"/><label for="hl_why">Your note' + (_vb ? ' (needed to approve)' : '') + '</label><input id="hl_why" maxlength="160" placeholder="e.g. he pays 1 lakh on Monday"/><div id="hl_why_note" style="color:#b91c1c;font-size:13px;min-height:18px"></div>' +
-              '<div class="acts"><button class="btn gry" data-act="hl-block" data-no="' + esc(String(c2.challanNo || "")) + '" style="background:#b91c1c;color:#fff">Block it</button><button class="btn" data-act="hl-go" data-no="' + esc(String(c2.challanNo || "")) + '">Approve</button></div>'
-            : '<div style="font-weight:700;color:#991b1b">Only the owner can pass this one. It stays in his queue.</div><div class="acts"><button class="btn gry" data-act="close">Close</button></div>');
-        render(); return;
-      }
-      S.hlPass = "";
+      /* 1.204.0 - HIS WORDS: "show client health warning to admin while approving challan also". 1.218.0 - and past the rules it goes only by a hard approval */
+      if (hardBlind()) { toast(HARD_WAIT); return; }
+      if (hardNeed(c2).length) { S.sheet = hardSheet(c2); render(); return; }
       if (!passPinHave()) { _passAsk = String(c2.id || ""); _passAskAct = "ch-approve"; S.sheet = sheetPassPin(c2, "ch-approve"); render(); return; }
       doPass(c2, passPinGet());
       return;
