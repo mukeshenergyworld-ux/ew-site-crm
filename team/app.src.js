@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1219";   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1220";   /* 6.9.1220 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -32227,6 +32227,7 @@ function viewCatalogue() {
         doc.text("NOT PASSED YET - material must not leave on this challan.", L + 2, y + 4.5);
         y += 8;
       }
+      var hz = hardOf(c); if (hz) y += hardPdf(doc, F, hz, L, y - 0.5, CW, 10) + 1;   /* 6.9.1220 / 1.218.0 */
       return y + 2;
     };
     var colHead = function (y) {
@@ -32424,6 +32425,7 @@ function viewCatalogue() {
         doc.setTextColor(185, 28, 28); F("bold"); doc.setFontSize(10);
         doc.text("NOT PASSED YET - material must not leave on this challan.", L + 2, y + 4.8); y += 9;
       }
+      if (m.hard) y += hardPdf(doc, F, m.hard, L, y, CW, 10) + 2;   /* 6.9.1220 / 1.218.0 */
       return y + 2;
     };
     var colHead = function (y) {
@@ -32489,7 +32491,7 @@ function viewCatalogue() {
     var s = String(c.createdAt || "").slice(0, 10);
     var m = { no: c.challanNo, date: /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : s,
       book: manualNoFor(c), client: c.customerName, addr: cl.address || "", site: c.site || "", vehicle: c.vehicle || "", driver: c.driver || "",
-      by: c.createdBy || "", passedBy: c.approvedBy || "", draft: chStatus(c) === "Draft" };
+      by: c.createdBy || "", passedBy: c.approvedBy || "", draft: chStatus(c) === "Draft", hard: hardOf(c) };
     return picsForList(rows, function (r) { return r.pic; }, function (r, n) { return r.code || r.name || ("line " + (n + 1)); }, function (u) { return loadPic(u, "prod"); })
       .then(function (pics) { if (pics.miss && pics.miss.length) toast(picMissSay(pics.miss)); return chPicPdf(m, rows, pics); });
   }
@@ -32590,6 +32592,7 @@ function viewCatalogue() {
            list - the storeman reads top to bottom and the transport line is the last thing
            he checks off, not the first. */
         dg(190); doc.setLineWidth(0.2); doc.line(L, 30, R, 30);
+        var hz = hardOf(c); if (hz) hardPdf(doc, F, hz, L, 30.3, R - L, small ? 5.5 : 6);   /* 6.9.1220 */
       }
       /* From page 2 on, only a slim identifying strip - the full header repeated on every
          sheet just eats rows we need for products. */
@@ -33282,7 +33285,7 @@ function viewCatalogue() {
       tr(HL_EMO.D + " Very Bad", money(C.amt) + " or more older than " + C.days + " days", money(T.amt) + " or more older than " + T.days + " days") + '</table>' +
       '<div style="font-size:13px;margin-top:8px"><b>Score:</b> ' + HL_EMO.A + ' Good 75 and above &middot; ' + HL_EMO.B + ' Watch 55 to 74 &middot; ' + HL_EMO.C + ' Poor below 55</div>' +
       '<div style="font-size:14px;font-weight:800;margin-top:12px">When a challan needs the owner</div><ul style="font-size:13.5px;margin:4px 0 0;padding-left:20px">' +
-      li("A challan can always be made. Past his credit limit, past his credit days, or Very Bad: the owner is warned, and only he can approve it.") + li("His executive is told on Telegram when it is made, and gets a follow-up to collect when it is approved.") + li("A signed receipt is pending more than 10 days: upload that receiving first.") + li("When a challan is blocked, its card shows the payment needed and against which challans.") + '</ul>' +
+      li("A challan can always be made. Past his credit limit, past his credit days, or Very Bad: it can go only by a hard approval. An admin, or the client&rsquo;s own executive, sees his payment status and types his PIN twice.") + li("A hard approved challan says so on its paper, with the days his payment is pending. When the owner stops hard approvals, such a challan waits for the payment.") + li("His executive is told on Telegram when it is made, and gets a follow-up to collect when it is approved.") + li("A signed receipt is pending more than 10 days: upload that receiving first.") + li("When a challan is blocked, its card shows the payment needed and against which challans.") + '</ul>' +
       '<div style="font-size:13px;color:#475569;margin-top:8px">The limit comes from the client&rsquo;s type by itself. The owner can give one client other days or another limit; his health card shows them. An exempt account has no limit unless the owner sets one.</div>' +
       '<button type="button" data-hlrx="1" style="min-height:46px;width:100%;margin-top:12px;border:0;border-radius:10px;background:#1e3a5f;color:#fff;font-size:15px;font-weight:700;cursor:pointer">Close</button></div>';
     o.addEventListener("click", function (e) { e.stopPropagation(); if (e.target === o || (e.target.getAttribute && e.target.getAttribute("data-hlrx"))) o.remove(); });
@@ -33310,7 +33313,7 @@ function viewCatalogue() {
   function hlMadeText(no, client, val, h) {
     var w = hlWhy(h, val), ex = hlExec(client); if (!w.length) return "";
     return "<b>Challan past credit: " + esc(no) + "</b>\n" + esc(client) + " \u00b7 " + money(val) + "\n" + w.map(function (x) { return "- " + esc(x); }).join("\n") +
-      "\n" + (ex ? hlAt(ex) + ", please collect " : "Collect ") + "<b>" + money(hlNeed(h, val)) + "</b>. It waits for the owner's approval.\nMade by " + esc(S.user || "");
+      "\n" + (ex ? hlAt(ex) + ", please collect " : "Collect ") + "<b>" + money(hlNeed(h, val)) + "</b>. It goes only when he pays, or by a hard approval.\nMade by " + esc(S.user || "");
   }
   function hlTellMade(no, client, val, h) { var t = hlMadeText(no, client, val, h); if (t) api("tgSend", { bot: "TG_REMIND", text: t }, 30000).catch(function () { }); return !!t; }
   /* the executive's follow-up when it is approved: none when he approved it himself, or when one for this client is still open */
@@ -33619,6 +33622,124 @@ function viewCatalogue() {
   }
   try { hlPdfHook(); document.addEventListener("load", hlPdfHook, true); document.addEventListener("DOMContentLoaded", hlPdfHook); } catch (eHp) { }
   /* ==EW-HEALTH:END== */
+  /* what the shared block below needs from this app */
+  var HARD_AT = "Client health";
+  function hardPut(action, target, d) { return auditFact(action, target, d); }
+  /* ==EW-HARD:START== */
+  /* ===== HARD APPROVAL  (28 Dec 2026) =====
+     HIS WORDS: "make a provision to hard approve with twice pin that challan approval even if payment pending as per standard rules,
+     make provision to mention on challan that it's hard approved as payment pending from last that days, so that material sending
+     don't be completely stopped, just to control the things and will completely stop after some days"; "Admin and executive both can
+     hard approve, so that they will know what is status of client"; "Executive can view and approve their client only".
+     MEASURED that day: 131 of 181 rated accounts are past the standard rules, so this is the everyday way out, not a rare one.
+     Before it, one PIN held since the morning passed such a challan, and closing the PIN sheet and pressing Pass again skipped the warning.
+     - The PIN is typed in two boxes, every time. The held PIN is never used and what is typed here is never held.
+     - The mark is one audit row, challan:hard. NOT credit:override: the server sends that kind to admins alone, so the godown's print
+       would not have carried the line. No money is in it, because every phone receives it.
+     - Written before the server is asked, so a phone closed at that moment cannot send the material without the mark. A refusal, or a
+       later ordinary pass, writes the row that takes it off.
+     - hard:allow is the owner's switch: allowed, allowed up to a date, or stopped. THE SAME IN THE CRM AND THE CHALLAN APP. */
+  var _hardM = null;
+  function hardMap() {
+    var au = (S.data && S.data.audit) || [];
+    if (_hardM && _hardM.src === au && _hardM.n === au.length) return _hardM;
+    var m = {}, sw = null;
+    au.forEach(function (a) {
+      if (!a || (a.action !== "challan:hard" && a.action !== "hard:allow")) return;
+      var d = null; try { d = JSON.parse(a.detail || "{}"); } catch (e) { return; } if (!d) return;
+      var at = String(a.createdAt || "");
+      if (a.action === "hard:allow") { if (!sw || at >= sw.at) sw = { at: at, by: String(a.actor || ""), on: Number(d.on) === 1, till: String(d.till || "") }; return; }
+      var k = String(d.ch || ""); if (k && (!m[k] || at >= m[k].at)) m[k] = Object.assign({}, d, { at: at, by: String(d.by || a.actor || "") });
+    });
+    return (_hardM = { src: au, n: au.length, m: m, sw: sw });
+  }
+  /* the mark a challan carries: only once it has been passed, and only while the newest row still says so */
+  function hardOf(c) {
+    var f = c && c.id ? hardMap().m[String(c.id)] : null;
+    return f && !f.off && !/^(draft|cancelled)$/i.test(String(c.status || "Draft")) ? f : null;
+  }
+  function hardSw() {
+    var s = hardMap().sw; if (!s) return { on: true, till: "", at: "", by: "" };
+    return { on: s.on && !(s.till && today() > s.till), till: s.till, at: s.at, by: s.by };
+  }
+  function hardOwn(name) { var x = dkey(hlExec(name)); return !!x && x === dkey(S.user); }
+  /* an admin any client; an executive his own, and never one the owner has blocked */
+  function hardCan(c) { return !!c && (roleIs("admin") || (roleIs("sales") && hardOwn(c.customerName) && !blkOf(c.id))); }
+  /* the days: from the date of his oldest unpaid delivery to today. The published figure can be up to a week old, so the days since are
+     added. A balance from the old books has no date; it is counted as 120, and the plus says "or more". */
+  function hardAge(h) {
+    if (!h || !(h.o > 0)) return { d: 0, plus: 0 };
+    var old = 0, g = 0; Object.keys(h.y || {}).forEach(function (k) { if (Number((h.y[k] || [])[1]) > 500) old = 1; });
+    if (h.at && !(old && h.o === 120)) { var a = new Date(h.at), b = new Date(); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); g = Math.max(0, Math.round((b - a) / 864e5)) || 0; }
+    return { d: h.o + g, plus: old, g: g };
+  }
+  /* the challans the money is pending against, their days brought up to today as well */
+  function hardBills(h) { var g = hardAge(h).g || 0; return blkBills({ bills: (h.u || []).map(function (x) { return [x[0], x[1], x[2], x[3] ? x[3] + g : 0]; }), more: h.m }); }
+  function hardWhy(f) { return f.days > 0 ? "payment pending for " + f.days + (f.plus ? "+" : "") + (f.days === 1 ? " day" : " days") : "past his credit limit"; }
+  function hardSay(f) { return "HARD APPROVED by " + f.by + " on " + hlDay(f.day) + " - " + hardWhy(f); }
+  function hardPill(c) {
+    var f = hardOf(c); return f ? ' <span class="pill" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;white-space:normal" title="' + esc(hardSay(f)) + '">Hard approved &middot; ' + esc(hardWhy(f)) + '</span>' : "";
+  }
+  function hardCap(c) { var f = hardOf(c); return f ? "\n" + hardSay(f) : ""; }
+  /* the two boxes, or in one sentence why they are not there */
+  function hardBox(c, h, vb) {
+    var bx = function (t, b) { return '<div style="border:2px solid ' + b + ';border-radius:12px;padding:12px;margin:12px 0 6px;background:#fffbeb">' + t + '</div>'; }, sw = hardSw(), ex = hlExec(c.customerName);
+    if (!sw.on) return bx('<b style="color:#991b1b">Hard approval is stopped.</b><div style="font-size:13.5px;margin-top:3px">This challan can go only after his payment comes.' + (roleIs("admin") ? ' An admin can allow it again on the ' + HARD_AT + ' screen.' : '') + '</div>', '#fca5a5');
+    if (!hardCan(c)) return bx('<b style="color:#991b1b">This needs a hard approval.</b><div style="font-size:13.5px;margin-top:3px">Only ' + (ex ? esc(ex) + ', his executive, or an admin' : 'an admin') + ' can do it. It stays in the queue.</div>', '#fca5a5');
+    var a = hardAge(h), f = { by: S.user || "", day: today(), days: a.d, plus: a.plus }, id = esc(String(c.id)),
+      pin = function (n, l) { return '<div style="flex:1 1 130px;min-width:0"><label for="' + n + '">' + l + '</label><input id="' + n + '" type="password" inputmode="numeric" autocomplete="off" style="width:100%;min-height:46px;font-size:18px;letter-spacing:.3em;text-align:center" placeholder="••••"/></div>'; };
+    return bx('<div style="font-weight:800;font-size:15.5px;color:#92400e">Hard approve</div><div style="font-size:13px;color:#475569;margin:2px 0 6px">Material goes though payment is pending. The challan will say:</div>' +
+      '<div style="font-size:13px;font-weight:700;color:#7c2d12;background:#fde68a;border-radius:8px;padding:7px 9px">' + esc(hardSay(f)) + '</div>' +
+      '<label for="hard_note">Your note' + (vb ? ' (needed)' : '') + '</label><input id="hard_note" maxlength="160" placeholder="e.g. he pays 1 lakh on Monday"/>' +
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">' + pin("hard_p1", "Your PIN") + pin("hard_p2", "Your PIN again") + '</div>' +
+      '<div id="hard_err" role="alert" style="color:#b91c1c;font-size:13px;font-weight:700;min-height:20px;margin-top:4px"></div>' +
+      '<button class="btn" data-act="hard-go" data-id="' + id + '" style="width:100%;min-height:46px;background:#b45309;border-color:#b45309;color:#fff">' + (String(c.status) === "Approved" ? 'Hard approve and dispatch' : 'Hard approve') + '</button>', '#f59e0b');
+  }
+  /* what was typed: { pin, note }, or null with the reason said under the boxes. The PIN goes to the caller and nowhere else. */
+  function hardRead(c, vb) {
+    var g = function (n) { var e = document.getElementById(n); return e ? String(e.value || "").trim() : ""; }, a = g("hard_p1"), b = g("hard_p2"), note = g("hard_note"), clr = false, m = "";
+    if (!hardSw().on) m = "Hard approval is stopped.";
+    else if (!hardCan(c)) m = "Only his executive or an admin can hard approve this one.";
+    else if (vb && !note) m = "Write one line why first.";
+    else if (!a || !b) m = "Type your PIN in both boxes.";
+    else if (a !== b) { m = "The two PINs are not the same. Type both again."; clr = true; }
+    if (!m) return { pin: a, note: note };
+    var e = document.getElementById("hard_err"); if (e) e.textContent = m; else toast(m);
+    if (clr) ["hard_p1", "hard_p2"].forEach(function (n, i) { var x = document.getElementById(n); if (x) { x.value = ""; if (!i) x.focus(); } });
+    return null;
+  }
+  /* the mark goes down first; the answer decides whether it stays. ok = landed, or no answer came and it may have; no = refused */
+  function hardStart(c, h, done) {
+    var a = hardAge(h), said = 0, f = { ch: String(c.id), no: String(c.challanNo || ""), client: String(c.customerName || ""), days: a.d, plus: a.plus, day: today(), by: S.user || "" };
+    hardPut("challan:hard", f.no || f.ch, f);
+    return { f: f, ok: function () { if (said++) return; try { if (done) done(); } catch (e) { } }, no: function (m) { if (said++) return; hardPut("challan:hard", f.no || f.ch, Object.assign({}, f, { off: 1, why: "not approved: " + String(m || "refused").slice(0, 120) })); } };
+  }
+  /* passed the ordinary way after all (he paid, or it was edited): an earlier mark must not print */
+  function hardClear(c) { var f = hardMap().m[String(c.id)]; if (f && !f.off) hardPut("challan:hard", f.no || f.ch, { ch: f.ch, no: f.no, client: f.client, off: 1, why: "passed within his credit" }); }
+  /* one amber line on the paper, as wide as the sheet, the letters no bigger than fit. Returns the height it took */
+  function hardPdf(doc, F, f, x, y, w, sz) {
+    var t = String(hardSay(f)).replace(/[^\x20-\x7e]/g, " "), s = sz; F("bold"); doc.setFontSize(s); while (s > 5 && doc.getTextWidth(t) > w - 4) doc.setFontSize(s -= 0.25);
+    var hh = sz * 0.62; doc.setFillColor(253, 230, 138); doc.rect(x, y, w, hh, "F"); doc.setTextColor(124, 45, 18); doc.text(t, x + 2, y + hh * 0.7); return hh;
+  }
+  /* the owner's switch */
+  function hardCard() {
+    if (!roleIs("admin")) return "";
+    var s = hardSw(), bt = function (a, t, r) { return '<button class="btn sm" data-act="' + a + '" style="min-height:44px;' + (r ? 'background:#b91c1c;border-color:#b91c1c;color:#fff' : 'background:#fff;border:1px solid #94a3b8;color:#0f172a') + '">' + t + '</button>'; };
+    return '<div class="card" style="padding:11px 13px;border-left:5px solid ' + (s.on ? '#f59e0b' : '#b91c1c') + '"><div style="font-weight:800;font-size:14.5px">Hard approval is ' + (s.on ? '<span style="color:#b45309">allowed' + (s.till ? ' up to ' + hlDay(s.till) : '') + '</span>' : '<span style="color:#b91c1c">stopped</span>') + '</div>' +
+      '<div style="font-size:13px;color:#475569;margin-top:3px">' + (s.on ? 'A challan past the credit rules can go when an admin, or the client&rsquo;s own executive, types his PIN twice. When you stop it, such a challan waits for the payment.' : 'A challan past the credit rules waits for the payment. Nobody can pass it.') + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px">' + (s.on ? bt("hard-off", "Stop now", 1) : bt("hard-on", "Allow again")) +
+      '<div style="flex:1 1 150px;min-width:0"><label for="hard_till" style="margin:0">Allow up to</label><input id="hard_till" type="date" min="' + today() + '" value="' + esc(s.on ? s.till : "") + '" style="min-height:44px"/></div>' + bt("hard-till", "Set date") + '</div>' +
+      (s.at ? '<div style="font-size:12.5px;color:#475569;margin-top:6px">Last changed by ' + esc(s.by || "?") + ' on ' + hlDay(s.at) + '</div>' : '') + '</div>';
+  }
+  function hardSet(act) {
+    if (!roleIs("admin")) { toast("Only an admin can change this."); return false; }
+    var e = document.getElementById("hard_till"), d = act === "hard-till" ? String((e && e.value) || "") : "";
+    if (act === "hard-till" && !(/^\d{4}-\d{2}-\d{2}$/.test(d) && d >= today())) { toast("Pick the last day it is allowed."); return false; }
+    hardPut("hard:allow", "firm", { on: act === "hard-off" ? 0 : 1, till: d });
+    toast(act === "hard-off" ? "Hard approval is stopped. A challan past the credit rules now waits for the payment." : d ? "Hard approval is allowed up to " + hlDay(d) + ", then it stops by itself." : "Hard approval is allowed.");
+    return true;
+  }
+  /* ==EW-HARD:END== */
   /* ==EW-CHNO:START== */
   /* ===== CH 642, WITH ITS DATE AND TIME ABOVE IT  (27 Dec 2026) =====
      HIS WORDS: "we can merge these 2, challan no itself is serial no, for return just add RET with challan no. Use date and time above
@@ -33918,6 +34039,17 @@ function viewCatalogue() {
     toast("Blocked. " + (ex || "The executive") + " sees that " + money(need) + " is needed, and against which challans.");
   }
   var _cst = null;
+  function hardH(g) { return g.health && g.health.o ? g.health : { o: g.ag.oldest >= 99999 ? 120 : g.ag.oldest || 0, y: g.ag.oldest >= 99999 ? { old: [0, g.ag.due] } : null }; }   /* 6.9.1220 - the days on the paper: the rating's own oldest bill, else his ageing */
+  function hardVb(g) { return !!(g.health && g.health.r === "D" && !g.health.x); }
+  function hardSheet(g, ch) {   /* 6.9.1220 - payment pending: his status first, then the PIN twice. The admin may block it instead */
+    var h = g.health, adm = roleIs("admin"), need = Math.round((h && h.f) || g.ag.overdue || 0), dr = chStatus(ch) === "Draft";
+    return '<h2>' + (hardVb(g) ? 'Client health: Very Bad' : 'Payment pending') + ' &mdash; ' + esc(g.name) + '</h2><p class="sub">' + esc(String(ch.challanNo || "")) + (ch.site ? ' &middot; ' + esc(ch.site) : '') + '</p>' + creditGateHtml(h ? Object.assign({}, g, { health: Object.assign({}, h, { o: hardAge(h).d }) }) : g, ch) +
+      (h && h.u && h.u.length ? '<div style="font-weight:800;font-size:13.5px;margin:12px 0 5px">Payment is pending against</div>' + hardBills(h) : '') +
+      (g.rcpt && !adm ? '<div style="margin-top:10px;padding:9px 11px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-weight:700">A signed receipt is pending too. Upload it first, or ask an admin.</div>' : hardBox(ch, hardH(g), hardVb(g))) +
+      (adm && dr ? '<div style="border-top:1px solid #cbd5e1;margin-top:12px"><label>Or block it. Payment needed to unblock (Rs)</label><input id="cst_need" inputmode="numeric" value="' + esc(String(need || "")) + '"/><div id="cst_err" style="color:#b91c1c;font-size:13px;min-height:18px"></div>' +
+        '<div class="meta" style="font-size:12.5px">Block: his executive sees the payment needed and the challans, with a page to show the client. The note goes to him too.</div></div>' : '') +
+      '<div class="foot" style="flex-wrap:wrap"><button class="btn ghost" data-act="close">Decide later</button>' + (adm && dr ? '<button class="btn ghost" data-act="cst-block" style="color:#b91c1c;border-color:#b91c1c">Block it</button>' : '') + '</div>';
+  }
   function creditSheet(g, ch, warn) {   /* the owner's sheet: the figures, then Approve or Block */
     var h = g.health, vb = !!(h && h.r === "D" && !h.x), need = _cst && _cst.need != null ? _cst.need : Math.round((h && h.f) || g.ag.overdue || 0);
     return '<h2>' + (vb ? 'Client health: Very Bad' : 'Credit stop') + ' &mdash; ' + esc(g.name) + '</h2><p class="sub">' + esc(String(ch.challanNo || "")) + (ch.site ? ' &middot; ' + esc(ch.site) : '') + '</p>' + creditGateHtml(g, ch) +
@@ -34003,7 +34135,7 @@ function viewCatalogue() {
     var all = hlAll().filter(function (h) { return seesAllClients() || isMineClient(h.key); });
     S.sc = S.sc || {}; var f = S.sc.hlF || "D", n = function (r) { return all.filter(function (h) { return h.r === r; }); };
     var sum = function (L) { return L.reduce(function (a, h) { return a + h.d; }, 0); };
-    var h = _bk + '<div class="cards" style="margin-bottom:4px">' + ["D", "C", "B", "A"].map(function (r) { var L = n(r);
+    var h = _bk + hardCard() + '<div class="cards" style="margin-bottom:4px">' + ["D", "C", "B", "A"].map(function (r) { var L = n(r);
       return '<div class="stat ' + (r === "D" && L.length ? "alert" : "") + '" data-act="hl-f" data-k="' + r + '" style="cursor:pointer' + (f === r ? ';outline:2px solid #0f766e' : '') + '"><div class="n">' + L.length + '</div><div class="l">' + HL_WORD[r] + ' &middot; ' + money(sum(L)) + '</div></div>'; }).join("") + '</div>' +
       '<div class="meta" style="font-size:12.5px;margin:4px 0 8px"><b>Very Bad</b>: a client with ' + money(HL_RULE.client.amt) + ' or more older than ' + HL_RULE.client.days + ' days; a builder or architect with ' + money(HL_RULE.trade.amt) + ' or more older than ' + HL_RULE.trade.days + ' days. A builder and all his sites are one account. Tap a name for his card.</div>';
     var L = n(f);
@@ -37569,7 +37701,7 @@ function viewCatalogue() {
         manualNoCell(c, true) +
         ' <span class="pill ' + cls + '">' + esc(st) + '</span>' +
         /* v6.9.387 - why the Dispatch button is not there */
-        chArrivedPill(c) +
+        chArrivedPill(c) + hardPill(c) +
         /* v6.9.351 - "compact a little challan tab also". ONE PILL FEWER ON THE BUSIEST CARDS.
            "in hisab" cannot happen without the receipt being in - canAddToHisab requires
            receiptReceived = Y - so on a stamped challan "receipt in" is a pill that tells him
@@ -43609,6 +43741,7 @@ function viewCatalogue() {
     /* 6.9.834 - HIS WORDS: "if receipt of any client is pending from more than 5 days and godown is making new
        challan, remind them that earlier receipt pending; more than 10 days, block that account and ask him to
        upload previous receiving first. Modern Plumbing Solution is exempted." */
+    var _pay = reasons.length;   /* 6.9.1220 - so far they are about his payment: those need the hard approval. A signed receipt that is pending is not one */
     var paper = receiptPending(name, ch.id);
     if (paper.n && !paper.exempt) {
       if (paper.age > RCPT_BLOCK_DAYS && rcptBlockOn()) reasons.push("a signed receipt is " + paper.age + " days overdue on " + plural(paper.n, "earlier delivery") + " - upload that receiving first");
@@ -43618,7 +43751,7 @@ function viewCatalogue() {
     return {
       name: name, limit: t.limit, days: t.days, ag: ag, road: road, now: now,
       exposure: exposure, over: Math.max(0, exposure - t.limit), grp: _gl > 0 ? { key: _gr.key, limit: _gl, x: _gx } : null,
-      reasons: reasons, warns: warns, paper: paper, stop: reasons.length > 0, health: _hl
+      reasons: reasons, warns: warns, paper: paper, stop: reasons.length > 0, health: _hl, pay: _pay > 0, rcpt: reasons.length > _pay
     };
   }
   /* Written as a statement of account, not a warning, because a man about to release sixty
@@ -60166,7 +60299,9 @@ function viewCatalogue() {
      Two copies of a path that releases material is two chances for them to disagree about what
      "passed" means. Everything the handler checks first - role, arrived, in flight, the credit
      gate - stays in the handler: this is the move, and only the move. */
-  function doPass(pc, ppin) {
+  function doPass(pc, ppin, hard) {
+    /* 6.9.1220 - the last door, the same as the Challan app's: past the credit rules nothing goes round the hard approval */
+    if (!hard) { if (creditGate(pc).pay) { toast("Payment is pending: " + (pc.challanNo || "this challan") + " needs a hard approval."); return; } hardClear(pc); }
     var pPrev = pc.status, pPrevBy = pc.approvedBy || "";
     pc.status = "Dispatched"; pc.approvedBy = S.user;
     toast("Passed and dispatched.");
@@ -60180,6 +60315,7 @@ function viewCatalogue() {
          tap would fail against it in silence, writing a "Wrong PIN" audit row each time.
          Forget it, so the next tap asks again. */
       if (/pin/i.test(String(msg || ""))) passPinClear();
+      if (hard) hard.no(msg);
       S.chMoving[pc.id] = false; pDone(); toast(msg || "Could not pass it \u2014 reverted."); render();
     };
     var pHalf = function (msg) {
@@ -60213,7 +60349,7 @@ function viewCatalogue() {
        what decides, not a version number we would have to keep in step. */
     api("challanMove", { id: pc.id, to: "Approved", approvePin: ppin, andDispatch: 1, noTg: 1 }).then(function (r1) {
       if (!r1 || !r1.ok) { pBack(r1 && r1.error); return; }
-      pc.approvedBy = r1.by || S.user;
+      pc.approvedBy = r1.by || S.user; if (hard) hard.ok();
       chMoveRemember(pc.id, "Approved", r1.by || S.user);
       if (String(r1.status || "") === "Dispatched") {
         /* the server did both. Everything below that follows a successful dispatch, once. */
@@ -60223,7 +60359,7 @@ function viewCatalogue() {
         tgSentFlag(pc.id, true);
         return sendChallanPdf(pc, "TG_DISPATCH",
           "<b>DISPATCH: " + pc.challanNo + "</b>\n" + pc.customerName +
-          (pc.driver ? "\nDriver: " + pc.driver : "") +
+          (pc.driver ? "\nDriver: " + pc.driver : "") + esc(hardCap(pc)) +
           "\nPassed by <b>" + (pc.approvedBy || S.user) + "</b>", pc.approvedBy || S.user)
           .then(function (tg) {
             /* v6.9.474 - a failed send RELEASES the flag, so the next tap really sends */
@@ -60240,7 +60376,7 @@ function viewCatalogue() {
         tgSentFlag(pc.id, true);
         sendChallanPdf(pc, "TG_DISPATCH",
           "<b>DISPATCH: " + pc.challanNo + "</b>\n" + pc.customerName +
-          (pc.driver ? "\nDriver: " + pc.driver : "") +
+          (pc.driver ? "\nDriver: " + pc.driver : "") + esc(hardCap(pc)) +
           "\nPassed by <b>" + (pc.approvedBy || S.user) + "</b>", pc.approvedBy || S.user)
           .then(function (tg) {
             if (!tg || !tg.ok) { tgSentFlag(pc.id, false); toast("Dispatched \u2014 the dispatch group was NOT told. Press Send to the group on the challan."); }
@@ -60251,7 +60387,7 @@ function viewCatalogue() {
       /* No answer at all. The row STAYS moved and he is told plainly not to do it twice -
          the same rule as v6.9.312: a deadline is a fact about how long WE waited, not about
          what the server did. */
-      S.chMoving[pc.id] = false; pDone();
+      S.chMoving[pc.id] = false; pDone(); if (hard) hard.ok();
       chMoveRemember(pc.id, "Dispatched", S.user);
       toast("Sent, but the server did not answer in time. It may already be done \u2014 do NOT " +
             "do it again. The next refresh will show the truth.");
@@ -60260,7 +60396,8 @@ function viewCatalogue() {
   }
   /* and the single move - Approved on its own (no button draws it since v6.9.337, kept for a
      caller that still asks) or Dispatched from a challan already sitting at Approved. */
-  function doMove(ch2, to, pin) {
+  function doMove(ch2, to, pin, hard) {
+    if (!hard && !hardOf(ch2)) { if (creditGate(ch2).pay) { toast("Payment is pending: " + (ch2.challanNo || "this challan") + " needs a hard approval."); return; } if (to === "Approved") hardClear(ch2); }   /* 6.9.1220 */
     /* SNAPPY: flip the status and redraw INSTANTLY so approving many challans feels immediate.
        The server still validates the PIN in the background; if it refuses, we revert the row
        and tell the user. No quietSync round-trip on success - the local state already matches. */
@@ -60292,10 +60429,12 @@ function viewCatalogue() {
       ch2.status = prevStatus; ch2.approvedBy = prevBy;
       chMoveForget(ch2.id);              /* the server said no - nothing to re-apply */
       if (/pin/i.test(String(msg || ""))) passPinClear();   /* v6.9.447 - a refused PIN is forgotten */
+      if (hard) hard.no(msg);
       toast(msg || ("Could not " + (to === "Approved" ? "approve" : "dispatch") + " - reverted."));
       render();
     };
     var unsure = function () {
+      if (hard) hard.ok();
       chMoveRemember(ch2.id, to, S.user); /* keep it: the server may well have done it */
       toast((to === "Approved" ? "Approval" : "Dispatch") + " sent, but the server did not " +
             "answer in time. It may already be done \u2014 do NOT do it again. The next " +
@@ -60306,6 +60445,7 @@ function viewCatalogue() {
     api("challanMove", { id: ch2.id, to: to, approvePin: pin }).then(function (r) {
       S.chMoving[ch2.id] = false; _mdone();
       if (!r || !r.ok) { revert(r && r.error); return; }
+      if (hard) hard.ok();
       /* v6.9.292 - the server has confirmed it. Remember it, so a teamGet answering from a
          copy taken before this write cannot put the row back to Draft and make him type his
          PIN again for material already released. */
@@ -60322,7 +60462,7 @@ function viewCatalogue() {
       tgSentFlag(ch2.id, true);
       sendChallanPdf(ch2, "TG_DISPATCH",
         "<b>DISPATCH: " + ch2.challanNo + "</b>\n" + ch2.customerName +
-        (ch2.driver ? "\nDriver: " + ch2.driver : "") +
+        (ch2.driver ? "\nDriver: " + ch2.driver : "") + esc(hardCap(ch2)) +
         "\nApproved by <b>" + (ch2.approvedBy || r.by) + "</b>", ch2.approvedBy || r.by)
         .then(function (tg) {
           if (tg && tg.ok) { toast("Sent to dispatch bot."); }
@@ -61038,7 +61178,7 @@ function viewCatalogue() {
   }
   /* the override, written once and the same way from both doors - it used to be typed out
      twice with a hand-minted id; mintId carries the per-session counter (t_mintid.js) */
-  function creditOverrideRow(g, ch) {
+  function creditOverrideRow(g, ch, hard) {
     try { var _hf = g.health && hlFollow(String(ch.challanNo || ""), ch.customerName, g.now, g.health); if (_hf) { _hf.id = ""; save("followups", _hf, true); } } catch (eHf) { }   /* 6.9.1213 - his executive collects */
     save("audit", {
       id: mintId("C"),
@@ -61048,7 +61188,7 @@ function viewCatalogue() {
         due: Math.round(g.ag.due), onRoad: Math.round(g.road),
         challan: Math.round(g.now), exposure: Math.round(g.exposure),
         limit: g.limit, days: g.days, oldest: g.ag.oldest,
-        overdue: Math.round(g.ag.overdue), why: g.reasons.join(" + "), health: g.health ? g.health.r + g.health.s : "", note: g.why2 || ""
+        overdue: Math.round(g.ag.overdue), why: g.reasons.join(" + "), health: g.health ? g.health.r + g.health.s : "", note: g.why2 || "", hard: hard ? 1 : 0
       }), ip: ""
     }, true);
   }
@@ -61063,6 +61203,9 @@ function viewCatalogue() {
      The 6.9.553 rule (owes over a lakh or money older than six months -> his executive or an admin)
      stands beside this: accounts passes what is easy AND within the limit; everything else comes up. */
   function askCreditStop(g, ch) {
+    /* 6.9.1220 - payment pending: everybody sees the same status; the two PIN boxes are there for an admin, and for an executive on his own client.
+       Answers false, or { pin, hard } for the pass to use once. */
+    if (g.pay) return new Promise(function (res) { if (_cst) { var o = _cst; _cst = null; o.res(false); } _cst = { g: g, ch: ch, res: res }; S.modal = hardSheet(g, ch); render(); });
     if (!roleIs("admin")) {
       return askSheet({
         title: 'Credit stop — ' + esc(g.name),
@@ -75349,7 +75492,7 @@ function viewCatalogue() {
       toast("Sending to the dispatch group...");
       sendChallanPdf(_tc, "TG_DISPATCH",
         "<b>DISPATCH: " + _tc.challanNo + "</b>\n" + _tc.customerName +
-        (_tc.driver ? "\nDriver: " + _tc.driver : "") +
+        (_tc.driver ? "\nDriver: " + _tc.driver : "") + esc(hardCap(_tc)) +
         "\nPassed by <b>" + (_tc.approvedBy || S.user) + "</b>", _tc.approvedBy || S.user)
         .then(function (tg) {
           if (tg && tg.ok) { toast("On the dispatch group."); quietSync(); }
@@ -78043,9 +78186,18 @@ function viewCatalogue() {
       return;
     }
     if (act === "sc-pick") { S.sc = S.sc || {}; S.sc.exec = t.getAttribute("data-n"); render(); return; }
+    if (act === "hard-off" || act === "hard-on" || act === "hard-till") { if (hardSet(act)) render(); return; }
+    if (act === "hard-go") {   /* 6.9.1220 */
+      if (!_cst || !_cst.g.pay || String(_cst.ch.id) !== String(t.getAttribute("data-id"))) return;
+      if (_cst.g.rcpt && !roleIs("admin")) return;
+      var _hq = _cst, _hin = hardRead(_hq.ch, hardVb(_hq.g)); if (!_hin) return;
+      _cst = null; S.modal = null; render(); _hq.g.why2 = _hin.note;
+      _hq.res({ pin: _hin.pin, hard: hardStart(_hq.ch, hardH(_hq.g), function () { creditOverrideRow(_hq.g, _hq.ch, 1); }) }); return;
+    }
     if (act === "cst-go" || act === "cst-block") {
-      if (!_cst || !roleIs("admin")) return;
-      var _cg = _cst.g, _cc2 = _cst.ch; _cst.note = String(val("cst_note") || "").trim(); _cst.need = Math.round(Number(String(val("cst_need") || "").replace(/[^0-9.]/g, "")) || 0);
+      if (!_cst || !roleIs("admin") || (act === "cst-go" && _cst.g.pay)) return;
+      if (act === "cst-block" && _cst.g.pay && !(Number(String(val("cst_need") || "").replace(/[^0-9.]/g, "")) > 0)) { var _ce = el("cst_err"); if (_ce) _ce.textContent = "Type the payment needed first."; return; }   /* the note and the boxes stay as typed */
+      var _cg = _cst.g, _cc2 = _cst.ch; _cst.note = String(val("cst_note") || val("hard_note") || "").trim(); _cst.need = Math.round(Number(String(val("cst_need") || "").replace(/[^0-9.]/g, "")) || 0);
       if (act === "cst-go" && _cg.health && _cg.health.r === "D" && !_cg.health.x && !_cst.note) { S.modal = creditSheet(_cg, _cc2, "Write one line why before you approve, or press Block it."); render(); return; }
       if (act === "cst-block" && !(_cst.need > 0)) { S.modal = creditSheet(_cg, _cc2, "Type the payment needed first."); render(); return; }
       var _cs = _cst; _cst = null; S.modal = null; render();
@@ -85504,6 +85656,10 @@ function viewCatalogue() {
            own name before the pass runs, exactly as the dialog's OK was. */
         askCreditStop(pg, pc).then(function (yes) {
           if (!yes) { if (!blkOf(pc.id)) toast("Held. Nothing was passed."); return; }
+          if (yes.hard) {   /* 6.9.1220 - with the PIN just typed twice, never the held one */
+            if (chArrived(pc) || S.chMoving[id]) { yes.hard.no("it had already moved"); toast("Still saving " + pc.challanNo + " \u2014 one moment."); return; }
+            doPass(pc, yes.pin, yes.hard); return;
+          }
           creditOverrideRow(pg, pc);
           goPass();
         });
@@ -85607,12 +85763,13 @@ function viewCatalogue() {
           if (!passPinHave()) { _passAsk = String(id || ""); _passAskAct = (to === "Approved" ? "ch-approve" : "ch-dispatch"); S.modal = sheetPassPin(ch2, _passAskAct); render(); return; }
           doMove(ch2, to, passPinGet());
         };
-        if (to === "Approved") {
+        if (to === "Approved" || !hardOf(ch2)) {   /* 6.9.1220 - and a dispatch: one passed before the rule, or whose credit ran out since */
           var cgate = creditGate(ch2);
-          if (cgate.stop) {
+          if (to === "Approved" ? cgate.stop : cgate.pay) {
             /* v6.9.448 - the same sheet as the pass's; see askCreditStop */
             askCreditStop(cgate, ch2).then(function (yes) {
               if (!yes) { if (!blkOf(ch2.id)) toast("Held. Nothing was approved."); return; }
+              if (yes.hard) { if (S.chMoving[id]) { yes.hard.no("it had already moved"); return; } doMove(ch2, to, yes.pin, yes.hard); return; }
               creditOverrideRow(cgate, ch2);
               goMove();
             });
@@ -85647,7 +85804,7 @@ function viewCatalogue() {
         else if (to === "Dispatched") {
           sendChallanPdf(ch2, "TG_DISPATCH",
             "<b>DISPATCH: " + ch2.challanNo + "</b>\n" + ch2.customerName +
-            (ch2.driver ? "\nDriver: " + ch2.driver : "") +
+            (ch2.driver ? "\nDriver: " + ch2.driver : "") + esc(hardCap(ch2)) +
             "\nApproved by <b>" + (ch2.approvedBy || "-") + "</b>", ch2.approvedBy || "")
             .then(function (tg) { toast(tg && tg.ok ? "Sent to dispatch bot." : "Dispatch send failed."); });
         }
