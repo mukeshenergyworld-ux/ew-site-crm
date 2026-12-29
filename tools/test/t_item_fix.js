@@ -28,7 +28,7 @@ var qa = new Function(fn("itemQtyApply") + fn("itemsGross") + " return { q: item
 var q1 = qa.q(c, 0, 5, "", "M", "d"), q2 = qa.q({ itemsJson: JSON.stringify(q1) }, 0, 3, "", "M", "e");
 H.ok("quantity only: same product, rate and discount; the first quantity is remembered", q1[0].qty === 5 && q1[0].rate === 80300 && q1[0].disc === 45 && q1[0].qwas.qty === 2 && q2[0].qty === 3 && q2[0].qwas.qty === 2);
 H.ok("no quantity typed: refused", qa.q(c, 0, 0, "", "M", "d") === null && qa.g(q1) === 5 * 80300 + 2 * 23600);
-H.ok("finalise sheet: Change on every line, owner only; the item can be taken off, after a yes", /_dEd && !x\.job \? ' <button class="btn sm ghost" data-act="hsb-item"/.test(js) && /act === "hsb-item"\) \{\s*if \(!roleIs\("admin"\)\)/.test(js) && /act === "hsb-item-off"\) \{\s*if \(!roleIs\("admin"\)\)/.test(js) && /askSheet\(\{ title: "Take this item off\?"/.test(js));
+H.ok("finalise sheet: Change on every line, owner only; the item can be taken off, after a yes", /_dEd && !x\.job \? '<div[^>]*><button class="btn sm ghost" data-act="hsb-item"/.test(js) && /act === "hsb-item"\) \{\s*if \(!roleIs\("admin"\)\)/.test(js) && /act === "hsb-item-off"\) \{\s*if \(!roleIs\("admin"\)\)/.test(js) && /askSheet\(\{ title: "Take this item off\?"/.test(js));
 /* 6.9.1191 - "its not working": the pump's name has a line break; the box gives it back without */
 var PR = [{ code: "93013371", label: "93013371 - Grundfos SCALA 2: VFD based\n \u2600 Constant Pressure" }, { code: "93013371T", label: "93013371T - Grundfos SCALA 2 Twin" }, { code: "X - 1", label: "X - 1 - Odd code" }];
 var PP = new Function("PRODUCTS", "codeNow", fn("prodPick") + fn("findProduct") + " return { p: prodPick, f: findProduct };")(PR, function (c) { return c; });
