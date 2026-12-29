@@ -1,0 +1,18 @@
+/* ==UserStyle==
+@name         Energy World - WhatsApp Web look
+@namespace    energyworld.co.in
+@version      1.0.0
+@description  Clean, readable font for WhatsApp Web (English + Hindi). Colours come from WhatsApp's own Light theme.
+==/UserStyle== */
+@-moz-document domain("web.whatsapp.com") {
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap');
+
+  /* One font everywhere: Noto Sans for English, Noto Sans Devanagari for Hindi names and messages */
+  body, body input, body textarea, body button,
+  body [contenteditable], body span, body div {
+    font-family: "Noto Sans", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif !important;
+    letter-spacing: 0 !important;
+  }
+  /* Slightly larger, calmer chat text */
+  body .copyable-text, body .selectable-text { font-size: 14.5px !important; line-height: 1.45 !important; }
+}
