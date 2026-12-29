@@ -34,6 +34,7 @@ node tools/test/t_partner_change1203.js || fail=1
 node tools/test/t_client_safe1204.js || fail=1
 node tools/test/t_health1206.js || fail=1
 node tools/test/t_hard1218.js || fail=1
+node tools/test/t_hard1221.js || fail=1
 node tools/test/t_old_first1207.js || fail=1
 node tools/test/t_stockorder.js || fail=1
 node tools/test/t_quote_sent.js || fail=1
