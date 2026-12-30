@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1229";   /* 6.9.1229 (30 Dec 2026) - a family code (TBV111xxA) in a description goes too. */ /* before: */   /* 6.9.1228 (30 Dec 2026) - one item, one code; the challan on screen and on paper are the same. */ /* before: */   /* 6.9.1227 (29 Dec 2026) - the October changes show their new price in the log. */ /* before: */   /* 6.9.1226 (29 Dec 2026) - price updates from Apple Books: review, approve with PIN, price change log. */ /* before: */   /* 6.9.1225 (29 Dec 2026) - a quote is not sent while an item is at Rs 0. */ /* before: */   /* 6.9.1224 (29 Dec 2026) - a quote line at Rs 0 takes the MRP once the price list has one. */ /* before: */   /* 6.9.1223 (29 Dec 2026) - tap a product's picture to add or change it, admin only. */ /* before: */   /* 6.9.1222 (29 Dec 2026) - one item at an old rate, with the PIN. */ /* before: */   /* 6.9.1221 (29 Dec 2026) - hard approval only when old dues past his days reach his limit. */ /* before: */   /* 6.9.1220 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1230";   /* 6.9.1230 (30 Dec 2026) - product pictures on every paper: whole, clear, centred. */ /* before: */   /* 6.9.1229 (30 Dec 2026) - a family code (TBV111xxA) in a description goes too. */ /* before: */   /* 6.9.1228 (30 Dec 2026) - one item, one code; the challan on screen and on paper are the same. */ /* before: */   /* 6.9.1227 (29 Dec 2026) - the October changes show their new price in the log. */ /* before: */   /* 6.9.1226 (29 Dec 2026) - price updates from Apple Books: review, approve with PIN, price change log. */ /* before: */   /* 6.9.1225 (29 Dec 2026) - a quote is not sent while an item is at Rs 0. */ /* before: */   /* 6.9.1224 (29 Dec 2026) - a quote line at Rs 0 takes the MRP once the price list has one. */ /* before: */   /* 6.9.1223 (29 Dec 2026) - tap a product's picture to add or change it, admin only. */ /* before: */   /* 6.9.1222 (29 Dec 2026) - one item at an old rate, with the PIN. */ /* before: */   /* 6.9.1221 (29 Dec 2026) - hard approval only when old dues past his days reach his limit. */ /* before: */   /* 6.9.1220 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -4738,6 +4738,7 @@ window.addEventListener("beforeunload", function (ev) {
   function catMergedOut(list) {
     var old = {};
     (list || []).forEach(function (p) { var c = String((p && p.code) || "").trim(); (p && p.was || []).forEach(function (o) { o = String(o || "").trim(); if (o && o !== c) old[o] = 1; }); });
+    itCat(list);   /* 6.9.1230 */
     if (!Object.keys(old).length) return list;
     return list.filter(function (p) { return !old[String((p && p.code) || "").trim()]; });
   }
@@ -4894,6 +4895,7 @@ window.addEventListener("beforeunload", function (ev) {
       label: (String(f.code || "").trim() ? String(f.code).trim() + " - " : "") + String(f.desc || "").trim()
     };
     if (hit >= 0) PRODUCTS[hit] = item; else PRODUCTS.push(item);
+    itCat(PRODUCTS);   /* 6.9.1230 */
     PRODLIST_HTML = null;
     bigSet(CAT_KEY, JSON.stringify({ v: CAT_V, at: at || Date.now(), items: PRODUCTS }));
     return item;
@@ -5460,7 +5462,7 @@ window.addEventListener("beforeunload", function (ev) {
     /* ---- search cuts straight through the shelves ---- */
     if (q) {
       var hits = PRODUCTS.filter(function (p) {
-        return (p.code + " " + p.desc + " " + p.family + " " + p.brand + " " + p.cat).toLowerCase().indexOf(q) >= 0;
+        return (p.code + " " + (p.raw || p.desc) + " " + p.family + " " + p.brand + " " + p.cat).toLowerCase().indexOf(q) >= 0;
       });
       if (!hits.length) return h + '<div class="empty">Nothing in the catalogue matches that.</div>';   /* v6.9.399 - English */
       var cap = S.pvMore || 60;
@@ -9970,7 +9972,7 @@ window.addEventListener("beforeunload", function (ev) {
     }
     return null;
   }
-  function chItems(ch) { try { return JSON.parse(ch.itemsJson || "[]"); } catch (e) { return []; } }
+  function chItems(ch) { try { return itClean(JSON.parse(ch.itemsJson || "[]")); } catch (e) { return []; } }
   /* ===== 6.9.702 / Service 2.0.0 - A BRAND THAT NEEDS SERVICE, AND COMMISSIONING DONE ON THE SERVICE APP =====
      HIS WORDS, 6 Oct 2026: "once a challan generated of serviceable items (I will mark in crm which brand
      required regular service which not), it will show commissioning pending in service app, once completed
@@ -18720,6 +18722,21 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     var k = own + "\u0002" + d; if (_itw[k] === undefined) _itw[k] = d.trim() === own ? "" : itStrip(d, own, itKnown);
     return _itw[k];
   }
+  /* 30 Dec 2026, his second look, on a proforma: "same here, 2 codes shown in item no 2. as we discussed to fix this for all". There are over a
+     hundred places that print an item's name; so the name is cleaned where it COMES IN - the price list (itCat), a saved quote or proforma
+     (itClean), a challan's priced lines (itDesc) - and every screen and paper after that has it clean. itDesc keeps the lines of the
+     description. The price list's own words stay in p.raw: Edit product shows and saves those. */
+  function itDesc(l, known) {
+    if (!l) return ""; var d = String(l.desc || ""), own = itCodeOf(l); if (!own || !d) return d; if (d.trim() === own) return "";
+    return d.split(/\r?\n/).map(function (t) { return /\d/.test(t) ? itStrip(t, own, known || itKnown) : t; }).filter(function (t, i, a) { return String(t).trim() || (a.length > 1 && i > 0 && i < a.length - 1 && a[i] === ""); }).join("\n").trim();
+  }
+  function itClean(L) { if (Array.isArray(L)) L.forEach(function (i) { if (i && i.code && i.desc) i.desc = itDesc(i) || i.brand || i.code; }); return L; }
+  function itCat(list) {
+    var K = {}; (list || []).forEach(function (p) { if (p && p.code) K[String(p.code).trim()] = 1; });
+    var kn = function (c) { return K[c] === 1; };
+    (list || []).forEach(function (p) { if (!p || !p.code) return; var w = p.raw || p.desc, c = itDesc({ code: p.code, desc: w }, kn); if (c !== String(w || "").trim()) { p.raw = w; p.desc = c || [p.brand, p.family].filter(Boolean).join(" ") || p.code; } });
+    return list;
+  }
   /* ==EW-ITWORDS:END== */
   function cdTag(l) {
     if (!l || l.job || l.lump) return "";
@@ -23604,7 +23621,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       (S.data.quotes || []).forEach(function (q) {
         if (String(q.client || "").trim().toLowerCase() !== cl) return;
         var its = [];
-        try { its = JSON.parse(q.items || "[]"); } catch (e) {}
+        try { its = itClean(JSON.parse(q.items || "[]")); } catch (e) {}
         its.forEach(function (i) {
           var rq = (i && i.rq) || {};
           for (var k in rq) if (k && !seen[k]) { seen[k] = 1; out.push(k); }
@@ -24083,7 +24100,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
   }
   /* each brand on the quote with the discount it was quoted at: [{b, d}] - the most common line discount of that brand */
   function qBrandDiscs(q) {
-    var its = []; try { its = JSON.parse(q.items || "[]"); } catch (e) { its = []; }
+    var its = []; try { its = itClean(JSON.parse(q.items || "[]")); } catch (e) { its = []; }
     var by = {}, order = [];
     its.forEach(function (i) {
       if (i.optional) return;
@@ -24657,7 +24674,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
      is one press away. */
   function presSummary(q) {
     var items = [];
-    try { items = JSON.parse(q.items || "[]"); } catch (e) { items = []; }
+    try { items = itClean(JSON.parse(q.items || "[]")); } catch (e) { items = []; }
     var live = items.filter(function (i) { return !i.optional; });
     var rooms = presRoomAgg(items).filter(function (r) { return r.room; });
     return {
@@ -24812,7 +24829,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       var bq = String(z.bq || "").trim().toLowerCase();
       if (bq) {
         var pHits = PRODUCTS.filter(function (p) {
-          return (String(p.code || "") + " " + String(p.desc || "") + " " + String(p.cat || "") + " " +
+          return (String(p.code || "") + " " + String(p.raw || p.desc || "") + " " + String(p.cat || "") + " " +
                   String(p.family || "") + " " + String(p.brand || "")).toLowerCase().indexOf(bq) > -1;
         });
         /* group the hits by the brand they will actually be quoted under, so one tap opens
@@ -25368,7 +25385,7 @@ async function priceListPdf(brands) {
       }
       if (y + ROW > 288) { doc.addPage(); y = 10; head(); }
       var img = pics[String(p.pic || "").trim()];
-      if (img) { try { doc.addImage(img, "PNG", C.pic, y - 0.4, PIC, PIC, undefined, "FAST"); } catch (e) {} }
+      if (img) picFit(doc, img, C.pic, y - 0.4, PIC, PIC);   /* 6.9.1230 */
       F(); doc.setFontSize(5.2); doc.setTextColor(71, 85, 105);
       doc.text(String(p.code || "").slice(0, 16), C.code, y + 3);
       doc.setFontSize(5.4); doc.setTextColor(30, 41, 59);
@@ -25456,7 +25473,7 @@ function viewCatalogue() {
       '<button class="btn" data-act="cat-new">+ Add product</button></div>';
     if (!q) return h + '<div class="empty">Type to search the catalogue.</div>';
     var list = PRODUCTS.filter(function (p) {
-      return (p.code + " " + p.desc + " " + p.family + " " + p.brand).toLowerCase().indexOf(q) >= 0;
+      return (p.code + " " + (p.raw || p.desc) + " " + p.family + " " + p.brand).toLowerCase().indexOf(q) >= 0;
     }).slice(0, 40);
     if (!list.length) return h + '<div class="empty">Nothing matches.</div>';
     list.forEach(function (p) {
@@ -25638,7 +25655,7 @@ function viewCatalogue() {
         '<div style="flex:1 1 90px"><label style="margin-top:0">to</label><input id="p_rto" placeholder="e.g. 35"/></div>' +
         '<button class="btn sm" style="min-height:44px" data-act="pr-repl">Change in name &amp; specs</button></div>' : '') +
       (!isNew ? prItemHist(p.code) : '') +   /* 6.9.1226 */
-      '<label>Description &amp; features</label><textarea id="p_desc" rows="3" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;resize:vertical">' + esc(p.desc) + '</textarea>' +
+      '<label>Description &amp; features</label><textarea id="p_desc" rows="3" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;resize:vertical">' + esc(p.raw || p.desc) + '</textarea>' +
       '<div class="pmeta" style="font-size:12px;color:#94a3b8;margin:-2px 0 8px">Product name first, then each feature after a comma, a <b>|</b>, or on a new line — they print as neat bullet points on the quote PDF.</div>' +
       '<label>Unit</label><input id="p_unit" value="' + esc(p.unit || "Per Pc.") + '"/>' +
       '<label>Picture URL</label><input id="p_pic" value="' + esc(p.pic) + '"/>' +
@@ -25937,6 +25954,42 @@ function viewCatalogue() {
     return o;
   }
 
+  /* ==EW-PRODPIC:START== */
+  /* ===== A PRODUCT'S PICTURE ON PAPER: WHOLE, CLEAR, IN THE MIDDLE OF ITS CELL  (30 Dec 2026) =====
+     HIS WORDS, on a proforma: "item pic must be at centre of the cell and must be clear visible ... fix all if found somewhere else also".
+     1 The white border was cut off at 244 of 255. A white seat's own surface is 245 to 254, so half of the seat went with the border.
+       prodClean cuts only what is truly blank and leaves a small margin.
+     2 White porcelain on white paper hardly shows: when most of the product is that pale, its shades are deepened (white stays white,
+       a picture with colour or dark parts is left as it is).
+     3 picFit draws it in its own shape in the middle of the box - never stretched, never at the top.
+     THE SAME IN THE CRM, CHALLAN AND VISIT & QUOTE. */
+  function prodScan(d, w, h) {
+    var TH = 252, rows = [], cols = [], y, x, p, m, ink = 0, pale = 0;
+    for (x = 0; x < w; x++) cols[x] = 0;
+    for (y = 0; y < h; y++) { rows[y] = 0; for (x = 0; x < w; x++) { p = (y * w + x) * 4; m = Math.min(d[p], d[p + 1], d[p + 2]); if (m < TH) { rows[y]++; cols[x]++; ink++; if (m >= 205) pale++; } } }
+    var lo = function (a, n) { var i = 0; while (i < a.length && a[i] < n) i++; return i; }, hi = function (a, n) { var i = a.length - 1; while (i >= 0 && a[i] < n) i--; return i; };
+    var y0 = lo(rows, 3), y1 = hi(rows, 3), x0 = lo(cols, 3), x1 = hi(cols, 3);
+    if (y1 <= y0 || x1 <= x0) return null;
+    var pad = Math.max(2, Math.round(Math.max(x1 - x0, y1 - y0) * 0.03));
+    x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+    return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1, pale: ink ? pale / ink : 0 };
+  }
+  function prodClean(cv) {
+    var cx = cv.getContext("2d"), w = cv.width, h = cv.height, im; try { im = cx.getImageData(0, 0, w, h); } catch (e) { return cv; }
+    var d = im.data, b = prodScan(d, w, h); if (!b) return cv;
+    if (b.pale > 0.55) {
+      for (var i = 0; i < d.length; i += 4) { var m = 255 - Math.min(d[i], d[i + 1], d[i + 2]); if (m < 3) { d[i] = d[i + 1] = d[i + 2] = 255; continue; } var k = 1 + 1.1 * Math.pow(1 - m / 255, 3); for (var c = 0; c < 3; c++) d[i + c] = Math.max(0, 255 - (255 - d[i + c]) * k); }
+      cx.putImageData(im, 0, 0);
+    }
+    var o = document.createElement("canvas"); o.width = b.w; o.height = b.h; var ox = o.getContext("2d");
+    ox.fillStyle = "#ffffff"; ox.fillRect(0, 0, b.w, b.h); ox.drawImage(cv, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h); return o;
+  }
+  function picFit(doc, img, x, y, w, h) {
+    if (!img) return false; var pw = w, ph = h, t = /^data:image\/png/i.test(String(img)) ? "PNG" : "JPEG";
+    try { var ip = doc.getImageProperties(img), k = Math.min(w / ip.width, h / ip.height); if (k > 0 && isFinite(k)) { pw = ip.width * k; ph = ip.height * k; } } catch (e) { }
+    try { doc.addImage(img, t, x + (w - pw) / 2, y + (h - ph) / 2, pw, ph, undefined, "FAST"); return true; } catch (e2) { return false; }
+  }
+  /* ==EW-PRODPIC:END== */
   function shrinkPic(src, maxDim, q, trim) {
     return new Promise(function (res) {
       var im = new Image();
@@ -25949,7 +26002,7 @@ function viewCatalogue() {
         var cx = cv.getContext("2d");
         cx.fillStyle = "#ffffff"; cx.fillRect(0, 0, w, h);
         cx.drawImage(im, 0, 0, w, h);
-        if (trim) cv = trimWhite(cv);
+        if (trim === "prod") cv = prodClean(cv); else if (trim) cv = trimWhite(cv);
         try { res({ src: cv.toDataURL("image/jpeg", q || 0.8), w: cv.width, h: cv.height }); }
         catch (e) { res(web ? null : { src: src, w: im.width, h: im.height }); }   /* 6.9.645 - an address is not a picture */
       };
@@ -26003,7 +26056,7 @@ function viewCatalogue() {
     if (!url) return Promise.resolve(null);
     /* v6.9.502 - and the stamp, so the cap evicts the ones he stopped quoting rather than
        whichever happened to be added last. */
-    var ck = prod ? "P|" + url : url;   /* 6.9.762 - the trimmed quote copy is cached apart from the plain thumbnail */
+    var ck = prod ? "P3|" + url : url;   /* 6.9.762 - the trimmed quote copy is cached apart from the plain thumbnail */
     if (PIC_CACHE[ck] !== undefined) { PIC_USED[ck] = Date.now(); return Promise.resolve(PIC_CACHE[ck]); }
     /* v6.9.488 - A MISS IS NEVER CACHED. The note below used to say the miss is not cached and
        that was only true of the timeout: both the not-ok branch and the catch wrote null into
@@ -26013,12 +26066,12 @@ function viewCatalogue() {
        picture for the rest of the session. Only a real picture is remembered now. */
     var once = function () {
       /* 6.9.645 - the phone asks Google itself first; the server only when that fails */
-      var MX = prod ? 360 : (trim ? 600 : 300), QQ = prod ? 0.8 : (trim ? 0.85 : 0.75);
-      return picDirect(url, MX, QQ, !!trim).then(function (d) {
+      var MX = prod ? 360 : (trim ? 600 : 300), QQ = prod ? 0.88 : (trim ? 0.85 : 0.75);
+      return picDirect(url, MX, QQ, prod ? "prod" : !!trim).then(function (d) {
         if (d) return d;
         return api("imgB64", { url: url }).then(function (r) {
           if (!r || !r.ok) return null;
-          return shrinkPic("data:" + r.mime + ";base64," + r.b64, MX, QQ, !!trim);
+          return shrinkPic("data:" + r.mime + ";base64," + r.b64, MX, QQ, prod ? "prod" : !!trim);
         });
       }).then(function (p) {
         /* v6.9.488 - hits only. v6.9.502 - and it survives the session now. */
@@ -26248,7 +26301,7 @@ function viewCatalogue() {
   /* ==EW-QZERO:END== */
   function qItems(q) {
     var a = []; try { a = JSON.parse((q && q.items) || "[]"); } catch (e) { a = []; }
-    return Array.isArray(a) ? a : [];
+    return Array.isArray(a) ? itClean(a) : [];   /* 6.9.1230 */
   }
 
   /* ================= A QUOTE, IN FULL AND READ ONLY  (v6.9.513) =================
@@ -26720,7 +26773,7 @@ function viewCatalogue() {
   function gstInBrand(b) { return /geberit/i.test(String(b || "")); }   /* 6.9.1154 - his choice: Geberit is stored WITH 18% GST */
   var GST_TWICE = "Geberit prices already include 18% GST - this adds it twice.";
   function quotePdf(q) {
-    var _it = []; try { _it = JSON.parse(q.items || "[]"); } catch (e) { }
+    var _it = []; try { _it = itClean(JSON.parse(q.items || "[]")); } catch (e) { }
     return qxReady(_it).then(function () { return quotePdf0(q); });
   }
   /* ===== 6.9.778 - THE QUOTE FOOTER (see p778): leaf + ENERGY WORLD + punch line, the four cities under it ===== */
@@ -26745,7 +26798,7 @@ function viewCatalogue() {
 
   function quotePdf0(q) {
     var items = [];
-    try { items = JSON.parse(q.items || "[]"); } catch (e) {}
+    try { items = itClean(JSON.parse(q.items || "[]")); } catch (e) {}
     /* No DejaVu ₹-font embed: it added ~600 KB to every quote, which made the Telegram bot send
        (base64 over the wire) fail and the WhatsApp share sluggish. Uses "Rs." in core Helvetica,
        exactly like the statement PDF. Result: ~50 KB, sends reliably. */
@@ -26764,7 +26817,7 @@ function viewCatalogue() {
       try {
         doc.picMiss = (pics && pics.miss) ? pics.miss.slice() : [];
         /* 6.9.1114 - HIS WORDS: "TOTO, Oyster, FIMA are mainly [GST extra] ... put alert for these brands only" */
-        var _gwB = []; JSON.parse(q.items || "[]").forEach(function (i) { if (i && i.brand && Number(i.gstIn) !== 1 && gstExtraBrand(i.brand) && _gwB.indexOf(i.brand) < 0) _gwB.push(i.brand); });
+        var _gwB = []; itClean(JSON.parse(q.items || "[]")).forEach(function (i) { if (i && i.brand && Number(i.gstIn) !== 1 && gstExtraBrand(i.brand) && _gwB.indexOf(i.brand) < 0) _gwB.push(i.brand); });
         if (_gwB.length && !(q.createdAt && String(q.createdAt).slice(0, 10) < "2026-12-10")) toast("\u26a0 " + _gwB.join(", ") + " not ticked GST extra - this quote shows their prices as GST Incl.");
         if (doc.picMiss.length) toast(picMissSay(doc.picMiss));
       } catch (e) { }
@@ -28545,12 +28598,12 @@ function viewCatalogue() {
             ["IFSC", EW_PAY.ifsc], ["UPI", EW_PAY.upi]];
   }
   function quotePresPdf(q) {
-    var _it = []; try { _it = JSON.parse(q.items || "[]"); } catch (e) { }
+    var _it = []; try { _it = itClean(JSON.parse(q.items || "[]")); } catch (e) { }
     return qxReady(_it).then(function () { return quotePresPdf0(q); });
   }
   function quotePresPdf0(q) {
     var items = [];
-    try { items = JSON.parse(q.items || "[]"); } catch (e) { items = []; }
+    try { items = itClean(JSON.parse(q.items || "[]")); } catch (e) { items = []; }
     var optl = items.filter(function (i) { return i.optional; });
     var cats = presCatAgg(items);
     var rooms = presRoomAgg(items);
@@ -32635,7 +32688,7 @@ function viewCatalogue() {
         catch (e1) { g(150); doc.setFontSize(7); doc.text("no photo", cPic + PIC / 2, top + PIC / 2 + 1, { align: "center" }); }
       } else { g(150); doc.setFontSize(7); doc.text("no photo", cPic + PIC / 2, top + PIC / 2, { align: "center" }); }
       g(15); F("bold"); doc.setFontSize(10);
-      var nl = doc.splitTextToSize(safe(r.name || r.code || "-"), nameW).slice(0, 2);
+      var nl = doc.splitTextToSize(safe(chPdfWords(r.name || r.code || "-")), nameW).slice(0, 2);
       doc.text(nl, cName, top + 5);
       if (r.code) { F(); g(90); doc.setFontSize(8.5); doc.text("Code " + safe(r.code), cName, top + 5 + nl.length * 4.2 + 0.5); }
       g(40); F(); doc.setFontSize(9); doc.text(safe(r.unit || ""), cUnit, top + 5, { align: "right" });
@@ -38435,7 +38488,7 @@ function viewCatalogue() {
       var netRate = Math.round(rate * (1 - disc / 100));
       var qty = Number(it.qty) || 0;
       /* desc/code/rate/disc/dr added for the HISAB return card; incentive code only reads brand/qty/amt. */
-      return { brand: brand, qty: qty, amt: qty * netRate, desc: it.desc || p.desc || it.code || "", code: it.code, rate: rate, disc: disc, dr: netRate, est: est, job: job, lump: !!it.lump };   /* 6.9.729 - lump carried for the check */
+      return { brand: brand, qty: qty, amt: qty * netRate, desc: itDesc(it) || p.desc || it.code || "", code: it.code, rate: rate, disc: disc, dr: netRate, est: est, job: job, lump: !!it.lump };   /* 6.9.729 - lump carried for the check */
     });
   }
   /* how many lines of this return could not be traced to a delivery - the screen says so */
@@ -43023,7 +43076,7 @@ function viewCatalogue() {
       var disc = (i.disc != null && i.disc !== "") ? Number(i.disc) : (_nb ? 0 : clientDiscountOn(cl, bBrand, localDay(c && c.createdAt)));   /* 6.9.666 - the local day; 6.9.852 - no brand, no discount */
       if (i.incl) { rate = 0; disc = 0; }   /* 6.9.1176 - delivered only: the quantity counts, the money does not */
       var dr = Math.round(rate * (1 - disc / 100));
-      return { desc: (i.desc || i.code || "") + (i.was && Number(i.was.show) === 1 && i.was.desc ? " (in place of " + i.was.desc + ")" : "") + (i.incl ? (i.incl.tool ? " (our tool, to be returned)" : INCL_TXT) : ""),   /* 6.9.1140, 6.9.1176 */
+      return { desc: (itDesc(i) || i.code || "") + (i.was && Number(i.was.show) === 1 && i.was.desc ? " (in place of " + i.was.desc + ")" : "") + (i.incl ? (i.incl.tool ? " (our tool, to be returned)" : INCL_TXT) : ""),   /* 6.9.1140, 6.9.1176 */
                incl: i.incl ? (i.incl.tool ? 2 : 1) : 0,
                chg: i.was ? (Number(i.was.show) === 1 ? 2 : 1) : 0,
                code: i.code, brand: bBrand, qty: qty, rate: rate, disc: disc, dr: dr,
@@ -45126,7 +45179,7 @@ function viewCatalogue() {
         }
         if (y + RH > H - 14) { doc.addPage(); y = head(false); }
         var img = pics[r.pic];
-        if (img) { try { doc.addImage(img, /^data:image\/png/i.test(String(img)) ? "PNG" : "JPEG", X.pic, y, PIC, PIC, undefined, "FAST"); } catch (e) { } }
+        if (img) picFit(doc, img, X.pic, y - 0.2, PIC, PIC);   /* 6.9.1230 - its own shape, in the middle of the row */
         else { doc.setDrawColor(226, 232, 240); doc.rect(X.pic, y, PIC, PIC); }
         F(true); doc.setFontSize(8.5); doc.setTextColor(17, 34, 45);
         var dl = doc.splitTextToSize(r.desc, X.chs - X.item - 4).slice(0, 2);
@@ -45890,12 +45943,10 @@ function viewCatalogue() {
       if (i % 2) { doc.setFillColor(d.ret ? 255 : 248, d.ret ? 245 : 250, d.ret ? 245 : 252); doc.rect(L, y - 4.3, R - L, h, "F"); }
       doc.setTextColor(100, 116, 139); doc.text(String(i + 1), X.n, y);
       if (pics) {
-        var p = pics[i], top = y - 3.6;
+        var p = pics[i], top = y - 4.3 + (h - PIC) / 2;   /* 6.9.1230 - the middle of the row */
         doc.setDrawColor(226, 232, 240); doc.rect(X.img, top, PIC, PIC);
         if (p) {
-          var pw = PIC - 1, ph = PIC - 1;
-          try { var ip = doc.getImageProperties(p), sc = Math.min((PIC - 1) / ip.width, (PIC - 1) / ip.height); pw = ip.width * sc; ph = ip.height * sc; } catch (e0) { }
-          try { doc.addImage(p, "JPEG", X.img + (PIC - pw) / 2, top + (PIC - ph) / 2, pw, ph); } catch (e1) { }
+          picFit(doc, p, X.img + 0.5, top + 0.5, PIC - 1, PIC - 1);
         }
       }
       doc.setTextColor(17, 34, 45); doc.setFontSize(8.6);
@@ -51773,7 +51824,7 @@ function viewCatalogue() {
       if (r.a.action === "pi:cancel") { gone[String(r.d.id || r.a.target)] = 1; return; }
       var p = r.d.pi; if (!p || !p.id) return;
       var at = String(r.a.createdAt || "");
-      if (!m[p.id] || at > m[p.id]._at) { m[p.id] = Object.assign({}, p, { _at: at, _by: r.a.actor || "" }); }
+      if (!m[p.id] || at > m[p.id]._at) { m[p.id] = Object.assign({}, p, { lines: itClean(JSON.parse(JSON.stringify(p.lines || []))), _at: at, _by: r.a.actor || "" }); }
     });
     return Object.keys(m).map(function (k) { return m[k]; })
       .filter(function (p) { return !gone[p.id] && (!client || dkey(p.client) === dkey(client)); })
@@ -51991,6 +52042,11 @@ function viewCatalogue() {
     if (!exact) h += '<button class="btn sm ghost" data-act="pil-newcl" data-n="' + esc(q) + '" style="min-height:44px;margin-top:6px">+ Add \u201c' + esc(q) + '\u201d as a new client / lead, then make the PI</button>';
     return h;
   }
+  /* 6.9.1230 - the item's words on a proforma: its lines kept, one code per item, bullets that print */
+  function piWords(l) {
+    var own = itCodeOf(l), L = String((l && (l.desc || l.code)) || "").split(/\n/).map(function (t) { return pdfSafe(own ? itStrip(t, own, itKnown) : t); }).filter(Boolean);
+    return L.join("\n") || String((l && l.code) || "");
+  }
   function piSave() {
     var p = S.pi;
     if (!p.lines.length) { toast("Add at least one line first."); return null; }
@@ -52051,7 +52107,7 @@ function viewCatalogue() {
       });
       y += PH + 4;
       /* the table */
-      var PIC = p.pics ? 13 : 0;
+      var PIC = p.pics ? 19 : 0;   /* 6.9.1230 - was 13: a 16 mm picture, the size the eye needs */
       var _anyD = (p.lines || []).some(function (l) { return Number(l.disc) > 0; });   /* 6.9.1158 - his rule: no discount, no discount columns */
       var X = _anyD ? { item: L + 2 + PIC, qty: 126, mrp: 146, disc: 160, rate: 178, amt: Rt - 1.5 } : { item: L + 2 + PIC, qty: 150, mrp: 174, amt: Rt - 1.5 };
       var head = function () {
@@ -52074,11 +52130,11 @@ function viewCatalogue() {
         g.lines.forEach(function (x) {
           var l = x.l, img = pics[pi++];
           F(0); doc.setFontSize(8.6);
-          var _dl = doc.splitTextToSize(String(l.desc || l.code || ""), X.qty - 12 - X.item);   /* 6.9.1159 - the whole description, wrapped */
+          var _dl = doc.splitTextToSize(piWords(l), X.qty - 12 - X.item);   /* 6.9.1159 - the whole description, wrapped */
           var _lh = doc.getLineHeight() / doc.internal.scaleFactor;   /* 6.9.1160 - jsPDF's own line height, so the code sits right under the text */
-          var rh = Math.max(PIC ? 12 : 8.4, 5.4 + _dl.length * _lh);
+          var rh = Math.max(PIC ? 18 : 8.4, 5.4 + _dl.length * _lh);
           room(rh);
-          if (PIC && img) { try { doc.addImage(img, "JPEG", L + 1.5, y + 1, 10.5, 10); } catch (e) { } }
+          if (PIC && img) picFit(doc, img, L + 1.5, y + (rh - 16) / 2, 16, 16);   /* 6.9.1230 - the middle of the cell, its own shape */
           F(0); doc.setFontSize(8.6); C3(INK); doc.text(_dl, X.item, y + 3.8);
           doc.setFontSize(7.4); C3(GREY); doc.text(fit((l.code || "") + (l.ch ? "  |  " + l.ch : ""), X.qty - 12 - X.item), X.item, y + 3.8 + (_dl.length - 1) * _lh + 3.4);
           doc.setFontSize(8.6); C3(INK);
@@ -67626,7 +67682,7 @@ function viewCatalogue() {
     var s = String(q || "").toLowerCase().trim();
     if (s.length < 2) return [];
     var out = PRODUCTS.filter(function (p) {
-      return (String(p.desc || "") + " " + String(p.code || "") + " " +
+      return (String(p.raw || p.desc || "") + " " + String(p.code || "") + " " +
               String(p.brand || "") + " " + String(realBrand(p) || "") + " " +
               String(p.family || "") + " " + String(p.cat || "")).toLowerCase().indexOf(s) >= 0;
     }).slice(0, 60);
@@ -71268,7 +71324,7 @@ function viewCatalogue() {
           doc.text(String(j + 1), Lm + 1.2, mid);
           var img = pics[String(p.pic || "").trim()];
           var px = Lm + 6, py = y + (ROW - PIC) / 2;
-          if (img) { try { doc.addImage(img, "JPEG", px, py, PIC, PIC, undefined, "FAST"); } catch (e) { } }
+          if (img) picFit(doc, img, px, py, PIC, PIC);   /* 6.9.1230 */
           else { doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.2); doc.rect(px, py, PIC, PIC); }
           var nm = fitCell(doc, F, String(x.desc || "").split("\n")[0], prodW, 1, "bold", 9)[0];
           F("bold"); doc.setFontSize(9); doc.setTextColor(15, 23, 42); doc.text(nm, prodX, y + 4.1);
@@ -73864,7 +73920,7 @@ function viewCatalogue() {
     var cur = pc.brand || bl.filter(function (b) { return (done[b] || 0) < brands[b]; })[0] || bl[0] || "";
     var q = String(pc.q || "").trim().toLowerCase();
     var scope = PL.filter(function (p) {
-      if (q) return (p.code + " " + p.desc + " " + (p.brand || "")).toLowerCase().indexOf(q) >= 0;
+      if (q) return (p.code + " " + (p.raw || p.desc) + " " + (p.brand || "")).toLowerCase().indexOf(q) >= 0;
       return (p.brand || "Other") === cur;
     });
     var pend = scope.filter(function (p) { return !pcEntered(p, pc, last); });
@@ -80542,7 +80598,7 @@ function viewCatalogue() {
         var _q = String(S.piQ || "").toLowerCase().trim();
         if (_q.length < 2) { toast("Type at least two letters or digits."); return; }
         var _w = _q.split(/\s+/);
-        S.piFind = PRODUCTS.filter(function (x) { var hay = (x.code + " " + x.desc + " " + (x.brand || "")).toLowerCase(); return _w.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 10);
+        S.piFind = PRODUCTS.filter(function (x) { var hay = (x.code + " " + (x.raw || x.desc) + " " + (x.brand || "")).toLowerCase(); return _w.every(function (w) { return hay.indexOf(w) >= 0; }); }).slice(0, 10);
         piShow(); return;
       }
       if (act === "pfi-add") {
@@ -80981,7 +81037,7 @@ function viewCatalogue() {
       if (_mk.length > 1) { toast("Those quotations are for " + _mk.length + " different clients (" + _mk.map(function (k) { return _mc[k]; }).join(", ") + "). A challan goes to one client."); return; }
       var _ml = [], _mb = "", _mn = [], _mids = [];
       _ms.forEach(function (q) {
-        var its = []; try { its = JSON.parse(q.items || "[]"); } catch (e) { its = []; }
+        var its = []; try { its = itClean(JSON.parse(q.items || "[]")); } catch (e) { its = []; }
         try { var _qlm = quoteLeft(q); if (_qlm.on.length) its = _qlm.lines; } catch (e) { }   /* 6.9.997 - what is left */
         if (!its.length) return;
         _mn.push(qNo(q)); _mids.push(q.id);
