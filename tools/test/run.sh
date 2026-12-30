@@ -40,6 +40,7 @@ node tools/test/t_pic1223.js || fail=1
 node tools/test/t_quotezero1224.js || fail=1
 node tools/test/t_pricerev1226.js || fail=1
 node tools/test/t_onecode1228.js || fail=1
+node tools/test/t_prodpic1230.js || fail=1
 node tools/test/t_old_first1207.js || fail=1
 node tools/test/t_stockorder.js || fail=1
 node tools/test/t_quote_sent.js || fail=1

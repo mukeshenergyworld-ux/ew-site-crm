@@ -30,8 +30,9 @@ var ctx = {
 };
 var _pt = SRC.match(/var PI_TERMS = \{[\s\S]*?\n  \};/)[0];
 ctx.PI_TERMS = new Function(_pt + " return PI_TERMS;")();
+ctx.itClean = function (L) { return L; }; ctx.pdfSafe = ctx.pdfSafe || String; ctx.itCodeOf = function (l) { return String(l.code || ""); }; ctx.itKnown = function () { return false; }; ctx.itStrip = function (t) { return t; };
 ctx.PI_TERM_DAYS = { std: 15, ghp: 30 };
-var names = ["piTermsText", "piTermsRows", "piFy", "piRows", "piAll", "piNextNo", "piRate", "piBrandOf", "piCalc", "piValidTill", "piPdf"];
+var names = ["piTermsText", "piTermsRows", "piFy", "piRows", "piAll", "piNextNo", "piRate", "piBrandOf", "piCalc", "piValidTill", "piWords", "picFit", "piPdf"];
 var body = names.map(fn).join("\n");
 var lib = new Function("ctx", "with (ctx) { " + body + " return {" + names.map(function (n) { return n + ":" + n; }).join(",") + "}; }")(ctx);
 

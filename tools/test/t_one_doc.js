@@ -52,7 +52,7 @@ var ps = { pdfSafe: String, chPdfWords: String, toast: function () { }, loadLogo
     return Promise.resolve({ doc: doc, F: function (w) { doc.setFont("helvetica", w && w.indexOf("bold") >= 0 ? "bold" : "normal"); }, uni: false, L: 16, R: 194, y: 46, red: tone === "red", PGW: 210, PGH: 297 }); },
   commCustomerBlock: function (b, ch) { b.doc.setTextColor(17, 34, 45); b.doc.setFontSize(10.5); b.doc.text(ch.customerName, 16, 52); return 64; },
   nAmt: function (v) { return Number(v) || 0; }, qShow: function (v) { return String(v); }, fullDate: function (d) { return d; } };
-var build = new Function("ctx", "with (ctx) { " + fn("pdfCodeWrap") + fn("oneDocPaint") + fn("oneDocBand") + fn("oneDocFoot") + fn("oneDocBuild") + " return oneDocBuild; }")(ps);
+var build = new Function("ctx", "with (ctx) { " + fn("pdfCodeWrap") + fn("picFit") + fn("oneDocPaint") + fn("oneDocBand") + fn("oneDocFoot") + fn("oneDocBuild") + " return oneDocBuild; }")(ps);
 build([{ d: c, pics: [PNG, null] }, { d: r, pics: null }]).then(function (doc) {
   H.ok("ticked PDF: the return starts on its own page", doc.getNumberOfPages() === 2);
   var out = doc.output();

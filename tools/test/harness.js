@@ -83,3 +83,5 @@ function book() {
   return JSON.parse(fs.readFileSync(p, "utf8"));
 }
 module.exports = { APPS, read, fnOf, varOf, lift, ok, eq, done, book, ROOT };
+/* 6.9.1230 - every app cleans an item's name where it comes in; a test that lifts one function and not these gets the plain name */
+global.itClean = global.itClean || function (L) { return L; }; global.itCat = global.itCat || function (L) { return L; }; global.itDesc = global.itDesc || function (l) { return String((l && l.desc) || ""); };

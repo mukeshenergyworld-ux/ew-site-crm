@@ -13,4 +13,12 @@ H.eq("a family code", w("TBN11FC0A", "body for the controller panels (TBV111xxA)
 [["CRM", T], ["Challan", C]].forEach(function (a) { H.ok(a[0] + ": every tag is followed by the clean words", !/cdTag\(\w+\) \+ esc\(\w+\.(desc|name)/.test(a[1])); H.ok(a[0] + ": the print puts the code first, once", /return chPdfWords\(cd \+ \(cd && ds \? " - " : ""\) \+ ds/.test(a[1])); });
 [["team", "CRM"], ["challan", "Challan"], ["collect", "Payment"]].forEach(function (a) { var s = a[0] === "team" ? T : a[0] === "challan" ? C : P; H.ok(a[1] + ": items keep the order of the challan", !/priced\.sort\(function \(a, b\) \{ return \(b\.disc/.test(s)); });
 H.ok("Challan details add up: net amounts, freight, GST, then the total", /end\("Challan total", money\(tot\), 1\)/.test(C) && /money\(x\.amt\)/.test(C.slice(C.indexOf("function chDetail"), C.indexOf("function chDetail") + 4500)));
+var V = rd("visit/index.src.html"); H.ok("Visit & Quote has the same block", cut(V) === cut(T));
+var g = new Function("PRODUCTS", "itKnown", cut(T) + " return { d: itDesc, c: itClean, cat: itCat };")([], function (c) { return !!on[c]; });
+H.eq("lines of the description are kept", g.d({ code: "TC512AW", desc: "Slim Seat & Cover\nSeat for wall hung toilets CW362MUNW1 / CW522MUNW1" }), "Slim Seat & Cover\nSeat for wall hung toilets");
+H.eq("a saved quote or proforma line", g.c([{ code: "TC600VS#W", desc: "Seat Pairs with wall hung toilet CW592MUNW1" }])[0].desc, "Seat Pairs with wall hung toilet");
+var L = g.cat(g.cat([{ code: "TC1A", desc: "Seat for CW592MUNW1" }, { code: "CW592MUNW1", desc: "Toilet" }, { code: "F2416VCR", desc: "F2416VCR", brand: "FIMA", family: "Shower" }]));
+H.ok("price list: clean name, its own words kept for Edit product, twice is the same as once", L[0].desc === "Seat" && L[0].raw === "Seat for CW592MUNW1" && L[1].desc === "Toilet" && !L[1].raw && L[2].desc === "FIMA Shower");
+H.ok("Edit product shows the price list's own words", /esc\(p\.raw \|\| p\.desc\)/.test(T.slice(T.indexOf("function modalProduct("), T.indexOf("function modalProduct(") + 6000)));
+H.ok("quotes, proformas and priced lines come in clean", /Array\.isArray\(a\) \? itClean\(a\)/.test(T) && /Array\.isArray\(a\) \? itClean\(a\)/.test(V) && /lines: itClean\(/.test(T) && [T, C, P].every(function (s) { return /desc: \(itDesc\(i\) \|\| i\.code/.test(s); }) && !/[^(]JSON\.parse\(q\.items/.test(T + V));
 H.done();
