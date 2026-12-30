@@ -48,7 +48,7 @@ H.ok("statement PDF, challan PDF, billing sheet say Included", /x\.incl \? inclW
 /* the challan PDF, real jsPDF */
 global.window = global; global.self = global; global.jspdf = require(path.join(R, "assets/jspdf/jspdf.umd.min.js"));
 var doc = new (global.jspdf.jsPDF)({ unit: "mm", format: "a4" });
-var paint = new Function("ctx", "with (ctx) { " + fn("inclWord") + fn("oneDocPaint") + " return oneDocPaint; }")({ nAmt: Number, qShow: String });
+var paint = new Function("ctx", "with (ctx) { " + fn("inclWord") + fn("oneDocPaint") + fn("pdfCodeWrap") + " return oneDocPaint; }")({ nAmt: Number, qShow: String, pdfSafe: String, chPdfWords: String });
 paint({ doc: doc, F: function (w) { doc.setFont("helvetica", w); }, uni: false, L: 16, R: 194, PGH: 297 }, { no: "T/1", ref: "", ret: false, lines: F.pl(c2, "X"), extra: [], total: sum(c2), totalWord: "Challan total" }, null, 40);
 var out = doc.output();
 H.ok("PDF: Included printed, the item's amount is not", out.indexOf("(Included)") > 0 && out.indexOf("99,127") < 0 && out.indexOf("2,10,908") < 0 && out.indexOf("1,440") > 0);

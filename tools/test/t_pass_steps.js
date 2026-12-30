@@ -15,5 +15,5 @@ H.ok("Mark as received refuses a Draft", /to === "Received" && String\(ch2\.stat
 H.ok("Not counted yet offers Pass & Dispatch for a Draft, not Mark as received", /Not passed yet &mdash; Pass &amp; Dispatch/.test(src));
 H.ok("the owner can record a missing pass, audited", /data-act="ch-passlate"/.test(src) && /challan:pass-late/.test(src));
 var csrc = H.read("challan/index.src.html");
-H.ok("Challan app detail shows the item name (desc), not just the brand", /esc\(x\.name \|\| x\.desc \|\| x\.product/.test(csrc));
+H.ok("Challan app detail shows the item name (desc), not just the brand", /cdTag\(l\) \+ esc\(itWords\(l\)/.test(csrc.slice(csrc.indexOf("function chDetail("))));
 H.done();

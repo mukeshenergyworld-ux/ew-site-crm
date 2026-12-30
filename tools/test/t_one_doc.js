@@ -14,7 +14,7 @@ var S = { data: {
   returns: [{ id: "r1", returnNo: "R01", createdAt: "2026-12-12T10:00:00Z", customerName: "Test Client", site: "Plot 9", challanNo: "01/12/2026/400" }] } };
 var lines = [{ desc: "HR PIPE 20", code: "HP20", qty: 10, rate: 100, disc: 40, dr: 60, amt: 600 },
              { desc: "A very long catalogue product name that has to wrap onto a second line in the PDF table", code: "LONG1", qty: 2, rate: 5000, disc: 0, dr: 5000, amt: 10000 }];
-var stubs = { S: S, chGstx: function () { return 0; }, returnGst: function () { return 0; }, chGstxLabel: String, qPicNow: function (i) { return i.code === "HP20" ? "https://x/p.jpg" : ""; }, pricedLines: function () { return lines; }, chFreight: function () { return 500; },
+var stubs = { itWords: function (l) { return l.desc; }, itCodeOf: function (l) { return l.code; }, dmy: String, localDay: String, S: S, chGstx: function () { return 0; }, returnGst: function () { return 0; }, chGstxLabel: String, qPicNow: function (i) { return i.code === "HP20" ? "https://x/p.jpg" : ""; }, pricedLines: function () { return lines; }, chFreight: function () { return 500; },
   chFurtherOff: function () { return 100; }, chOffLabel: function () { return "Further discount"; },
   returnLines: function () { return lines; }, returnGross: function () { return 10600; }, returnNet: function () { return 9540; },
   retShare: function () { return { factor: 0.9, ch: { challanNo: "01/12/2026/400" } }; } };
@@ -45,14 +45,14 @@ H.ok("handlers route WhatsApp and ticked", /act === "one-wa"/.test(js) && /act =
 global.window = global; global.self = global;
 global.jspdf = require(path.join(__dirname, "..", "..", "assets/jspdf/jspdf.umd.min.js"));
 var px = new (global.jspdf.jsPDF)(); var PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
-var ps = { toast: function () { }, loadLogo: function () { return Promise.resolve(); },
+var ps = { pdfSafe: String, chPdfWords: String, toast: function () { }, loadLogo: function () { return Promise.resolve(); },
   commPdfBase: function (title, ch, ds, tone) { var doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
     doc.setFillColor(tone === "red" ? 127 : 11, tone === "red" ? 29 : 59, tone === "red" ? 29 : 54); doc.rect(0, 0, 210, 34, "F");
     doc.setTextColor(255, 255, 255); doc.setFontSize(15); doc.text(title, 194, 15, { align: "right" });
     return Promise.resolve({ doc: doc, F: function (w) { doc.setFont("helvetica", w && w.indexOf("bold") >= 0 ? "bold" : "normal"); }, uni: false, L: 16, R: 194, y: 46, red: tone === "red", PGW: 210, PGH: 297 }); },
   commCustomerBlock: function (b, ch) { b.doc.setTextColor(17, 34, 45); b.doc.setFontSize(10.5); b.doc.text(ch.customerName, 16, 52); return 64; },
   nAmt: function (v) { return Number(v) || 0; }, qShow: function (v) { return String(v); }, fullDate: function (d) { return d; } };
-var build = new Function("ctx", "with (ctx) { " + fn("oneDocPaint") + fn("oneDocBand") + fn("oneDocFoot") + fn("oneDocBuild") + " return oneDocBuild; }")(ps);
+var build = new Function("ctx", "with (ctx) { " + fn("pdfCodeWrap") + fn("oneDocPaint") + fn("oneDocBand") + fn("oneDocFoot") + fn("oneDocBuild") + " return oneDocBuild; }")(ps);
 build([{ d: c, pics: [PNG, null] }, { d: r, pics: null }]).then(function (doc) {
   H.ok("ticked PDF: the return starts on its own page", doc.getNumberOfPages() === 2);
   var out = doc.output();
