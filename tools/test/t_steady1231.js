@@ -29,4 +29,12 @@ var m = F.m(); H.ok("last touched: paid 10 days, merged name 90, called 1, never
 H.ok("a builder is touched when any of his sites is", F.i({ name: "D", sites: [{ name: "A" }] }, m) === 10);
 H.ok("a new bill is not 'not asked'", !F.q({ idle: -1, ag: { oldest: 5 } }) && F.q({ idle: -1, ag: { oldest: 45 } }) && !F.q({ idle: 3, ag: { oldest: 200 } }));
 H.ok("three slabs open first, the full table is one tap away", /return v === "table" \? "table" : "slab"/.test(js) && /act === "hsb-view"/.test(js));
+/* 6.9.1232 - Called */
+var au = [{ action: "pay:call", target: "C", actor: "O", createdAt: "2026-12-30T05:00:00Z", detail: '{"outcome":"noans"}' }, { action: "collect:followup", target: "P", createdAt: "2026-12-28T05:00:00Z", detail: '{"client":"P","outcome":"Promised a date","promised":"2026-12-29"}' }, { action: "collect:followup", target: "C", createdAt: "2026-12-01T05:00:00Z", detail: '{"outcome":"old"}' }];
+var G = new Function("S", "famRow", "dgKey", "today", "localDay", "dmy", "esc", js.slice(js.indexOf("  var PC_OUT = ["), js.indexOf("\n", js.indexOf("  var PC_OUT = ["))) + defs + fn("hsbTouchMap") + fn("hsbCallMap") + fn("hsbCallOf") + fn("hsbCallTag") + "return {t:hsbTouchMap,m:hsbCallMap,o:hsbCallOf,g:hsbCallTag};")(
+  { data: { payments: [], audit: au } }, function (x) { return { names: [x] }; }, function (x) { return String(x).toLowerCase(); }, function () { return "2026-12-30"; }, function (x) { return String(x).slice(0, 10); }, function (x) { return x; }, String), cm = G.m();
+H.ok("a call logged in the Payment app counts as asked", G.t().p === "2026-12-28");
+H.ok("the newest call is shown with his answer", /today: Did not pick up/.test(G.g(G.o({ name: "C" }, cm))));
+H.ok("a promised date that has passed is red", /late.*promised 2026-12-29/.test(G.g(G.o({ name: "P" }, cm))));
+H.ok("every row has Called, and each answer saves by itself", /class="h3b"/.test(js) && /data-act="pcall-save" data-o="/.test(js) && !/val\("pc_out"\)/.test(js));
 H.done();
