@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1232";   /* 6.9.1230 (30 Dec 2026) - product pictures on every paper: whole, clear, centred. */ /* before: */   /* 6.9.1229 (30 Dec 2026) - a family code (TBV111xxA) in a description goes too. */ /* before: */   /* 6.9.1228 (30 Dec 2026) - one item, one code; the challan on screen and on paper are the same. */ /* before: */   /* 6.9.1227 (29 Dec 2026) - the October changes show their new price in the log. */ /* before: */   /* 6.9.1226 (29 Dec 2026) - price updates from Apple Books: review, approve with PIN, price change log. */ /* before: */   /* 6.9.1225 (29 Dec 2026) - a quote is not sent while an item is at Rs 0. */ /* before: */   /* 6.9.1224 (29 Dec 2026) - a quote line at Rs 0 takes the MRP once the price list has one. */ /* before: */   /* 6.9.1223 (29 Dec 2026) - tap a product's picture to add or change it, admin only. */ /* before: */   /* 6.9.1222 (29 Dec 2026) - one item at an old rate, with the PIN. */ /* before: */   /* 6.9.1221 (29 Dec 2026) - hard approval only when old dues past his days reach his limit. */ /* before: */   /* 6.9.1220 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1233";   /* 6.9.1233 (30 Dec 2026) - purchase bills reach stock: Huliot codes with a missing "-i" match, one unfinished line no longer stops the rest, and an open screen reads stock again by itself. */ /* before: */   /* 6.9.1230 (30 Dec 2026) - product pictures on every paper: whole, clear, centred. */ /* before: */   /* 6.9.1229 (30 Dec 2026) - a family code (TBV111xxA) in a description goes too. */ /* before: */   /* 6.9.1228 (30 Dec 2026) - one item, one code; the challan on screen and on paper are the same. */ /* before: */   /* 6.9.1227 (29 Dec 2026) - the October changes show their new price in the log. */ /* before: */   /* 6.9.1226 (29 Dec 2026) - price updates from Apple Books: review, approve with PIN, price change log. */ /* before: */   /* 6.9.1225 (29 Dec 2026) - a quote is not sent while an item is at Rs 0. */ /* before: */   /* 6.9.1224 (29 Dec 2026) - a quote line at Rs 0 takes the MRP once the price list has one. */ /* before: */   /* 6.9.1223 (29 Dec 2026) - tap a product's picture to add or change it, admin only. */ /* before: */   /* 6.9.1222 (29 Dec 2026) - one item at an old rate, with the PIN. */ /* before: */   /* 6.9.1221 (29 Dec 2026) - hard approval only when old dues past his days reach his limit. */ /* before: */   /* 6.9.1220 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -1740,64 +1740,86 @@
      Over 96 KB, a document is sent as 64 KB parts, each with its own clock and three tries;
      the last call assembles and hosts. A part the server never got is named and re-sent
      alone. On a server without V132 the old single POST runs. */
-  var DOC_PART_CH = 64 * 1024, DOC_PART_MIN = 96 * 1024;
+  var DOC_PART_MIN = 96 * 1024;
+  /* ===== 6.9.1233 - "0 OF 8 PARTS UP - 461 KB - 117s", STUCK  (30 Dec 2026) =====
+     HIS SCREEN, on his iPhone on 4G. MEASURED: in the same minute four small saves from that phone reached the sheet
+     (5:41:40 to 5:41:46 PM), and a 384 KB document from the office had gone up at 4:54 PM - so the server was well; what
+     did not get through was the 64 KB part, on that line. The app then sent the same 64 KB four times at 60 s each: four
+     minutes of "0 of 8". Worse, a phone that once had a save dropped was marked "send in small pieces" for good, and each
+     64 KB part became about 150 calls one after another - most of an hour for one document.
+     Now: a part goes whole, never through the small-pieces road. If the first part is not through in 30 s the document is cut
+     smaller (64 KB, then 16 KB, then 4 KB) and sent again under a new key, more parts at a time. Three sizes that fail are
+     said plainly, in about two minutes, with what to do. A half-sent document is never saved: the server makes the file only
+     from a full set, so sending it again cannot make half a file. */
+  var DOC_STEPS = [64 * 1024, 16 * 1024, 4 * 1024];
   function docParts(extra) {
-    var b64 = String(extra.pdfBase64 || ""), n = Math.ceil(b64.length / DOC_PART_CH);
-    var key = "d" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
-    var kb = Math.round(b64.length / 1024);
+    var b64 = String(extra.pdfBase64 || ""), kb = Math.round(b64.length / 1024);
     var whole = Object.assign({}, extra, { _whole: true });
-    var rest = Object.assign({}, extra); delete rest.pdfBase64; rest.parts = { key: key, n: n };
-    var partAt = function (i) { return b64.slice(i * DOC_PART_CH, (i + 1) * DOC_PART_CH); };
     var on = false; try { on = upStart("pdfHost", kb); } catch (e) { on = false; }
-    /* v6.9.563 - the banner counts parts UP, because with three in the air "part 2" means nothing */
-    var up = 0, lanes = 1, clock = 60000;
-    var say = function () { try { if (_upNow) _upNow.part = up + " of " + n + " parts up"; } catch (e) { } };
-    /* a refusal and a network fault are retried in ONE place (the catch), so a part is tried
-       exactly four times - a retry in both branches doubled the count */
-    var sendPart = function (i, tries) {
-      return api("docPart", { key: key, i: i, n: n, data: partAt(i) }, clock).then(function (r) {
-        if (r && r.ok) { up++; say(); return true; }
-        if (r && /unknown action/i.test(String(r.error || ""))) throw new Error("old server");
-        throw new Error((r && r.error) || ("part " + (i + 1) + " refused"));
-      }).catch(function (e) {
-        if (/old server/.test(String(e && e.message))) throw e;
-        if (tries < 3) return sendPart(i, tries + 1);
-        throw e;
-      });
-    };
-    /* v6.9.563 - PARTS IN LANES. Measured 22 Sep: the cost of a call is the wait in front of the
-       server, 2 to 17 s whatever its size - so nine parts one after another paid it nine times.
-       The first part goes alone and is timed: under 8 s, the line is good and the rest go three
-       at a time; slower than that, one at a time on a longer clock, as before. */
-    var pool = function (list) {
-      var next = 0, failed = null;
-      var lane = function () {
-        if (failed || next >= list.length) return Promise.resolve();
-        var i = list[next++];
-        return sendPart(i, 0).then(lane, function (e) { failed = failed || e; });
+    var wait = function (ms) { return new Promise(function (go) { setTimeout(go, ms); }); };
+    /* one try of the whole document at one part size. Rejects with .slow when this size does not get through. */
+    var attempt = function (size, step) {
+      size = Math.max(size, Math.ceil(b64.length / 190));   /* the server takes at most 200 parts */
+      var n = Math.ceil(b64.length / size), up = 0, lanes = 1, clock = 30000;
+      var key = "d" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+      var rest = Object.assign({}, extra); delete rest.pdfBase64; rest.parts = { key: key, n: n };
+      var partAt = function (i) { return b64.slice(i * size, (i + 1) * size); };
+      /* v6.9.563 - the banner counts parts UP, because with three in the air "part 2" means nothing */
+      var say = function () { try { if (_upNow) _upNow.part = up + " of " + n + (step ? " smaller" : "") + " parts up"; } catch (e) { } };
+      /* a refusal and a network fault are retried in ONE place (the catch) - a retry in both branches doubled the count */
+      var sendPart = function (i, left) {
+        return api("docPart", { key: key, i: i, n: n, data: partAt(i), _nopieces: 1 }, clock).then(function (r) {
+          if (r && r.ok) { up++; say(); return true; }
+          if (r && /unknown action/i.test(String(r.error || ""))) throw new Error("old server");
+          throw new Error((r && r.error) || ("part " + (i + 1) + " refused"));
+        }).catch(function (e) {
+          if (/old server/.test(String(e && e.message))) throw e;
+          if (left > 0) return wait(800).then(function () { return sendPart(i, left - 1); });
+          throw e;
+        });
       };
-      var ls = []; for (var k = 0; k < Math.min(lanes, list.length); k++) ls.push(lane());
-      return Promise.all(ls).then(function () { if (failed) throw failed; });
-    };
-    var all = function () {
+      /* v6.9.563 - PARTS IN LANES. Measured 22 Sep: the cost of a call is the wait in front of the server, 2 to 17 s
+         whatever its size - so nine parts one after another paid it nine times. The first part goes alone and is timed. */
+      var pool = function (list) {
+        var next = 0, failed = null;
+        var lane = function () {
+          if (failed || next >= list.length) return Promise.resolve();
+          var i = list[next++];
+          return sendPart(i, 2).then(lane, function (e) { failed = failed || e; });
+        };
+        var ls = []; for (var k = 0; k < Math.min(lanes, list.length); k++) ls.push(lane());
+        return Promise.all(ls).then(function () { if (failed) throw failed; });
+      };
+      var finish = function (again) {
+        return api("pdfHost", rest, 90000).then(function (r) {
+          if (r && !r.ok && r.missing && r.missing.length && !again) {
+            lanes = Math.min(lanes, 2);
+            return pool(r.missing.slice()).then(function () { return finish(true); });
+          }
+          return r;
+        });
+      };
+      var slow = function (e) { if (!/old server/.test(String(e && e.message))) { try { e.slow = 1; } catch (x) { } } throw e; };
       var t0 = Date.now(); say();
       return sendPart(0, 0).then(function () {
         var took = Date.now() - t0;
-        if (took < 20000) { lanes = 4; clock = 60000; } else { lanes = 2; clock = 90000; }   /* 6 Dec 2026 - HIS SCREEN (iCloud note): "Uploading the document - 1 of 8 parts up - 478 KB - 9s". The first part took 9 s, just over the old 8 s line, so the other seven went ONE AT A TIME and paid Google's 2-17 s queue wait seven more times. Measured on 22 Sep: the wait is per call, not per byte. Now four lanes unless the first part took over 20 s (a truly choked line), and two lanes even then. */
+        /* 6 Dec 2026 - his iCloud note: a first part of 9 s sent the other seven one at a time; four lanes up to 20 s */
+        if (step) { lanes = 6; clock = 45000; } else if (took < 20000) { lanes = 4; clock = 60000; } else { lanes = 2; clock = 90000; }
         var restI = []; for (var i = 1; i < n; i++) restI.push(i);
         return pool(restI);
-      });
+      }).then(null, slow).then(function () { return finish(false); });
     };
-    var finish = function (again) {
-      return api("pdfHost", rest, 90000).then(function (r) {
-        if (r && !r.ok && r.missing && r.missing.length && !again) {
-          lanes = 1;
-          return pool(r.missing.slice()).then(function () { return finish(true); });
+    var go = function (k) {
+      return attempt(DOC_STEPS[k], k).catch(function (e) {
+        if (e && e.slow && k + 1 < DOC_STEPS.length) {
+          try { console.log("[EW wire] document - a part of " + Math.round(DOC_STEPS[k] / 1024) + " KB did not go up (" + ((e && e.message) || "") + "); trying " + Math.round(DOC_STEPS[k + 1] / 1024) + " KB"); } catch (x) { }
+          return go(k + 1);
         }
-        return r;
+        if (e && e.slow) throw new Error("this connection is not letting the document through (three sizes tried). Nothing was saved by halves - try again on Wi-Fi. " + ((e && e.message) || ""));
+        throw e;
       });
     };
-    return all().then(function () { return finish(false); })
+    return go(0)
       .then(function (r) { if (on) upEnd(); return r; })
       .catch(function (e) {
         if (on) upEnd();
@@ -1975,8 +1997,12 @@
      off again if the server does not know it. Every piece is a small call of its own, so a 3 KB
      save costs six round trips - slower, but it arrives. Health check > Troubleshoot shows it. */
   var PIECE_CHARS = 450, PIECE_OVER = 1200, PIECE_KEY = "ew_wire_pieces";
-  function piecesOn() { try { return localStorage.getItem(PIECE_KEY) === "1"; } catch (e) { return false; } }
-  function piecesSet(on) { try { if (on) localStorage.setItem(PIECE_KEY, "1"); else localStorage.removeItem(PIECE_KEY); } catch (e) {} }
+  /* 6.9.1233 - the mark wears off after an hour. It used to stay for good: an iPhone that left the app in the middle of one save got
+     "Load failed", was marked, and every save and document from it crawled from then on. If the line is still bad the next
+     save over 1.2 KB says so and the mark is set again. A mark from before this version ("1") has no time on it, so it is over. */
+  var PIECE_FOR = 3600000;
+  function piecesOn() { try { var at = Number(localStorage.getItem(PIECE_KEY)) || 0; return at > 1 && Date.now() - at < PIECE_FOR; } catch (e) { return false; } }
+  function piecesSet(on) { try { if (on) localStorage.setItem(PIECE_KEY, String(Date.now())); else localStorage.removeItem(PIECE_KEY); } catch (e) {} }
   function piecesBrowser() {
     var ua = ""; try { ua = String(navigator.userAgent || ""); } catch (e) { ua = ""; }
     return /Safari\//.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/.test(ua);
@@ -2076,7 +2102,7 @@
           var _how = apiHow(opt, Date.now() - _t0);
           /* 6.9.669 - the Mac/Safari/hotspot fault, recognised: next time in pieces */
           try {
-            if (e && /load failed/i.test(String(e.message || "")) && String(opt.body || "").length > PIECE_OVER && action !== "callPart" && piecesBrowser() && !piecesOn()) {
+            if (e && /load failed/i.test(String(e.message || "")) && String(opt.body || "").length > PIECE_OVER && action !== "callPart" && action !== "docPart" && piecesBrowser() && !piecesOn()) {   /* 6.9.1233 - a 64 KB part that fails says nothing about a 2 KB save */
               piecesSet(true); console.log("[EW wire] " + action + " - " + Math.round(String(opt.body).length / 1024) + " KB would not go up whole; this device now sends saves in pieces");
             }
           } catch (x) { }
@@ -3605,6 +3631,7 @@ window.addEventListener("beforeunload", function (ev) {
       syncing = false; syncAt = Date.now();
       beatMark(r && r.stamp);          /* v6.9.314 - the stamp AS AT this book */
       if (r && r.ok) { S.data = r; reconcilePending(); applyPending(); applyConfirmed(); applyMoves(); applyRtMoves(); splitCancelled(); bustCaches(); snapSave(); renderBg(); }
+      try { stkFresh(stkOnScreen() ? 30000 : 300000); } catch (e) { }   /* 6.9.1233 - the book moved: stock may have too */
       if (pendCount()) retryPending();
       try { xSnapPublish(false); } catch (e) { }   /* 6.9.931 - an office CRM left open keeps the Visit headers current */
     }).catch(function () { syncing = false; });
@@ -56865,7 +56892,7 @@ function viewCatalogue() {
     return '<div class="card" style="border-color:' + (on ? '#fcd34d' : '#e2e8f0') + ';background:' + (on ? '#fffbeb' : '#fff') + '">' +
       '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div style="flex:1 1 260px;min-width:0"><b>Saves in small pieces: ' + (on ? 'ON' : 'off') + '</b>' +
       '<div class="meta" style="font-size:12.5px">' + (on
-        ? 'This browser could not send a bigger save in one go (Safari on a phone hotspot does this), so saves go up in small pieces. Slower, but they arrive. Chrome on the same computer does not need it.'
+        ? 'This browser could not send a bigger save in one go (Safari on a phone hotspot does this), so saves go up in small pieces for the next hour, then it tries whole again. Slower, but they arrive. Chrome on the same computer does not need it.'
         : 'Only for Safari on a line that drops bigger uploads. It turns itself on when that happens.') + '</div></div>' +
       '<button class="btn sm ghost" data-act="pieces-tog" style="min-height:44px">' + (on ? 'Turn off' : 'Turn on') + '</button></div></div>';
   }
@@ -69819,13 +69846,67 @@ function viewCatalogue() {
      Live on-hand per product from the isolated stock store + existing challans/returns:
        onHand = (opening + received + adjustments)  -  delivered (received challans)  +  booked-in returns.
      Stock movements live in their own TeamStock sheet (api stockList/stockSave), admin & godown only. */
+  /* ===== 6.9.1233 - STOCK WAS READ ONCE, AND NEVER AGAIN  (30 Dec 2026) =====
+     HIS WORDS: "Accounts uploaded Huliot purchase bill to crm but not reflecting in stock in crm, have to fix this permanently".
+     MEASURED on his sheet: bills 15065, 15066 and 15067 were saved between 4:08 and 4:13 PM and are correct there. But this
+     function read the sheet once, when the app opened, and STOCK_LOADED kept that copy until somebody pressed Refresh - the
+     heartbeat brings challans and payments, not the stock sheet. A CRM opened before 4 PM showed the old quantities all evening.
+     Now the copy has an age. While it is being used it is read again quietly, the screen keeps the old figures until the new
+     ones are in, and a read that was overtaken by a save on this device is thrown away. A refusal by the server used to be
+     taken as "no stock at all"; it is now a failure, said on the screen, with a button. */
   var STOCK_LOADED = false, STOCK_LOADING = false, STOCK_FAIL = false;
-  function ensureStock() {
-    if (STOCK_LOADED || STOCK_LOADING) return;
-    STOCK_LOADING = true; STOCK_FAIL = false;
+  var _stkAt = 0, _stkTok = 0, _stkFreshOn = 0, _stkSaving = 0, _stkFailAt = 0;
+  function stkOnScreen() { return S.tab === "stock" || S.tab === "tally"; }
+  function stkSig(rows) { return (rows || []).map(function (r) { return r.id + ":" + r.qty + ":" + String(r.desc || "").length + ":" + String(r.notes || "").length; }).join("|"); }
+  function stkFresh(maxAge) {
+    if (!STOCK_LOADED || STOCK_LOADING || _stkSaving || document.hidden) return;
+    if (_stkFreshOn && Date.now() - _stkFreshOn < 60000) return;
+    if (Date.now() - _stkAt < maxAge) return;
+    if (S.imp || S.grn || S.pc) return;   /* a bill, a lorry or a count is being typed over these rows */
+    var base = S.stock, was = stkSig(base), tok = _stkTok;
+    _stkFreshOn = Date.now();
     api("stockList").then(function (r) {
-      STOCK_LOADING = false; STOCK_LOADED = true;
-      S.stock = (r && r.ok && r.rows) ? r.rows : [];
+      _stkFreshOn = 0;
+      if (tok !== _stkTok) return;
+      if (S.stock !== base || _stkSaving) { _stkAt = Date.now() - maxAge + 15000; return; }   /* something was saved here meanwhile: ask again shortly */
+      _stkAt = Date.now();
+      if (!(r && r.ok && Array.isArray(r.rows))) return;   /* the old copy stays */
+      var now = stkSig(r.rows);
+      if (now === was) return;
+      S.stock = r.rows; _stkCtx = null;
+      try { codesIn(); } catch (e) { }
+      try { stkLinesFill(); } catch (e) { }
+      if (stkOnScreen()) keepScroll = true;
+      renderBg();
+    }).catch(function () { _stkFreshOn = 0; _stkAt = Date.now() - maxAge + 30000; });
+  }
+  function stkReload() { _stkTok++; STOCK_LOADED = false; STOCK_LOADING = false; _stkFailAt = 0; S.stock = []; _stkCtx = null; ensureStock(); }
+  try {
+    setInterval(function () { try { if (S && S.user && stkOnScreen()) stkFresh(120000); } catch (e) { } }, 60000);
+    document.addEventListener("visibilitychange", function () { try { if (!document.hidden && S && S.user) stkFresh(stkOnScreen() ? 45000 : 300000); } catch (e) { } });
+    window.addEventListener("beforeunload", function (ev) { if (_stkSaving) { ev.preventDefault(); ev.returnValue = ""; } });
+  } catch (e) { }
+  function stkReadLine() {
+    if (!STOCK_LOADED || !_stkAt) return '';
+    var d = new Date(_stkAt), h = d.getHours(), m = d.getMinutes();
+    return '<div class="meta" style="font-size:12.5px;margin-top:6px">Stock read at ' + ((h % 12) || 12) + ':' + (m < 10 ? '0' : '') + m + (h < 12 ? ' AM' : ' PM') + '. It is read again by itself while this screen is open.</div>';
+  }
+  function stkNotRead() {
+    return STOCK_FAIL ? '<div class="card" style="border-color:#fca5a5;background:#fef2f2"><b style="color:#b91c1c">Stock could not be read just now.</b><div class="meta" style="font-size:13px">This is the connection or the server, not an empty godown.</div>' +
+      '<button class="btn sm" style="min-height:44px;margin-top:8px" data-act="stock-refresh">Try again</button></div>' : '<div class="empty">Loading stock…</div>';
+  }
+  function ensureStock() {
+    if (STOCK_LOADED) { stkFresh(stkOnScreen() ? 120000 : 300000); return; }
+    if (STOCK_LOADING) return;
+    if (_stkFailAt && Date.now() - _stkFailAt < 20000) return;   /* this is called while drawing: a refusal must not ask again on every paint */
+    STOCK_LOADING = true; STOCK_FAIL = false;
+    var _tok = ++_stkTok;
+    api("stockList").then(function (r) {
+      if (_tok !== _stkTok) return;   /* an older answer, from before a save or a Refresh */
+      STOCK_LOADING = false;
+      if (!(r && r.ok && Array.isArray(r.rows))) { STOCK_FAIL = true; _stkFailAt = Date.now(); renderBg(); return; }
+      STOCK_LOADED = true; _stkAt = Date.now(); _stkCtx = null;
+      S.stock = r.rows;
       try { codesIn(); } catch (e) { }   /* 6.9.671 - a stock row made under an old code */
       /* 6.9.618 - his screenshot: the search popup said "Stock: loading..." and stayed. Stock had
          arrived; renderBg() does not repaint under an open popup (so a form is never wiped), and
@@ -69833,7 +69914,7 @@ function viewCatalogue() {
       try { stkLinesFill(); } catch (e) { }
       renderBg();
       try { stkBillNag(); } catch (e) { }
-    }).catch(function () { STOCK_LOADING = false; STOCK_FAIL = true; try { stkLinesFill(); } catch (e) { } });   /* 6.9.618 */
+    }).catch(function () { if (_tok !== _stkTok) return; STOCK_LOADING = false; STOCK_FAIL = true; _stkFailAt = Date.now(); try { stkLinesFill(); } catch (e) { } if (stkOnScreen()) renderBg(); });   /* 6.9.618 */
   }
   /* 6.9.607 - HIS POINT 4: "CRM will check all monthly bills and popup if any bill pending to be
      uploaded". Once per sign-in, to accounts and admin only, and only when an uploaded Purchase
@@ -70596,8 +70677,8 @@ function viewCatalogue() {
       var ho = '<div class="card"><h2 style="margin:0">Stock</h2><div class="acts" style="margin-top:8px;flex-wrap:wrap;gap:6px">' +
         '<button class="btn sm' + (S.stkOrd ? ' ghost' : '') + '" style="min-height:44px" data-act="stk-view" data-v="">Stock in hand</button>' +
         '<button class="btn sm' + (S.stkOrd ? '' : ' ghost') + '" style="min-height:44px" data-act="stk-ord" data-v="1">Stock to order</button>' +
-        '<button class="btn sm ghost" style="min-height:44px" data-act="stock-refresh">Refresh</button></div></div>';
-      if (!STOCK_LOADED && !(S.stock && S.stock.length)) return ho + '<div class="empty">Loading stock…</div>';
+        '<button class="btn sm ghost" style="min-height:44px" data-act="stock-refresh">Refresh</button></div>' + stkReadLine() + '</div>';
+      if (!STOCK_LOADED && !(S.stock && S.stock.length)) return ho + stkNotRead();
       return ho + (S.stkOrd ? stkOrderHtml(true) : stkSimpleHtml());
     }
     var h = '<div class="card"><h2 style="margin:0">Stock on hand</h2>' + gdBarHtml() +
@@ -70611,8 +70692,9 @@ function viewCatalogue() {
       (function () { try { if (!STOCK_LOADED || !roleAny(["admin", "accounts", "godown"])) return ''; var n = stkMinusRows().length; return n ? '<button class="btn sm" data-act="stk-minus" style="min-height:44px;background:' + (S.stkView === "minus" ? '#7f1d1d' : '#b91c1c') + ';border-color:#b91c1c">&#9888; ' + n + ' in minus &middot; ' + (S.stkView === "minus" ? 'close' : 'check') + '</button>' : ''; } catch (e) { return ''; } })() +
       '<button class="btn sm ghost" data-act="stock-add" data-type="adjust">Adjustment</button>' +
       (canSetPricing() ? '<button class="btn sm ghost" data-act="stock-landing">Landing %</button>' : '') +
-      '<button class="btn sm ghost" data-act="stock-refresh">Refresh</button></div></div>';
-    if (!STOCK_LOADED && !(S.stock && S.stock.length)) return h + '<div class="empty">Loading stock…</div>';
+      '<button class="btn sm ghost" data-act="stock-refresh">Refresh</button></div>' + stkReadLine() + '</div>';
+    try { h = stkInHtml() + stkPendCard() + h; } catch (e) { console.warn("[stock pending]", e); }   /* 6.9.1233 - what is not in stock is said first */
+    if (!STOCK_LOADED && !(S.stock && S.stock.length)) return h + stkNotRead();
     h += stkPlanBar();   /* 6.9.621 */
     if (S.stkOrd) return h + stkOrderHtml(true);   /* 6.9.617 - the Stock to order section */
     if (S.stkView === "minus") return h + stkMinusHtml();   /* 6.9.1143 */
@@ -70955,7 +71037,12 @@ function viewCatalogue() {
   }
   var _stkCtx = null, _stkCtxKey = "";
   function stkCtx() {
-    var key = (S.stock || []).length + "|" + stkChs().length + "|" + PRODUCTS.length + "|" + today() + "|" + gdCur();
+    /* 6.9.1233 - the key counted challans but not what state they were in: a challan dispatched, received or altered left the
+       number of rows the same, and Stock in hand kept the figure from before it */
+    var _h = 0, _mix = function (t) { t = String(t || ""); for (var i = Math.max(0, t.length - 14); i < t.length; i++) _h = (_h * 31 + t.charCodeAt(i)) | 0; _h = (_h * 31 + t.length) | 0; };
+    stkChs().forEach(function (c) { if (!c) return; _mix(c.status); _mix(c.receiptReceived); _mix(c.updatedAt); _h = (_h * 31 + String(c.itemsJson || "").length) | 0; });
+    stkRts().forEach(function (c) { if (!c) return; _mix(c.status); _mix(c.updatedAt); });
+    var key = (S.stock || []).length + "|" + stkChs().length + "|" + stkRts().length + "|" + _h + "|" + PRODUCTS.length + "|" + today() + "|" + gdCur();
     if (_stkCtx && key === _stkCtxKey) return _stkCtx;
     var pmap = stkPMap(), hist = stkHist(), pos = stkPositions(), c = stkClasses(hist, pmap, pos);
     _stkCtx = { pmap: pmap, hist: hist, pos: pos, cls: c.cls, fsn: c.fsn, nDays: c.nDays, plan: stkPlan(), lvl: stkLvl() };
@@ -73137,10 +73224,12 @@ function viewCatalogue() {
               adds it as a new product, under a brand already on the book or a new one.
      A line with no part number is matched by its Tally name, once the owner has matched it. */
   function stkMatchIdx() {
-    var ix = { exact: {}, norm: {}, alias: {}, name: {} };
+    var ix = { exact: {}, norm: {}, alias: {}, name: {}, isfx: {}, was: {} };
     PRODUCTS.forEach(function (p) {
       var c = String(p.code == null ? "" : p.code).trim(); if (!c) return;
       ix.exact[c] = 1;
+      if (/-i$/i.test(c)) { var ki = tallyNorm(c.replace(/-i$/i, "")); (ix.isfx[ki] = ix.isfx[ki] || []).push(c); }   /* 6.9.1233 */
+      (p.was || []).forEach(function (o) { o = String(o || "").trim(); if (o && o !== c) ix.was[o] = c; });
       var k = tallyNorm(c); ix.norm[k] = ix.norm[k] || []; if (ix.norm[k].indexOf(c) < 0) ix.norm[k].push(c);
       var nk = tallyNorm(p.desc); if (nk) { ix.name[nk] = ix.name[nk] || []; if (ix.name[nk].indexOf(c) < 0) ix.name[nk].push(c); }   /* 6.9.888 */
     });
@@ -73158,6 +73247,16 @@ function viewCatalogue() {
     if (pn) {
       if (ix.exact[pn]) { l.code = pn; l.state = "ok"; return l; }
       var n = ix.alias[k] ? [ix.alias[k]] : (ix.norm[k] || []);
+      /* ===== 6.9.1233 - "54075300" ON THE BILL IS "54075300-i" IN THE CRM =====
+         MEASURED: 71 catalogue codes end in "-i" (62 of them HT PRO) and Huliot's bills print them without it. None of those
+         lines ever matched, so each went to the waiting list: 140 HT pipes on bill 14916, 20 on 14679 - and 54075300-i stood at
+         -30 while 90 pieces of it waited. Now the same code with and without "-i" is one product, when exactly one answers.
+         40744860 is the case that must NOT be guessed: it is the old code of 40744867-I and also 40744860-I without its
+         ending, two different tees - both are offered and a person picks. */
+      if (!n.length) {
+        n = /-i$/i.test(pn) ? (ix.norm[tallyNorm(pn.replace(/-i$/i, ""))] || []).slice() : (ix.isfx[k] || []).slice();
+        if (n.length && ix.was[pn] && n.indexOf(ix.was[pn]) < 0) n.push(ix.was[pn]);
+      }
       if (n.length === 1) { l.code = n[0]; l.state = "close"; return l; }
       if (n.length > 1) { l.cands = n.slice(); l.state = "pick"; }
       return l;
@@ -73224,6 +73323,37 @@ function viewCatalogue() {
     var nm = l.fromName ? (tallyCodeInName(l.desc) || {}).name : "", br = tallyBrandGuess(b), d = nm || l.desc || "";
     return { code: String(l.partNo || "").trim(), desc: d, brand: br, family: tallyFamilyGuess(d, br), unit: l.unit || "", price: "", pic: "", edit: false };
   }
+  /* 6.9.1233 - what is already in stock of a bill that went in in parts. A file picked again carries every line of the bill, and
+     until now all of them went in beside the part already there: 15065 uploaded again would have put its 21 lines in twice.
+     A fresh file is compared by product and quantity, one for one. A bill opened from the waiting list holds only its open
+     lines, so there the part must name the line itself ("s", written from this version on). */
+  function stkPartsOf(b) {
+    var out = [], sig = {}, q = { sup: stkSupNorm(b.supplier), no: stkNoNorm(b.billNo), tail: stkNoTail(b.billNo) };
+    (S.stock || []).forEach(function (r) {
+      if (String(r.type) !== "bill" || String(r.code) !== "*BILLPART" || !r.ref) return;
+      var p = String(r.ref).split(" / "), sup = stkSupNorm(r.notes || p[0]), no = p.slice(1).join(" / ");
+      if (sup && q.sup && sup !== q.sup) return;
+      if (!stkNoSame({ no: stkNoNorm(no), tail: stkNoTail(no) }, q)) return;
+      var ls = []; try { ls = JSON.parse(r.desc || "[]") || []; } catch (e) { ls = []; }
+      var g = ls.map(function (l) { return String((l && l.c) || "").trim() + ":" + (Number(l && l.q) || 0); }).sort().join("|");
+      if (sig[g]) return; sig[g] = 1;   /* the same part saved twice counts once, as stkBillLines has it */
+      ls.forEach(function (l) { if (l) out.push({ c: String(codeNow(l.c || "")).trim(), q: Number(l.q) || 0, s: l.s, p: String(l.p || "").trim() }); });
+    });
+    return out;
+  }
+  function stkMarkIn(b) {
+    var parts = b.done ? [] : stkPartsOf(b), n = 0;
+    if (!parts.length) return 0;
+    (b.lines || []).forEach(function (l) {
+      for (var i = 0; i < parts.length; i++) {
+        var x = parts[i]; if (x.used || x.q !== (Number(l.qty) || 0)) continue;
+        var same = b.fromWait ? (x.s != null && String(x.s) === String(l.sl) && (!x.p || x.p === String(l.partNo || "").trim()))
+          : ((l.code && x.c === l.code) || (x.p && x.p === String(l.partNo || "").trim()));
+        if (same) { x.used = 1; l.inStk = true; l.code = l.code || x.c; n++; break; }
+      }
+    });
+    return n;
+  }
   function stkTallyOpen(bills) {
     var ix = stkMatchIdx(), bil = stkBilledRefs();
     return bills.map(function (b) {
@@ -73237,6 +73367,7 @@ function viewCatalogue() {
         /* 6.9.886 - what accounts proposed for an open line comes up filled in for the owner */
         if (l.prop && l.state !== "ok" && l.state !== "close") { if (l.prop.mode === "new") { l.mode = "new"; l.nb = l.prop.nb || null; } else if (l.prop.pick) { l.mode = ""; l.pick = l.prop.pick; } }
       });
+      stkMarkIn(b);
       return b;
     });
   }
@@ -73290,7 +73421,7 @@ function viewCatalogue() {
       ls.forEach(function (l) {
         var c = String(codeNow((l && l.c) || "")).trim(), p = String((l && l.p) || "").trim();
         if (!c || !p || c === p || !have[c] || have[p] || seen[c] || taken[p]) return;
-        if (tallyNorm(c) !== tallyNorm(p) && !stkAliasOf(p, c)) return;
+        if (tallyNorm(c) !== tallyNorm(p) && tallyNorm(c.replace(/-i$/i, "")) !== tallyNorm(p.replace(/-i$/i, "")) && !stkAliasOf(p, c)) return;   /* 6.9.1233 */
         seen[c] = 1; taken[p] = 1;
         out.push({ from: c, to: p, desc: have[c].desc || "", brand: have[c].brand || "" });
       });
@@ -73329,6 +73460,76 @@ function viewCatalogue() {
     try { codesIn(); } catch (e) { }
     return n;
   }
+  /* ===== 6.9.1233 - WHAT DID NOT GO IN IS SAID, AND STAYS SAID =====
+     The list of bill lines waiting for a product sat on the Ordering sheet only; the Stock screen he opens has been "Stock in
+     hand" since 6.9.1067. MEASURED 30 Dec: 64 lines on 27 bills were waiting, the oldest since September, and nothing on the
+     first screen said so. This card does, with the lines that now match counted apart: one Save puts those in. */
+  function stkOpenBills() {
+    var w = JSON.parse(JSON.stringify(stkWaiting())).map(function (o) { return { billNo: o.billNo, date: o.date, supplier: o.supplier, total: Number(o.total) || 0, billTotal: Number(o.billTotal) || Number(o.total) || 0, partial: o.partial || 0, doneBefore: o.doneBefore || 0, file: o.file || "", src: o.src || "", lines: o.lines, fromWait: 1 }; });
+    stkTallyOpen(w);
+    w.forEach(function (b) { b.open = b.lines.filter(function (l) { return !l.inStk; }); b.rdy = b.open.filter(function (l) { return l.state === "ok" || l.state === "close"; }).length; });
+    return w.filter(function (b) { return b.lines.length; }).sort(function (x, y) { return (y.rdy > 0) - (x.rdy > 0) || String(y.date).localeCompare(String(x.date)); });
+  }
+  function stkPendCard() {
+    if (!roleAny(["admin", "accounts", "godown"])) return "";
+    var w = stkOpenBills().filter(function (b) { return b.open.length; }); if (!w.length) return "";
+    var can = roleAny(["admin", "accounts"]), n = 0, rdy = 0;
+    w.forEach(function (b) { n += b.open.length; rdy += b.rdy; });
+    return '<div class="card" style="border:1.5px solid #f59e0b;background:#fffbeb"><div style="font-weight:800;color:#92400e;font-size:15px">' + plural(n, "line") + ' from ' + plural(w.length, "purchase bill") + ' ' + (n === 1 ? 'is' : 'are') + ' not in stock yet</div>' +
+      '<div style="font-size:13px;margin-top:3px">' + (rdy ? '<b style="color:#0f766e">' + plural(rdy, "line") + ' now match' + (rdy === 1 ? 'es' : '') + ' a product</b> and can go in with one Save. ' : '') +
+        (n - rdy ? plural(n - rdy, "line") + ' still need' + (n - rdy === 1 ? 's' : '') + ' a product picked or added.' : '') + '</div>' +
+      (S.stkPendOpen ? '<div style="margin-top:6px">' + w.map(function (b) {
+          return '<div style="border-top:1px solid #fde68a;padding:6px 0;font-size:13px"><b>' + esc(b.supplier) + ' &middot; ' + esc(b.billNo) + '</b> <span style="color:#64748b">' + esc(dmy(b.date)) + '</span>' +
+            b.open.map(function (l) {
+              var ok = l.state === "ok" || l.state === "close";
+              return '<div style="display:flex;gap:8px;padding:2px 0"><span style="flex:1;min-width:0;word-break:break-word">' + esc(l.desc) + (l.partNo && String(l.desc).indexOf(l.partNo) < 0 ? ' <span style="color:#64748b">' + esc(l.partNo) + '</span>' : '') + '</span><b style="white-space:nowrap">' + esc(String(l.qty)) + ' ' + esc(l.unit || "") + '</b>' +
+                '<span style="white-space:nowrap;font-weight:700;color:' + (ok ? '#0f766e' : '#b45309') + '">' + (ok ? 'ready' : 'pick') + '</span></div>';
+            }).join("") + '</div>';
+        }).join("") + '</div>' : '') +
+      '<div class="acts" style="margin-top:8px;gap:6px;flex-wrap:wrap">' + (can ? '<button class="btn sm" style="min-height:44px" data-act="tb-wait">' + (rdy ? 'Check and save' : 'Open them') + '</button>' : '') +
+        '<button class="btn sm ghost" style="min-height:44px" data-act="stk-pend">' + (S.stkPendOpen ? 'Hide the lines' : 'See the lines') + '</button></div></div>';
+  }
+  /* what the last upload did, bill by bill - a toast is gone in seconds, and accounts never saw which line stayed out */
+  function stkInHtml() {
+    var R = S.stkIn; if (!R) return "";
+    var idle = function (b) { return b.old && !b.n && !b.err && !b.warn; }, nIdle = R.bills.filter(idle);
+    var bad = R.bills.some(function (b) { return b.err || b.warn || b.open.length; }) || R.msg.length || R.rateBad;
+    return '<div class="card" id="stk_in" style="border:1.5px solid ' + (bad ? '#f59e0b' : '#14b8a6') + ';background:' + (bad ? '#fffbeb' : '#f0fdfa') + '"><div style="display:flex;gap:8px;align-items:center"><b class="grow" style="flex:1">What the last save put into stock</b>' +
+      '<button class="btn sm ghost" style="min-height:44px" data-act="stk-in-x">Close</button></div>' +
+      R.bills.filter(function (b) { return !idle(b); }).map(function (b) {
+        return '<div style="border-top:1px solid #e2e8f0;padding:7px 0;font-size:13.5px"><b>' + esc(b.sup) + ' &middot; ' + esc(b.no) + '</b><div>' +
+          (b.err ? '<b style="color:#b91c1c">NOT saved: ' + esc(b.err) + '.</b> Press Save again below. It cannot go in twice.'
+            : (b.n ? '<span style="color:#0f766e;font-weight:700">' + plural(b.n, "line") + ' in stock now</span> (' + esc(qShow(b.q)) + ' in all)' : '<b style="color:#b45309">Nothing went into stock.</b>') +
+              (b.was ? ' &middot; ' + plural(b.was, "line") + ' were in already' : '') + (b.warn ? '<div style="color:#b91c1c;font-weight:700">The open lines were not kept: ' + esc(b.warn) + '. Press Save again below.</div>' : '')) + '</div>' +
+          (b.open.length ? '<div style="margin-top:3px;color:#92400e"><b>' + plural(b.open.length, "line") + ' NOT in stock:</b>' + b.open.map(function (l) { return '<div>&bull; ' + esc(l.desc) + ' &times; ' + esc(String(l.qty)) + ' &mdash; ' + esc(l.why) + '</div>'; }).join("") + '</div>' : '') + '</div>';
+      }).join("") +
+      (nIdle.length ? '<div style="border-top:1px solid #e2e8f0;padding:7px 0;font-size:13.5px;color:#92400e">' + plural(nIdle.reduce(function (a, b) { return a + b.open.length; }, 0), "line") + ' on ' + plural(nIdle.length, "other bill") + ' still wait for a product. They are listed on the Stock screen.</div>' : '') +
+      (R.again.length ? '<div style="border-top:1px solid #e2e8f0;padding:7px 0;font-size:13.5px">Already fully in stock, left out: ' + esc(R.again.join("; ")) + '</div>' : '') +
+      (R.msg.length ? '<div style="border-top:1px solid #e2e8f0;padding:7px 0;font-size:13.5px;color:#b45309">Not changed: ' + esc(R.msg.join("; ")) + '</div>' : '') +
+      (R.rates && R.rateDone + R.rateBad < R.rates ? '<div class="meta" style="font-size:12.5px">Saving the purchase rates\u2026 ' + R.rateDone + ' of ' + R.rates + '. Keep this open.</div>' : '') +
+      (R.rateBad ? '<div style="font-size:13px;color:#b45309">' + plural(R.rateBad, "purchase rate") + ' did not save. The quantities are in.</div>' : '') + '</div>';
+  }
+  /* 6.9.1233 - the purchase rates of a save, ten to a call (as plStockMany), after the quantities are in. Same ids if a batch is asked
+     again, so a rate is never written twice. */
+  function stkRatesSave(rows, R) {
+    if (!rows.length) return Promise.resolve();
+    var ch = [], next = 0, solo = false; for (var i = 0; i < rows.length; i += 10) ch.push(rows.slice(i, i + 10));
+    var say = function () { var e = el("stk_in"); if (e && S.stkIn === R) e.outerHTML = stkInHtml(); };
+    var one = function (r) { return api("stockSave", { row: r }, 45000).then(function (a) { return !!(a && a.ok); }, function () { return false; }).then(function (ok) { if (ok) R.rateDone++; else R.rateBad++; }); };
+    var each = function (c) { return c.reduce(function (p, r) { return p.then(function () { return one(r); }); }, Promise.resolve()); };
+    var go = function () {
+      if (next >= ch.length) return Promise.resolve();
+      var c = ch[next++];
+      var p = solo ? each(c) : api("multi", { calls: c.map(function (r) { return { action: "stockSave", row: r }; }) }, 90000).then(function (a) {
+        var res = a && a.ok && Array.isArray(a.results) && a.results.length === c.length ? a.results : null;
+        if (!res || res.some(function (x) { return x && !x.ok && /cannot go in a batch|unknown action/i.test(String(x.error || "")); })) { solo = true; return each(c); }
+        var left = []; res.forEach(function (x, j) { if (x && x.ok) R.rateDone++; else left.push(c[j]); });
+        return left.length ? each(left) : null;
+      }, function () { return each(c); });
+      return p.then(function () { say(); return go(); });
+    };
+    return go().then(say);
+  }
   function stkTallyCard() {
     var w = stkWaiting(), adm = roleIs("admin"), d = adm ? stkDrift() : [];
     if (!w.length && !d.length) return "";
@@ -73340,7 +73541,7 @@ function viewCatalogue() {
       (d.length ? '<div style="font-size:13px;margin-top:4px"><b>' + plural(d.length, "catalogue code") + '</b> still differ' + (d.length === 1 ? 's' : '') + ' from Tally&rsquo;s, e.g. ' +
         d.slice(0, 3).map(function (x) { return esc(x.from) + ' &rarr; <b>' + esc(x.to) + '</b>'; }).join(", ") + '</div>' : '') +
       '<div class="acts" style="margin-top:6px;flex-wrap:wrap;gap:6px">' +
-      (adm && w.length ? '<button class="btn sm" data-act="tb-wait">Match them now</button>' : '') +
+      (roleAny(["admin", "accounts"]) && w.length ? '<button class="btn sm" data-act="tb-wait">Match them now</button>' : '') +
       (d.length ? '<button class="btn sm ghost" data-act="tb-drift">Change ' + plural(d.length, "code") + ' to Tally&rsquo;s</button>' : '') + '</div></div>';
   }
   /* 6.9.985 - the product a typed pick resolves to, or null. One place, so the row that draws
@@ -73352,8 +73553,26 @@ function viewCatalogue() {
     if (!q) { try { q = findProduct(v); } catch (e) { q = null; } }
     return q || null;
   }
+  /* 6.9.1233 - will Save put this line into stock? The Saving line said "14 bills into stock, 10 new products" of bills that
+     were not ready: a new product with no MRP counted as done. It now counts lines, by the rules Save itself uses. */
+  /* 6.9.1233 - F2067SN (satin nickel) was proposed as F2067CR (chrome): saved, the chrome shower would have been RENAMED to the
+     satin code and its stock with it. Two finishes are two products. */
+  function tbOtherFinish(a, b) { var x = "", y = ""; try { x = fimaFinOf(a); y = fimaFinOf(b); } catch (e) { } return !!(x && y && x !== y); }
+  function tbGoes(l, pmap, adm) {
+    if (!l || l.inStk) return false;
+    if (l.state === "ok" || l.state === "close") return true;
+    if (!adm) return false;
+    var pn = String(l.partNo || "").trim();
+    if (l.mode === "new") {
+      var nb = l.nb || {}, code = (l.fromName ? String(nb.code || "").trim() : "") || pn || String(nb.code || "").trim();
+      return !!(code && nb.desc && nb.brand && nb.family && nAmt(nb.price) > 0 && !(pmap && pmap[code]));
+    }
+    var q = tbPicked(l, pmap); if (!q) return false;
+    return !(pn && pn !== String(q.code).trim() && ((pmap && pmap[pn]) || tbOtherFinish(pn, q.code)));
+  }
   function tbSettled(b, l, pmap) {
     if (b && b.done) return true;
+    if (l && l.inStk) return true;
     if (l && (l.state === "ok" || l.state === "close")) return true;
     return !!tbPicked(l, pmap);
   }
@@ -73746,7 +73965,7 @@ function viewCatalogue() {
     var opts = PRODUCTS.map(function (p) { return '<option value="' + esc(p.code) + '">' + esc(p.code) + ' — ' + esc(p.desc || "") + (p.brand ? ' · ' + esc(p.brand) : '') + '</option>'; }).join("");
     var bset = {}; PRODUCTS.forEach(function (p) { if (p.brand) bset[p.brand] = 1; });
     var fset = {}; PRODUCTS.forEach(function (q) { var f = String(q.family || "").trim(); if (f) fset[f.toLowerCase()] = fset[f.toLowerCase()] || f; });   /* 6.9.677 - families, for the picker */
-    var h = '<div class="row"><button class="btn sm ghost" data-act="imp-cancel">&larr; Back to Stock</button></div>' +
+    var h = '<div class="row"><button class="btn sm ghost" data-act="imp-cancel">&larr; Back to Stock</button></div>' + stkInHtml() +
       '<div class="card"><h2 style="margin:0">Purchase bills from Tally &mdash; review</h2>' +
       '<div class="meta" style="font-size:13px">Tally is the master for item codes. A line is matched by Tally&rsquo;s Part No.; ' +
       (adm ? 'where the CRM has the product under another code, <b>saving changes the CRM code to Tally&rsquo;s</b> (the old code keeps working on old challans and quotes). A line not in the CRM: pick the product, or add it as a new product.'
@@ -73754,17 +73973,17 @@ function viewCatalogue() {
       ' <b>Saving a bill puts its quantities into stock</b>, on the bill&rsquo;s date. A bill already uploaded is skipped.</div></div>' +
       '<datalist id="tb_prods">' + opts + '</datalist><datalist id="tb_brands">' + Object.keys(bset).sort().map(function (x) { return '<option value="' + esc(x) + '">'; }).join("") + '</datalist>' +
       '<datalist id="tb_fams">' + Object.keys(fset).map(function (k) { return fset[k]; }).sort().map(function (x) { return '<option value="' + esc(x) + '">'; }).join("") + '</datalist>';
-    var nSave = 0, nWait = 0, nRen = 0, nNew = 0;
+    var nSave = 0, nBill = 0, nWait = 0, nRen = 0, nNew = 0;
     var inp = 'style="width:100%;min-height:44px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px"';
     im.bills.forEach(function (b, bi) {
       var rg = reg[b.key.toLowerCase()];
       var totOk = rg ? Math.abs(rg.amount - b.total) < 1 : null;
-      var open = b.lines.filter(function (l) { return l.state !== "ok" && l.state !== "close" && !(adm && (l.mode === "new" || l.pick)); }).length;
+      var open = b.lines.filter(function (l) { return !l.inStk && l.state !== "ok" && l.state !== "close" && !(adm && (l.mode === "new" || l.pick)); }).length;
       var _nSet = 0, _openAll = !!(S.tbAll && S.tbAll[b.key || bi]);   /* 6.9.985 */
       var rcv = stkReceivedFor(b.key), anyRcv = Object.keys(rcv).length > 0;
       var brands = {}; b.lines.forEach(function (l) { var p = pmap[l.code]; if (p && p.brand) brands[p.brand] = (brands[p.brand] || 0) + 1; });
       b.hint = Object.keys(brands).sort(function (x, y) { return brands[y] - brands[x]; })[0] || "";
-      if (!b.done) { if (open) nWait++; else nSave++; }
+      if (!b.done) { var _go = b.lines.filter(function (l) { return tbGoes(l, pmap, adm); }).length, _in = b.lines.filter(function (l) { return l.inStk; }).length; nSave += _go; if (_go) nBill++; nWait += b.lines.length - _go - _in; }
       h += '<div class="card" style="' + (b.done ? 'opacity:.6;' : '') + 'padding:0;overflow:hidden">' +
         '<div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 10px;background:#0b3b36;color:#fff">' +
         '<b style="flex:1 1 220px">' + esc(b.supplier || "Supplier not read") + ' &middot; bill ' + esc(b.billNo || "?") + '</b>' +
@@ -73797,6 +74016,7 @@ function viewCatalogue() {
           if (_set) _nSet++;
           var prodTxt = function (q) { return '<b style="color:#0f766e">' + esc(q.desc) + '</b><div style="font-size:12px;color:#64748b">' + esc(q.code) + (q.brand ? ' &middot; ' + esc(q.brand) : '') + '</div>'; };
           if (b.done) cell = p ? prodTxt(p) : '<span style="color:#94a3b8">—</span>';
+          else if (l.inStk) cell = (p ? prodTxt(p) : '') + '<div style="font-size:12px;margin-top:2px;color:#0f766e;font-weight:700">Already in stock from the first upload &mdash; not put in again</div>';
           else if (l.state === "ok" && p) cell = prodTxt(p);
           else if (l.state === "close" && p) {
             cell = prodTxt(p) + '<div style="font-size:12px;margin-top:2px;color:#b45309">' + (adm ? 'CRM code <b>' + esc(p.code) + '</b> becomes Tally&rsquo;s <b>' + esc(pn) + '</b>' : 'CRM code ' + esc(p.code) + ' &mdash; the owner brings it in line with Tally&rsquo;s ' + esc(pn)) + '</div>' +
@@ -73848,14 +74068,14 @@ function viewCatalogue() {
               (pn ? '<div style="font-size:12px;color:#64748b;margin-top:2px">its CRM code becomes Tally&rsquo;s <b>' + esc(pn) + '</b></div>' : '') +
               '<button class="btn sm ghost" style="margin-top:4px" data-act="tb-new" data-b="' + bi + '" data-l="' + li + '">+ New product</button>';
           }
-          if (!adm && l.state !== "ok" && l.state !== "close" && !b.done) cell = '<div style="font-size:12px;color:#b45309;margin-bottom:3px">Not in the CRM &mdash; propose the product; the owner approves</div>' + cell;   /* 6.9.886 */
-          if (adm && l.prop && l.state !== "ok" && l.state !== "close") cell = '<div style="font-size:12px;color:#1d4ed8;margin-bottom:3px">Proposed by ' + esc(l.prop.by || "accounts") + (l.prop.mode === "new" ? ' as a new product' : l.prop.pick ? ': ' + esc(l.prop.pick) : '') + '</div>' + cell;
+          if (!adm && !l.inStk && l.state !== "ok" && l.state !== "close" && !b.done) cell = '<div style="font-size:12px;color:#b45309;margin-bottom:3px">Not in the CRM &mdash; propose the product; the owner approves</div>' + cell;   /* 6.9.886 */
+          if (adm && l.prop && !l.inStk && l.state !== "ok" && l.state !== "close") cell = '<div style="font-size:12px;color:#1d4ed8;margin-bottom:3px">Proposed by ' + esc(l.prop.by || "accounts") + (l.prop.mode === "new" ? ' as a new product' : l.prop.pick ? ': ' + esc(l.prop.pick) : '') + '</div>' + cell;
           /* ===== 6.9.1173 - A RATE THAT DOES NOT FIT THE PRODUCT IS SAID BEFORE THE BILL IS SAVED (22 Dec 2026) =====
              MEASURED: HT ELBOW 110/45 stood at -322 while Huliot bill 14917 (11 Dec) put 420 pieces at Rs 66.96 - the HT
              elbow's rate - under US ELBOW 110/45, whose rate is Rs 237.17. A wrong code on a bill makes one product minus
              and another too full, and nothing said so. Now a line whose rate is under half or over double the last rate
              on file for the product it is going to is shown in red, and is never folded away as "matched". */
-          var _odd = b.done ? null : tbOddRate(l, _tbRates);
+          var _odd = (b.done || l.inStk) ? null : tbOddRate(l, _tbRates);
           if (_odd) { _hide = false; cell += '<div style="margin-top:4px;padding:6px 8px;border-radius:8px;background:#fef2f2;border:1.5px solid #f87171;color:#b91c1c;font-size:12.5px"><b>Check the product.</b> This bill\u2019s rate is ' + money(_odd.now) + '; the last rate on file for ' + esc(_odd.code) + ' is ' + money(_odd.was) + '. A wrong code here puts the stock on the wrong product.</div>'; }
           if (_hide) return '';
           return '<tr style="border-top:1px solid #e2e8f0;vertical-align:top' + (_odd ? ';background:#fff1f2' : _set ? ';background:#f8fafc' : '') + '">' +
@@ -73874,12 +74094,11 @@ function viewCatalogue() {
         '</div>';
     });
     var say = [];
-    if (nSave) say.push(plural(nSave, "bill") + ' into stock');
-    if (nWait) say.push(plural(nWait, "bill") + (adm ? ' kept for later (lines not matched yet)' : ' to the owner to match'));
+    if (nSave) say.push('<b style="color:#0f766e">' + plural(nSave, "line") + ' into stock</b>, from ' + plural(nBill, "bill"));
+    if (nWait) say.push(plural(nWait, "line") + (adm ? ' stay' + (nWait === 1 ? 's' : '') + ' waiting, not ready yet' : ' to the owner to match'));
     if (adm && nRen) say.push(plural(nRen, "code") + ' changed to Tally&rsquo;s');
-    if (adm && nNew) say.push(plural(nNew, "new product"));
     h += (say.length ? '<div class="card" style="font-size:13px">Saving: ' + say.join(' &middot; ') + (adm ? ' <span style="color:#64748b">(a product picked below also takes Tally&rsquo;s code)</span>' : '') + '</div>' : '') +
-      '<div class="acts"><button class="btn" data-act="tb-submit"' + (nSave + nWait ? '' : ' disabled') + '>Save</button>' +
+      '<div class="acts"><button class="btn" id="tb_save" data-act="tb-submit"' + (nSave + nWait && !_stkSaving ? '' : ' disabled') + '>' + (_stkSaving ? 'Saving\u2026' : 'Save') + '</button>' +
       '<button class="btn ghost" data-act="imp-cancel">Cancel</button></div>';
     return h;
   }
@@ -76292,7 +76511,7 @@ function viewCatalogue() {
       setTimeout(function () { var q = el("stk_qty"); if (q) q.focus(); }, 0);
       return;
     }
-    if (act === "stock-refresh") { STOCK_LOADED = false; STOCK_LOADING = false; S.stock = []; ensureStock(); toast("Refreshing stock…"); return; }
+    if (act === "stock-refresh") { stkReload(); toast("Refreshing stock…"); render(); return; }
     if (act === "stock-save") {
       var _stype = t.getAttribute("data-type") || "in";
       var _scode = String((el("stk_code") || {}).value || "").trim();
@@ -76965,7 +77184,7 @@ function viewCatalogue() {
       t.disabled = true; t.textContent = "Saving…";
       api("stockImport", { ref: _gk, asOn: _g.date || today(), type: "in", rows: _ord.map(function (k) { return _rows[k]; }), newItems: [] }).then(function (r) {
         if (!(r && r.ok)) { t.disabled = false; t.textContent = "Put into stock"; toast((r && r.error) || "Not saved."); return; }
-        S.grn = null; STOCK_LOADED = false; S.stock = []; ensureStock(); render();
+        S.grn = null; stkReload(); render();
         toast(plural(_ord.length, "product") + " from " + _g.supplier + " put into stock.");
       }, function () { t.disabled = false; t.textContent = "Put into stock"; toast("No answer from the server - it MAY have been saved. Refresh Stock before entering it again."); });
       return;
@@ -77024,10 +77243,12 @@ function viewCatalogue() {
     if (act === "stk-wait-why") {   /* 6.9.983 */
       S.modal = modalStkWait(t.getAttribute("data-code") || ""); render(); return;
     }
+    if (act === "stk-pend") { S.stkPendOpen = !S.stkPendOpen; keepScroll = true; render(); return; }
+    if (act === "stk-in-x") { S.stkIn = null; keepScroll = true; render(); return; }
     if (act === "tb-wait") {   /* 6.9.671 - the bills accounts sent up */
-      var _w = stkWaiting().map(function (o) { return { billNo: o.billNo, date: o.date, supplier: o.supplier, total: Number(o.total) || 0, billTotal: Number(o.billTotal) || Number(o.total) || 0, partial: o.partial || 0, doneBefore: o.doneBefore || 0, file: o.file || "", src: o.src || "", lines: o.lines }; });
+      var _w = stkOpenBills();   /* 6.9.1233 - the ones that can go in now come first */
       if (!_w.length) { toast("Nothing is waiting."); return; }
-      S.grn = null; S.pc = null; S.imp = { step: "tally", bills: stkTallyOpen(_w) }; S.tab = "stock"; render(); window.scrollTo(0, 0); return;
+      S.grn = null; S.pc = null; S.imp = { step: "tally", bills: _w }; S.tab = "stock"; render(); window.scrollTo(0, 0); return;
     }
     if (act === "lorry-settle") {   /* 6.9.893 */
       var _lid = t.getAttribute("data-id") || "", _how = t.getAttribute("data-how") || "";
@@ -77078,6 +77299,7 @@ function viewCatalogue() {
       return;
     }
     if (act === "tb-submit") {
+      if (_stkSaving) { toast("Still saving \u2014 a moment."); return; }   /* 6.9.1233 - Save pressed again wrote the same bill again (14504 x3, 14678 x4) */
       /* 6.9.671 - HIS WORDS, 30 Sep 2026: "tally billing upload - 1. monthly billing summary will be uploaded, fetch
          purchase bill no from that summary; 2. individual bills will be uploaded again in excel or pdf format,
          match bill item code and brand with tally bills, if code not found ask admin to match it with crm
@@ -77133,52 +77355,67 @@ function viewCatalogue() {
         return;
       }
       var _bset = {}; PRODUCTS.forEach(function (p) { if (p.brand) _bset[String(p.brand).toLowerCase()] = p.brand; });
-      var _newB = {}, _ren = {}, _add = {};
+      var _newB = {}, _ren = {}, _add = {}, _tos = {};
       var _have = {}; PRODUCTS.forEach(function (p) { _have[String(p.code).trim()] = p; });
+      /* ===== 6.9.1233 - ONE UNFINISHED LINE HOLDS ITSELF, NOT EVERY BILL =====
+         MEASURED 30 Dec on the 27 waiting bills: three picks proposed by accounts name a code the catalogue does not have (S2SN,
+         F3741LX5CR.1, 40040350) and ten "new product" proposals have no MRP. "Match them now" opens all 27 together, and any ONE of
+         those made the owner's Save stop with a message and save NOTHING - so the lines that did match could never go in from
+         there, and the list only grew. A line that cannot go in now stays waiting with its reason; the rest are saved. */
+      var _hold = function (l, why) { l.fin = ""; l.op = null; l.aka = false; l.why = why; };
       _todo.forEach(function (b) {
         b.lines.forEach(function (l) {
-          l.fin = ""; l.op = null; l.aka = false;
+          l.fin = ""; l.op = null; l.aka = false; l.why = "";
+          if (l.inStk) return;
           var pn = String(l.partNo || "").trim();
           if (l.state === "ok") { l.fin = l.code; return; }
-          if (l.state === "close") { l.fin = l.code; if (_adm && pn) l.op = { op: "rename", from: l.code, to: pn }; return; }
-          if (!_adm) return;   /* accounts' choice rides on the wait row as a proposal (see the wait below) */
-          if (l.mode === "new") {
-            var nb = l.nb || {}, code = (l.fromName ? String(nb.code || "").trim() : "") || pn || String(nb.code || "").trim();
-            if (!code || !nb.desc || !nb.brand || !nb.family) { _err = _err || ("Bill " + b.billNo + ", line " + l.sl + ": a new product needs its code, name, brand and family."); return; }
-            if (!(nAmt(nb.price) > 0)) { _err = _err || ("Bill " + b.billNo + ", line " + l.sl + ": a new product needs its MRP / list price."); return; }   /* 6.9.1141 */
-            if (_have[code]) { _err = _err || ("Bill " + b.billNo + ", line " + l.sl + ": " + code + " is already in the catalogue (" + (_have[code].desc || "") + ") - pick it instead."); return; }
-            var bk = _bset[nb.brand.toLowerCase()]; if (bk) nb.brand = bk; else _newB[nb.brand] = 1;
-            l.op = { op: "add", product: { code: code, desc: nb.desc, unit: nb.unit || l.unit || "", price: nb.price || "", masterBrand: nb.brand, family: nb.family || "", hsn: l.hsn || "", pic: nb.pic || "" } };
+          if (l.state === "close") {
+            l.fin = l.code;
+            if (_adm && pn && pn !== l.code && !(_ren[l.code] && _ren[l.code] !== pn) && !(_tos[pn] && _tos[pn] !== l.code) && !_have[pn]) { l.op = { op: "rename", from: l.code, to: pn }; _ren[l.code] = pn; _tos[pn] = l.code; }
             return;
           }
-          var v = String(l.pick || "").trim(); if (!v) return;
-          var q = _have[v] || findProduct(v);
-          if (!q) { _err = _err || ("Bill " + b.billNo + ", line " + l.sl + ": “" + v + "” is not in the catalogue - pick it from the list, or add it as a new product."); return; }
-          l.fin = String(q.code).trim(); l.aka = true;
-          if (pn && pn !== l.fin) {
-            if (_have[pn]) { _err = _err || ("Bill " + b.billNo + ", line " + l.sl + ": Tally's code " + pn + " is already " + (_have[pn].desc || "another product") + " in the catalogue - pick that one."); return; }
-            l.op = { op: "rename", from: l.fin, to: pn };
+          if (!_adm) { _hold(l, (l.mode === "new" || l.pick) ? "the owner has to approve your suggestion" : "not in the CRM; the owner has to match it"); return; }   /* accounts' choice rides on the wait row as a proposal (see the wait below) */
+          if (l.mode === "new") {
+            var nb = l.nb || {}, code = (l.fromName ? String(nb.code || "").trim() : "") || pn || String(nb.code || "").trim();
+            if (!code || !nb.desc || !nb.brand || !nb.family) { _hold(l, "a new product needs its " + [!code ? "code" : "", !nb.desc ? "name" : "", !nb.brand ? "brand" : "", !nb.family ? "family" : ""].filter(Boolean).join(", ")); return; }
+            if (!(nAmt(nb.price) > 0)) { _hold(l, "a new product needs its MRP / list price"); return; }   /* 6.9.1141 */
+            if (_have[code]) { _hold(l, code + " is already in the catalogue (" + (_have[code].desc || "") + "), so pick it instead"); return; }
+            var bk = _bset[nb.brand.toLowerCase()]; if (bk) nb.brand = bk; else _newB[nb.brand] = 1;
+            l.op = { op: "add", product: { code: code, desc: nb.desc, unit: nb.unit || l.unit || "", price: nb.price || "", masterBrand: nb.brand, family: nb.family || "", hsn: l.hsn || "", pic: nb.pic || "" } };
+            _add[code] = l.op.product;
+            return;
           }
+          var v = String(l.pick || "").trim(); if (!v) { _hold(l, l.state === "pick" ? "two products answer to this code, pick one" : "not in the CRM; pick the product or add it"); return; }
+          var q = _have[v] || findProduct(v);
+          if (!q) { _hold(l, "\u201c" + v + "\u201d is not in the catalogue; pick it from the list or add it as a new product"); return; }
+          var qc = String(q.code).trim();
+          if (pn && pn !== qc) {
+            if (tbOtherFinish(pn, qc)) { _hold(l, pn + " is another finish of " + qc + ", so add it as a new product"); return; }
+            if (_have[pn]) { _hold(l, "Tally's code " + pn + " is already " + (_have[pn].desc || "another product") + ", so pick that one"); return; }
+            if (_ren[qc] && _ren[qc] !== pn) { _hold(l, "two Tally codes (" + _ren[qc] + ", " + pn + ") point at " + qc + ", pick again for one of them"); return; }
+            if (_tos[pn] && _tos[pn] !== qc) { _hold(l, "two products would both become " + pn + ", pick again"); return; }
+            l.op = { op: "rename", from: qc, to: pn }; _ren[qc] = pn; _tos[pn] = qc;
+          }
+          l.fin = qc; l.aka = true;
         });
       });
-      if (_err) { toast(_err); return; }
-      _todo.forEach(function (b) {
-        b.lines.forEach(function (l) {
-          if (!l.op) return;
-          if (l.op.op === "rename") {
-            if (_ren[l.op.from] && _ren[l.op.from] !== l.op.to) _err = _err || ("Two Tally codes (" + _ren[l.op.from] + ", " + l.op.to + ") point at one product, " + l.op.from + " - pick again for one of them.");
-            _ren[l.op.from] = l.op.to;
-          } else _add[l.op.product.code] = l.op.product;
-        });
-      });
-      var _tos = {}; Object.keys(_ren).forEach(function (f) { var to = _ren[f]; if (_tos[to]) _err = _err || ("Two products would both become " + to + " - pick again."); _tos[to] = 1; });
-      if (_err) { toast(_err); return; }
       var _ops = Object.keys(_ren).map(function (f) { return { op: "rename", from: f, to: _ren[f] }; })
         .concat(Object.keys(_add).map(function (c) { return { op: "add", product: _add[c] }; }));
       t.disabled = true; t.textContent = "Saving…";
-      var _sv = function (row) { S.stock = (S.stock || []).concat([row]); return api("stockSave", { row: row }); };
+      _stkSaving = Date.now();
+      /* 6.9.1233 - the server writes a row under its id (stockSave: same id = same row), so asking again with the SAME id can never
+         make a second one. That is what lets a save that got no answer be tried again instead of "it MAY have been saved". */
+      var _sv = function (row, left) {
+        if (left === undefined) left = 2;
+        var again = function (why) { return left > 0 ? new Promise(function (go) { setTimeout(go, 1500); }).then(function () { return _sv(row, left - 1); }) : { ok: false, error: why }; };
+        return api("stockSave", { row: row }, 45000).then(function (r) {
+          if (r && r.ok) { if ((S.stock || []).indexOf(row) < 0) S.stock = (S.stock || []).concat([row]); return r; }
+          return /busy|try again|lock/i.test(String((r && r.error) || "")) ? again(r.error) : { ok: false, error: (r && r.error) || "the server refused it" };
+        }, function () { return again("no answer from the server"); });
+      };
       var _sid = function (k) { return "S-" + Date.now() + "-" + Math.floor(Math.random() * 1000000) + "-" + k; };
-      var _chain = Promise.resolve(), _okN = 0, _fail = [], _msg = [], _got = {}, _waitN = 0, _renN = 0, _addN = 0;
+      var _chain = Promise.resolve(), _msg = [], _got = {}, _renN = 0, _addN = 0, _rates = [];
+      var _res = { bills: [], again: _again, msg: _msg, rates: 0, rateDone: 0, rateBad: 0 }, _failB = [];
       Object.keys(_newB).forEach(function (bn) {
         _chain = _chain.then(function () { return save("brands", { id: "", brand: bn, active: "Y" }); })
           .then(function () { return save("brandmap", { id: "", catalogValue: bn, brand: bn, count: "" }); });
@@ -77201,8 +77438,8 @@ function viewCatalogue() {
             if (l.op && l.op.op === "rename") {
               if (_got["r:" + l.op.from]) l.fin = l.op.to;
               else if (l.aka && pn) _als.push({ code: l.fin, ref: pn, desc: l.desc });
-            }
-            if (l.op && l.op.op === "add") l.fin = _got["a:" + l.op.product.code] ? l.op.product.code : "";
+            } else if (l.fin && _got["r:" + l.fin]) l.fin = _got["r:" + l.fin];   /* 6.9.1233 - the same product on another line of this save */
+            if (l.op && l.op.op === "add") { l.fin = _got["a:" + l.op.product.code] ? l.op.product.code : ""; if (!l.fin) l.why = "the new product was not added to the catalogue"; }
             if (!pn && l.fin && l.state !== "ok") _als.push({ code: l.fin, ref: "NAME:" + l.desc, desc: l.desc });
           });
         });
@@ -77215,45 +77452,63 @@ function viewCatalogue() {
          their rates reached stock or the Profit screen. Now the matched lines go in at once as a bill PART (code *BILLPART,
          amount = those lines) with their rates; only the open lines wait, as a smaller bill, with what accounts proposed
          for them (prop) so the owner sees a suggestion, not a blank. When the owner finishes the rest, that part goes in
-         as the closing *BILL row, and the wait is done. Stock and rates read every part; nothing is counted twice. */
+         as the closing *BILL row, and the wait is done. Stock and rates read every part; nothing is counted twice.
+         6.9.1233 - THE ORDER. It was: wait row, bill row, then one call for every rate, and only then the next bill. On 30 Dec the
+         62 rates of two bills took 4 minutes 30 seconds, and bill 15067 was not in stock until they were through: a tab closed
+         in between lost the later bills without a word. It is now every bill first, quantities before the open lines, and the
+         rates after all of them, ten to a call. If the quantities do not save, nothing else of that bill is written, so the
+         open list can never claim lines that are not there. */
       var _amt = function (l) { var a = Number(l.amount); return a > 0 ? a : Math.round((Number(l.qty) || 0) * (Number(l.net) || 0) * 100) / 100; };
       _todo.forEach(function (b) {
         _chain = _chain.then(function () {
-          var done = b.lines.filter(function (l) { return !!l.fin; }), open = b.lines.filter(function (l) { return !l.fin; }), ready = !open.length;
-          var pr = Promise.resolve();
-          if (!ready) {
-            _waitN++;
-            var openTot = Math.round(open.reduce(function (a, l) { return a + _amt(l); }, 0) * 100) / 100;
-            pr = _sv({ id: _sid("wait"), type: "billwait", code: "*WAIT", qty: 0, ref: b.key, asOn: b.date || today(), notes: b.supplier,
-              desc: JSON.stringify({ billNo: b.billNo, date: b.date, supplier: b.supplier, total: done.length ? openTot : b.total, billTotal: b.billTotal || b.total, file: b.file || "", src: b.src || "", partial: (done.length || b.partial) ? 1 : 0, doneBefore: (b.doneBefore || 0) + done.length,
-                lines: open.map(function (l) { var o = { sl: l.sl, desc: l.desc, partNo: l.partNo, hsn: l.hsn || "", qty: l.qty, rate: l.rate, unit: l.unit, disc: l.disc, amount: l.amount };
-                  if (!_adm && (l.mode === "new" || l.pick)) o.prop = { mode: l.mode || "", pick: l.pick || "", nb: l.nb || null, by: S.user || "" }; else if (l.prop) o.prop = l.prop; return o; }) }) })
-              .then(function (r) { if (!(r && r.ok)) _fail.push(b.billNo + ": " + ((r && r.error) || "not kept")); }, function () { _fail.push(b.billNo + ": no answer"); });
+          var was = b.lines.filter(function (l) { return l.inStk; }), done = b.lines.filter(function (l) { return !l.inStk && !!l.fin; }), open = b.lines.filter(function (l) { return !l.inStk && !l.fin; }), ready = !open.length;
+          var R = { warn: "", old: b.fromWait ? 1 : 0, sup: b.supplier, no: b.billNo, n: done.length, q: Math.round(done.reduce(function (a, l) { return a + (Number(l.qty) || 0); }, 0) * 100) / 100, was: was.length + (b.fromWait ? Number(b.doneBefore) || 0 : 0), err: "",
+            open: open.map(function (l) { return { desc: l.desc, qty: l.qty, why: l.why || "not in the CRM" }; }) };
+          _res.bills.push(R);
+          var pr = Promise.resolve({ ok: true });
+          if (done.length || (ready && was.length)) {
+            var doneAmt = Math.round(done.reduce(function (a, l) { return a + _amt(l); }, 0) * 100) / 100;
+            pr = _sv({ id: (b._bid = b._bid || _sid("bill")), type: "bill", code: ready ? "*BILL" : "*BILLPART", qty: (ready && !was.length) ? b.total : doneAmt, ref: b.key, asOn: b.date || today(),
+              notes: b.supplier, desc: JSON.stringify(done.map(function (l) { return { c: l.fin, q: l.qty, n: l.net, u: l.unit, p: l.partNo, s: l.sl }; })) });
           }
-          if (!done.length) return pr;
-          var partAmt = ready ? b.total : Math.round(done.reduce(function (a, l) { return a + _amt(l); }, 0) * 100) / 100;
-          var _brow = { id: _sid("bill"), type: "bill", code: ready ? "*BILL" : "*BILLPART", qty: partAmt, ref: b.key, asOn: b.date || today(),
-            notes: b.supplier, desc: JSON.stringify(done.map(function (l) { return { c: l.fin, q: l.qty, n: l.net, u: l.unit, p: l.partNo }; })) };
-          return pr.then(function () { return _sv(_brow); })
-            .then(function (r) {
-              if (!(r && r.ok)) { _fail.push(b.billNo + ": " + ((r && r.error) || "refused")); return; }
-              _okN++;
-              /* the latest purchase rate per product, off this bill, for stock value, quote margin and the Profit screen */
-              var rch = Promise.resolve();
-              done.forEach(function (l) { if (l.net > 0) rch = rch.then(function () { return _sv({ id: _sid("rate"), type: "rate", code: l.fin, desc: "", qty: l.net, ref: b.key, asOn: b.date || today(), notes: "" }); }); });
-              return rch;
-            }, function () { _fail.push(b.billNo + ": no answer - it MAY have been saved; refresh before trying again"); });
+          return pr.then(function (r) {
+            if (!(r && r.ok)) { R.err = (r && r.error) || "refused"; R.n = 0; R.open = []; _failB.push(b); return; }
+            b._bid = null;   /* in: a later save of this bill is a new part, never this row again */
+            /* the latest purchase rate per product, off this bill, for stock value, quote margin and the Profit screen */
+            done.forEach(function (l) { if (l.net > 0) _rates.push({ id: _sid("rate"), type: "rate", code: l.fin, desc: "", qty: l.net, ref: b.key, asOn: b.date || today(), notes: "" }); });
+            if (ready) return;
+            var moved = !b.fromWait || done.length > 0;
+            var wl = open.map(function (l) {
+              var o = { sl: l.sl, desc: l.desc, partNo: l.partNo, hsn: l.hsn || "", qty: l.qty, rate: l.rate, unit: l.unit, disc: l.disc, amount: l.amount }, p = l.prop || null;
+              if (l.mode === "new" || l.pick) {
+                var np = { mode: l.mode || "", pick: l.pick || "", nb: l.nb || null, by: S.user || "" };
+                if (!p || String(p.mode || "") !== np.mode || (np.mode !== "new" && String(p.pick || "") !== np.pick) || JSON.stringify(p.nb || null) !== JSON.stringify(np.nb)) { p = np; moved = true; }
+              }
+              if (p) o.prop = p;
+              return o; });
+            if (!moved) return;   /* opened, looked at, nothing new: the row already there says it all */
+            var openTot = Math.round(open.reduce(function (a, l) { return a + _amt(l); }, 0) * 100) / 100, before = (Number(b.doneBefore) || 0) + done.length + (b.fromWait ? 0 : was.length);
+            return _sv({ id: (b._wid = b._wid || _sid("wait")), type: "billwait", code: "*WAIT", qty: 0, ref: b.key, asOn: b.date || today(), notes: b.supplier,
+              desc: JSON.stringify({ billNo: b.billNo, date: b.date, supplier: b.supplier, total: before ? openTot : b.total, billTotal: b.billTotal || b.total, file: b.file || "", src: b.src || "", partial: (before || b.partial) ? 1 : 0, doneBefore: before, lines: wl }) })
+              .then(function (w) { if (!(w && w.ok)) { R.warn = (w && w.error) || "refused"; _failB.push(b); } else b._wid = null; });
+          });
         });
       });
       _chain.then(function () {
-        S.imp = null; STOCK_LOADED = false; S.stock = []; ensureStock(); S.tab = "stock"; render();
-        var say = [plural(_okN, "bill") + (_waitN ? " (or the matched part of them)" : "") + " saved into stock"];
-        if (_waitN) say.push(plural(_waitN, "bill") + (_adm ? " kept for you to finish the open lines" : " - the open lines went to the owner with your suggestions"));
-        if (_renN) say.push(plural(_renN, "code") + " changed to Tally's");
-        if (_addN) say.push(plural(_addN, "new product") + " added");
-        if (_again.length) say.push(plural(_again.length, "bill") + " already in stock, left out: " + _again.join("; "));
-        toast(say.join(" · ") + "." + (_msg.length ? " Not changed: " + _msg.join("; ") + "." : "") + (_fail.length ? " Not saved: " + _fail.join("; ") : ""));
-      });
+        S.imp = null; S.stkIn = _res; _res.rates = _rates.length;
+        if (_failB.length) {   /* what did not save stays on the screen, under the same row ids */
+          S.stock = (S.stock || []).slice();
+          S.imp = { step: "tally", bills: stkTallyOpen(_failB) };
+        }
+        S.tab = "stock";
+        var okN = _res.bills.filter(function (b) { return !b.err && b.n; }).length, opN = _res.bills.reduce(function (a, b) { return a + b.open.length; }, 0);
+        toast((okN ? plural(okN, "bill") + " saved into stock" : "Nothing went into stock") + (opN ? " \u00b7 " + plural(opN, "line") + " NOT in stock, see the top of the screen" : "") + (_renN ? " \u00b7 " + plural(_renN, "code") + " changed to Tally's" : "") + (_addN ? " \u00b7 " + plural(_addN, "new product") + " added" : "") + (_failB.length ? " \u00b7 " + plural(_failB.length, "bill") + " NOT saved" : "") + ".");
+        if (!_failB.length) stkReload();
+        render();
+        setTimeout(function () { try { var _si = el("stk_in"); if (_si) var _nv = document.querySelector("nav"); window.scrollTo(0, Math.max(0, _si.getBoundingClientRect().top + window.pageYOffset - 12 - (_nv && getComputedStyle(_nv).position === "sticky" ? _nv.offsetHeight + (parseInt(getComputedStyle(_nv).top, 10) || 0) : 0))); } catch (e) { } }, 60);   /* what it did is the first thing he sees */
+        return stkRatesSave(_rates, _res);
+      }).catch(function (e) { toast("The save stopped: " + ((e && e.message) || "no answer") + ". Refresh Stock to see what is in."); })
+        .then(function () { _stkSaving = 0; if (!S.imp) stkFresh(0); renderBg(); });
       return;
     }
     if (act === "imp-parse") {
@@ -77272,7 +77527,7 @@ function viewCatalogue() {
       toast("Uploading " + _allRows.length + " items…");
       api("stockImport", { ref: _im.ref, asOn: _im.asOn, type: _im.type, rows: _allRows, newItems: _new }).then(function (r) {
         if (r && r.ok) {
-          S.imp = null; STOCK_LOADED = false; S.stock = [];
+          S.imp = null; stkReload();
           toast("Imported " + plural(r.stock, "stock row") + "" + (r.added ? ", added " + plural(r.added, "new item") + "" : "") + ".");
           if (r.added) { try { loadCatalog(); } catch (e) {} }
           ensureStock(); S.tab = "stock"; render();
