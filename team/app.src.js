@@ -507,7 +507,9 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1243";   /* 6.9.1243 (31 Dec 2026) - HIS WORDS: "for some days ask my approval to adding tally data to crm like purchase bill, sale bill, payment, if everything
+  var APP_VERSION = "6.9.1244";   /* 6.9.1244 (31 Dec 2026) - HIS WORDS: "i have marked 644 challan in telegram, its neither attached nor its shown not identified, double check all again
+     and fix all issues". Two faults. (1) The Telegram check every 10 minutes was started before the sign-in was known, so it gave up at once and never started: photos and
+     replies waited until somebody pressed Check. (2) A paper attached while the challan was still a Draft stayed Dispatched after it was passed. */ /* before: */   /* 6.9.1243 (31 Dec 2026) - HIS WORDS: "for some days ask my approval to adding tally data to crm like purchase bill, sale bill, payment, if everything
      seems good will go for auto after some days" and, over a bill viewer of his own, "yes build". Every Tally entry now waits for the owner's own press: purchase bills,
      bill numbers on challans, and payments (each ticked, shown with the client's due before and after). New screen Bills: party by party, view and download. */ /* before: */   /* 6.9.1242 (31 Dec 2026) - HIS WORDS: "remove that accounts uploading GST and all bill uploading unnecessary options".
      Purchase and sales bills now come from Tally by themselves, so nobody is asked to upload GSTR-2B, a register, GSTR-1 or a purchase bill. What was
@@ -2377,7 +2379,7 @@
     try { rcvStartAuto(); } catch (e) { }   /* 6.9.1131 */
     try { wfStart(); } catch (e) { }   /* 6.9.1136 - the widget feed */
     if (_flushTick) return;
-    _flushTick = setInterval(flushSoon, 45000);
+    _flushTick = setInterval(function () { flushSoon(); try { rcvStartAuto(); } catch (e) { } }, 45000);   /* 6.9.1244 - asked again until somebody who may do it is signed in */
     try {
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) flushSoon();
@@ -31245,7 +31247,19 @@ function viewCatalogue() {
     var L = []; try { L = JSON.parse(localStorage.getItem(RCV_HELD) || "[]") || []; if (!peek) localStorage.removeItem(RCV_HELD); } catch (e) { }
     return Array.isArray(L) ? L : [];
   }
+  /* 6.9.1244 - the signed paper is on file, the challan has been passed, and it still says Dispatched: the paper came while it was a Draft, and
+     nothing looked again after the pass. The rule is prfPromote's own; a Draft still waits for the owner. */
+  function rcvLate() {
+    return (S.data.challans || []).filter(function (c) { if (!c || c._isReturn || c.cancelled || hisabCounts(c) || c.receiptAt || !/^(Approved|Dispatched)$/.test(String(c.status || "")) || isCancelled("challans", c.id)) return false; var p = challanProof(c.id); return !!(p && p.url); });
+  }
+  function rcvSettle() {
+    if (!rcvCan() || !S.data) return 0; var L = rcvLate().slice(0, 12); if (!L.length) return 0;
+    L.forEach(function (c) { prfPromote(c.id, true); });
+    toast(plural(L.length, "challan") + " marked Received, the signed paper was already here: " + L.map(function (c) { return String(c.challanNo || "").split("/").pop(); }).join(", ") + ".");
+    return L.length;
+  }
   function rcvAuto(manual) {
+    try { rcvSettle(); } catch (eSt) { }
     if (_rcvBusy && Date.now() - _rcvBusyAt > 300000) _rcvBusy = false;
     if (manual) {
       var why = _rcvBusy ? "A Telegram check is already running — give it a moment." : !rcvCan() ? "Receipts from Telegram are for the owner and accounts." :
@@ -31295,7 +31309,8 @@ function viewCatalogue() {
     if (_rcvTimer || !rcvCan()) return;
     _rcvTimer = setInterval(function () { if (!document.hidden) rcvAuto(false); }, 600000);
     window.addEventListener("pagehide", rcvHeldGone);   /* 6.9.1194 */
-    setTimeout(function () { rcvAuto(false); }, 15000);
+    try { document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - Number(rcvMeta().at || 0) > 600000) rcvAuto(false); }); } catch (e) { }   /* 6.9.1244 - back on the page after a while: look at once */
+    setTimeout(function () { rcvAuto(false); }, 5000);
   }
   function rcvStatusHtml() {
     if (!rcvCan()) return "";
