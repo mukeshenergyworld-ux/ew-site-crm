@@ -29,7 +29,7 @@ var src = H.read("team");
 H.ok("enquiries tab on the Leads hub for the owner, with the New count", /tabs\.push\(\["web", "Website enquiries"/.test(src) && /sub === "web" \? viewWebLeads\(\)/.test(src));
 H.ok("Make lead opens New lead with the enquiry in its notes", /notes: "Website enquiry " \+ _ww\.wid/.test(src));
 /* statement QR */
-var hp = H.fnOf(src, "hisabPdf");
+var hp = H.fnOf(src, "hisabPdf0");
 H.ok("statement: the complaint-page QR in the banner, with the words beside it", /complaint\/\?from=statement/.test(hp) && /Warranty or a complaint\?/.test(hp) && /pdfQr\(doc, _qu/.test(hp));
 /* the server block */
 var gs = fs.readFileSync(path.join(H.ROOT, "tools/server/wl_companion.gs"), "utf8");
