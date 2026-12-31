@@ -507,7 +507,9 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1244";   /* 6.9.1244 (31 Dec 2026) - HIS WORDS: "i have marked 644 challan in telegram, its neither attached nor its shown not identified, double check all again
+  var APP_VERSION = "6.9.1245";   /* 6.9.1245 (31 Dec 2026) - HIS WORDS: "show me options in hisab under client head that i can link tally billing client name to it, once linked all
+     bills and billing details to client hisab section, show matched, not matched in hisab section". Every client on HISAB has a Tally card: his Tally names, the bills and
+     payments under them, and which of them agree with the CRM. */ /* before: */   /* 6.9.1244 (31 Dec 2026) - HIS WORDS: "i have marked 644 challan in telegram, its neither attached nor its shown not identified, double check all again
      and fix all issues". Two faults. (1) The Telegram check every 10 minutes was started before the sign-in was known, so it gave up at once and never started: photos and
      replies waited until somebody pressed Check. (2) A paper attached while the challan was still a Draft stayed Dispatched after it was passed. */ /* before: */   /* 6.9.1243 (31 Dec 2026) - HIS WORDS: "for some days ask my approval to adding tally data to crm like purchase bill, sale bill, payment, if everything
      seems good will go for auto after some days" and, over a bill viewer of his own, "yes build". Every Tally entry now waits for the owner's own press: purchase bills,
@@ -32119,7 +32121,7 @@ function viewCatalogue() {
       var bt = String((c && c.billTo) || "").trim(); if (!bt || !c.customerName) return;
       var m = bt.match(/^(.*?)\s*-\s*([0-9A-Z]{15})$/); if (m) { addN(m[1], c.customerName); addG(m[2], c.customerName); } else addN(bt, c.customerName);
     });
-    var tp = tfFacts("tally:party"); Object.keys(tp).forEach(function (k) { var d = tp[k].d; if (d.client && d.client !== "-") addN(d.party || k, d.client); });   /* 6.9.1242 - chosen once under Receipts, known here too */
+    var tp = tfFacts("tally:party"); Object.keys(tp).forEach(function (k) { var d = tp[k].d; ((d.clients || []).length ? d.clients : [d.client]).forEach(function (c) { if (c && c !== "-") addN(d.party || k, c); }); });   /* 6.9.1242 - chosen once under Receipts, known here too */
     return { byG: byG, names: names };
   }
   function srWho(b, ix) {
@@ -47488,6 +47490,7 @@ function viewCatalogue() {
         _alExtra.push({ k: "hsb_" + t.k, tone: _tTone[t.k] || "black", act: "hsb-tile", v: t.k, on: t.k === _tk,
           label: t.lbl + " \u00b7 " + t.n + (t.rs > 0.5 ? " \u00b7 " + money(Math.round(t.rs)) : "") });
       });
+      try { tfHomeChip(); } catch (eTc) { }   /* 6.9.1245 */
       if (_tk !== "due") return h + _tl.filter(function (t) { return t.k === _tk; })[0].html();
       if (!outs.length && !credits.length) return h + '<div class="empty">No outstanding balances &mdash; every received challan is fully paid. Type a client above to view their hisab.</div>';
       var oh = '';
@@ -47687,6 +47690,7 @@ function viewCatalogue() {
     h += offPresetBanner(chs, cl);
     h += mstCard(cl);                           /* 6.9.683 - master account / billed through */
     }
+    try { h += tfHisab(cl); } catch (eTh) { h += '<div class="card" style="font-size:13px;color:#b91c1c">The Tally card could not be drawn: ' + esc(String((eTh && eTh.message) || eTh)) + '</div>'; }   /* 6.9.1245 */
     h += hisabNewBar(cl, chs);
     h += hisabPendingCard(cl);
     if (!chs.length) {
@@ -65220,8 +65224,8 @@ function viewCatalogue() {
     api("tallyFeed", {}, 60000).then(function (r) {
       z.busy = 0; z.got = Date.now();
       if (r && r.ok) { z.err = ""; z.st = r.status || null; z.d = r.data || null; z.now = r.now || ""; } else z.err = (r && r.error) || "The server did not answer.";
-      if (force || el("tf_card") || el("sr_card") || /^(dash|tally|stock)$/.test(S.tab)) renderBg();
-    }, function (e) { z.busy = 0; z.got = Date.now(); z.err = "The server did not answer (" + apiWhy(e) + ")."; if (force || el("tf_card") || el("sr_card") || /^(dash|tally|stock)$/.test(S.tab)) renderBg(); });
+      if (force || el("tf_card") || el("sr_card") || /^(dash|tally|stock|billing)$/.test(S.tab)) renderBg();
+    }, function (e) { z.busy = 0; z.got = Date.now(); z.err = "The server did not answer (" + apiWhy(e) + ")."; if (force || el("tf_card") || el("sr_card") || /^(dash|tally|stock|billing)$/.test(S.tab)) renderBg(); });
   }
   function tfFacts(action) {
     var m = {}; ((S.data && S.data.audit) || []).forEach(function (a) {
@@ -65249,16 +65253,17 @@ function viewCatalogue() {
     sales.forEach(function (x) { if (!x.cl) return; var k = dkey(x.b.s); if (m[k] && dkey(m[k].c) !== dkey(x.cl)) m[k].two = 1; else m[k] = m[k] || { c: x.cl, how: "bill" }; });
     Object.keys(m).forEach(function (k) { if (m[k].two) delete m[k]; });   /* one firm billed for two clients: ask, never guess */
     hisabClientNames().forEach(function (n) { var k = dkey(n); if (!m[k]) m[k] = { c: n, how: "name" }; });
-    Object.keys(f).forEach(function (k) { m[k] = { c: String(f[k].d.client || ""), how: "hand" }; });
+    Object.keys(f).forEach(function (k) { var many = (f[k].d.clients || []).filter(Boolean); m[k] = many.length > 1 ? { c: "", how: "hand", many: many } : { c: String(f[k].d.client || many[0] || ""), how: "hand" }; if (!m[k].c && !m[k].many) delete m[k]; });   /* 6.9.1245 - one firm billed for two clients: both are kept, and nothing is given to either by itself */
     return m;
   }
   /* each receipt once, each CRM payment once. in = already here; look = perhaps; new = not here; who = client not known; no = not a client's payment */
   function tfReceipts(D, party) {
-    var from = tfDay(D.from) - 12, main = function (n) { return dkey(dupMainName(n) || n); }, used = {}, rsk = tfFacts("tally:rskip");
+    var from = tfDay(D.from) - 12, main = function (n) { return dkey(dupMainName(n) || n); }, used = {}, rsk = tfFacts("tally:rskip"), rcl = tfFacts("tally:rcl");
     var P = ((S.data && S.data.payments) || []).filter(function (p) { return p && !/^(discount|adjustment)$/i.test(String(p.mode || "")) && !/refund/i.test(String(p.kind || "")) && tfDay(p.date || p.createdAt) >= from; })
       .map(function (p) { return { p: p, k: main(p.client), a: Math.round(nAmt(p.amount)), d: tfDay(p.date || p.createdAt), id: String(p.id) }; });
     var R = (D.receipts || []).map(function (r) {
       var mp = party[dkey(r.s)], x = { r: r, d: tfDay(r.d), a: Math.round(r.t), cl: mp ? mp.c : "", st: "", p: null, say: "" };
+      if (mp && mp.many) x.many = mp.many; var hs = rcl[String(r.id).toLowerCase()]; if (hs && hs.d.client) x.cl = String(hs.d.client);   /* 6.9.1245 - this receipt was given to one client by hand */
       var disc = (r.x || []).some(function (g) { return g[1] > 0 && /discount|interest|cashback/i.test(g[0]); });
       var pid = tfPayId(r), got = P.filter(function (q) { return q.id === pid; })[0];   /* 6.9.1243 - approved from here: never offered twice, and one he set aside later stays aside */
       if (got) { used[pid] = 1; x.st = "in"; x.p = got.p; x.say = "approved from Tally"; return x; }
@@ -65455,7 +65460,7 @@ function viewCatalogue() {
       var sk = cnt(B, "skip"); if (sk.length) h += '<details style="margin-top:8px;font-size:13px"><summary style="min-height:32px;cursor:pointer">Marked not for stock (' + sk.length + ')</summary>' + sk.map(function (x) { return '<div style="padding:4px 0">' + esc(x.b.s + " " + (x.b.r || x.b.n)) + ' &middot; ' + money(x.b.t) + ' <button class="btn sm ghost" data-act="tf-skip" data-on="0" data-id="' + esc(x.b.id) + '" style="min-height:44px">Bring back</button></div>'; }).join("") + '</details>';
     } else if (tab === "rcv") {
       h += '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:13px;color:#1e3a8a"><b>' + (adm ? 'Tick a payment, then Approve.' : 'The owner approves each payment.') + '</b> ' + (adm ? 'Check the client and the due first. ' : '') + 'Nothing goes into an account by itself.</div>';
-      var who = {}, wo = []; R.forEach(function (x) { if ((x.st !== "who" && x.st !== "look") || x.cl) return; var k = dkey(x.r.s); if (!who[k]) { who[k] = { s: x.r.s, n: 0, a: 0, p: x.p }; wo.push(k); } who[k].n++; who[k].a += x.a; });
+      var who = {}, wo = []; R.forEach(function (x) { if ((x.st !== "who" && x.st !== "look") || x.cl || x.many) return; var k = dkey(x.r.s); if (!who[k]) { who[k] = { s: x.r.s, n: 0, a: 0, p: x.p }; wo.push(k); } who[k].n++; who[k].a += x.a; });
       var hw = ""; if (wo.length) hw = '<div style="margin-top:12px"><b style="font-size:14px">Whose payment is it?</b> <span style="font-size:12.5px;color:#64748b">Tally has another name than the CRM. Choose the client once; it is remembered.</span><datalist id="tf_cls">' + hisabClientNames().map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join("") + '</datalist>' +
         tbl([["NAME IN TALLY"], ["RECEIPTS", "right"], ["CLIENT IN THE CRM"]], wo.map(function (k, i) { var w = who[k];
           return '<tr>' + td('<b>' + esc(w.s) + '</b>') + td(w.n + '<br>' + money(w.a), "right", nb) + td('<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input id="tf_c' + i + '" list="tf_cls" value="' + esc(w.p ? w.p.client : "") + '" placeholder="Type the client name" style="min-height:44px;flex:1 1 170px;min-width:150px;font-size:14px"/>' +
@@ -65484,6 +65489,23 @@ function viewCatalogue() {
     if (/^tf-(put|pay|pay-go|rskip|skip)$/.test(act) && !roleIs("admin")) { toast("The owner approves what comes from Tally."); return; }   /* 6.9.1243 */
     if (act === "tf-pay") { tfPaySheet(Object.keys(S.tfPayOn || {}).filter(function (k) { return S.tfPayOn[k]; })); return; }
     if (act === "tf-pay-go") { tfPayGo(); return; }
+    /* 6.9.1245 - on the client's HISAB */
+    var cn = t.getAttribute("data-n") || "", sn = t.getAttribute("data-s") || "";
+    if (/^tf-(pay1|bill|bill-go)$/.test(act) && !roleIs("admin")) { toast("The owner approves what comes from Tally."); return; }
+    if (act === "tf-pay1") { tfPaySheet([t.getAttribute("data-id")]); return; }
+    if (act === "tf-bill") { tfBillSheet(t.getAttribute("data-id"), cn); return; }
+    if (act === "tf-bill-go") { tfBillGo(); return; }
+    if (act === "tf-his") { S.tfHis = S.tfHis === dkey(cn) ? "" : dkey(cn); keepScroll = true; render(); return; }
+    if (act === "tf-open") { S.q = cn; S.tfHis = dkey(cn); S.modal = null; render(); var ot = el("tf_hisab"); if (ot) ot.scrollIntoView({ block: "center" }); return; }
+    if (act === "tf-link") { tfLinkSheet(cn); return; }
+    if (act === "tf-link-go" || act === "tf-unlink" || act === "tf-ulink") {
+      var A = tfAll(), o = A && A.N[dkey(sn)], had = o ? o.to.filter(function (c) { return c !== "-"; }) : [], v = t.getAttribute("data-v") || "", to;
+      if (act === "tf-ulink") { var tv = String((el("tf_u" + t.getAttribute("data-i")) || {}).value || "").trim(); cn = hisabClientNames().filter(function (n) { return dkey(n) === dkey(tv); })[0] || ""; if (!cn) { toast("Pick the client from the list."); return; } }
+      if (act === "tf-unlink") { to = had.filter(function (c) { return A.mk(c) !== A.mk(cn); }); if (!to.length) to = [""]; } else to = v === "share" ? had.concat([cn]) : [cn];
+      tfLinkSave(sn, to); _tfAll = null; if (act === "tf-link-go") { S.modal = null; S.tfHis = dkey(cn); }
+      toast(act === "tf-unlink" ? sn + " is taken off " + cn + "." : sn + (v === "share" ? " is shared by " + to.join(" and ") + "." : " in Tally is " + cn + ".")); keepScroll = true; render(); return;
+    }
+    if (act === "tf-rcl") { auditFact("tally:rcl", t.getAttribute("data-id"), { client: cn }); _tfAll = null; toast("This payment is " + cn + "'s. It still waits for approval."); keepScroll = true; render(); return; }
     if (act === "tf-rskip") { auditFact("tally:rskip", t.getAttribute("data-id"), { on: t.getAttribute("data-on") !== "0" }); if (S.tfPayOn) delete S.tfPayOn[t.getAttribute("data-id")]; toast(t.getAttribute("data-on") !== "0" ? "Marked not needed. It is under \u201cnot client payments\u201d." : "Back on the list."); keepScroll = true; render(); return; }
     if (act === "tf-load") { tfLoad(true); keepScroll = true; render(); return; }
     if (act === "tf-tab") { S.tfTab = t.getAttribute("data-v"); keepScroll = true; render(); return; }
@@ -65497,6 +65519,125 @@ function viewCatalogue() {
       auditFact("tally:party", s2, { party: s2, client: c }); toast(c === "-" ? s2 + ": not a CRM client." : s2 + " in Tally is " + c + "."); keepScroll = true; render();
     }
   }
+  /* ===== 6.9.1245 - TALLY, ON THE CLIENT'S OWN HISAB =====
+     Everything is worked out from the Tally file and the book each time. What a person decides is kept as audit rows: "tally:party" (this Tally name is this
+     client, or these clients) and "tally:rcl" (this one receipt is his). A bill counts as his when it is on his challan, or - on no challan - when it is in a
+     name linked to him. Owner and accounts only; it is not on the client view or on any paper. */
+  var _tfAll = null;
+  function tfAll() {
+    var z = S.tf || {}, D = S.data || {}; if (!tfCan() || !z.d) return null;
+    var k = [z.got, (D.challans || []).length, (D.payments || []).length, (D.audit || []).length, (D.clients || []).length].join("|");
+    if (_tfAll && _tfAll.k === k && _tfAll.D === D) return _tfAll;
+    var Sa = tfSales(z.d), M = tfParty(z.d, Sa), R = tfReceipts(z.d, M), main = {}, mk = function (n) { var q = String(n || ""); if (main[q] == null) main[q] = dkey(dupMainName(q) || q); return main[q]; }, N = {};
+    var nm = function (n, g) { var q = dkey(n), o = N[q]; if (!o) o = N[q] = { k: q, s: n, g: "", nb: 0, tb: 0, nr: 0, tr: 0 }; if (g && !o.g) o.g = g; return o; };
+    Sa.forEach(function (x) { var o = nm(x.b.s, x.b.g); o.nb++; o.tb += x.b.t; x.mk = {}; x.ch.forEach(function (c) { x.mk[mk(c.customerName)] = 1; }); });
+    R.forEach(function (x) { if (x.st === "no" && x.cl !== "-") return; var o = nm(x.r.s); o.nr++; o.tr += x.r.t; });
+    Object.keys(N).forEach(function (q) { var m = M[q]; N[q].to = !m ? [] : m.many ? m.many : m.c ? [m.c] : []; N[q].how = m ? m.how : ""; });
+    _tfAll = { k: k, D: D, Sa: Sa, M: M, R: R, N: N, mk: mk }; return _tfAll;
+  }
+  function tfBillSt(x) { return !x.ch.length ? "no" : Math.abs(x.amt - x.b.t) <= Math.max(10, x.b.t * 0.005) ? "ok" : "diff"; }
+  /* one client's side of it */
+  function tfOf(cl) {
+    var A = tfAll(); if (!A) return null; var me = A.mk(cl), names = Object.keys(A.N).map(function (q) { return A.N[q]; }).filter(function (o) { return o.to.some(function (c) { return A.mk(c) === me; }); }), mine = {}; names.forEach(function (o) { mine[o.k] = o; });
+    var B = A.Sa.filter(function (x) { return x.ch.length ? x.mk[me] : !!mine[dkey(x.b.s)]; }).map(function (x) { return { x: x, st: tfBillSt(x), sh: !x.ch.length && mine[dkey(x.b.s)].to.length > 1 }; }).sort(function (a, b) { return a.x.b.d < b.x.b.d ? 1 : a.x.b.d > b.x.b.d ? -1 : tfNo(b.x.b.n) - tfNo(a.x.b.n); });
+    var R = A.R.filter(function (x) { if (x.st === "no") return false; if (x.cl) return A.mk(x.cl) === me; return !!(x.many && x.many.some(function (c) { return A.mk(c) === me; })); }).sort(function (a, b) { return b.d - a.d; });
+    var seen = {}; A.R.forEach(function (x) { if (x.p) seen[String(x.p.id)] = 1; });
+    var from = tfDay(S.tf.d.from), P = ((S.data && S.data.payments) || []).filter(function (p) { return p && A.mk(p.client) === me && !seen[String(p.id)] && !payIsDisc(p) && !/adjust/i.test(String(p.mode || "")) && nAmt(p.amount) > 0 && tfDay(p.date || p.createdAt) >= from; });
+    var C = ((S.data && S.data.challans) || []).filter(function (c) { return c && !c._isReturn && !isCancelled("challans", c.id) && A.mk(c.customerName) === me && /^(Dispatched|Received)$/.test(String(c.status || "")) && !String(c.billNo || "").trim() && tfDay(localDay(c.createdAt)) >= from; });
+    var n = function (L, f) { return L.filter(f).length; };
+    return { names: names, B: B, R: R, P: P, C: C, ok: n(B, function (y) { return y.st === "ok"; }), diff: n(B, function (y) { return y.st === "diff"; }), no: n(B, function (y) { return y.st === "no"; }), rok: n(R, function (x) { return x.st === "in"; }), rno: n(R, function (x) { return x.st !== "in"; }) };
+  }
+  /* which Tally names look like this client: the same words, a GSTIN on his billing names, or a payment of the same amount within three days */
+  function tfGuessNames(cl) {
+    var A = tfAll(); if (!A) return []; var me = A.mk(cl), c = clientByName(cl) || {}, pr = []; try { pr = JSON.parse(c.billingJson || "[]") || []; } catch (e) { pr = []; }
+    pr = pr.concat(billNameFacts(cl)); var w = {}, g = {}; [cl].concat(pr.map(function (p) { return p && p.name; })).forEach(function (n) { srToks(n).forEach(function (t) { if (t.length > 2) w[t] = 1; }); }); pr.forEach(function (p) { if (p && p.gstin) g[String(p.gstin).toUpperCase()] = 1; });
+    var amt = {}; A.R.forEach(function (x) { if (x.st === "look" && x.p && A.mk(x.p.client) === me) amt[dkey(x.r.s)] = 1; });
+    return Object.keys(A.N).map(function (q) { var o = A.N[q], t = srToks(o.s).filter(function (z) { return z.length > 2; }), hit = t.filter(function (z) { return w[z]; }).length; return { o: o, p: (o.g && g[String(o.g).toUpperCase()] ? 100 : 0) + (amt[q] ? 30 : 0) + (t.length ? Math.round(40 * hit / t.length) : 0), amt: amt[q] }; })
+      .filter(function (y) { return y.p >= 20 && !y.o.to.some(function (n) { return A.mk(n) === me; }); }).sort(function (a, b) { return b.p - a.p; });
+  }
+  var TF_PILL = { ok: ["Matched", "#0f766e", "#ccfbf1"], diff: ["Amount differs", "#92400e", "#fef3c7"], no: ["Not matched", "#b91c1c", "#fee2e2"] };
+  function tfPill(st, t) { var p = TF_PILL[st]; return '<span style="display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;color:' + p[1] + ';background:' + p[2] + '">' + (t || p[0]) + '</span>'; }
+  function tfHisab(cl) {
+    if (!tfCan() || S.cview) return ""; tfLoad(false); var z = S.tf || {}, box = function (b) { return '<div class="card" id="tf_hisab" style="border:1.5px solid #0f766e"><h3 style="margin:0;color:#0f766e">Tally</h3>' + b + '</div>'; };
+    if (!z.d) return z.err ? box('<div style="font-size:13px;color:#b91c1c">' + esc(z.err) + '</div>') : "";
+    var T = tfOf(cl), adm = roleIs("admin"), open = S.tfHis === dkey(cl), link = '<button class="btn sm ghost" data-act="tf-link" data-n="' + esc(cl) + '" style="min-height:44px">+ Link a Tally name</button>';
+    var h = '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px">' + (T.names.length ? T.names.map(function (o) {
+        return '<span style="display:inline-flex;align-items:center;gap:6px;background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:0 4px 0 10px;min-height:44px;font-size:13px"><span><b>' + esc(o.s) + '</b>' + (o.to.length > 1 ? ' <span style="color:#b45309">shared</span>' : '') + (o.g ? '<br><span style="font-size:12px;color:#64748b">' + esc(o.g) + '</span>' : '') + '</span><button class="btn sm ghost" data-act="tf-unlink" data-s="' + esc(o.s) + '" data-n="' + esc(cl) + '" title="Take this name off" aria-label="Take ' + esc(o.s) + ' off" style="min-height:40px;min-width:40px;border:0">&#10005;</button></span>'; }).join("") : '<b style="font-size:13px;color:#b45309">No Tally name is linked to this client.</b>') + link + '</div>';
+    if (!T.names.length) { var g = tfGuessNames(cl).slice(0, 3); if (g.length) h += '<div style="font-size:13px;margin-top:8px">Is it one of these?</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">' + g.map(function (y) { return '<button class="btn sm" data-act="tf-link-go" data-s="' + esc(y.o.s) + '" data-n="' + esc(cl) + '" style="min-height:44px">' + esc(y.o.s) + '</button>'; }).join("") + '</div>'; }
+    if (!T.B.length && !T.R.length) return box(h + (T.names.length ? '<div style="font-size:13px;color:#475569;margin-top:6px">No bill or payment in this name since ' + esc(dmy(z.d.from)) + '.</div>' : ''));
+    var chip = function (st, n, t) { return n ? tfPill(st, n + " " + t) : ""; };
+    h += '<div style="display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px;font-size:13px;align-items:center"><span><b>Bills</b> ' + (T.B.length ? [chip("ok", T.ok, "matched"), chip("diff", T.diff, "amount differs"), chip("no", T.no, "not matched")].join(" ") : 'none') + '</span><span><b>Payments</b> ' + (T.R.length ? [chip("ok", T.rok, "matched"), chip("no", T.rno, "not matched")].join(" ") : 'none') + '</span>' +
+      '<button class="btn sm ghost" data-act="tf-his" data-n="' + esc(cl) + '" style="min-height:44px">' + (open ? 'Hide' : 'Show the bills and payments') + '</button></div>';
+    if (!open) return box(h);
+    bvLoad(false); var pdf = {}; ((S.bv && S.bv.L) || []).forEach(function (b) { if (b.f) pdf[b.id] = 1; });
+    var td = function (v, al, x) { return '<td style="padding:7px 8px;border-top:1px solid #e2e8f0;vertical-align:top;text-align:' + (al || 'left') + (x || '') + '">' + v + '</td>'; }, tbl = function (hd, rows) { return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#e2e8f0">' + hd.map(function (x) { return '<th style="padding:6px 8px;font-size:12px;white-space:nowrap;text-align:' + (x[1] || 'left') + '">' + x[0] + '</th>'; }).join("") + '</tr></thead><tbody>' + rows.join("") + '</tbody></table></div>'; }, nb = ";white-space:nowrap", many = T.names.length > 1;
+    var sm = function (t, c) { return '<div style="font-size:12px;color:' + (c || '#64748b') + '">' + t + '</div>'; };
+    if (T.B.length) h += '<div style="margin-top:12px;font-weight:700;font-size:14px">Bills in Tally &middot; ' + T.B.length + ' &middot; ' + money(Math.round(T.B.reduce(function (a, y) { return a + y.x.b.t; }, 0))) + '</div>' + tbl([["BILL"], ["AMOUNT", "right"], ["IN THE CRM"], [""]], T.B.map(function (y) {
+      var b = y.x.b, oth = y.x.ch.filter(function (c) { return tfAll().mk(c.customerName) !== tfAll().mk(cl); });
+      return '<tr>' + td('<b>' + esc(b.n) + '</b>' + sm(esc(dmy(b.d))) + (many || dkey(b.s) !== dkey(cl) ? sm(esc(b.s)) : '')) + td(money(Math.round(b.t)), "right", nb) +
+        td(tfPill(y.st) + (y.st === "no" ? (y.sh ? sm('This name is shared. It may be the other client&rsquo;s.', '#b45309') : '') : sm(y.x.ch.map(function (c) { return esc(chShort(c)); }).join(", ") + ' &middot; ' + money(y.x.amt) + (y.st === "diff" ? ' &middot; <b style="color:#b45309">' + (y.x.amt > b.t ? 'challan more by ' : 'bill more by ') + money(Math.abs(Math.round(y.x.amt - b.t))) + '</b>' : '')) + (oth.length ? sm('Also ' + esc(oth.map(function (c) { return c.customerName; }).join(", "))) : ''))) +
+        td('<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">' + (y.st === "no" && adm ? '<button class="btn sm" data-act="tf-bill" data-id="' + esc(b.id) + '" data-n="' + esc(cl) + '" style="min-height:44px">Match</button>' : '') + (pdf[b.id] ? (S.bv.open === b.id ? '<span style="font-size:13px;color:#475569">Opening&hellip;</span>' : '<button class="btn sm ghost" data-act="bv-pdf" data-v="view" data-id="' + esc(b.id) + '" style="min-height:44px">View bill</button>') : '') + '</div>', "right") + '</tr>'; }));
+    if (T.R.length) h += '<div style="margin-top:14px;font-weight:700;font-size:14px">Payments in Tally &middot; ' + T.R.length + ' &middot; ' + money(T.R.reduce(function (a, x) { return a + x.a; }, 0)) + '</div>' + tbl([["DATE"], ["AMOUNT", "right"], ["IN THE CRM"], [""]], T.R.map(function (x) {
+      var sh = !x.cl;
+      return '<tr>' + td(esc(dmy(x.r.d)) + sm(esc(tfMode(x.r))) + (many || dkey(x.r.s) !== dkey(cl) ? sm(esc(x.r.s)) : '')) + td('<b>' + money(x.a) + '</b>', "right", nb) +
+        td(x.st === "in" ? tfPill("ok") + sm(esc(dmy(x.p.date)) + ' &middot; ' + money(nAmt(x.p.amount)) + (x.say ? ' &middot; ' + esc(x.say) : '')) : (x.st === "look" ? tfPill("diff", "Check it") : tfPill("no")) + (x.st === "look" && x.p ? sm(esc(x.say) + ': ' + esc(dmy(x.p.date)) + ' &middot; ' + money(nAmt(x.p.amount)) + ' &middot; ' + esc(x.p.client), '#b45309') : '') + (sh ? sm('This name is shared. Say whose it is.', '#b45309') : '')) +
+        td(sh ? '<button class="btn sm" data-act="tf-rcl" data-id="' + esc(x.r.id) + '" data-n="' + esc(cl) + '" style="min-height:44px">It is his</button>' : x.st === "new" && adm ? '<button class="btn sm" data-act="tf-pay1" data-id="' + esc(x.r.id) + '" style="min-height:44px">Approve</button>' : '', "right") + '</tr>'; }));
+    var lst = function (t, L, f) { return L.length ? '<details style="margin-top:10px"><summary style="min-height:44px;cursor:pointer;font-size:14px;font-weight:700;color:#b45309;display:flex;align-items:center">&#9656; ' + t + '</summary>' + L.map(function (r) { return '<div style="font-size:13px;padding:6px 0;border-top:1px solid #e2e8f0">' + f(r) + '</div>'; }).join("") + '</details>' : ''; };
+    h += lst('Paid in the CRM, not in Tally &middot; ' + T.P.length + ' &middot; ' + money(Math.round(T.P.reduce(function (a, p) { return a + nAmt(p.amount); }, 0))), T.P, function (p) { return esc(dmy(p.date)) + ' &middot; <b>' + money(nAmt(p.amount)) + '</b> &middot; ' + esc(p.mode || ""); }) +
+      lst('Challans with no Tally bill &middot; ' + T.C.length, T.C, function (c) { return '<b>' + esc(chShort(c)) + '</b> &middot; ' + esc(dmy(localDay(c.createdAt))); });
+    return box(h + '<div style="font-size:12px;color:#64748b;margin-top:10px">Tally since ' + esc(dmy(z.d.from)) + '. ' + esc(tfWhen(z).say) + '</div>');
+  }
+  function chShort(c) { var p = String((c && c.challanNo) || "").split("/"); return "CH " + (p.length > 3 ? String(Number(p[3]) || p[3]) : p.join("/")); }
+  /* the names to pick from */
+  function tfLinkRows() {
+    var A = tfAll(), L = S.tfLk || {}, cl = L.n, q = String(L.q || "").trim().toLowerCase(); if (!A || !cl) return ""; var me = A.mk(cl), g = {}, i = 0; tfGuessNames(cl).forEach(function (y) { g[y.o.k] = [++i, y]; });
+    var R = Object.keys(A.N).map(function (k) { return A.N[k]; }).filter(function (o) { return !o.to.some(function (c) { return A.mk(c) === me; }) && (!q || (o.s + " " + o.g).toLowerCase().indexOf(q) >= 0); }).sort(function (a, b) { return (g[a.k] ? g[a.k][0] : 999) - (g[b.k] ? g[b.k][0] : 999) || a.s.localeCompare(b.s); });
+    return R.length ? R.slice(0, 60).map(function (o) {
+      var to = o.to.filter(function (c) { return c !== "-"; }), y = g[o.k], b = function (v, t, gh) { return '<button class="btn sm' + (gh ? ' ghost' : '') + '" data-act="tf-link-go" data-v="' + v + '" data-s="' + esc(o.s) + '" data-n="' + esc(cl) + '" style="min-height:44px">' + t + '</button>'; };
+      return '<div style="border-top:1px solid #e2e8f0;padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div style="flex:1 1 190px;min-width:0;font-size:14px"><b>' + esc(o.s) + '</b>' + (y ? ' <span style="font-size:12px;font-weight:700;color:#0f766e">' + (y[1].p >= 100 ? 'same GSTIN' : y[1].amt ? 'same payment amount' : 'name is close') + '</span>' : '') +
+        '<div style="font-size:12.5px;color:#64748b">' + (o.nb ? plural(o.nb, "bill") + ' ' + money(Math.round(o.tb)) : 'no bill') + ' &middot; ' + (o.nr ? plural(o.nr, "payment") + ' ' + money(Math.round(o.tr)) : 'no payment') + '</div>' + (to.length ? '<div style="font-size:12.5px;color:#b45309">Now with ' + esc(to.join(", ")) + (o.how === "bill" ? ', from the challans' : '') + '</div>' : '') + '</div>' +
+        (to.length ? b("share", "Both", 1) + b("move", "Move here", 1) : b("", "Link")) + '</div>'; }).join("") : '<div class="empty">No Tally name found.</div>';
+  }
+  function tfLinkSheet(cl) {
+    S.tfLk = { n: cl, q: "" }; S.modal = '<h2>Which Tally name is ' + esc(cl) + '?</h2><p class="sub">His bills and payments in that name then show on his HISAB. Tap <b>Both</b> when one firm is billed for two clients.</p><input id="tf_lkq" placeholder="Search Tally name or GSTIN" style="width:100%;min-height:46px;font-size:16px"/><div id="tf_lkl" style="max-height:55vh;overflow:auto;margin-top:8px">' + tfLinkRows() + '</div><div class="foot"><button class="btn ghost" data-act="close" style="min-height:44px">Close</button></div>'; render();
+  }
+  document.addEventListener("input", function (ev) { var t = ev && ev.target; if (!t || t.id !== "tf_lkq" || !S.tfLk) return; S.tfLk.q = t.value; var o = el("tf_lkl"); if (o) o.innerHTML = tfLinkRows(); });
+  function tfLinkSave(s2, L) { var c = L.filter(function (n, i) { return n && n !== "-" && L.findIndex(function (m) { return dkey(m) === dkey(n); }) === i; }); return auditFact("tally:party", s2, c.length > 1 ? { party: s2, client: "", clients: c } : { party: s2, client: c[0] || "" }); }
+  /* one bill to its challans */
+  function tfBillSheet(id, cl) {
+    var A = tfAll(), x = A && A.Sa.filter(function (y) { return String(y.b.id) === String(id); })[0]; if (!x) return; var bd = tfDay(x.b.d), me = A.mk(cl), sr = srMatch().rows.filter(function (r) { return r.b.k === stkNoNorm(x.b.n); })[0], pre = {}; ((sr && sr.st === "sure" && sr.prop) || []).forEach(function (c) { pre[c.id] = 1; });
+    var L = ((S.data && S.data.challans) || []).filter(function (c) { if (!c || c._isReturn || isCancelled("challans", c.id) || A.mk(c.customerName) !== me || !/^(Approved|Dispatched|Received)$/.test(String(c.status || "")) || String(c.billNo || "").trim()) return false; var d = tfDay(localDay(c.createdAt)); return d <= bd + 20 && d >= bd - 200; }).sort(function (a, b) { return String(b.createdAt).localeCompare(String(a.createdAt)); });
+    S.tfBl = { id: id, n: cl, t: x.b.t, tot: {} }; L.forEach(function (c) { var t = 0; try { t = billSheetData(c).tot; } catch (e) { t = dgNum(c.amount); } S.tfBl.tot[c.id] = Math.round(t); });
+    S.modal = '<h2>Bill ' + esc(x.b.n) + ' &middot; ' + money(Math.round(x.b.t)) + '</h2><p class="sub">' + esc(dmy(x.b.d)) + ' &middot; ' + esc(x.b.s) + '. Tick the challans of ' + esc(cl) + ' that this bill is for.</p>' +
+      (L.length ? '<div style="max-height:50vh;overflow:auto">' + L.map(function (c) { return '<label style="display:flex;gap:10px;align-items:center;min-height:48px;border-top:1px solid #e2e8f0;font-size:14px;cursor:pointer"><input type="checkbox" class="tf-bc" data-id="' + esc(c.id) + '"' + (pre[c.id] ? ' checked' : '') + ' style="width:22px;height:22px"/><span style="flex:1"><b>' + esc(chShort(c)) + '</b> <span style="font-size:12.5px;color:#64748b">' + esc(dmy(localDay(c.createdAt))) + '</span></span><b>' + money(S.tfBl.tot[c.id]) + '</b></label>'; }).join("") + '</div><div id="tf_bs" style="font-size:14px;font-weight:700;margin-top:8px"></div>'
+        : '<div class="empty">He has no challan without a bill near this date. The bill may be for another client, or its challan was not made.</div>') +
+      '<div class="foot"><button class="btn ghost" data-act="close" style="min-height:44px">Close</button>' + (L.length ? '<button class="btn" data-act="tf-bill-go" style="min-height:44px">Approve</button>' : '') + '</div>'; render(); tfBillSum();
+  }
+  function tfBillSum() {
+    var o = el("tf_bs"), z = S.tfBl; if (!o || !z) return 0; var t = 0, n = 0; [].forEach.call(document.querySelectorAll(".tf-bc:checked"), function (e) { t += z.tot[e.getAttribute("data-id")] || 0; n++; }); var d = Math.round(t - z.t);
+    o.innerHTML = !n ? '<span style="color:#64748b">Nothing ticked yet.</span>' : 'Ticked ' + money(t) + ' &middot; ' + (Math.abs(d) <= Math.max(10, z.t * 0.005) ? '<span style="color:#0f766e">agrees with the bill</span>' : '<span style="color:#b45309">' + (d > 0 ? 'more' : 'less') + ' than the bill by ' + money(Math.abs(d)) + '</span>'); return n;
+  }
+  document.addEventListener("change", function (ev) { var t = ev && ev.target; if (t && t.classList && t.classList.contains("tf-bc")) tfBillSum(); });
+  function tfBillGo() {
+    var z = S.tfBl, A = tfAll(), x = z && A && A.Sa.filter(function (y) { return String(y.b.id) === String(z.id); })[0]; if (!x) return;
+    var ids = [].map.call(document.querySelectorAll(".tf-bc:checked"), function (e) { return e.getAttribute("data-id"); }), L = S.data.challans.filter(function (c) { return ids.indexOf(c.id) >= 0 && !String(c.billNo || "").trim(); }); if (!L.length) { toast("Tick a challan first."); return; }
+    S.tfBl = null; S.modal = null; var ch = Promise.resolve();
+    L.forEach(function (c) { c.billNo = x.b.n; c.billStatus = "Billed"; c.billedAt = x.b.d; c.billedBy = S.user || ""; if (!String(c.billTo || "").trim()) c.billTo = x.b.s + (x.b.g ? " - " + x.b.g : ""); ch = ch.then(function () { return billFactSave(c, { src: "sales-register", file: "Tally" }); }); });
+    _tfAll = null; _srMemo = null; ch.then(function () { _tfAll = null; _srMemo = null; toast("Bill " + x.b.n + " is on " + plural(L.length, "challan") + " now."); keepScroll = true; render(); }); keepScroll = true; render();
+  }
+  /* HISAB's front page: who is not matched, and which Tally names nobody has linked */
+  function tfHomeChip() {
+    if (!tfCan()) return; tfLoad(false); var A = tfAll(); if (!A) return; var by = {}, o = [], add = function (n, f, v) { var k = A.mk(n); if (!by[k]) { by[k] = { n: dupMainName(n) || n, b: 0, bt: 0, r: 0, rt: 0 }; o.push(by[k]); } by[k][f]++; by[k][f + "t"] += v; };
+    A.Sa.forEach(function (x) { if (x.ch.length) return; var m = A.M[dkey(x.b.s)]; if (m && m.c && m.c !== "-") add(m.c, "b", x.b.t); });
+    A.R.forEach(function (x) { if (x.st === "new" || (x.st === "look" && x.cl && x.cl !== "-")) add(x.cl, "r", x.a); });
+    var U = Object.keys(A.N).map(function (k) { return A.N[k]; }).filter(function (y) { return !y.to.length; }).sort(function (a, b) { return (b.tb + b.tr) - (a.tb + a.tr); }); if (!o.length && !U.length) return;
+    o.sort(function (a, b) { return (b.bt + b.rt) - (a.bt + a.rt); });
+    var row = function (a, b) { return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding:6px 0;font-size:13px">' + a + b + '</div>'; };
+    var h = '<div class="card" id="tf_home" style="border:1.5px solid #0f766e;max-height:70vh;overflow:auto">' + (o.length ? '<b style="font-size:14px;color:#b91c1c">Clients with something not matched &middot; ' + o.length + '</b>' + o.map(function (c) { return row('<span style="flex:1 1 200px"><b>' + esc(c.n) + '</b><br><span style="color:#64748b">' + [c.b ? plural(c.b, "bill") + " " + money(Math.round(c.bt)) : "", c.r ? plural(c.r, "payment") + " " + money(c.rt) : ""].filter(Boolean).join(" &middot; ") + '</span></span>', '<button class="btn sm ghost" data-act="tf-open" data-n="' + esc(c.n) + '" style="min-height:44px">Open</button>'); }).join("") : '') +
+      (U.length ? '<div style="margin-top:14px"><b style="font-size:14px;color:#b45309">Tally names not linked to any client &middot; ' + U.length + '</b><datalist id="tf_cl2">' + hisabClientNames().map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join("") + '</datalist>' + U.map(function (y, i) { return row('<span style="flex:1 1 190px"><b>' + esc(y.s) + '</b><br><span style="color:#64748b">' + [y.nb ? plural(y.nb, "bill") + " " + money(Math.round(y.tb)) : "", y.nr ? plural(y.nr, "payment") + " " + money(Math.round(y.tr)) : ""].filter(Boolean).join(" &middot; ") + '</span></span>',
+        '<input id="tf_u' + i + '" list="tf_cl2" placeholder="Client name" style="flex:1 1 150px;min-width:140px;min-height:44px;font-size:14px"/><button class="btn sm" data-act="tf-ulink" data-i="' + i + '" data-s="' + esc(y.s) + '" style="min-height:44px">Link</button><button class="btn sm ghost" data-act="tf-who" data-no="1" data-s="' + esc(y.s) + '" style="min-height:44px">Not a client</button>'); }).join("") + '</div>' : '') + '</div>';
+    _alExtra.push({ k: "tfhome", tone: "yellow", label: "Tally not matched \u00b7 " + (o.length + U.length), html: h });
+  }
   /* ===== 6.9.1243 - BILLS, PARTY BY PARTY =====
      HIS WORDS: "similar to Biz Analyst, that I use only to view and download bills party-wise ... I do not need any other features". Server V200 gives the list (an executive
      only his own clients) and Tally's own PDF of a bill, as accounts saved it. */
@@ -65504,8 +65645,8 @@ function viewCatalogue() {
     var z = S.bv || (S.bv = {}); if (z.busy || (!force && z.got && Date.now() - z.got < (z.err ? 60000 : 600000))) return;
     z.busy = 1; api("tallyBills", force ? { fresh: 1 } : {}, 90000).then(function (r) {
       z.busy = 0; z.got = Date.now(); if (r && r.ok) { z.err = ""; z.L = r.bills || []; z.at = r.at; z.from = r.from; z.all = r.all; } else z.err = /unknown action/i.test(String((r && r.error) || "")) ? "The server does not have the bills yet." : (r && r.error) || "The server did not answer.";
-      if (S.tab === "bills") { keepScroll = true; renderBg(); }
-    }, function (e) { z.busy = 0; z.got = Date.now(); z.err = "The server did not answer (" + apiWhy(e) + ")."; if (S.tab === "bills") { keepScroll = true; renderBg(); } });
+      if (S.tab === "bills" || S.tab === "billing") { keepScroll = true; renderBg(); }
+    }, function (e) { z.busy = 0; z.got = Date.now(); z.err = "The server did not answer (" + apiWhy(e) + ")."; if (S.tab === "bills" || S.tab === "billing") { keepScroll = true; renderBg(); } });
   }
   /* the CRM's own name for a Tally party, read off the challans that carry its bills */
   function bvNames(L) {
