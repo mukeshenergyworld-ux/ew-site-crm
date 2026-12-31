@@ -16,4 +16,13 @@ H.ok("a receipt found to be the logo counts as none, in three apps", [js, ch, pa
 H.ok("nothing is filed unchecked: CRM and Challan", /if \(!prf\._seen\)/.test(js) && /ewIsLogo\(dataUrl\)/.test(ch));
 H.ok("the statement checks receipts before it is drawn", /function hisabPdf\(cl, all, pp, since, into\) \{[^\n]*\n\s*return ewLogoScan/.test(js));
 H.ok("bill no beside the challan no: CRM and Payment", /Bill no " \+ pdfSafe\(String\(c\.billNo\)/.test(js) && /" \\u00b7 Bill " \+ String\(c\.billNo\)/.test(pa));
-H.done();
+/* the scan, driven: a logo preview counts only where the photograph was filed on its own */
+(function () {
+  var W = { m: null }, S2 = { getItem: function () { return W.m; }, setItem: function (k, v) { W.m = v; } };
+  var F = new Function("localStorage", "atob", "document", "Image", "setTimeout", B + "ewIsLogo = function (t) { return Promise.resolve(t === 'LOGO'); }; return { s: ewLogoScan, b: ewLogoBad };")(S2, at, {}, function () { }, function (f) { f(); });
+  var R = function (id, th, pic) { return { id: id, action: "challan:proof", createdAt: "2026-12-2" + id + "T00:00:00Z", detail: JSON.stringify({ thumb: th, pic: pic }) }; };
+  F.s([R("1", "LOGO", "u"), R("2", "LOGO", ""), R("3", "PHOTO", "u")]).then(function (n) {
+    H.ok("logo with its own photo: not a receipt; an old one whose document holds the paper: stands; a photo: stands", n === 1 && F.b("1") && !F.b("2") && !F.b("3"));
+    H.done();
+  });
+})();
