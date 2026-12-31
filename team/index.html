@@ -377,6 +377,7 @@ function ewmBuild(n, pre) {
   document.addEventListener("click", function (e) {
     var el = e.target && e.target.closest ? e.target.closest("button,[data-act],[role=button],input[type=submit],input[type=button],a.btn") : null;
     if (!el || el.getAttribute("data-taps") === "multi") return;
+    if (el.getAttribute("data-act") === "mask") return;   /* 31 Dec 2026 - the pop-up itself is not a button: a second choice or tick inside it within 2.5 s was swallowed */
     if (el.getAttribute("data-act") === "bf-tap") return;          /* CRM: once = Won, twice = Not required */
     var words = (el.getAttribute("data-act") || "") + " " + (el.id || "") + " " + (el.getAttribute("onclick") || "") + " " + String(el.textContent || el.value || "");
     if (!WRITE.test(words)) return;
