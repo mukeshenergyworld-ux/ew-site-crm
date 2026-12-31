@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1236";   /* 6.9.1233 (30 Dec 2026) - purchase bills reach stock: Huliot codes with a missing "-i" match, one unfinished line no longer stops the rest, and an open screen reads stock again by itself. */ /* before: */   /* 6.9.1230 (30 Dec 2026) - product pictures on every paper: whole, clear, centred. */ /* before: */   /* 6.9.1229 (30 Dec 2026) - a family code (TBV111xxA) in a description goes too. */ /* before: */   /* 6.9.1228 (30 Dec 2026) - one item, one code; the challan on screen and on paper are the same. */ /* before: */   /* 6.9.1227 (29 Dec 2026) - the October changes show their new price in the log. */ /* before: */   /* 6.9.1226 (29 Dec 2026) - price updates from Apple Books: review, approve with PIN, price change log. */ /* before: */   /* 6.9.1225 (29 Dec 2026) - a quote is not sent while an item is at Rs 0. */ /* before: */   /* 6.9.1224 (29 Dec 2026) - a quote line at Rs 0 takes the MRP once the price list has one. */ /* before: */   /* 6.9.1223 (29 Dec 2026) - tap a product's picture to add or change it, admin only. */ /* before: */   /* 6.9.1222 (29 Dec 2026) - one item at an old rate, with the PIN. */ /* before: */   /* 6.9.1221 (29 Dec 2026) - hard approval only when old dues past his days reach his limit. */ /* before: */   /* 6.9.1220 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1237";   /* 6.9.1237 (31 Dec 2026) - Stock to order in three lists; goods already ordered are remembered; never more than the maximum. */ /* before: */   /* 6.9.1233 (30 Dec 2026) - purchase bills reach stock: Huliot codes with a missing "-i" match, one unfinished line no longer stops the rest, and an open screen reads stock again by itself. */ /* before: */   /* 6.9.1230 (30 Dec 2026) - product pictures on every paper: whole, clear, centred. */ /* before: */   /* 6.9.1229 (30 Dec 2026) - a family code (TBV111xxA) in a description goes too. */ /* before: */   /* 6.9.1228 (30 Dec 2026) - one item, one code; the challan on screen and on paper are the same. */ /* before: */   /* 6.9.1227 (29 Dec 2026) - the October changes show their new price in the log. */ /* before: */   /* 6.9.1226 (29 Dec 2026) - price updates from Apple Books: review, approve with PIN, price change log. */ /* before: */   /* 6.9.1225 (29 Dec 2026) - a quote is not sent while an item is at Rs 0. */ /* before: */   /* 6.9.1224 (29 Dec 2026) - a quote line at Rs 0 takes the MRP once the price list has one. */ /* before: */   /* 6.9.1223 (29 Dec 2026) - tap a product's picture to add or change it, admin only. */ /* before: */   /* 6.9.1222 (29 Dec 2026) - one item at an old rate, with the PIN. */ /* before: */   /* 6.9.1221 (29 Dec 2026) - hard approval only when old dues past his days reach his limit. */ /* before: */   /* 6.9.1220 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -1296,7 +1296,7 @@
      tab's sessionStorage on every reload and comes back on the next boot of the same user. */
   var RESUME_KEY = "ew_resume_v1";
   var RESUME_SKIP = { data: 1, pin: 1, tok: 1, user: 1, role: 1, pinSet: 1, busy: 1, pending: 1, cancelled: 1,
-    modal: 1, sres: 1, warmStart: 1, restartSeen: 1, snapQuota: 1, gps: 1, soBr: 1, soBrFor: 1 };   /* 6.9.1168 - Stock to order brand ticks never come back by themselves */
+    modal: 1, sres: 1, warmStart: 1, restartSeen: 1, snapQuota: 1, gps: 1, soBr: 1, soBrFor: 1, soOpen: 1, soIdle: 1, soTab: 1, poBusy: 1, poDraft: 1 };   /* 6.9.1168 - Stock to order brand ticks never come back by themselves */
   function resumeSave() {
     try {
       if (!S || !S.user) return;
@@ -4685,6 +4685,14 @@ window.addEventListener("beforeunload", function (ev) {
     var cls = t.classList.contains("so-pc") ? ".so-pc" : ".so-bx", all = [].slice.call(document.querySelectorAll(cls)), n = all[all.indexOf(t) + 1];
     if (n) { n.focus(); try { n.select(); } catch (x) { } } else t.blur();
   });
+  /* 6.9.1237 - Per box on Stock to order saves when he leaves the box: 152 of 229 lines had none, and a figure typed but not
+     saved was not used. Enter still saves, through this same event. */
+  document.addEventListener("change", function (ev) {
+    var t = ev && ev.target; if (!t || !/^spk_o\d+$/.test(t.id || "")) return;
+    var c = t.getAttribute("data-code") || "", v = String(t.value || "").trim(), cur = (stkLvl()[c] || {}).pack || 0;
+    if (!v || Number(v) === cur) { if (S.stkPkDraft) delete S.stkPkDraft[c]; return; }
+    stkPkSave(c, v, true);
+  });
   /* 6.9.710 - Boxes on the Stock table */
   document.addEventListener("input", function (ev) {
     var t = ev && ev.target;
@@ -4707,7 +4715,7 @@ window.addEventListener("beforeunload", function (ev) {
     if (!t || !t.classList || ev.key !== "Enter") return;
     if (t.classList.contains("stk-pk")) {
       ev.preventDefault();
-      var b = document.querySelector('[data-act="stk-pk-save"][data-i="' + t.getAttribute("data-i") + '"]'); if (b) b.click();
+      var b = document.querySelector('[data-act="stk-pk-save"][data-i="' + t.getAttribute("data-i") + '"]'); if (b) b.click(); else t.blur();
     } else if (t.classList.contains("stk-bx")) {
       ev.preventDefault();
       var all = [].slice.call(document.querySelectorAll(".stk-bx")), n = all[all.indexOf(t) + 1];
@@ -71277,7 +71285,13 @@ function viewCatalogue() {
      with the same matcher the review uses (a part number matched by hand since - 41740055-I was
      tied to 41740250 on 2 Oct - counts). Stock to order says so above the list, with the button;
      nothing is put into stock without the owner's Save. */
-  function stkWaitIn() {
+  var _stkWiK = "", _stkWiV = null, _stkWiT = 0;
+  function stkWaitIn() {   /* 6.9.1237 - kept for ten seconds: Stock to order now asks for it on every paint */
+    var k = (S.stock || []).length + "|" + PRODUCTS.length + "|" + gdCur();
+    if (_stkWiV && _stkWiK === k && Date.now() - _stkWiT < 10000) return _stkWiV;
+    _stkWiV = stkWaitIn0(); _stkWiK = k; _stkWiT = Date.now(); return _stkWiV;
+  }
+  function stkWaitIn0() {
     var ix = stkMatchIdx(), by = {}, bills = [];
     stkWaiting().forEach(function (o) {
       var hit = 0, n = 0;
@@ -71453,6 +71467,21 @@ function viewCatalogue() {
      the Stock table that is not short is added at the foot of its brand, marked "added". */
   var _stkOrdM = null;
   /* 6.9.1167 - the brand ticks are kept PER MAN (see stkOrdBrSel), no longer loaded here for whoever uses the device */
+  function stkPkSave(code, v, quiet) {   /* 6.9.1237 - one save, for the button and for leaving the box */
+    if (!/^\d+$/.test(v) || !(Number(v) > 0)) { toast("Type the pieces in one box - a whole number, e.g. 25."); return; }
+    var L = stkLvl()[code] || {};
+    if (Number(v) === L.pack) { toast("Per box is already " + v + "."); return; }
+    var row = { id: "S-" + Date.now() + "-" + Math.floor(Math.random() * 1000000) + "-reorder", type: "reorder", code: code, desc: "",
+      qty: L.min || 0, ref: gdRefPre(), asOn: today(), notes: JSON.stringify({ max: L.max || 0, pack: Number(v), crit: L.crit || 0 }) };
+    S.stock = (S.stock || []).concat([row]);
+    if (S.stkPkDraft) delete S.stkPkDraft[code];
+    if (quiet) renderBg(); else { keepScroll = true; render(); toast("Saving per box…"); }
+    api("stockSave", { row: row }).then(function (r) {
+      if (r && r.ok) { toast("Per box " + v + " saved."); return; }
+      S.stock = (S.stock || []).filter(function (x) { return x !== row; }); renderBg();
+      toast((r && r.error) || "Not saved — only admin, accounts, godown or stock order can set this.");
+    }).catch(function () { S.stock = (S.stock || []).filter(function (x) { return x !== row; }); renderBg(); toast("Not saved — check connection."); });
+  }
   function stkOrdMap() {
     if (_stkOrdM) return _stkOrdM;
     _stkOrdM = {};
@@ -71497,13 +71526,18 @@ function viewCatalogue() {
        quantity (or counts the product: a "Count" button opens the count for that product, and once
        counted it is an ordinary line). Nothing is ordered on a figure nobody has checked, and
        nothing at its reorder point is hidden any more. */
+    /* 6.9.1237 - checked first, or not sold in 90 days: on the sheet, but in the order only when he types a quantity */
+    o.check.concat(o.idle).forEach(function (x) {
+      have[x.code] = 1; var t = stkOrdTyped(x.code, x.pack);
+      out.push(Object.assign({}, x, { sug: x.need, typed: t, qty: t === undefined ? 0 : t }));
+    });
     o.uncounted.forEach(function (x) {
       if (have[x.code] || !(x.free <= x.min)) return;
       have[x.code] = 1;
       var t = stkOrdTyped(x.code, x.pack);
       out.push(Object.assign({}, x, { sug: x.need, typed: t, qty: t === undefined ? 0 : t, unc: 1, st: "Not counted" }));
     });
-    var m = stkOrdMap(), bx = stkBoxes(), lvl = stkLvl(), pm = stkPMap(), pos = stkPositions(), extra = {};
+    var m = stkOrdMap(), bx = stkBoxes(), lvl = stkLvl(), pm = stkPMap(), pos = stkPositions(), extra = {}, oo = stkOnOrd().by;
     Object.keys(m).forEach(function (k) { if (m[k] > 0) extra[k] = 1; });
     Object.keys(bx).forEach(function (k) { if (bx[k] > 0) extra[k] = 1; });
     Object.keys(extra).forEach(function (k) {
@@ -71511,7 +71545,7 @@ function viewCatalogue() {
       var L = lvl[k] || {}, p = pm[k] || {}, x = pos[k] || { onhand: 0, held: 0, free: 0 }, t = stkOrdTyped(k, L.pack || 0);
       if (!(t > 0)) return;
       out.push({ code: k, desc: p.desc || x.desc || k, brand: p.brand || "", unit: p.unit || "", onhand: x.onhand || 0, held: x.held || 0, free: x.free || 0,
-        min: L.min || x.min || 0, max: L.max || 0, pack: L.pack || 0, crit: L.crit || 0, sug: 0, need: 0, typed: t, qty: t, added: 1 });
+        min: L.min || x.min || 0, max: L.max || 0, pack: L.pack || 0, crit: L.crit || 0, sug: 0, need: 0, typed: t, qty: t, added: 1, onord: oo[k] || 0 });
     });
     /* ===== 6.9.1170 - EVERY PRODUCT, NOT ONLY THE ONES DUE  (22 Dec 2026) =====
        HIS WORDS: "still not showing all items - just for example where is HR 25 mm Pipe?". HR PIPE 25 (P-PERTAL.25) has 850 in
@@ -71524,7 +71558,7 @@ function viewCatalogue() {
       var L = lvl[k] || {}, p = pm[k] || {}, x = pos[k] || { onhand: 0, held: 0, free: 0 };
       if (!p.code && !x.desc) return;
       out.push({ code: k, desc: p.desc || x.desc || k, brand: p.brand || "", unit: p.unit || "", onhand: x.onhand || 0, held: x.held || 0, free: x.free || 0,
-        min: L.min || x.min || 0, max: L.max || 0, pack: L.pack || 0, crit: L.crit || 0, sug: 0, need: 0, typed: undefined, qty: 0, ok: 1 });
+        min: L.min || x.min || 0, max: L.max || 0, pack: L.pack || 0, crit: L.crit || 0, sug: 0, need: 0, typed: undefined, qty: 0, ok: 1, onord: oo[k] || 0 });
     });
     /* 6.9.721 - HIS WORDS: "In stock to order same product family items to be shown nearby". Brand, then
        product family, then the name with numbers read as numbers (20, 25, 32, 110 - not 110, 20, 25). */
@@ -71556,6 +71590,8 @@ function viewCatalogue() {
   }
   function stkOrdCellTotal(x) {
     var q = x.qty, sug = x.typed === undefined;
+    if (x.chk && sug) return '<span style="color:#b45309;font-size:12.5px;white-space:normal">check first</span>';   /* 6.9.1237 */
+    if (x.idle && sug) return '<span style="color:#94a3b8;font-size:12.5px;white-space:normal">not in the order</span>';
     if (x.unc && sug) return '<span style="color:#b45309;font-size:12.5px;white-space:normal">count it, or type the qty</span>';   /* 6.9.721 */
     if (!(q > 0)) return '<span style="color:#94a3b8">left out</span>';
     return '<b style="color:' + (sug ? '#64748b' : '#0b3b36') + '">' + esc(stkOrdN(q)) + '</b>' + (x.pack > 0 ? '<div style="font-size:12px;color:#64748b">' + Math.ceil(q / x.pack) + ' &times; ' + x.pack + '</div>' : '') +
@@ -71570,6 +71606,8 @@ function viewCatalogue() {
     return (S.soBr || []).filter(Boolean);
   }
   function stkOrdInSel(x) { var b = stkOrdBrSel(); return !b.length || b.indexOf(x.brand || "Other") >= 0; }
+  function stkOrdTab() { return S.soAll ? "all" : (S.soTab || "now"); }
+  function stkOrdInTab(x, t) { return t === "all" ? true : t === "chk" ? !!x.chk : !x.ok && ((!x.chk && !x.idle) || x.typed > 0); }
   function stkOrdChipsHtml(all) {
     var sel = stkOrdBrSel(), cnt = {}, order = [];
     all.forEach(function (x) { var b = x.brand || "Other"; if (!cnt[b]) { cnt[b] = 0; order.push(b); } cnt[b]++; });
@@ -71582,14 +71620,17 @@ function viewCatalogue() {
       chip("", !sel.length, "All (" + all.length + ")") +
       order.map(function (b) { return chip(b, sel.indexOf(b) >= 0, esc(b) + " (" + cnt[b] + ")"); }).join("") + '</div>';
   }
+  /* 6.9.1237 - one line, five things: product, free, on order, quantity, per box. The rest opens with Details. One quantity
+     box: boxes when Per box is set, pieces when it is not. Per box saves by itself when he leaves the box. */
   function stkOrdTableHtml(oc, wi) {
-    var ALL = stkOrdLines(), L = ALL.filter(stkOrdInSel), pm = stkPMap(), i = -1;
-    var th = function (t, al) { return '<th style="padding:8px 6px;text-align:' + (al || 'right') + ';font-size:12px;white-space:nowrap;background:#f1f5f9;color:#334155;border-bottom:1px solid #cbd5e1">' + t + '</th>'; };
-    var td = function (t, al, ex) { return '<td style="padding:6px;text-align:' + (al || 'right') + ';vertical-align:middle;font-size:13px;white-space:nowrap;border-bottom:1px solid #eef2f7' + (ex || '') + '">' + t + '</td>'; };
-    var inS = 'width:72px;min-height:44px;box-sizing:border-box;padding:6px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;text-align:right';
-    var h = '<style>.so7{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #fee2e2;border-radius:10px;background:#fff}.so7 table{border-collapse:separate;border-spacing:0;width:100%;min-width:1000px}' +
-      '.so7 td:first-child,.so7 th:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 #e2e8f0}.so7 th:first-child{background:#f1f5f9}.so7 tr.so-unc td{background:#fffbeb}.so7 input.so-on{background:#0f172a!important;color:#fff!important;border-color:#0f172a!important;font-weight:700}' +
-      '@media(max-width:639px){.so7 td:first-child,.so7 th:first-child{max-width:190px;min-width:190px;white-space:normal!important}}</style>';
+    var EVERY = stkOrdLines(), tab = stkOrdTab(), ALL = EVERY.filter(function (x) { return stkOrdInTab(x, tab); }), L = ALL.filter(stkOrdInSel), pm = stkPMap(), i = -1;
+    var IDLE = tab === "now" ? EVERY.filter(function (x) { return x.idle && !(x.typed > 0) && stkOrdInSel(x); }) : [];
+    var th = function (t, al, w) { return '<th' + (w ? ' class="so-w"' : '') + ' style="padding:8px 6px;text-align:' + (al || 'right') + ';font-size:12px;white-space:nowrap;background:#f1f5f9;color:#334155;border-bottom:1px solid #cbd5e1">' + t + '</th>'; };
+    var td = function (t, al, ex, w) { return '<td' + (w ? ' class="so-w"' : '') + ' style="padding:6px;text-align:' + (al || 'right') + ';vertical-align:middle;font-size:13px;border-bottom:1px solid #eef2f7' + (ex || '') + '">' + t + '</td>'; };
+    var inS = 'width:68px;min-height:44px;box-sizing:border-box;padding:6px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:14px;text-align:right';
+    var h = '<style>.so7{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e2e8f0;border-radius:10px;background:#fff}.so7 table{border-collapse:separate;border-spacing:0;width:100%}' +
+      '.so7 .so-ph{display:none}.so7 tr.so-unc td{background:#fffbeb}.so7 input.so-on{background:#0f172a!important;color:#fff!important;border-color:#0f172a!important;font-weight:700}' +
+      '@media(max-width:639px){.so7 .so-pic,.so7 .so-w{display:none}.so7 .so-ph{display:block}.so7 td,.so7 th{padding-left:4px!important;padding-right:4px!important}.so7 input{width:54px!important}}</style>';
     h += stkOrdChipsHtml(ALL);
     /* 6.9.721 - MEASURED: 40744860-i and 40744860-I, 49540750B-i and -I, 69111750B-i and -I are each on the
        catalogue twice. The count went on one, a bill or challan on the other, so each half shows a wrong
@@ -71600,62 +71641,64 @@ function viewCatalogue() {
     if (_dup.length) h += '<div style="margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#fff;border:1.5px solid #dc2626;font-size:13px"><b style="color:#b91c1c">' + plural(_dup.length, "product") + ' ' + (_dup.length === 1 ? 'is' : 'are') + ' on the catalogue twice</b>, the code differing only in capital letters, so ' + (_dup.length === 1 ? 'its' : 'each one\u2019s') + ' stock is split in two: ' +
       _dup.map(function (a) { return a.map(function (k) { var x = _sp[k] || {}; return '<b>' + esc(k) + '</b> (' + (x.counted ? 'counted, ' : '') + esc(stkOrdN(x.onhand || 0)) + ')'; }).join(' / '); }).join('; ') +
       '. Check these by hand before ordering; merge the two codes (Supplier price list \u203a Merge) and the stock adds up.</div>';
-    h += '<div id="so_sum" class="card" style="margin:10px 0 0;padding:10px 12px;border-color:#f59e0b;background:#fffbeb;font-size:13.5px">' + stkOrdSumHtml(L) + '</div>' +
-      '<div class="acts" style="flex-wrap:wrap;gap:6px;margin:8px 0 0"><button class="btn sm" style="min-height:44px" data-act="so-pdf" data-b="">&#8681; PDF' + (stkOrdBrSel().length ? ' (' + plural(stkOrdBrSel().length, "brand") + ')' : ', all') + '</button>' +
+    if (tab !== "chk") h += '<div id="so_sum" class="card" style="margin:10px 0 0;padding:10px 12px;border-color:#f59e0b;background:#fffbeb;font-size:13.5px">' + stkOrdSumHtml(EVERY.filter(stkOrdInSel)) + '</div>' +
+      '<div class="acts" style="flex-wrap:wrap;gap:6px;margin:8px 0 0"><button class="btn sm ghost" style="min-height:44px" data-act="so-pdf" data-b="">&#8681; PDF' + (stkOrdBrSel().length ? ' (' + plural(stkOrdBrSel().length, "brand") + ')' : ', all') + '</button>' +
       '<button class="btn sm ghost" style="min-height:44px" data-act="stk-ord-xlsx" data-b="">&#8681; Excel' + (stkOrdBrSel().length ? ' (' + plural(stkOrdBrSel().length, "brand") + ')' : ', all') + '</button>' +
-      '<button class="btn sm ghost" style="min-height:44px" data-act="so-clear">Clear my quantities</button></div>' +
-      '<div class="meta" style="font-size:12.5px;margin-top:6px">Type <b>Pcs</b> or <b>Boxes</b> on any line &mdash; the other fills itself and <b>Total</b> is what goes in the order, in whole boxes when Per box is set. Leave both empty to order the <b>suggested</b> quantity; type 0 to leave a line out. Set <b>Per box</b> here and press Save once. Your quantities stay on this device until you clear them.</div>';
+      '<button class="btn sm ghost" style="min-height:44px" data-act="so-clear">Clear my quantities</button></div>';
+    var row = function (x) {
+      i++;
+      var pk = x.pack || 0, t = x.typed, c = t === undefined ? null : stkOrdCalc(t, pk), pkDraft = (S.stkPkDraft || {})[x.code], open = S.soOpen === x.code;
+      var mrp = nAmt((pm[x.code] || {}).rate), val = mrp > 0 && x.qty > 0 ? Math.round(mrp * x.qty) : 0, w = wi && wi.by[x.code];
+      var why = x.chk === "minus" ? '<div style="font-size:12.5px;color:#b91c1c;margin-top:2px"><b>Below zero:</b> goods went out, their purchase bill is not in the CRM. Upload the bill or count it.</div>' : '';
+      if (w) why += '<button class="btn sm ghost" data-act="stk-wait-why" data-code="' + esc(x.code) + '" style="min-height:44px;margin-top:3px;font-size:12.5px;color:#b45309;border-color:#fcd34d;white-space:normal;text-align:left">+' + stkOrdN(w.qty) + ' on bill ' + esc(w.bills.join(", ")) + ', not in stock yet</button>';
+      if (x.ok) why += '<div style="font-size:12px;color:#15803d;font-weight:700">' + (x.onord ? 'on order' : 'enough') + '</div>';
+      if (x.unc) why += '<div style="font-size:12px;color:#b45309;font-weight:700">Not counted</div>';
+      var kv = function (a, b) { return '<span style="white-space:nowrap">' + a + ' <b>' + b + '</b></span>'; };
+      var BT = (x.unc || x.chk ? '<button class="btn sm" style="min-height:44px;margin:2px;background:#b45309;border-color:#b45309" data-act="so-count" data-code="' + esc(x.code) + '">Count</button>' : '') +
+          '<button class="btn sm ghost" style="min-height:44px;margin:2px" data-act="so-more" data-code="' + esc(x.code) + '">' + (open ? 'Hide' : 'Details') + '</button>';
+      return '<tr id="so_r' + i + '"' + (x.unc || x.chk ? ' class="so-unc"' : '') + '>' +
+        td('<div style="display:flex;gap:8px;align-items:center"><div class="so-pic">' + stkOrdPic(x.code) + '</div><div style="min-width:0"><div style="font-weight:700">' + esc(x.desc) + '</div><div style="font-size:12px;color:#64748b">' + esc(x.code) + (oc ? ' ' + stkMoveTag(x.code, oc) : '') + '</div>' + why + '<div class="so-ph">' + BT + '</div></div></div>', 'left') +
+        td('<b style="color:' + (x.free <= (x.min || 0) ? '#b91c1c' : '#0f172a') + '">' + esc(stkOrdN(x.free || 0)) + '</b>' + (x.onord ? '<div class="so-ph" style="font-size:12px;color:#1d4ed8">+' + esc(stkOrdN(x.onord)) + ' on order</div>' : '')) +
+        td(x.onord ? '<b style="color:#1d4ed8">' + esc(stkOrdN(x.onord)) + '</b>' : '<span style="color:#cbd5e1">-</span>', '', '', 1) +
+        td(pk ? '<input class="so-bx' + (t === undefined ? '' : ' so-on') + '" id="so_bx' + i + '" data-code="' + esc(x.code) + '" data-i="' + i + '" data-pack="' + pk + '" inputmode="numeric" value="' + (t === undefined ? '' : esc(c.boxes)) + '" placeholder="' + (x.sug > 0 ? Math.ceil(x.sug / pk) : 'box') + '" aria-label="Boxes to order" style="' + inS + ';border-color:#f59e0b;background:#fffbeb"/><div style="font-size:12px;color:#64748b">boxes</div>'
+              : '<input class="so-pc' + (t === undefined ? '' : ' so-on') + '" id="so_pc' + i + '" data-code="' + esc(x.code) + '" data-i="' + i + '" data-pack="0" inputmode="numeric" value="' + (t === undefined ? '' : esc(c.total)) + '" placeholder="' + (x.sug > 0 ? x.sug : 'pcs') + '" aria-label="Pieces to order" style="' + inS + '"/><div style="font-size:12px;color:#64748b">pcs</div>') +
+        td(stkOrdCellTotal(x), 'right', '" id="so_t' + i) +
+        td('<input class="stk-pk" id="spk_o' + i + '" data-code="' + esc(x.code) + '" data-i="o' + i + '" inputmode="numeric" value="' + esc(pkDraft !== undefined ? pkDraft : (pk || "")) + '" placeholder="set" aria-label="Pieces in one box" style="' + inS + ';width:60px"/>', 'center') +
+        td(BT, 'center', '', 1) + '</tr>' +
+        (open ? '<tr><td colspan="7" style="padding:9px 10px;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:13px"><div style="display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center">' +
+          kv('On hand', esc(stkOrdN(x.onhand || 0))) + kv('Held on challans', esc(stkOrdN(x.held || 0))) + kv('Critical', x.crit || '-') + kv('Reorder at', x.min ? esc(stkOrdN(x.min)) : '-') + kv('Maximum', x.max ? esc(stkOrdN(x.max)) : '-') +
+          kv('Last count', x.zero ? 'never' : esc(dmy(stkCutoff()[x.code] || "") || '-')) + kv('MRP', mrp > 0 ? money(mrp) : 'not set') + '<span id="so_v' + i + '" style="white-space:nowrap">' + (val ? money(val) : '') + '</span>' +
+          '<button class="btn sm ghost" style="min-height:44px" data-act="stock-item" data-code="' + esc(x.code) + '">Change levels</button></div></td></tr>' : '');
+    };
+    var head = '<div class="so7"><table><thead><tr>' + th('Product', 'left') + th('Free') + th('On order', '', 1) + th('Order') + th('Total') + th('Per box', 'center') + th('', 'center', 1) + '</tr></thead><tbody>';
+    if (!L.length) h += '<div class="empty" style="margin-top:10px">' + (tab === "chk" ? 'Nothing to check.' : 'Nothing to order here.') + '</div>';
+    if (tab === "chk") { if (L.length) h += '<div style="margin-top:10px">' + head + L.slice().sort(function (a, b) { return (a.free || 0) - (b.free || 0); }).map(row).join("") + '</tbody></table></div></div>'; return h; }
     stkByBrand(L).forEach(function (g) {
-      var gt = stkOrdTotals(g.list), _mvPrev = -1, _mvCtx = null; try { _mvCtx = stkCtx(); } catch (eMv) { }   /* 6.9.864 */
-      h += '<div class="acts" style="align-items:center;margin:14px 0 6px;gap:6px;flex-wrap:wrap"><b class="grow" style="font-size:15px">' + esc(g.brand) + ' <span style="font-weight:400;color:#64748b">&middot; ' + plural(g.list.length, "item") +
-          ' &middot; <span class="so-bt" data-b="' + esc(g.brand) + '">' + (gt.val ? money(gt.val) : '') + '</span></span></b>' +
-        '<button class="btn sm ghost" style="min-height:44px" data-act="so-pdf" data-b="' + esc(g.brand) + '">&#8681; PDF</button>' +
-        '<button class="btn sm ghost" style="min-height:44px" data-act="stk-ord-xlsx" data-b="' + esc(g.brand) + '">&#8681; Excel</button>' +
-        '<button class="btn sm" style="min-height:44px;background:#16a34a;border-color:#16a34a" data-act="stk-ord-wa" data-b="' + esc(g.brand) + '">WhatsApp order</button></div>' +
-        '<div class="so7"><table><thead><tr>' + th('Product', 'left') + th('Moving', 'left') + th('Unit', 'left') + th('On hand') + th('Free') + th('Reorder / Max') + th('Suggested') + th('Per box', 'center') + th('Pcs') + th('Boxes') + th('Total') + th('Value') + th('', 'center') + '</tr></thead><tbody>' +
-        g.list.map(function (x) {
-          i++;
-          var pk = x.pack || 0, t = x.typed, c = t === undefined ? null : stkOrdCalc(t, pk);
-          var _mvG = _mvCtx ? stkMoveGroup(x.code, _mvCtx) : -1, _mvH = '';
-          if (_mvCtx && _mvG !== _mvPrev) {
-            _mvPrev = _mvG;
-            var _mvN = g.list.filter(function (y) { return stkMoveGroup(y.code, _mvCtx) === _mvG; }).length;
-            var _mvC = ["#15803d", "#b45309", "#b91c1c", "#64748b"][_mvG];
-            _mvH = '<tr class="so-mvh"><td colspan="13" style="position:static;background:' + _mvC + ';color:#fff;font-weight:800;font-size:13px;padding:6px 10px;box-shadow:none">' + STK_MV_HEAD[_mvG] + ' &middot; ' + plural(_mvN, "item") + '</td></tr>';
-          }
-          var mrp = nAmt((pm[x.code] || {}).rate), val = mrp > 0 && x.qty > 0 ? Math.round(mrp * x.qty) : 0;
-          var pkDraft = (S.stkPkDraft || {})[x.code];
-          var sugTxt = x.ok ? '<span style="color:#15803d;font-weight:700">enough</span>' : x.added ? '<span style="color:#94a3b8">added</span>' : (x.sug > 0 ? '<b style="color:#b91c1c">' + esc(stkOrdN(x.sug)) + '</b>' + (pk ? '<div style="font-size:12px;color:#64748b">' + (x.sug / pk) + ' box' + (x.sug / pk === 1 ? '' : 'es') + '</div>' : '') : 'at min');
-          if (x.unc) sugTxt = '<span style="display:inline-block;font-size:12px;font-weight:800;padding:2px 7px;border-radius:6px;background:#f59e0b;color:#fff;white-space:nowrap">Not counted</span>' +
-            (x.sug > 0 ? '<div style="font-size:12px;color:#92400e">CRM says ' + esc(stkOrdN(x.sug)) + '?</div>' : '');   /* 6.9.721 */
-          if (x.zero && !x.added) sugTxt += '<div style="font-size:12px;color:#64748b;white-space:normal">never counted &middot; 0 on ' + esc(dmy(stkCutoff()._day || "")) + (x.free < 0 ? ', ordered from 0' : '') + '</div>';   /* 6.9.864 */
-          return _mvH + '<tr id="so_r' + i + '"' + (x.unc ? ' class="so-unc"' : '') + '>' +
-            td('<div style="display:flex;gap:8px;align-items:center">' + stkOrdPic(x.code) + '<div style="min-width:0"><div style="font-weight:700;white-space:normal;min-width:120px">' + esc(x.desc) + '</div><div style="font-size:12px;color:#64748b;white-space:normal">' + esc(x.code) + '</div>' +
-              (wi && wi.by[x.code]
-                ? '<div class="meta" style="font-size:12px;white-space:normal;margin-top:1px">' +
-                  '<button class="btn sm ghost" data-act="stk-wait-why" data-code="' + esc(x.code) + '" ' +
-                  'style="min-height:34px;padding:1px 8px;font-size:12px;color:#b45309;border-color:#fcd34d;white-space:normal;text-align:left" ' +
-                  'title="Why this is short, and how to put it right">+' + stkOrdN(wi.by[x.code].qty) +
-                  ' waiting on ' + esc(wi.by[x.code].bills.join(", ")) + ' \u2014 not in stock yet</button></div>'
-                : '') + '</div></div>', 'left') +
-            td(oc ? stkMoveTag(x.code, oc) : '', 'left') +
-            td(esc(String(x.unit || stkUnit(x.code) || "").replace(/^Per\s+/i, "").replace(/\.$/, "")), 'left', ';color:#475569') +
-            td(esc(stkOrdN(x.onhand || 0))) +
-            td('<b style="color:' + (x.free <= (x.min || 0) ? '#b91c1c' : '#0f172a') + '">' + esc(stkOrdN(x.free || 0)) + '</b>' + (x.held ? '<div style="font-size:12px;color:#64748b">held ' + esc(stkOrdN(x.held)) + '</div>' : '')) +
-            td(esc(x.min ? stkOrdN(x.min) : '-') + '<div style="font-size:12px;color:#64748b">' + (x.max ? 'max ' + esc(stkOrdN(x.max)) : 'no max') + (x.crit ? ' &middot; crit ' + x.crit : '') + '</div>') +
-            td(sugTxt) +
-            td('<div style="display:flex;gap:4px;align-items:center;justify-content:center"><input class="stk-pk" id="spk_o' + i + '" data-code="' + esc(x.code) + '" data-i="o' + i + '" inputmode="numeric" value="' + esc(pkDraft !== undefined ? pkDraft : (pk || "")) + '" placeholder="set" aria-label="Pieces in one box" style="' + inS + ';width:62px"/>' +
-              '<button class="btn sm ghost" style="min-height:44px;padding:0 10px" data-act="stk-pk-save" data-code="' + esc(x.code) + '" data-i="o' + i + '">Save</button></div>', 'center') +
-            td('<input class="so-pc' + (t === undefined ? '' : ' so-on') + '" id="so_pc' + i + '" data-code="' + esc(x.code) + '" data-i="' + i + '" data-pack="' + pk + '" inputmode="numeric" value="' + (t === undefined ? '' : esc(c.total)) + '" placeholder="' + (x.sug > 0 ? x.sug : 'pcs') + '" aria-label="Pieces to order" style="' + inS + '"/>') +
-            td(pk ? '<input class="so-bx' + (t === undefined ? '' : ' so-on') + '" id="so_bx' + i + '" data-code="' + esc(x.code) + '" data-i="' + i + '" data-pack="' + pk + '" inputmode="numeric" value="' + (t === undefined ? '' : esc(c.boxes)) + '" placeholder="' + (x.sug > 0 ? x.sug / pk : 'boxes') + '" aria-label="Boxes to order" style="' + inS + ';width:64px;border-color:#f59e0b;background:#fffbeb"/>'
-                  : '<span style="font-size:12px;color:#94a3b8;white-space:normal">set per box</span>') +
-            td(stkOrdCellTotal(x), 'right', '" id="so_t' + i) +
-            td(val ? money(val) : '<span style="color:#cbd5e1">-</span>', 'right', '" id="so_v' + i) +
-            td((x.unc ? '<button class="btn sm" style="min-height:44px;margin-right:4px;background:#b45309;border-color:#b45309" data-act="so-count" data-code="' + esc(x.code) + '">Count</button>' : '') +
-              '<button class="btn sm ghost" style="min-height:44px" data-act="stock-item" data-code="' + esc(x.code) + '">Levels</button>', 'center') + '</tr>';
-        }).join("") + '</tbody></table></div>';
+      var gt = stkOrdTotals(g.list), b = esc(g.brand);
+      h += '<div class="acts" style="align-items:center;margin:14px 0 6px;gap:6px;flex-wrap:wrap"><b class="grow" style="font-size:15px">' + b + ' <span style="font-weight:400;color:#64748b">&middot; ' + plural(g.list.length, "item") +
+          ' &middot; <span class="so-bt" data-b="' + b + '">' + (gt.val ? money(gt.val) : '') + '</span></span></b>' +
+        '<button class="btn sm ghost" style="min-height:44px" data-act="so-pdf" data-b="' + b + '">&#8681; PDF</button>' +
+        '<button class="btn sm ghost" style="min-height:44px" data-act="stk-ord-xlsx" data-b="' + b + '">&#8681; Excel</button>' +
+        '<button class="btn sm" style="min-height:44px;background:#16a34a;border-color:#16a34a" data-act="stk-ord-wa" data-b="' + b + '">WhatsApp order</button>' +
+        '<button class="btn sm" style="min-height:44px" data-act="so-po" data-b="' + b + '">Mark as ordered</button></div>' + head + g.list.map(row).join("") + '</tbody></table></div>';
     });
+    if (IDLE.length) h += '<div class="card" style="margin-top:14px"><button class="btn sm ghost" style="min-height:44px" data-act="so-idle">' + (S.soIdle ? 'Hide' : 'Show') + ' ' + plural(IDLE.length, "item") + ' not sold in 90 days</button>' +
+      '<div class="meta" style="font-size:12.5px;margin-top:4px">Below their reorder point, but nothing went out in 90 days. They are not in the order unless you type a quantity.</div>' +
+      (S.soIdle ? '<div style="margin-top:8px">' + head + stkByBrand(IDLE).map(function (g) { return g.list.map(row).join(""); }).join("") + '</tbody></table></div></div>' : '') + '</div>';
     return h;
+  }
+  function stkPoHtml() {
+    var O = stkOnOrd().open, pm = stkPMap();
+    if (!O.length) return '<div class="empty" style="margin-top:10px">Nothing on order. After you send an order, press <b>Mark as ordered</b> on that brand and it shows here until the purchase bill comes.</div>';
+    return O.slice().reverse().map(function (o) {
+      return '<div class="card" style="margin-top:10px;border-color:' + (o.late ? '#fca5a5' : '#bfdbfe') + '"><div class="acts" style="margin:0;gap:6px;flex-wrap:wrap;align-items:center"><b class="grow" style="font-size:15px">' + esc(o.brand) + ' <span style="font-weight:400;color:#64748b">&middot; ordered ' + esc(dmy(o.date)) + (o.by ? ' by ' + esc(o.by) : '') + '</span></b>' +
+        '<span class="pill" style="font-size:12.5px;background:' + (o.late ? '#fee2e2;color:#b91c1c' : '#dbeafe;color:#1e40af') + '">' + (o.age ? plural(o.age, "day") : 'today') + (o.late ? ', late' : '') + '</span>' +
+        '<button class="btn sm ghost" style="min-height:44px" data-act="so-po-close" data-id="' + esc(o.id) + '">Close this order</button></div>' +
+        (o.late ? '<div style="font-size:12.5px;color:#b91c1c;margin-top:3px">No bill for these after ' + STK_PO_LATE + ' days, so they are suggested again. If the goods came, upload the bill; if not, call the supplier.</div>' : '') +
+        '<div class="so7" style="margin-top:6px"><table style="font-size:13px"><thead><tr>' + ["Product", "Ordered", "Came", "Pending"].map(function (t, n) { return '<th style="padding:7px;font-size:12px;background:#f1f5f9;text-align:' + (n ? 'right' : 'left') + '">' + t + '</th>'; }).join("") + '</tr></thead><tbody>' +
+        o.lines.map(function (l) { var c = function (v, s) { return '<td style="padding:7px;text-align:right;border-top:1px solid #eef2f7' + (s || '') + '">' + esc(stkOrdN(v)) + '</td>'; };
+          return '<tr><td style="padding:7px;border-top:1px solid #eef2f7">' + esc((pm[l.c] || {}).desc || l.c) + '<div class="meta" style="font-size:12px">' + esc(l.c) + '</div></td>' + c(l.q) + c(l.got) + c(l.pend, l.pend > 0 ? ';font-weight:800;color:#1d4ed8' : ';color:#94a3b8') + '</tr>'; }).join("") + '</tbody></table></div></div>';
+    }).join("");
   }
   /* the order as a PDF - the same lines and quantities as the screen */
   /* 6.9.864 - HIS WORDS, over Order_Heliroma_2026-10-24.pdf: "make it compact, show product pic also".
@@ -71784,22 +71827,122 @@ function viewCatalogue() {
     [].forEach.call(document.querySelectorAll(".so-bt"), function (b) { var bb = b.getAttribute("data-b"), gt = stkOrdTotals(L.filter(function (y) { return (y.brand || "Other") === bb; })); b.textContent = gt.val ? money(gt.val) : ""; });
   }
   /* ---- Stock to order, with how much ---- */
+  /* ===== 6.9.1237 - STOCK TO ORDER, PUT RIGHT AT THE ROOT  (31 Dec 2026) =====
+     MEASURED on the live book: 229 lines; 48 of them below zero, 45 of those with no purchase bill since the count; a counted
+     line below zero added the hole to the order (21 lines, about 2,100 pieces too many); 90 lines with nothing sold in 90 days
+     among the urgent ones; and nothing remembered what was already ordered. So every short line now falls in ONE list:
+       check   - below zero, or its goods stand on a purchase bill not yet in stock: the figure cannot be trusted, so no
+                 quantity is suggested (one may still be typed);
+       list    - to order now;
+       idle    - short, but nothing sold in 90 days and nothing promised: folded, not in the order until typed;
+       covered - short, but what is already on order brings it back over the reorder point.
+     Order = maximum - free - on order, in whole boxes. The minus on hand never adds to an order; only goods promised on
+     challans do. */
+  function stkNeedOf(max, min, onhand, held, onord, pack) {
+    var top = max > min ? max : min, free = Math.max(0, Number(onhand) || 0) - (Number(held) || 0);
+    return stkRoundPack(Math.round((top - free - (Number(onord) || 0)) * 100) / 100, pack);
+  }
   function stkToOrder(pos) {
     pos = pos || stkPositions();
-    var lvl = stkLvl(), pm = stkPMap(), out = [], uncounted = [];
+    var lvl = stkLvl(), pm = stkPMap(), out = [], check = [], idle = [], covered = [], uncounted = [];
+    var oo = stkOnOrd().by, wi = { by: {} }, hist = null;
+    try { wi = stkWaitIn(); } catch (e) { }
+    try { hist = stkCtx().hist.by; } catch (e) { }
     Object.keys(pos).forEach(function (k) {
       var x = pos[k]; if (!(x.min > 0)) return;
       var p = pm[k] || {}, L = lvl[k] || {};
       var r = { code: k, desc: p.desc || x.desc || k, brand: p.brand || "", unit: p.unit || "", onhand: x.onhand, held: x.held, free: x.free, min: x.min,
-        max: L.max || 0, pack: L.pack || 0, crit: L.crit || 0 };
-      /* 6.9.864 - a never-counted line below 0 means a purchase was not entered since the count day; it is ordered from 0, not from the hole */
+        max: L.max || 0, pack: L.pack || 0, crit: L.crit || 0, onord: oo[k] || 0, wait: wi.by[k] ? wi.by[k].qty : 0 };
       r.zero = !!x.zeroed;
-      r.need = stkRoundPack(Math.round(((r.max > r.min ? r.max : r.min) - (r.zero && x.free < 0 ? 0 : x.free)) * 100) / 100, r.pack);
-      if (!x.counted) uncounted.push(r); else if (stkShort(x)) out.push(r);
+      r.need = stkNeedOf(r.max, r.min, x.onhand, x.held, r.onord, r.pack);
+      if (!x.counted) { uncounted.push(r); return; }
+      if (!stkShort(x)) return;
+      if (x.onhand < 0) { r.chk = "minus"; r.need = 0; check.push(r); }
+      else if (r.wait > 0) { r.chk = "wait"; r.need = 0; check.push(r); }
+      else if (r.onord > 0 && (x.free + r.onord > x.min || !(r.need > 0))) { r.cov = 1; covered.push(r); }
+      else if (hist && !((hist[k] || {}).q90 > 0) && !(x.held > 0)) { r.idle = 1; idle.push(r); }
+      else out.push(r);
     });
-    out.sort(function (a, b) { return String(a.brand).localeCompare(String(b.brand)) || (a.free / a.min) - (b.free / b.min); });
+    var byBr = function (a, b) { return String(a.brand).localeCompare(String(b.brand)) || (a.free / a.min) - (b.free / b.min); };
+    out.sort(byBr); idle.sort(byBr); covered.sort(byBr);
+    check.sort(function (a, b) { return a.free - b.free; });
     uncounted.sort(function (a, b) { return String(a.desc).localeCompare(String(b.desc)); });
-    return { list: out, uncounted: uncounted };
+    return { list: out, check: check, idle: idle, covered: covered, uncounted: uncounted };
+  }
+  /* ---- what is already ordered. One row per order: type "reorder", code "*", qty 0 - every reader, this app's and the
+     Challan app's, skips it, and the stock order role may write it. desc = [{c, q}], notes = {"po":1,"b":brand,"by","st"}.
+     A line is received by the purchase bills dated on or after the order, oldest order first; the order closes by itself when
+     nothing is pending. After 30 days it is late and no longer holds an order back, so a forgotten one cannot hide a shortage. */
+  var STK_PO_LATE = 30;
+  function stkPoRows() {
+    var m = {}, ord = [];
+    (S.stock || []).forEach(function (r) {
+      if (String(r.type) !== "reorder" || String(r.code || "").trim() !== "*" || gdOfRow(r) !== gdCur()) return;
+      var n = null, l = null; try { n = JSON.parse(r.notes || "{}"); l = JSON.parse(r.desc || "[]"); } catch (e) { return; }
+      if (!n || !n.po || !Array.isArray(l)) return;
+      if (!m[r.id]) ord.push(r.id);
+      m[r.id] = { id: r.id, row: r, brand: n.b || "", by: n.by || "", st: n.st || "", date: String(r.asOn || "").slice(0, 10),
+        lines: l.map(function (x) { return { c: String((x && x.c) || "").trim(), q: Number(x && x.q) || 0 }; }).filter(function (x) { return x.c && x.q > 0; }) };
+    });
+    return ord.map(function (id) { return m[id]; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+  }
+  function stkOnOrd() {
+    var POs = stkPoRows().filter(function (o) { return !o.st; }), by = {}, open = [];
+    if (!POs.length) return { by: by, open: open };
+    var got = {};
+    stkBillLines().forEach(function (l) { (got[l.code] = got[l.code] || []).push({ d: l.asOn, q: l.qty }); });
+    Object.keys(got).forEach(function (c) { got[c].sort(function (a, b) { return a.d < b.d ? -1 : 1; }); });
+    POs.forEach(function (o) {
+      var pend = 0;
+      o.age = Math.max(0, Math.round((Date.parse(today()) - Date.parse(o.date)) / 864e5)); o.late = o.age > STK_PO_LATE;
+      o.lines.forEach(function (l) {
+        l.got = 0;
+        (got[l.c] || []).forEach(function (b) { if (b.d < o.date || !(b.q > 0) || l.got >= l.q) return; var t = Math.min(b.q, l.q - l.got); l.got += t; b.q -= t; });
+        l.pend = Math.round((l.q - l.got) * 100) / 100; pend += l.pend;
+        if (l.pend > 0 && !o.late) by[l.c] = (by[l.c] || 0) + l.pend;
+      });
+      o.pend = pend; if (pend > 0) open.push(o);
+    });
+    return { by: by, open: open };
+  }
+  function stkPoSave(row, okSay, undo) {
+    if (S.poBusy) return; S.poBusy = 1;
+    api("stockSave", { row: row }).then(function (r) {
+      S.poBusy = 0;
+      if (r && r.ok) { toast(okSay); renderBg(); return; }
+      undo(); toast("Not saved: " + ((r && r.error) || "the server refused it") + ". Nothing was marked as ordered."); render();
+    }, function () { S.poBusy = 0; undo(); toast("Not saved, check the connection. Nothing was marked as ordered."); render(); });
+  }
+  function stkPoAsk(brand) {   /* the lines are fixed here, so what is shown is what is saved */
+    var L = stkOrdLines().filter(function (x) { return (x.brand || "Other") === brand && x.qty > 0; });
+    if (!L.length) { toast("Nothing to order for " + brand + "."); return false; }
+    S.poDraft = { brand: brand, lines: L.map(function (x) { return { c: x.code, q: x.qty, d: x.desc, p: x.pack || 0 }; }) };
+    S.modal = '<h2 style="margin:0 0 6px">Did you send the ' + esc(brand) + ' order?</h2>' +
+      '<div class="meta" style="font-size:13px;margin-bottom:8px">Press Yes only after the supplier has the order. ' + plural(L.length, "item") + ' will move to <b>On order</b> and not be suggested again. The order closes by itself when the purchase bill comes into stock.</div>' +
+      '<div style="max-height:46vh;overflow:auto;border:1px solid #e2e8f0;border-radius:10px"><table style="width:100%;border-collapse:collapse;font-size:13px">' +
+      S.poDraft.lines.map(function (x) { return '<tr style="border-top:1px solid #eef2f7"><td style="padding:7px 8px">' + esc(x.d) + '<div class="meta" style="font-size:12px">' + esc(x.c) + '</div></td><td style="padding:7px 8px;text-align:right;white-space:nowrap"><b>' + esc(stkOrdN(x.q)) + '</b>' + (x.p > 0 ? '<div class="meta" style="font-size:12px">' + Math.ceil(x.q / x.p) + ' &times; ' + x.p + '</div>' : '') + '</td></tr>'; }).join("") + '</table></div>' +
+      '<div class="acts" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn" style="min-height:44px" data-act="so-po-yes">Yes, mark as ordered</button><button class="btn ghost" style="min-height:44px" data-act="close">Not yet</button></div>';
+    return true;
+  }
+  function stkPoYes() {
+    var d = S.poDraft; if (!d || S.poBusy) return; S.poDraft = null;
+    var row = { id: "S-" + Date.now() + "-" + Math.floor(Math.random() * 1000000) + "-reorder", type: "reorder", code: "*", qty: 0, ref: gdRefPre(), asOn: today(),
+      desc: JSON.stringify(d.lines.map(function (x) { return { c: x.c, q: x.q }; })), notes: JSON.stringify({ po: 1, b: d.brand, by: S.user || "" }) };
+    var kept = {}; d.lines.forEach(function (x) { var t = stkOrdMap()[x.c]; if (t !== undefined) kept[x.c] = [t, x.p]; stkOrdSet(x.c, null, x.p); });
+    S.stock = (S.stock || []).concat([row]); S.modal = null; keepScroll = true; render();
+    stkPoSave(row, plural(d.lines.length, "item") + " marked as ordered.", function () {
+      S.stock = (S.stock || []).filter(function (r) { return r.id !== row.id; });
+      Object.keys(kept).forEach(function (c) { stkOrdSet(c, kept[c][0], kept[c][1]); });
+    });
+  }
+  function stkPoClose(id) {
+    var o = stkPoRows().filter(function (x) { return x.id === id; })[0]; if (!o || S.poBusy) return;
+    var n = {}; try { n = JSON.parse(o.row.notes || "{}"); } catch (e) { }
+    n.st = "closed"; n.cby = S.user || ""; n.cat = today();
+    var row = Object.assign({}, o.row, { notes: JSON.stringify(n) }), old = o.row;
+    var put = function (a, b) { S.stock = (S.stock || []).map(function (r) { return r.id === id ? b : r; }); };
+    put(old, row); keepScroll = true; render();
+    stkPoSave(row, "Order closed.", function () { put(row, old); });
   }
   /* 6.9.864 - HIS WORDS: "show category wise like fast moving item on top then below all ... manage it in a
      better easy way". Inside each brand the lines go Fast, Slow, Non-moving, then no history yet, and within a
@@ -71823,34 +71966,32 @@ function viewCatalogue() {
     });
   }
   function stkOrderHtml(full) {
-    var o = stkToOrder(), L = o.list, _uncS = o.uncounted.filter(function (x) { return x.free <= x.min; });   /* 6.9.721 */
-    var h = '<div class="card" style="border-color:' + (L.length ? '#fecaca' : '#99f6e4') + ';background:' + (L.length ? '#fef2f2' : '#f0fdfa') + '">' +
-      '<div class="acts" style="align-items:center;margin:0;flex-wrap:wrap;gap:6px"><h3 class="grow" style="margin:0;color:' + (L.length ? '#b91c1c' : '#0f766e') + '">Stock to order' +
-        (L.length ? ' — ' + plural(L.length, "item") : ' — nothing at or below its reorder point') + (_uncS.length ? ' <span style="color:#b45309">+ ' + _uncS.length + ' not counted</span>' : '') + '</h3>' +
+    var o = stkToOrder(), L = o.list, _uncS = o.uncounted.filter(function (x) { return x.free <= x.min; }), PO = stkOnOrd().open, tab = S.soTab === "ord" && !S.soAll ? "ord" : stkOrdTab();
+    var nNow = L.length + _uncS.length;
+    var h = '<div class="card" style="border-color:' + (nNow ? '#fecaca' : '#99f6e4') + '">' +
+      '<div class="acts" style="align-items:center;margin:0;flex-wrap:wrap;gap:6px"><h3 class="grow" style="margin:0;color:' + (nNow ? '#b91c1c' : '#0f766e') + '">Stock to order' + (nNow ? ' — ' + plural(nNow, "item") : ' — nothing to order now') + '</h3>' +
         (full ? '<button class="btn sm ghost" style="min-height:44px" data-act="stk-ord" data-v="">Stock in hand</button>'
-              : '<button class="btn sm" data-act="stk-ord" data-v="1">Open the list</button>') + '</div>' +
-      (full ? '<div class="acts" style="margin:8px 0 0;flex-wrap:wrap;gap:6px">' +   /* 6.9.1170 */
-        '<button class="btn sm' + (S.soAll ? ' ghost' : '') + '" style="min-height:44px" data-act="so-all" data-v="">Due to order (' + L.length + ')</button>' +
-        '<button class="btn sm' + (S.soAll ? '' : ' ghost') + '" style="min-height:44px" data-act="so-all" data-v="1">All products &mdash; type a quantity on any item</button></div>' : '') +
-      '<div class="meta" style="font-size:12.5px;margin-top:3px">Only products with a reorder point (“Min”) set. One is listed when its <b>free</b> stock (on hand less challans made but not yet dispatched) is at or below it. <b>Order</b> = maximum less free, rounded up to whole boxes when Per box is set; with no maximum set, up to the reorder point only.</div>';
-    var _oc = full && (L.length || _uncS.length) ? stkCtx() : null;   /* 6.9.707 */
-    var _wi = full && L.length ? stkWaitIn() : null, _wShort = _wi ? L.filter(function (x) { return _wi.by[x.code]; }) : [];   /* 6.9.709 */
-    if (_wShort.length) {
-      h += '<div style="margin-top:8px;padding:9px 11px;border-radius:10px;background:#fff;border:1.5px solid #f59e0b;font-size:13px">' +
-        '<b style="color:#b45309">' + plural(_wShort.length, "line") + ' here ' + (_wShort.length === 1 ? 'is' : 'are') + ' short because a purchase bill has not been taken into stock yet</b> &mdash; ' +
-        esc(_wi.bills.filter(function (b) { return b.matched; }).map(function (b) { return String(b.supplier).split(/\s+/)[0] + " " + b.billNo + " (" + b.matched + " of " + b.lines + " lines match)"; }).join(", ")) +
-        '. Its goods are in the godown but not in stock until the bill is saved.' +
-        (roleIs("admin") ? ' <button class="btn sm" style="min-height:44px;margin-left:4px" data-act="tb-wait">Match them now</button>' : ' The owner matches it.') + '</div>';
-    }
-    if (full && (L.length || stkOrdLines().length)) {
-      h += stkOrdTableHtml(_oc, _wi);   /* 6.9.716 - one row per product, quantities typed here */
-    } else if (!full && L.length) {
-      h += '<div style="font-size:13px;margin-top:6px">' + L.slice(0, 5).map(function (x) {
+              : '<button class="btn sm" style="min-height:44px" data-act="stk-ord" data-v="1">Open the list</button>') + '</div>';
+    if (full) {
+      var tb = function (v, label, n, col) { var on = tab === v; return '<button class="btn sm' + (on ? '' : ' ghost') + '" style="min-height:44px' + (on ? '' : ';color:' + col) + '" data-act="so-tab" data-v="' + v + '">' + label + (n === null ? '' : ' (' + n + ')') + '</button>'; };
+      h += '<div class="acts" style="margin:8px 0 0;flex-wrap:wrap;gap:6px">' + tb("chk", "1. Check first", o.check.length, '#b45309') + tb("now", "2. Order now", nNow, '#b91c1c') + tb("ord", "3. On order", PO.length, '#1d4ed8') + tb("all", "All products", null, '#334155') + '</div>' +
+        '<div class="meta" style="font-size:12.5px;margin-top:6px">' + (tab === "chk" ? 'The stock figure of these cannot be trusted yet, so no quantity is suggested. Upload the purchase bill or count the item, and it moves to its right list by itself.' :
+          tab === "ord" ? 'Ordered, and the purchase bill has not come into stock yet.' :
+          'Order = maximum less free stock less what is already on order, in whole boxes. Type a quantity to change it, 0 to leave a line out.') + '</div>';
+      if (tab === "chk") {
+        var miss = []; try { miss = stkRegister().filter(function (b) { return stkRegHas(b) !== "bill"; }); } catch (e) { miss = []; }
+        if ((miss.length || o.check.some(function (x) { return x.wait > 0; })) && roleAny(["admin", "accounts"])) h += '<div style="margin-top:8px;padding:9px 11px;border-radius:10px;background:#fffbeb;border:1.5px solid #f59e0b;font-size:13px"><b style="color:#b45309">Do the bills first.</b> ' +
+          (miss.length ? plural(miss.length, "purchase bill") + ' not uploaded. ' : '') + 'Most of these lines clear when the bills are in. ' +
+          (miss.length ? '<button class="btn sm" style="min-height:44px;margin:2px" data-act="stk-nag-go">Upload bills</button>' : '') + (roleIs("admin") ? '<button class="btn sm ghost" style="min-height:44px;margin:2px" data-act="tb-wait">Match waiting bills</button>' : '') + '</div>';
+      } else if (tab === "now" && o.check.length) h += '<div style="margin-top:8px;font-size:13px;color:#92400e"><b>' + plural(o.check.length, "item") + '</b> ' + (o.check.length === 1 ? 'is' : 'are') + ' not here because the stock figure is wrong. Open <b>Check first</b>.</div>';
+      var _oc = null; try { _oc = stkCtx(); } catch (e) { }
+      h += tab === "ord" ? stkPoHtml() : stkOrdTableHtml(_oc, stkWaitIn());
+    } else {
+      if (L.length) h += '<div style="font-size:13px;margin-top:6px">' + L.slice(0, 5).map(function (x) {
         return '<div style="border-top:1px solid #fee2e2;padding:5px 0"><b>' + esc(x.desc) + '</b> <span style="color:#b91c1c">free ' + stkQ(x.free, x.code) + ' · order ' + stkQ(x.need, x.code) + '</span></div>'; }).join("") +
         (L.length > 5 ? '<div class="meta" style="font-size:12px">and ' + (L.length - 5) + ' more — open the list</div>' : '') + '</div>';
+      if (o.check.length || PO.length) h += '<div style="font-size:13px;margin-top:6px;color:#92400e">' + [o.check.length ? plural(o.check.length, "item") + ' to check first' : '', PO.length ? plural(PO.length, "order") + ' on the way' : ''].filter(Boolean).join(' &middot; ') + '</div>';
     }
-    if (o.uncounted.length && !full) h += '<div style="font-size:12.5px;color:#92400e;margin-top:8px">' + plural(o.uncounted.length, "product") + ' with a reorder point set ' + (o.uncounted.length > 1 ? 'have' : 'has') + ' not been counted yet, so ' + (o.uncounted.length > 1 ? 'their' : 'its') + ' stock is not known: ' +
-      esc(o.uncounted.slice(0, 8).map(function (x) { return String(x.desc).replace(/\.+$/, ""); }).join(", ")) + (o.uncounted.length > 8 ? ' and ' + (o.uncounted.length - 8) + ' more' : '') + '. Count ' + (o.uncounted.length > 1 ? 'them' : 'it') + ' and ' + (o.uncounted.length > 1 ? 'they join' : 'it joins') + ' this list when short.</div>';
     return h + '</div>';
   }
   /* ===== 6.9.705 - STOCK TO ORDER, AS AN EXCEL WITH THE PICTURE ON EVERY LINE (8 Oct 2026) =====
@@ -71898,7 +72039,7 @@ function viewCatalogue() {
       var NC = HEAD.length;
       var out = [
         [{ v: "Energy World · Stock to order" + (brand ? " · " + brand : "") + " · " + fullDate(today()) + " · " + plural(L.length, "item"), s: XL.BOLD }],
-        [{ v: "Listed when free stock (on hand less challans made but not yet dispatched) is at or below the reorder point. ORDER = maximum less free, rounded up to whole boxes; with no maximum set, up to the reorder point. Status Critical = free stock at or below the critical level. " +
+        [{ v: "Listed when free stock (on hand less challans made but not yet dispatched) is at or below the reorder point. ORDER = maximum less free less what is already on order, rounded up to whole boxes; with no maximum set, up to the reorder point. Status Critical = free stock at or below the critical level. " +
           "Movement: Fast = went out in most weeks, Slow = now and then, Non-moving = nothing out in the last " + ctx.nDays + " days - think before ordering a slow or non-moving line. Class A = the lines that carry 80% of the value moved in a year, B the next 15%, C the rest. " +
           "BOXES (yellow) is yours to change: ORDER = boxes x per box, and the value follows. Set Per box on the product (Stock > Levels) to order whole boxes only. 'Waiting to match' = pieces on a purchase bill not yet matched, so not in stock - match the bill before ordering more.", s: XL.MID }],
         HEAD.map(function (t) { return { v: t, s: XL.HEADW }; })
@@ -76688,23 +76829,20 @@ function viewCatalogue() {
     if (act === "stk-xlsx") { if (!STOCK_LOADED) { ensureStock(); toast("Stock is still loading \u2014 try again in a moment."); return; } stockXlsx(); return; }   /* v6.9.606 */
     if (act === "stk-ord") { S.stkOrd = !!t.getAttribute("data-v"); S.stkView = ""; render(); window.scrollTo(0, 0); return; }   /* 6.9.617 */
     if (act === "stk-pk-save") {   /* 6.9.710 - Per box, saved from the Stock table */
-      var _pc = t.getAttribute("data-code") || "", _pv = String((el("spk_" + t.getAttribute("data-i")) || {}).value || "").trim();
-      if (!/^\d+$/.test(_pv) || !(Number(_pv) > 0)) { toast("Type the pieces in one box - a whole number, e.g. 25."); return; }
-      var _pL = stkLvl()[_pc] || {};
-      if (Number(_pv) === _pL.pack) { toast("Per box is already " + _pv + "."); return; }
-      var _prow = { id: "S-" + Date.now() + "-" + Math.floor(Math.random() * 1000000) + "-reorder", type: "reorder", code: _pc, desc: "",
-        qty: _pL.min || 0, ref: gdRefPre(), asOn: today(), notes: JSON.stringify({ max: _pL.max || 0, pack: Number(_pv), crit: _pL.crit || 0 }) };
-      S.stock = (S.stock || []).concat([_prow]);
-      if (S.stkPkDraft) delete S.stkPkDraft[_pc];
-      keepScroll = true; render(); toast("Saving per box…");
-      api("stockSave", { row: _prow }).then(function (r) {
-        toast((r && r.ok) ? "Per box " + _pv + " saved — now type the boxes." : ((r && r.error) || "Not saved — only admin, accounts, godown or stock order can set this."));
-      }).catch(function () { toast("Not saved — check connection."); });
-      return;
+      stkPkSave(t.getAttribute("data-code") || "", String((el("spk_" + t.getAttribute("data-i")) || {}).value || "").trim(), false); return;
     }
     if (act === "stk-bx-xlsx") { if (!STOCK_LOADED) { ensureStock(); toast("Stock is still loading \u2014 try again in a moment."); return; } stkOrderXlsx("", true); return; }
     if (act === "stk-bx-clear") { _stkBx = {}; try { localStorage.removeItem("ew_stk_boxes"); } catch (e) { } keepScroll = true; render(); toast("Boxes cleared."); return; }
     if (act === "so-pdf") { if (!STOCK_LOADED) { ensureStock(); toast("Stock is still loading \u2014 try again in a moment."); return; } stkOrdPdf(t.getAttribute("data-b") || ""); return; }   /* 6.9.716 */
+    if (act === "so-tab") { var _sv = t.getAttribute("data-v") || "now"; S.soAll = _sv === "all"; S.soTab = _sv === "all" ? "now" : _sv; S.soOpen = ""; keepScroll = true; render(); return; }   /* 6.9.1237 */
+    if (act === "so-more") { var _sm = t.getAttribute("data-code") || ""; S.soOpen = S.soOpen === _sm ? "" : _sm; keepScroll = true; render(); return; }
+    if (act === "so-idle") { S.soIdle = !S.soIdle; keepScroll = true; render(); return; }
+    if (act === "so-po") { if (stkPoAsk(t.getAttribute("data-b") || "")) render(); return; }
+    if (act === "so-po-yes") { stkPoYes(); return; }
+    if (act === "so-po-close") {
+      if (!t.getAttribute("data-sure")) { t.setAttribute("data-sure", "1"); t.textContent = "Press again to close"; toast("Closing takes it off the On order list. If the goods came, upload the bill or count them too."); return; }
+      stkPoClose(t.getAttribute("data-id") || ""); return;
+    }
     if (act === "so-all") { S.soAll = !!t.getAttribute("data-v"); keepScroll = true; render(); return; }   /* 6.9.1170 */
     if (act === "so-brand") {   /* 6.9.716 - tap brands to show only theirs; several at once */
       var _sb = t.getAttribute("data-b") || "", _cur = stkOrdBrSel().slice();
@@ -76724,6 +76862,7 @@ function viewCatalogue() {
       var _wb = t.getAttribute("data-b") || "", _wt = stkOrderText(_wb);
       window.open("https://wa.me/?text=" + encodeURIComponent(_wt), "_blank");
       toast("WhatsApp is open with the " + _wb + " order \u2014 pick the supplier and send it yourself.");
+      if (stkPoAsk(_wb)) render();   /* 6.9.1237 */
       return;
     }
     if (act === "stk-lv-f") { S.stkLvF = t.getAttribute("data-v") || "change"; render(); return; }
