@@ -33,9 +33,9 @@ H.ok("staff are stopped, the item is named", Z([{ desc: "TOTO WC", rate: 0 }], {
 /* 3 - quote */
 var sv = [], qo = new Function("save", "auditFact", fn("quoteWentOut") + " return quoteWentOut;")(function (t, q) { sv.push(q.status); }, function () { }); qo({ status: "Draft" }); qo({ status: "Won" }); H.eq("a draft becomes Sent; a won one is left", sv.join(), "Sent");
 H.ok("only on the client's own number, never the executive's copy", /if \(wnum && wr\.num === wnum\) quoteWentOut\(wq\)/.test(src) && /\^client\$\/i\.test\(wrole\) && wnum2\) quoteWentOut/.test(src));
-/* 4 - register */
-var bills = [], sd = new Function("today", "srBills", "tlMonLabel", fn("salesRegDue") + " return salesRegDue;")(null, function () { return bills; }, String);
-H.ok("asked from the 5th for the month before; across the year; silent once in", sd("2026-12-04") === "" && sd("2026-12-05") === "Sales Register 2026-11" && sd("2027-01-09") === "Sales Register 2026-12" && (bills = [{ d: "2026-11-03" }], sd("2026-12-27") === ""));
+/* 4 - register: since 6.9.1242 nobody is asked for it, the sales bills come from Tally */
+var sd = new Function(fn("salesRegDue") + " return salesRegDue;")();
+H.ok("the sales register is never asked for", sd("2026-12-05") === "" && sd("2027-01-09") === "");
 /* 2 - limit */
 var now = Date.now(), iso = function (d) { return new Date(now - d * 864e5).toISOString(); }, CH = [{ customerName: "A", v: 100000, createdAt: iso(5), status: "Received" }, { customerName: "A", v: 101000, createdAt: iso(80), status: "Received" }, { customerName: "A", v: 900000, createdAt: iso(120), status: "Received" }, { customerName: "A", v: 900000, createdAt: iso(1), status: "Draft" }];
 var ls = new Function("S", "dkey", "dedupeChallans", "isCancelled", "challanNet", "chFreight", "var HL_MIN = 25000;" + fn("limSuggest") + " return limSuggest;")({ data: { challans: CH } }, String, function (x) { return x; }, function () { return false; }, function (c) { return c.v; }, function () { return 0; });
