@@ -44,6 +44,7 @@ node tools/test/t_prodpic1230.js || fail=1
 node tools/test/t_steady1231.js || fail=1
 node tools/test/t_logopic1234.js || fail=1
 node tools/test/t_vehtype1236.js || fail=1
+node tools/test/t_order1237.js || fail=1
 node tools/test/t_old_first1207.js || fail=1
 node tools/test/t_stockorder.js || fail=1
 node tools/test/t_quote_sent.js || fail=1
