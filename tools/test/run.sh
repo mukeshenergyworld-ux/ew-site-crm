@@ -50,6 +50,7 @@ node tools/test/t_dpatedit1239.js || fail=1
 node tools/test/t_tallyfeed1240.js || fail=1
 node tools/test/t_billyear1241.js || fail=1
 node tools/test/t_noupload1242.js || fail=1
+node tools/test/t_tallyapprove1243.js || fail=1
 node tools/test/t_old_first1207.js || fail=1
 node tools/test/t_stockorder.js || fail=1
 node tools/test/t_quote_sent.js || fail=1

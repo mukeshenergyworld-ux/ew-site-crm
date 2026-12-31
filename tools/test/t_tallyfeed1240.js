@@ -6,7 +6,7 @@ var S = { data: { audit: [], challans: [{ customerName: "Client One", billNo: "G
 var reg = [], bill = [], wait = [], CL = ["Client One", "Ram Traders", "Sita Devi"];
 var X = new Function("S", "hisabClientNames", "stkRegister", "stkBkIdx", "stkMatchIdx", "stkMatchLine",
   'function dkey(x) { return String(x || "").trim().toLowerCase(); } function dupMainName(n) { return n; } function localDay(x) { return String(x || "").slice(0, 10); } function nAmt(x) { return Number(String(x).replace(/,/g, "")) || 0; } function pricedLines(c) { return [{ amt: c.a }]; } function tallyCodeInName() { return null; } var STK_NOT_GOODS = /\\b(bank|insurance)\\b/i;' +
-  ["stkSupNorm", "stkNoNorm", "stkNoYear", "stkNoTail", "stkNoSame", "stkBkFind", "tfFacts", "tfNo", "tfDay", "tfSales", "tfParty", "tfReceipts", "tfLines", "tfRegOf", "tfBuys"].map(fn).join("\n") + " return { sales: tfSales, party: tfParty, rc: tfReceipts, buys: tfBuys, lines: tfLines };")(
+  ["stkSupNorm", "stkNoNorm", "stkNoYear", "stkNoTail", "stkNoSame", "stkBkFind", "tfFacts", "tfNo", "tfDay", "tfSales", "tfParty", "tfPayId", "tfReceipts", "tfLines", "tfRegOf", "tfBuys"].map(fn).join("\n") + " function cancelInfo() { return null; } return { sales: tfSales, party: tfParty, rc: tfReceipts, buys: tfBuys, lines: tfLines };")(
   S, function () { return CL; }, function () { return reg; }, function () { return { bill: bill, wait: wait }; }, function () { return {}; }, function (l) { l.code = l.partNo ? "x" : ""; return l; });
 var rc = function (id, d, s, t, x) { return { id: id, d: d, s: s, t: t, x: x || [[s, t], ["Bank", -t]] }; }, pay = function (id, d, c, a, m) { return { id: id, date: d, client: c, amount: a, mode: m || "Bank transfer" }; };
 var D = { from: "2026-09-01", sales: [{ id: "s1", d: "2026-12-22", s: "One Pvt Ltd", n: "GST/2026-27/379", t: 1000 }], receipts: [], purchases: [] };
@@ -34,6 +34,6 @@ ok(B[2].st === "in", "a bill already in stock is not offered"); ok(B[3].st === "
 bill.push(key("modern", "MS/26-27/49")); ok(X.buys(D)[0].st === "in", "once taken under the 2B number it is not offered again under Tally's");
 S.data.audit.push({ action: "tally:skip", target: "2", createdAt: "2", detail: '{"on":true}' }); ok(X.buys(D)[1].st === "skip", "marked not for stock");
 ok(X.lines({ l: [["", "Wall Urinal (UW904VM#NW1)", "", 3, "pcs", 1, 0, 3], ["", "Other Assessories", "TANK ADAPTOR", 1, "pcs", 1, 0, 1]] }).map(function (l) { return l.partNo + "|" + l.desc; }).join() === "UW904VM#NW1|Wall Urinal (UW904VM#NW1),|TANK ADAPTOR", "a code in brackets is read; 'Other' takes its description");
-var all = RAW.slice(RAW.indexOf("var TF_OLD_H"), RAW.indexOf("function viewTally()")); ok(!/save\("payments"|save\("challans"|paySave/.test(all), "nothing here writes a payment or a challan");
+var all = RAW.slice(RAW.indexOf("var TF_OLD_H"), RAW.indexOf("function viewTally()")); ok(!/save\("challans"|paySave/.test(all) && (all.match(/save\("payments"/g) || []).length === 1 && /save\("payments"/.test(fn("tfPayGo")), "no challan is written here, and a payment only by the owner's Approve");
 ok(/type: "billwait"/.test(fn("tfPut")) && !/type: "bill"/.test(fn("tfPut")), "a bill goes to the waiting list only");
 console.log("\n" + pass + " passed, " + fail + " failed"); if (fail) process.exit(1);
