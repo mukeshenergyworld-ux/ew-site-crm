@@ -507,7 +507,9 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1241";   /* 6.9.1241 (31 Dec 2026) - a bill number that ends in the year (FJ-743-2627) is no longer taken for another bill of the same year. */ /* before: */   /* 6.9.1240 (31 Dec 2026) - From Tally: bills and receipts read by the office computer every hour, compared with the CRM; bills go to the waiting list, receipts are only shown. */ /* before: */   /* 6.9.1239 (31 Dec 2026) - Edit on every brand of the Discount pattern: from today or from the start, in red, with the PIN twice. */ /* before: */   /* 6.9.1238 (31 Dec 2026) - the executive beside the client on his hisab; the owner taps it to change. */ /* before: */   /* 6.9.1237 (31 Dec 2026) - Stock to order in three lists; goods already ordered are remembered; never more than the maximum. */ /* before: */   /* 6.9.1233 (30 Dec 2026) - purchase bills reach stock: Huliot codes with a missing "-i" match, one unfinished line no longer stops the rest, and an open screen reads stock again by itself. */ /* before: */   /* 6.9.1230 (30 Dec 2026) - product pictures on every paper: whole, clear, centred. */ /* before: */   /* 6.9.1229 (30 Dec 2026) - a family code (TBV111xxA) in a description goes too. */ /* before: */   /* 6.9.1228 (30 Dec 2026) - one item, one code; the challan on screen and on paper are the same. */ /* before: */   /* 6.9.1227 (29 Dec 2026) - the October changes show their new price in the log. */ /* before: */   /* 6.9.1226 (29 Dec 2026) - price updates from Apple Books: review, approve with PIN, price change log. */ /* before: */   /* 6.9.1225 (29 Dec 2026) - a quote is not sent while an item is at Rs 0. */ /* before: */   /* 6.9.1224 (29 Dec 2026) - a quote line at Rs 0 takes the MRP once the price list has one. */ /* before: */   /* 6.9.1223 (29 Dec 2026) - tap a product's picture to add or change it, admin only. */ /* before: */   /* 6.9.1222 (29 Dec 2026) - one item at an old rate, with the PIN. */ /* before: */   /* 6.9.1221 (29 Dec 2026) - hard approval only when old dues past his days reach his limit. */ /* before: */   /* 6.9.1220 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
+  var APP_VERSION = "6.9.1242";   /* 6.9.1242 (31 Dec 2026) - HIS WORDS: "remove that accounts uploading GST and all bill uploading unnecessary options".
+     Purchase and sales bills now come from Tally by themselves, so nobody is asked to upload GSTR-2B, a register, GSTR-1 or a purchase bill. What was
+     uploaded before is kept and can still be opened. The owner keeps one button to add a bill by hand, for the day the Tally computer is off. */ /* before: */   /* 6.9.1241 (31 Dec 2026) - a bill number that ends in the year (FJ-743-2627) is no longer taken for another bill of the same year. */ /* before: */   /* 6.9.1240 (31 Dec 2026) - From Tally: bills and receipts read by the office computer every hour, compared with the CRM; bills go to the waiting list, receipts are only shown. */ /* before: */   /* 6.9.1239 (31 Dec 2026) - Edit on every brand of the Discount pattern: from today or from the start, in red, with the PIN twice. */ /* before: */   /* 6.9.1238 (31 Dec 2026) - the executive beside the client on his hisab; the owner taps it to change. */ /* before: */   /* 6.9.1237 (31 Dec 2026) - Stock to order in three lists; goods already ordered are remembered; never more than the maximum. */ /* before: */   /* 6.9.1233 (30 Dec 2026) - purchase bills reach stock: Huliot codes with a missing "-i" match, one unfinished line no longer stops the rest, and an open screen reads stock again by itself. */ /* before: */   /* 6.9.1230 (30 Dec 2026) - product pictures on every paper: whole, clear, centred. */ /* before: */   /* 6.9.1229 (30 Dec 2026) - a family code (TBV111xxA) in a description goes too. */ /* before: */   /* 6.9.1228 (30 Dec 2026) - one item, one code; the challan on screen and on paper are the same. */ /* before: */   /* 6.9.1227 (29 Dec 2026) - the October changes show their new price in the log. */ /* before: */   /* 6.9.1226 (29 Dec 2026) - price updates from Apple Books: review, approve with PIN, price change log. */ /* before: */   /* 6.9.1225 (29 Dec 2026) - a quote is not sent while an item is at Rs 0. */ /* before: */   /* 6.9.1224 (29 Dec 2026) - a quote line at Rs 0 takes the MRP once the price list has one. */ /* before: */   /* 6.9.1223 (29 Dec 2026) - tap a product's picture to add or change it, admin only. */ /* before: */   /* 6.9.1222 (29 Dec 2026) - one item at an old rate, with the PIN. */ /* before: */   /* 6.9.1221 (29 Dec 2026) - hard approval only when old dues past his days reach his limit. */ /* before: */   /* 6.9.1220 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
      now carry the tools written on challans (punching tools, cutters, reamers, bending springs), less returns; sent again within a minute of a change. */   /* 6.9.1183 (24 Dec 2026) - HIS WORDS: "service paymetn collecton marking and report, hand over to accounts records". The engineer says "I have given it" in the
      Service app (audit cmp:cash, st given); accounts or the owner press Received / Not received here - on the yellow chip above every screen and on Service > Control. A direct
@@ -32070,6 +32072,14 @@ function viewCatalogue() {
       var d = null; try { d = JSON.parse(a.detail || "null"); } catch (e) { d = null; }
       (d && d.bills || []).forEach(function (b) { var k = stkNoNorm(b.n); if (!k) return; var at = String(a.createdAt || ""); if (!by[k] || by[k]._at <= at) by[k] = Object.assign({ _at: at, _file: d.file || "", k: k }, b); });
     });
+    /* 6.9.1242 - what Tally sends by itself: it wins over an old upload of the same bill, whichever way its number was written */
+    var z = S.tf || {}, fd = (z.d && z.d.sales) || [];
+    if (fd.length) {
+      var got = {}, on = {}; fd.forEach(function (b) { got[tfNo(b.n) + "|" + String(b.d).slice(0, 7)] = 1; });
+      Object.keys(by).forEach(function (k) { if (got[tfNo(by[k].n) + "|" + String(by[k].d || "").slice(0, 7)]) delete by[k]; });
+      tfSales(z.d).forEach(function (x) { on[x.b.id] = x.ch; });
+      fd.forEach(function (b) { var k = stkNoNorm(b.n); if (k) by[k] = { _at: z.d.at, _file: "Tally", _on: on[b.id] || [], k: k, d: b.d, p: b.s, g: String(b.g || "").toUpperCase(), n: b.n, a: b.t }; });
+    }
     return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return String(a.d).localeCompare(String(b.d)) || String(a.n).localeCompare(String(b.n)); });
   }
   var SR_STOP = { m: 1, s: 1, ms: 1, pvt: 1, private: 1, ltd: 1, limited: 1, llp: 1, co: 1, company: 1, and: 1, the: 1, mr: 1, mrs: 1, dr: 1, shri: 1, sri: 1, smt: 1, india: 1, enterprises: 0 };
@@ -32092,6 +32102,7 @@ function viewCatalogue() {
       var bt = String((c && c.billTo) || "").trim(); if (!bt || !c.customerName) return;
       var m = bt.match(/^(.*?)\s*-\s*([0-9A-Z]{15})$/); if (m) { addN(m[1], c.customerName); addG(m[2], c.customerName); } else addN(bt, c.customerName);
     });
+    var tp = tfFacts("tally:party"); Object.keys(tp).forEach(function (k) { var d = tp[k].d; if (d.client && d.client !== "-") addN(d.party || k, d.client); });   /* 6.9.1242 - chosen once under Receipts, known here too */
     return { byG: byG, names: names };
   }
   function srWho(b, ix) {
@@ -32112,8 +32123,9 @@ function viewCatalogue() {
   }
   var _srMemo = null;
   function srMatch() {
+    var key0 = ((S.tf && S.tf.got) || 0) + "|" + (S.data.challans || []).length + "|" + (S.data.audit || []).length;   /* 6.9.1242 - the list is built from the feed, so ask the memo first */
+    if (_srMemo && _srMemo.key0 === key0) return _srMemo;
     var bills = srBills(), key = bills.length + "|" + (S.data.challans || []).length + "|" + (S.data.audit || []).length;
-    if (_srMemo && _srMemo.key === key) return _srMemo;
     var ix = srClientIdx(), tot = {}, used = {}, byNo = {};
     var total = function (c) { if (tot[c.id] == null) { try { tot[c.id] = billSheetData(c).tot; } catch (e) { tot[c.id] = dgNum(c.amount); } } return tot[c.id]; };
     (S.data.challans || []).forEach(function (c) { var k = stkNoNorm(c && c.billNo); if (k && !isCancelled("challans", c.id)) (byNo[k] = byNo[k] || []).push(c); });
@@ -32122,7 +32134,7 @@ function viewCatalogue() {
     });
     var dayN = function (d) { var t = Date.parse(String(d || "").slice(0, 10)); return isFinite(t) ? Math.round(t / 86400000) : null; };
     var rows = bills.map(function (b) {
-      var r = { b: b, st: "", on: byNo[b.k] || [], who: [], cands: [], prop: [], why: "" };
+      var r = { b: b, st: "", on: byNo[b.k] || (b._on && b._on.length ? b._on : []), who: [], cands: [], prop: [], why: "" };
       if (r.on.length) { r.st = "on"; return r; }
       r.who = srWho(b, ix);
       if (!r.who.length) { r.st = "noclient"; return r; }
@@ -32147,7 +32159,7 @@ function viewCatalogue() {
       if (r.st === "sure") r.prop.forEach(function (c) { used[c.id] = 1; });
       return r;
     });
-    _srMemo = { key: key, rows: rows, tot: tot, used: used };
+    _srMemo = { key: key, key0: key0, rows: rows, tot: tot, used: used };
     return _srMemo;
   }
   function srPicked(r) {
@@ -32157,13 +32169,14 @@ function viewCatalogue() {
   }
   function srCard() {
     if (!canBill()) return "";
+    tfLoad(false); var _z = S.tf || {}, _w = _z.got ? tfWhen(_z) : { say: "Reading what came from Tally\u2026" };
     var M = srMatch(), all = M.rows;
     var months = {}; all.forEach(function (r) { var m = String(r.b.d || "").slice(0, 7); if (m) months[m] = 1; });
     var ms = Object.keys(months).sort().reverse(), mon = S.srMon && months[S.srMon] ? S.srMon : (ms[0] || "");
     var rows = all.filter(function (r) { return !mon || String(r.b.d || "").slice(0, 7) === mon; });
-    var h = '<div class="card" style="padding:10px 12px;border-color:#93c5fd"><div class="acts" style="align-items:center;margin:0;flex-wrap:wrap;gap:6px"><h3 class="grow" style="margin:0">Sales bills from Tally</h3>' +
-      '<label class="btn sm" style="min-height:44px;display:inline-flex;align-items:center;cursor:pointer">&#8593; Upload Sales Register / GSTR-1<input type="file" id="sr_file" accept=".xlsx,.xls,.json" multiple style="display:none"/></label></div>' +
-      '<div class="meta" style="font-size:12.5px;margin-top:4px">Each month: in Tally, <b>Display More Reports &rarr; Account Books &rarr; Sales Register &rarr; the month &rarr; Export (Excel)</b>; or the month&rsquo;s <b>GSTR-1</b> from the GST portal (JSON). Every sale bill is matched to the challan it billed, and the bill number is written on the challan when you press Record.</div>';
+    var h = '<div class="card" id="sr_card" style="padding:10px 12px;border-color:#93c5fd"><h3 style="margin:0">Sales bills from Tally</h3>' +
+      '<div style="font-size:12.5px;margin-top:4px;color:' + (_w.bad ? '#b91c1c;font-weight:700' : '#475569') + '">' + esc(_w.say) + '</div>' +
+      '<div class="meta" style="font-size:12.5px">They come by themselves, nothing to upload. Each bill is set against the challans it can be for. Check, then press <b>Record</b>, and the bill number is written on the challan.</div>';
     if (!all.length) return h + '</div>';
     if (ms.length > 1) h += '<div class="chips" style="margin-top:6px">' + ms.map(function (m) { return '<button class="chip ' + (m === mon ? 'on' : '') + '" data-act="sr-mon" data-m="' + m + '">' + tlMonLabel(m) + '</button>'; }).join("") + '</div>';
     var cnt = { on: 0, sure: 0, check: 0, noclient: 0, nochallan: 0 }, amt = 0, nRec = 0;
@@ -32203,7 +32216,7 @@ function viewCatalogue() {
       if (left.length) {
         var lv = left.reduce(function (a, c) { return a + dgNum(c.amount); }, 0);
         h += '<div style="margin-top:10px;font-weight:700;font-size:13.5px;color:#b91c1c">Delivered in ' + tlMonLabel(mon) + ' and on no sales bill &middot; ' + plural(left.length, "challan") + ' &middot; ' + money(lv) + '</div>' +
-          '<div class="meta" style="font-size:12px;margin-bottom:4px">Not billed in Tally either, or billed under a number the register above does not have. Open each for billing.</div>' +
+          '<div class="meta" style="font-size:12px;margin-bottom:4px">Not billed in Tally either, or billed under a number the list above does not have. Open each for billing.</div>' +
           left.slice(0, S.srAll ? left.length : 25).map(function (c) {
             return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-top:1px solid #e2e8f0;font-size:13px"><span><b>' + esc(c.challanNo || "") + '</b> &middot; ' + esc(dmy(localDay(c.createdAt))) + ' &middot; ' + clWithCode(c.customerName || "") + ' &middot; ' + money(dgNum(c.amount)) + '</span>' +
               '<button class="btn sm ghost" data-act="bill-sheet" data-id="' + esc(c.id) + '" style="min-height:44px;flex:0 0 auto">Open for billing</button></div>';
@@ -46988,18 +47001,7 @@ function viewCatalogue() {
      app and kind, newest first. */
   var HT_SAY = { error: "an error on screen", "crash-reload": "closed and started over while on screen", "bg-reload": "started over when he came back to it", reload: "reloaded by hand" };
   /* ===== 6.9.1200 - TALLY'S SALES REGISTER, ASKED FOR EVERY MONTH from the 5th, for the month before ===== */
-  function salesRegDue(day) {
-    var t = day || today(), y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7)) - 1;
-    if (Number(t.slice(8, 10)) < 5) return "";
-    if (m < 1) { m = 12; y -= 1; }
-    var mon = y + "-" + String(m).padStart(2, "0");
-    return srBills().some(function (b) { return String(b.d || "").slice(0, 7) === mon; }) ? "" : "Sales Register " + tlMonLabel(mon);
-  }
-  function salesRegCard() {
-    var d = salesRegDue(); if (!d) return "";
-    return '<div class="card" style="border-color:#fca5a5;background:#fef2f2;font-size:13px;line-height:1.5"><b style="color:#991b1b">' + esc(d) + ' is not uploaded</b><br>Until it is, nobody can say which delivered challans are truly not billed.<br>' +
-      'Tally: Display More Reports \u2192 Account Books \u2192 <b>Sales Register</b> \u2192 the month \u2192 Export (Excel).<div class="acts" style="margin-top:8px"><button class="btn sm" data-act="del-sub" data-s="bill" style="min-height:44px">Upload it in Billing</button></div></div>';
-  }
+  function salesRegDue() { return ""; }   /* 6.9.1242 - the sales bills come from Tally by themselves */
   /* what is missing on his own clients (the owner sees everyone's): a mobile, and the signed paper after 7 days */
   function fixRows() {
     return { mob: (S.data.clients || []).filter(function (c) { return c && String(c.name || "").trim() && !dgMob(c.mobile) && isMineClient(c.name); }),
@@ -65154,6 +65156,7 @@ function viewCatalogue() {
   function tlDupCard() {
     var d = [];
     try { d = billDupes(); } catch (e) { d = []; }
+    var _up = d.filter(function (g) { return g.reUp; }).length; if (_up) d = d.filter(function (g) { return !g.reUp; });   /* 6.9.1242 - the same bill uploaded twice counts once anyway */
     if (!d.length) return "";
     return '<div class="card" style="border:1px solid #fbbf24;background:#fffbeb">' +
       '<div style="font-weight:700;font-size:14px;color:#92400e">&#9888; ' + d.length +
@@ -65198,8 +65201,8 @@ function viewCatalogue() {
     api("tallyFeed", {}, 60000).then(function (r) {
       z.busy = 0; z.got = Date.now();
       if (r && r.ok) { z.err = ""; z.st = r.status || null; z.d = r.data || null; z.now = r.now || ""; } else z.err = (r && r.error) || "The server did not answer.";
-      if (force || el("tf_card")) renderBg();
-    }, function (e) { z.busy = 0; z.got = Date.now(); z.err = "The server did not answer (" + apiWhy(e) + ")."; if (force || el("tf_card")) renderBg(); });
+      if (force || el("tf_card") || el("sr_card") || /^(dash|tally|stock)$/.test(S.tab)) renderBg();
+    }, function (e) { z.busy = 0; z.got = Date.now(); z.err = "The server did not answer (" + apiWhy(e) + ")."; if (force || el("tf_card") || el("sr_card") || /^(dash|tally|stock)$/.test(S.tab)) renderBg(); });
   }
   function tfFacts(action) {
     var m = {}; ((S.data && S.data.audit) || []).forEach(function (a) {
@@ -65315,6 +65318,22 @@ function viewCatalogue() {
     };
     step();
   }
+  /* 6.9.1242 - purchase bills Tally has and the CRM does not; empty until the feed has been read */
+  var _tfMissMemo = null;
+  function tfMiss() {
+    var z = S.tf || {}; if (!tfCan() || !z.d) return [];
+    var k = z.got + "|" + (S.stock || []).length + "|" + ((S.data && S.data.audit) || []).length;
+    if (!_tfMissMemo || _tfMissMemo.k !== k) _tfMissMemo = { k: k, L: tfBuys(z.d).filter(function (x) { return x.st === "new"; }) };
+    return _tfMissMemo.L;
+  }
+  function tfMissAmt() { return tfMiss().reduce(function (a, x) { return a + x.b.t; }, 0); }
+  function tfBar() {
+    var z = S.tf || {}; if (!z.got || z.err) return null; var w = tfWhen(z), n = tfMiss().length;
+    if (!w.bad && (!n || S.tab === "tally")) return null;
+    var go = '<div class="acts" style="margin-top:8px"><button class="btn sm" data-act="stk-nag-go" style="min-height:44px">Open the Tally screen</button></div>';
+    return { tone: w.bad ? "red" : "yellow", label: w.bad ? "Tally not reading" : "New Tally bills \u00b7 " + n,
+      html: '<div class="card" style="font-size:13px;line-height:1.5">' + (w.bad ? '<b style="color:#b91c1c">' + esc(w.say) + '</b>' : '<b>' + plural(n, "purchase bill") + ' from Tally, ' + money(tfMissAmt()) + ', not taken into the CRM yet.</b> Their goods are not in stock until they are taken and matched.') + go + '</div>' };
+  }
   function tfWhen(z) {
     var st = z.st, at = (z.d && z.d.at) || "", seen = (st && st.at) || at, h = seen ? (Date.now() - Date.parse(seen)) / 36e5 : 1e9;
     var t = function (v) { var d = new Date(v); return isNaN(d) ? "" : dmy(localDay(v)) + " " + d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }); };
@@ -65344,8 +65363,8 @@ function viewCatalogue() {
       var off = S.tfOff || {}, tick = nw.filter(function (x) { return !(x.b.id in off ? off[x.b.id] : !!x.other); });
       h += '<div style="font-size:13px;margin-top:8px"><b>' + plural(nw.length, "bill") + ' in Tally, not in the CRM' + (nw.length ? ', ' + money(sum(nw)) : '') + '.</b> <span style="color:#64748b">' + cnt(B, "in").length + ' in stock, ' + cnt(B, "wait").length + ' waiting to match' + (cnt(B, "skip").length ? ', ' + cnt(B, "skip").length + ' marked not for stock' : '') + ', since ' + esc(dmy(z.d.from)) + '.</span></div>';
       if (nw.length) h += '<div class="acts" style="margin:6px 0 0;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="tf-put" style="min-height:44px"' + (z.saving || !tick.length ? ' disabled' : '') + '>' + (z.saving ? 'Saving…' : 'Put ' + plural(tick.length, "bill") + ' on Waiting to match') + '</button><span style="font-size:12.5px;color:#64748b">Nothing enters stock until the owner matches each bill.</span></div>' +
-        tbl([[""], ["DATE"], ["SUPPLIER"], ["BILL NO"], ["AMOUNT", "right"], ["ITEMS KNOWN", "right"], [""]], nw.slice().sort(function (a, b) { return a.b.d < b.b.d ? 1 : -1; }).map(function (x) {
-          return '<tr>' + td('<input type="checkbox" class="tf-ck" data-id="' + esc(x.b.id) + '"' + (tick.indexOf(x) >= 0 ? ' checked' : '') + ' aria-label="Take this bill" style="width:22px;height:22px"/>') + td(esc(dmy(x.b.d)), "", nb) + td(esc(x.b.s)) +
+        tbl([[""], ["SUPPLIER"], ["BILL NO"], ["AMOUNT", "right"], ["ITEMS KNOWN", "right"], [""]], nw.slice().sort(function (a, b) { return a.b.d < b.b.d ? 1 : -1; }).map(function (x) {
+          return '<tr>' + td('<input type="checkbox" class="tf-ck" data-id="' + esc(x.b.id) + '"' + (tick.indexOf(x) >= 0 ? ' checked' : '') + ' aria-label="Take this bill" style="width:22px;height:22px"/>') + td(esc(x.b.s) + '<div style="font-size:12px;color:#64748b">' + esc(dmy(x.b.d)) + '</div>') +
             td('<b>' + esc(x.reg ? x.reg.billNo : x.b.r || x.b.n) + '</b>' + (x.other ? '<div style="font-size:12px;color:#b91c1c;font-weight:700">GSTR-2B says ' + esc(x.other.billNo) + ' for this amount. Check the number.</div>' : '')) + td(money(x.b.t), "right", nb) +
             td('<b style="color:' + (x.m === x.n ? '#0f766e' : '#b45309') + '">' + x.m + ' of ' + x.n + '</b>', "right", nb) + td('<button class="btn sm ghost" data-act="tf-skip" data-id="' + esc(x.b.id) + '" style="min-height:44px">Not for stock</button>', "right") + '</tr>'; }));
       var sk = cnt(B, "skip"); if (sk.length) h += '<details style="margin-top:8px;font-size:13px"><summary style="min-height:32px;cursor:pointer">Marked not for stock (' + sk.length + ')</summary>' + sk.map(function (x) { return '<div style="padding:4px 0">' + esc(x.b.s + " " + (x.b.r || x.b.n)) + ' &middot; ' + money(x.b.t) + ' <button class="btn sm ghost" data-act="tf-skip" data-on="0" data-id="' + esc(x.b.id) + '" style="min-height:44px">Bring back</button></div>'; }).join("") + '</details>';
@@ -65389,27 +65408,22 @@ function viewCatalogue() {
   function viewTally() {
     ensureStock();
     var h = '<div class="card"><div class="acts" style="align-items:center;margin:0;flex-wrap:wrap;gap:6px"><h2 class="grow" style="margin:0">Tally</h2>' +
-      '<button class="btn sm" data-act="stock-import" data-from="tally">&#8593; Upload bills / register / GSTR-2B</button>' +
       '<button class="btn sm ghost" data-act="tl-xlsx">&#8681; Excel</button>' +
       '<button class="btn sm ghost" data-act="stock-refresh">Refresh</button></div>' +
-      '<div class="meta" style="font-size:12.5px;margin-top:4px">Each month upload <b>GSTR-2B</b> from the GST portal (every bill your suppliers filed against your GSTIN &mdash; ready on the 14th) or the Tally <b>Purchase Register</b>; they say which bills there are. Then upload <b>each bill</b> (Excel or PDF from Tally) &mdash; a bill uploaded puts its goods into stock, and its item codes are matched to Tally&rsquo;s.</div></div>';
-    h += tlDupCard();   /* 6.9.963 - the same bill twice, at the top where it cannot be missed */
-    if (!STOCK_LOADED && !(S.stock && S.stock.length)) return h + '<div class="empty">Loading the Tally uploads&hellip;</div>';
+      '<div class="meta" style="font-size:12.5px;margin-top:4px">Bills come from Tally <b>by themselves, every hour</b>. Nothing has to be uploaded. <b>1.</b> Take the new bills below. <b>2.</b> The owner matches their items. <b>3.</b> The goods are in stock.</div></div>';
+    if (!STOCK_LOADED && !(S.stock && S.stock.length)) return h + '<div class="empty">Loading the bills&hellip;</div>';
     try { h += tfCard(); } catch (eTf) { h += '<div class="card" style="border-color:#fca5a5;font-size:13px;color:#b91c1c">The Tally list could not be drawn: ' + esc(String((eTf && eTf.message) || eTf)) + '</div>'; }   /* 6.9.1240 */
-    var D = tlData(), adm = roleIs("admin");
+    h += tlDupCard();   /* 6.9.963 - the same bill twice; 6.9.1242 - under what is new */
+    var D = tlData(), adm = roleIs("admin"), TM = tfMiss();
     var sum = function (L) { return L.reduce(function (a, b) { return a + (Number(b.value) || 0); }, 0); };
     var tile = function (lab, big, sub, col, act) {
       return '<div' + (act ? ' data-act="' + act + '" style="cursor:pointer;' : ' style="') + 'flex:1 1 150px;min-width:140px;background:#fff;border:1px solid #e2e8f0;border-left:4px solid ' + col + ';border-radius:10px;padding:8px 10px">' +
         '<div style="font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase">' + lab + '</div><div style="font-size:20px;font-weight:800;color:' + col + '">' + big + '</div><div style="font-size:12.5px;color:#475569">' + sub + '</div></div>';
     };
     h += '<div class="row" style="flex-wrap:wrap;gap:8px;margin:6px 0">' +
-      tile("Uploaded", plural(D.bills.length, "bill"), money(sum(D.bills)), "#0f766e") +
-      (D.hasReg ? tile("Pending to upload", plural(D.pend.length, "bill"), money(sum(D.pend.map(function (b) { return { value: b.amount }; }))), D.pend.length ? "#b45309" : "#0f766e")
-                : tile("Pending to upload", "not known", "upload GSTR-2B", "#94a3b8")) +
+      tile("In stock", plural(D.bills.length, "bill"), money(sum(D.bills)), "#0f766e") +
       tile("Waiting to match", plural(D.wait.length, "bill"), adm ? "codes for you to match" : "with the owner", D.wait.length ? "#b91c1c" : "#0f766e") +
-      (adm ? tile("Codes not Tally's", String(D.drift.length), D.alias + " part no" + (D.alias === 1 ? "" : "s") + " matched by hand", D.drift.length ? "#b45309" : "#0f766e") : "") +
-      tile("GSTR-2B / registers", String(D.regs.length), D.regs.length ? "last " + esc(D.regs[0].period || dmy(D.regs[0].at)) : "none uploaded yet", D.regs.length ? "#0f766e" : "#94a3b8") + '</div>';
-    h += billFilesCard();   /* 6.9.856 - sales and purchase bills on Google Drive, month by month (was billDriveCard, 6.9.851) */
+      (adm ? tile("Codes not Tally's", String(D.drift.length), D.alias + " part no" + (D.alias === 1 ? "" : "s") + " matched by hand", D.drift.length ? "#b45309" : "#0f766e") : "") + '</div>';
     if (D.months.length) {
       h += '<div class="chips"><button class="chip ' + (D.mon ? "" : "on") + '" data-act="tl-mon" data-m="">All months</button>' +
         D.months.map(function (m) { return '<button class="chip ' + (D.mon === m ? "on" : "") + '" data-act="tl-mon" data-m="' + m + '">' + tlMonLabel(m) + '</button>'; }).join("") + '</div>';
@@ -65421,7 +65435,9 @@ function viewCatalogue() {
     var td = function (v, al, x) { return '<td style="padding:6px 8px;border-top:1px solid #e2e8f0;vertical-align:top;text-align:' + (al || "left") + (x || "") + '">' + v + '</td>'; };
     /* 1-3 - 6.9.889 - THE BILLS BOARD: one row per bill, every stage, replaces Pending / Waiting / Read / Uploaded */
     var BD = tlBoard(), inM = function (d) { return !D.mon || String(d || "").slice(0, 7) === D.mon; };
-    var rows = BD.rows.filter(function (r) { return inM(r.date); }), canDo = adm || roleIs("accounts");
+    /* 6.9.1242 - a line known only from an old GSTR-2B is not a bill here, and a bill read from the mail that Tally also has comes from Tally */
+    var fdB = ((S.tf && S.tf.d && S.tf.d.purchases) || []).map(function (b) { return { sup: stkSupNorm(b.s), no: stkNoNorm(b.r || b.n), tail: stkNoTail(b.r || b.n) }; });
+    var rows = BD.rows.filter(function (r) { return inM(r.date) && r.stage !== "2b" && r.stage !== "pdf" && !(r.stage === "read" && stkBkFind(fdB, r.supplier, r.billNo)); }), canDo = adm || roleIs("accounts");
     var cnt = { "in": 0, part: 0, wait: 0, read: 0, pdf: 0, "2b": 0 }, tot = 0;
     rows.forEach(function (r) { cnt[r.stage]++; tot += Number(r.amount) || 0; });
     var ok = '<b style="color:#0f766e">&#10003;</b>', no = '<span style="color:#cbd5e1">&mdash;</span>';
@@ -65431,67 +65447,57 @@ function viewCatalogue() {
     if (cnt.part) say.push('<b style="color:#b45309">' + cnt.part + ' partly in</b>');
     if (cnt.wait) say.push('<b style="color:#b91c1c">' + cnt.wait + ' to match</b>');
     if (cnt.read) say.push('<b style="color:#1d4ed8">' + cnt.read + ' read, to process</b>');
-    if (cnt.pdf) say.push('<b style="color:#92400e">' + cnt.pdf + ' saved, to read</b>');
-    if (cnt["2b"]) say.push('<b style="color:#64748b">' + cnt["2b"] + ' only on 2B</b>');
     h += '<div class="card" style="border-color:' + (cnt.wait || cnt.read ? '#fdba74' : '#e2e8f0') + '"><div class="acts" style="align-items:center;margin:0 0 4px;flex-wrap:wrap;gap:6px"><h3 class="grow" style="margin:0">Bills &middot; ' + rows.length + (tot ? ' &middot; ' + money(tot) : '') + '</h3>' +
       (canDo && (cnt.wait || cnt.part) ? '<button class="btn sm" data-act="tb-wait">Match ' + (cnt.wait + cnt.part === 1 ? 'it' : 'all ' + (cnt.wait + cnt.part)) + '</button>' : '') +
       (canDo && cnt.read ? '<button class="btn sm" data-act="tb-read">Process ' + (cnt.read === 1 ? 'the read one' : 'all ' + cnt.read + ' read') + '</button>' : '') + '</div>' +
       '<div class="meta" style="font-size:12.5px;margin-bottom:6px">' + (say.length ? say.join(' &middot; ') : 'No purchase bill known' + (D.mon ? ' for ' + tlMonLabel(D.mon) : '') + '.') +
-      (!BD.hasReg ? '<br>No GSTR-2B uploaded yet, so the 2B column cannot say which bills the suppliers filed: GST portal &rarr; Returns Dashboard &rarr; the month &rarr; GSTR-2B &rarr; Download Excel, then <b>Upload</b> it here.' : '') + '</div>';
+      '</div>';
     var _lcR = lcRows();   /* 6.9.893 - did the lorry bring what the bill says */
-    if (rows.length) h += tbl([["DATE"], ["SUPPLIER"], ["BILL NO"], ["AMOUNT", "right"], ["2B", "center"], ["PDF", "center"], ["READ", "center"], ["MATCHED", "right"], ["STOCK", "center"], ["LORRY", "center"], ["NEXT"]], rows.map(function (r) {
+    if (rows.length) h += tbl([["DATE"], ["SUPPLIER"], ["BILL NO"], ["AMOUNT", "right"], ["ITEMS MATCHED", "right"], ["STOCK", "center"], ["LORRY", "center"], ["NEXT"]], rows.map(function (r) {
       var _lx = _lcR.filter(function (x) { return lcSame(x.supplier, x.billNo, r.supplier, r.billNo); }).slice(-1)[0], _ld = _lx ? lcDiff(_lx) : null;
       var lorry = !_lx ? no : (!_ld.short.length && !_ld.over.length ? ok : '<b style="color:#b91c1c;font-size:12px" title="Checked by ' + esc(_lx.by || "") + '">' + (_ld.short.length ? _ld.short.length + ' short' : '') + (_ld.short.length && _ld.over.length ? ', ' : '') + (_ld.over.length ? _ld.over.length + ' extra' : '') + '</b>');
       var open = S.tlOpen === r.key, c = ";text-align:center";
-      var pdf = r.file ? '<a href="' + esc(r.file) + '" target="_blank" rel="noopener" style="color:#0f766e;font-weight:700">open</a>' : (r.stage === "2b" && BD.hasReg ? '<span style="color:#b91c1c;font-size:12px">not saved</span>' : no);
-      var read = (r.bill || r.wait || r.read) ? ok : (r.stage === "pdf" ? (canDo ? (S.bf && S.bf.reading && S.bf.reading[r.fileId] ? '<span class="meta" style="font-size:12px">reading&hellip;</span>' : '<button class="btn sm ghost" data-act="bf-read" data-id="' + esc(r.fileId) + '" style="min-height:32px;padding:3px 10px">Read</button>') : '<span style="color:#92400e;font-size:12px">to read</span>') : no);
       var matched = r.n ? (r.m === r.n ? '<b style="color:#0f766e">all ' + r.n + '</b>' : '<b style="color:#b45309">' + r.m + ' of ' + r.n + '</b>') : no;
       var stock = r.stage === "in" ? ok : r.stage === "part" ? '<span style="color:#b45309;font-weight:700" title="' + r.partLines + ' lines in, the rest waiting">part</span>' : no;
       var next = r.next === "match" ? (canDo ? '<button class="btn sm" data-act="tl-one" data-k="' + esc(r.key) + '" style="min-height:32px;padding:3px 10px">Match</button>' : pill("with the owner", "#b91c1c", "#fee2e2"))
                : r.next === "process" ? (canDo ? '<button class="btn sm" data-act="tl-one" data-k="' + esc(r.key) + '" style="min-height:32px;padding:3px 10px">Process</button>' : pill("read, to process", "#1d4ed8", "#dbeafe"))
-               : r.next === "read" ? pill("read the PDF", "#92400e", "#fef3c7")
-               : r.next === "pdf" ? pill("save the PDF", "#b91c1c", "#fee2e2")
-               : r.next === "not on 2B" ? pill("not on 2B yet", "#92400e", "#fef3c7")
                : pill("done", "#0f766e", "#ccfbf1");
       var row = '<tr style="cursor:pointer" data-act="tl-bill" data-k="' + esc(r.key) + '">' + td(esc(dmy(r.date)), "", ";white-space:nowrap") + td(esc(r.supplier)) +
         td('<b style="color:#0f172a">' + esc(r.billNo || "—") + '</b> <span style="color:#64748b">' + (open ? '▾' : '▸') + '</span>') + td(r.amount ? money(r.amount) : no, "right", ";white-space:nowrap") +
-        td(r.reg ? ok : (BD.hasReg ? '<span style="color:#92400e;font-size:12px" title="Not on the GSTR-2B uploaded so far">no</span>' : no), "", c) + td(pdf, "", c) + td(read, "", c) + td(matched, "right", ";white-space:nowrap") + td(stock, "", c) + td(lorry, "", c) + td(next, "", ";white-space:nowrap") + '</tr>';
+        td(matched, "right", ";white-space:nowrap") + td(stock, "", c) + td(lorry, "", c) + td(next, "", ";white-space:nowrap") + '</tr>';
       if (open) {
         var lines = [];
         if (r.bill) { var pm0 = stkPMap(); lines = r.bill.lines.map(function (l) { var p = pm0[String(l.c || "").trim()] || {}; return [l.c || "", p.desc || "", l.p || "", l.q, l.n, l.u]; }); }
         else { var src = r.wait ? r.wait.o.lines : r.read ? r.read.b.lines : []; lines = src.map(function (l) { return ["", l.desc || "", l.partNo || "", l.qty, l.rate, l.unit]; }); }
-        row += '<tr><td colspan="11" style="padding:0 8px 10px;background:#f8fafc">' +
+        row += '<tr><td colspan="8" style="padding:0 8px 10px;background:#f8fafc">' +
           (r.bill ? '<div class="meta" style="font-size:12px;margin:4px 0">In stock &middot; ' + esc(r.bill.by) + ' &middot; ' + esc(dmy(r.bill.at)) + (r.rates ? ' &middot; ' + plural(r.rates, "rate row") : '') + (r.parts ? ' &middot; came in ' + (r.parts + 1) + ' parts' : '') + '</div>' : '') +
+          (r.file ? '<div style="font-size:13px;margin:4px 0"><a href="' + esc(r.file) + '" target="_blank" rel="noopener" style="color:#0f766e;font-weight:700">Open the bill&rsquo;s PDF</a></div>' : '') +
           (r.read && !r.bill && !r.wait ? '<div class="meta" style="font-size:12px;margin:4px 0">Read from the mail on ' + esc(dmy(r.read.at)) + (r.read.o.name ? ' &middot; ' + esc(r.read.o.name) : '') + '</div>' : '') +
           (lines.length ? tbl([["CODE"], ["PRODUCT / AS ON THE BILL"], ["PART NO"], ["QTY", "right"], ["RATE", "right"]], lines.map(function (l) {
             return '<tr>' + td(esc(l[0])) + td(esc(l[1])) + td(esc(l[2])) + td(esc(String(Number(l[3]) || 0)) + (l[5] ? ' ' + esc(l[5]) : ''), "right", ";white-space:nowrap") + td(Number(l[4]) ? money(Number(l[4])) : "", "right") + '</tr>';
-          })) : '<div class="meta" style="font-size:12.5px;padding:6px 0">' + (r.stage === "pdf" ? 'The PDF is saved on Drive and not read yet.' : 'Only the 2B line is known: supplier, number, date and amount. The PDF will be picked up from the mail at night, or save it in Purchase bills on Drive.') + '</div>') + '</td></tr>';
+          })) : '<div class="meta" style="font-size:12.5px;padding:6px 0">' + 'No item lines on this bill.' + '</div>') + '</td></tr>';
       }
       return row;
     }));
-    if (BD.extra.length) h += '<div style="margin-top:8px;font-size:12.5px;color:#92400e"><b>Files on Drive not matching a 2B bill</b> &middot; ' + BD.extra.length + ': ' + BD.extra.slice(0, 12).map(function (x) {
-      var st = BF_ST[x.st] || ["", "#64748b"]; return '<a href="' + esc(x.f.url) + '" target="_blank" rel="noopener" style="color:#475569">' + esc(x.f.name) + '</a> <span style="color:' + st[1] + '">(' + esc(st[0]) + ')</span>'; }).join('; ') + (BD.extra.length > 12 ? ' &hellip;' : '') + '</div>';
-    var RS = stkReadSkips();
-    if (RS.length) h += '<div style="margin-top:6px;font-size:12.5px;color:#64748b"><b>Set aside by the night read</b> (not a tax invoice): ' + RS.map(function (x) {
-      return (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" style="color:#475569">' + esc(x.name) + '</a>' : esc(x.name)) + (x.what ? ' &mdash; ' + esc(x.what) : ''); }).join('; ') + '</div>';
     h += '</div>';
     /* 4 - by supplier */
-    if (D.bills.length || D.pend.length) {
+    if (D.bills.length || TM.length) {
       var sup = {};
       /* 6.9.889 - one row per supplier WORD ("Huliot" on a bill, "HULIOT PIPES & FITTINGS PRIVATE LIMITED" on 2B): the longest name is shown */
       var add = function (s, k, v) { var w = stkSupNorm(s) || String(s || "—"); var x = sup[w] || (sup[w] = { name: "", up: 0, upv: 0, pe: 0, pev: 0 }); if (String(s || "").length > x.name.length) x.name = String(s || ""); x[k] += 1; x[k + "v"] += v; };
       D.bills.forEach(function (b) { add(b.supplier || "—", "up", Number(b.value) || 0); });
-      D.pend.forEach(function (b) { add(b.supplier || "—", "pe", Number(b.amount) || 0); });
-      h += '<div class="card"><h3 style="margin:0 0 6px">By supplier</h3>' + tbl([["SUPPLIER"], ["IN STOCK", "right"], ["VALUE", "right"], ["PENDING", "right"], ["VALUE", "right"]],
+      TM.forEach(function (x) { if (inM(x.b.d)) add(x.b.s || "—", "pe", x.b.t); });
+      h += '<div class="card"><h3 style="margin:0 0 6px">By supplier</h3>' + tbl([["SUPPLIER"], ["IN STOCK", "right"], ["VALUE", "right"], ["NEW IN TALLY", "right"], ["VALUE", "right"]],
         Object.keys(sup).sort(function (a, b) { return (sup[b].upv + sup[b].pev) - (sup[a].upv + sup[a].pev); }).map(function (k) {
           var x = sup[k]; return '<tr>' + td(esc(x.name || k)) + td(String(x.up), "right") + td(money(x.upv), "right", ";white-space:nowrap") + td(x.pe ? '<b style="color:#b45309">' + x.pe + '</b>' : '0', "right") + td(x.pe ? money(x.pev) : "&mdash;", "right", ";white-space:nowrap") + '</tr>';
         })) + '</div>';
     }
     /* 5 - registers, and codes */
-    h += '<div class="card"><h3 style="margin:0 0 6px">GSTR-2B and Purchase Registers uploaded &middot; ' + D.regs.length + '</h3>' +
+    h += '<details class="card"><summary style="min-height:44px;cursor:pointer;font-weight:700;display:flex;align-items:center">&#9656; Old uploads, kept &middot; ' + D.regs.length + (adm ? ' &middot; add a bill by hand' : '') + '</summary>' +
+      (adm ? '<div style="font-size:13px;margin:4px 0 10px">Only if the Tally computer is off for days: <button class="btn sm ghost" data-act="stock-import" data-from="tally" style="min-height:44px">Add a bill by hand</button></div>' : '') +
       (D.regs.length ? tbl([["PERIOD"], ["BILLS", "right"], ["VALUE", "right"], ["FILE"], ["UPLOADED"]], D.regs.map(function (r) {
         return '<tr>' + td(esc(r.period || "—")) + td(String(r.bills), "right") + td(money(r.value), "right", ";white-space:nowrap") + td(esc(r.file)) + td(esc(r.by) + '<div style="font-size:12px;color:#64748b">' + esc(dmy(r.at)) + '</div>') + '</tr>';
-      })) : '<div class="meta" style="font-size:13px">None yet.</div>') + '</div>';
+      })) : '<div class="meta" style="font-size:13px">None.</div>') + '</details>';
     if (adm && D.drift.length) h += '<div class="card" style="border-color:#fdba74"><div class="acts" style="align-items:center;margin:0"><b class="grow">' + plural(D.drift.length, "catalogue code") + ' still differ' + (D.drift.length === 1 ? 's' : '') + ' from Tally&rsquo;s</b>' +
       '<button class="btn sm ghost" data-act="tb-drift">Change ' + plural(D.drift.length, "code") + ' to Tally&rsquo;s</button></div></div>';
     return h;
@@ -65499,17 +65505,17 @@ function viewCatalogue() {
   function tlXlsx() {
     var D = tlData(), out = [], X = function (v) { return { v: v, s: XL.HEAD }; };
     out.push([{ v: "Energy World · Tally · " + (D.mon ? tlMonLabel(D.mon) : "all months") + " · " + fullDate(today()), s: XL.BOLD }], []);
-    out.push([{ v: "UPLOADED BILLS", s: XL.BAND }]);
-    out.push(["Date", "Supplier", "Bill no", "Lines", "Amount", "Uploaded by", "Uploaded on", "On register"].map(X));
-    D.bills.forEach(function (b) { out.push([dmy(b.date), b.supplier, b.billNo, b.lines.length, b.value, b.by, dmy(b.at), D.hasReg ? (b.onReg ? "yes" : "NO") : ""]); });
-    out.push([], [{ v: "PENDING TO UPLOAD" + (D.hasReg ? "" : " - no Purchase Register uploaded, not known"), s: XL.BAND }]);
-    out.push(["Date", "Supplier", "Bill no", "", "Amount"].map(X));
-    D.pend.forEach(function (b) { out.push([dmy(b.date), b.supplier, b.billNo, "", b.amount]); });
+    out.push([{ v: "BILLS IN STOCK", s: XL.BAND }]);
+    out.push(["Date", "Supplier", "Bill no", "Lines", "Amount", "Entered by", "Entered on"].map(X));
+    D.bills.forEach(function (b) { out.push([dmy(b.date), b.supplier, b.billNo, b.lines.length, b.value, b.by, dmy(b.at)]); });
+    out.push([], [{ v: "IN TALLY, NOT TAKEN INTO THE CRM YET" + (S.tf && S.tf.d ? "" : " - Tally not read yet, open the screen again"), s: XL.BAND }]);
+    out.push(["Date", "Supplier", "Bill no", "Lines", "Amount"].map(X));
+    tfMiss().forEach(function (x) { if (!D.mon || x.b.d.slice(0, 7) === D.mon) out.push([dmy(x.b.d), x.b.s, x.b.r || x.b.n, x.n, x.b.t]); });
     out.push([], [{ v: "WAITING FOR THE OWNER TO MATCH", s: XL.BAND }]);
     out.push(["Date", "Supplier", "Bill no", "Lines", "Amount"].map(X));
     D.wait.forEach(function (b) { out.push([dmy(b.date), b.supplier, b.billNo, b.lines, b.value || ""]); });
     var pm = stkPMap();
-    out.push([], [{ v: "LINES OF THE UPLOADED BILLS", s: XL.BAND }]);
+    out.push([], [{ v: "LINES OF THE BILLS IN STOCK", s: XL.BAND }]);
     out.push(["Date", "Supplier", "Bill no", "Code", "Product", "Tally part no", "Qty", "Unit", "Net rate", "Amount"].map(X));
     D.bills.forEach(function (b) { b.lines.forEach(function (l) { var q = Number(l.q) || 0, n = Number(l.n) || 0; out.push([dmy(b.date), b.supplier, b.billNo, l.c || "", (pm[String(l.c || "").trim()] || {}).desc || "", l.p || "", q, l.u || "", n || "", n && q ? Math.round(n * q) : ""]); }); });
     dlXlsx("Tally_" + (D.mon || "all") + "_" + today() + ".xlsx", "Tally", out, [12, 34, 16, 14, 40, 18, 12, 12, 10, 12]);
@@ -70499,44 +70505,8 @@ function viewCatalogue() {
      uploaded". Once per sign-in, to accounts and admin only, and only when an uploaded Purchase
      Register lists a bill that has not been uploaded. Never over a form that is open. */
   var _stkNagDone = false;
-  /* 6.9.708 - the month whose GSTR-2B should be in by now: last month's, from the 14th */
-  function stk2bDue() {
-    var t = today(), y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7)), d = Number(t.slice(8, 10));
-    if (d < 14) return null;
-    m -= 1; if (m < 1) { m = 12; y -= 1; }
-    var M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], lab = "GSTR-2B " + M[m - 1] + " " + y;
-    var have = (S.stock || []).some(function (r) { return String(r.type) === "register" && String(r.ref || "") === lab; });
-    return have ? null : lab;
-  }
-  function stkBillNag() {
-    if (_stkNagDone || S.modal || !roleAny(["admin", "accounts"])) return;
-    var _due = stk2bDue();
-    if (_due) {
-      _stkNagDone = true;
-      S.modal = '<h2>' + esc(_due) + ' is not uploaded</h2>' +
-        '<p class="sub">The GST portal has had it ready since the 14th. It lists every purchase bill your suppliers filed against Energy World&rsquo;s GSTIN &mdash; upload it and the CRM shows which bills are still to upload.</p>' +
-        '<div class="card" style="font-size:13px;line-height:1.5">GST portal &rarr; Services &rarr; Returns &rarr; <b>Returns Dashboard</b> &rarr; pick the month &rarr; <b>GSTR-2B</b> &rarr; View &rarr; <b>Download Excel</b> (or JSON). Then Products &rarr; Tally &rarr; Upload.</div>' +
-        '<div class="foot"><button class="btn" data-act="stk-nag-go">Open the Tally screen</button><button class="btn ghost" data-act="close">Later</button></div>';
-      render(); return;
-    }
-    var reg = stkRegister(); if (!reg.length) return;
-    var bil = stkBilledRefs();
-    var miss = reg.filter(function (b) { return stkRegHas(b) !== "bill"; });   /* 6.9.708 */
-    _stkNagDone = true;
-    if (!miss.length) return;
-    var amt = miss.reduce(function (a, b) { return a + b.amount; }, 0);
-    S.modal = '<h2>' + plural(miss.length, "purchase bill") + ' not uploaded</h2>' +
-      '<p class="sub">These are on GSTR-2B or the Tally Purchase Register but their bills are not in the CRM yet, so their goods are <b>not in stock</b>. Download each bill from Tally as Excel or PDF and upload it. Bank and insurance entries are left out; tap <b>Not a purchase</b> on anything else that is not goods.</p>' +
-      '<div style="overflow-x:auto;max-height:45vh"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="background:#e2e8f0">' +
-      '<th style="padding:5px 7px;text-align:left">DATE</th><th style="padding:5px 7px;text-align:left">SUPPLIER</th><th style="padding:5px 7px;text-align:left">BILL NO</th><th style="padding:5px 7px;text-align:right">AMOUNT</th></tr></thead><tbody>' +
-      miss.map(function (b) {
-        return '<tr style="border-top:1px solid #e2e8f0"><td style="padding:5px 7px;white-space:nowrap">' + esc(dmy(b.date)) + '</td><td style="padding:5px 7px">' + esc(b.supplier) +
-          '</td><td style="padding:5px 7px"><b>' + esc(b.billNo) + '</b></td><td style="padding:5px 7px;text-align:right">' + money(b.amount) +
-          '<br><button class="btn sm ghost" data-act="stk-notbill" data-k="' + esc(b.key) + '" style="min-height:44px;font-size:12px;margin-top:2px" title="Not goods - a service, expense or bank entry. Leaves this list for everyone.">Not a purchase</button></td></tr>';
-      }).join("") + '</tbody><tfoot><tr style="background:#f1f5f9"><td colspan="3" style="padding:6px 7px;font-weight:800">Total</td><td style="padding:6px 7px;text-align:right;font-weight:800">' + money(amt) + '</td></tr></tfoot></table></div>' +
-      '<div class="foot"><button class="btn" data-act="stk-nag-go">Open the Tally screen</button><button class="btn ghost" data-act="close">Later</button></div>';
-    render();
-  }
+  /* 6.9.1242 - nobody is asked at sign-in for GSTR-2B or for bills any more: they come from Tally. Kept as a name, because stockLoad calls it. */
+  function stkBillNag() { _stkNagDone = true; }
   /* v6.9.605 - HIS DECISIONS, 24 Sep 2026: "will start from a physical count, soon, make provision
      for that"; "stock go up only after the godown confirms the lorry, bill will be made only after
      challan generation"; pipes are metres on both the bill and the challan.
@@ -71261,9 +71231,8 @@ function viewCatalogue() {
       return ho + (S.stkOrd ? stkOrderHtml(true) : stkSimpleHtml());
     }
     var h = '<div class="card"><h2 style="margin:0">Stock on hand</h2>' + gdBarHtml() +
-      (S.stkView ? '<div class="meta" style="font-size:13px">On hand = physical count + <b>purchase bills uploaded from Tally</b> + adjustments &minus; <b>challans dispatched</b> + returns booked in. Free = on hand &minus; challans made but not yet dispatched.</div>' : '') +   /* 6.9.1067 - the long sum lives under the simple table */
+      (S.stkView ? '<div class="meta" style="font-size:13px">On hand = physical count + <b>purchase bills from Tally</b> + adjustments &minus; <b>challans dispatched</b> + returns booked in. Free = on hand &minus; challans made but not yet dispatched.</div>' : '') +   /* 6.9.1067 - the long sum lives under the simple table */
       '<div class="acts" style="margin-top:8px;flex-wrap:wrap;gap:6px">' +
-      '<button class="btn sm" data-act="stock-import">&#8593; Upload Tally bills / register</button>' +
       '<button class="btn sm ghost" data-act="pc-open">Physical count</button>' +
       (false && roleAny(["admin", "accounts", "godown"]) ? '<button class="btn sm ghost" data-act="xf-new">&#8644; Transfer to ' + esc(GD_SHORT[gdCur() === "EW" ? "MPS" : "EW"]) + '</button>' : '') +
       '<button class="btn sm ghost" data-act="stk-xlsx">&#8681; Excel</button>' +
@@ -71284,23 +71253,8 @@ function viewCatalogue() {
     h += stkOrderHtml(false);
     /* v6.9.605 - THE MONTH'S BILLS, TALLY AGAINST STOCK: which bills on the uploaded Purchase
        Register are in stock and which are still to upload */
-    var _reg = stkRegister();
-    if (_reg.length) {
-      var _imp = stkImportedRefs(), _miss = _reg.filter(function (b) { return stkRegHas(b) !== "bill"; });   /* 6.9.708 */
-      var _missAmt = _miss.reduce(function (a, b) { return a + b.amount; }, 0);
-      h += '<div class="card" style="border-color:' + (_miss.length ? '#fdba74' : '#99f6e4') + '"><div class="acts" style="align-items:center;margin:0">' +
-        '<b class="grow">Purchase bills from Tally: ' + (_reg.length - _miss.length) + ' of ' + _reg.length + ' uploaded' +
-        (_miss.length ? ' &middot; <span style="color:#b45309">' + _miss.length + ' to upload (' + money(_missAmt) + ')</span>' : ' &middot; <span style="color:#0f766e">all in</span>') + '</b>' +
-        '<button class="btn sm ghost" data-act="stk-reglist">' + (S.stkReg ? 'Hide' : 'Show') + ' the list</button></div>' +
-        (S.stkReg ? '<div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="background:#e2e8f0">' +
-          '<th style="padding:5px 7px;text-align:left">DATE</th><th style="padding:5px 7px;text-align:left">SUPPLIER</th><th style="padding:5px 7px;text-align:left">BILL NO</th><th style="padding:5px 7px;text-align:right">AMOUNT</th><th style="padding:5px 7px;text-align:left">IN STOCK</th></tr></thead><tbody>' +
-          _reg.map(function (b) {
-            var inS = !!_imp[b.key.toLowerCase()], bil = stkRegHas(b) === "bill";
-            return '<tr style="border-top:1px solid #e2e8f0"><td style="padding:5px 7px;white-space:nowrap">' + esc(dmy(b.date)) + '</td><td style="padding:5px 7px">' + esc(b.supplier) + '</td>' +
-              '<td style="padding:5px 7px"><b>' + esc(b.billNo) + '</b></td><td style="padding:5px 7px;text-align:right">' + money(b.amount) + '</td>' +
-              '<td style="padding:5px 7px">' + (bil ? '<span class="pill teal" style="font-size:12px">uploaded</span>' : '<span class="pill due" style="font-size:12px">to upload</span>') + (inS && !bil ? ' <span style="font-size:12px;color:#64748b">(old lorry entry)</span>' : '') + '</td></tr>';
-          }).join("") + '</tbody></table></div>' : '') + '</div>';
-    }
+    var _tm = tfMiss();   /* 6.9.1242 - from Tally itself, not from an uploaded register */
+    if (_tm.length) h += '<div class="card" style="border-color:#fdba74"><div class="acts" style="align-items:center;margin:0;flex-wrap:wrap;gap:6px"><b class="grow">' + plural(_tm.length, "purchase bill") + ' in Tally, not in stock <span style="color:#b45309">(' + money(tfMissAmt()) + ')</span></b><button class="btn sm" data-act="stk-nag-go" style="min-height:44px">Take them in</button></div></div>';
     h += stkTallyCard();   /* 6.9.671 - bills waiting for the owner, codes still not Tally's */
     if (roleAny(["admin", "accounts"])) { try { h += stkVarianceCard(); } catch (e) { console.warn("[variance]", e); } }   /* 6.9.893 */
     var mv = stockMovementByCode(), del = stockDeliveredByCode(), ret = stockReturnedByCode();
@@ -71444,7 +71398,7 @@ function viewCatalogue() {
   var STK_WHY = {
     never: ["Never counted", "Taken as 0 from the first count day, and nothing bought since. Count it once."],
     nocount: ["Never counted", "No count on file. Count it once."],
-    nobuy: ["No purchase since the count", "Out more than the count, and no bill entered since. Upload its purchase bill, or count again."],
+    nobuy: ["No purchase since the count", "Out more than the count, and no bill entered since. Match its purchase bill from Tally, or count again."],
     short: ["Out more than counted + bought", "A bill may be missing or entered under another code. Check the ledger, then count again."]
   };
   function stkMinusHtml() {
@@ -71457,11 +71411,10 @@ function viewCatalogue() {
       '<button class="btn sm ghost" data-act="stk-minus-xlsx" style="min-height:44px">&#8681; Excel for the godown to count</button></div>' +
       (function () {   /* 6.9.1144 - bills not uploaded come first: their goods are not in stock yet */
         try {
-          var miss = stkRegister().filter(function (b) { return stkRegHas(b) !== "bill"; });
+          var miss = tfMiss(), amt = tfMissAmt();   /* 6.9.1242 - from Tally */
           if (!miss.length) return '';
-          var amt = miss.reduce(function (a, b) { return a + (Number(b.amount) || 0); }, 0);
-          return '<div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #fdba74"><b style="color:#9a3412">Step 1 &middot; ' + miss.length + ' purchase bill' + (miss.length === 1 ? '' : 's') + ' (' + money(amt) + ') not uploaded</b>' +
-            '<div class="meta" style="font-size:12.5px;margin-top:2px">They are on GSTR-2B or the Tally register, but their goods are not in stock until the bill is uploaded. Upload them first &mdash; many lines below will clear by themselves. Then count what is still in minus.</div>' +
+          return '<div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #fdba74"><b style="color:#9a3412">Step 1 &middot; ' + miss.length + ' purchase bill' + (miss.length === 1 ? '' : 's') + ' (' + money(amt) + ') in Tally, not taken into the CRM</b>' +
+            '<div class="meta" style="font-size:12.5px;margin-top:2px">Their goods are not in stock until the bills are taken in and matched. Do them first &mdash; some lines below will clear by themselves. Then count what is still in minus.</div>' +
             '<button class="btn sm" data-act="stk-nag-go" style="min-height:44px;margin-top:6px">Open the Tally screen</button></div>';
         } catch (e) { return ''; }
       })() + '</div>';
@@ -72113,7 +72066,7 @@ function viewCatalogue() {
       return '<div class="card" style="margin-top:10px;border-color:' + (o.late ? '#fca5a5' : '#bfdbfe') + '"><div class="acts" style="margin:0;gap:6px;flex-wrap:wrap;align-items:center"><b class="grow" style="font-size:15px">' + esc(o.brand) + ' <span style="font-weight:400;color:#64748b">&middot; ordered ' + esc(dmy(o.date)) + (o.by ? ' by ' + esc(o.by) : '') + '</span></b>' +
         '<span class="pill" style="font-size:12.5px;background:' + (o.late ? '#fee2e2;color:#b91c1c' : '#dbeafe;color:#1e40af') + '">' + (o.age ? plural(o.age, "day") : 'today') + (o.late ? ', late' : '') + '</span>' +
         '<button class="btn sm ghost" style="min-height:44px" data-act="so-po-close" data-id="' + esc(o.id) + '">Close this order</button></div>' +
-        (o.late ? '<div style="font-size:12.5px;color:#b91c1c;margin-top:3px">No bill for these after ' + STK_PO_LATE + ' days, so they are suggested again. If the goods came, upload the bill; if not, call the supplier.</div>' : '') +
+        (o.late ? '<div style="font-size:12.5px;color:#b91c1c;margin-top:3px">No bill for these after ' + STK_PO_LATE + ' days, so they are suggested again. If the goods came, match the bill from Tally; if not, call the supplier.</div>' : '') +
         '<div class="so7" style="margin-top:6px"><table style="font-size:13px"><thead><tr>' + ["Product", "Ordered", "Came", "Pending"].map(function (t, n) { return '<th style="padding:7px;font-size:12px;background:#f1f5f9;text-align:' + (n ? 'right' : 'left') + '">' + t + '</th>'; }).join("") + '</tr></thead><tbody>' +
         o.lines.map(function (l) { var c = function (v, s) { return '<td style="padding:7px;text-align:right;border-top:1px solid #eef2f7' + (s || '') + '">' + esc(stkOrdN(v)) + '</td>'; };
           return '<tr><td style="padding:7px;border-top:1px solid #eef2f7">' + esc((pm[l.c] || {}).desc || l.c) + '<div class="meta" style="font-size:12px">' + esc(l.c) + '</div></td>' + c(l.q) + c(l.got) + c(l.pend, l.pend > 0 ? ';font-weight:800;color:#1d4ed8' : ';color:#94a3b8') + '</tr>'; }).join("") + '</tbody></table></div></div>';
@@ -72394,14 +72347,14 @@ function viewCatalogue() {
     if (full) {
       var tb = function (v, label, n, col) { var on = tab === v; return '<button class="btn sm' + (on ? '' : ' ghost') + '" style="min-height:44px' + (on ? '' : ';color:' + col) + '" data-act="so-tab" data-v="' + v + '">' + label + (n === null ? '' : ' (' + n + ')') + '</button>'; };
       h += '<div class="acts" style="margin:8px 0 0;flex-wrap:wrap;gap:6px">' + tb("chk", "1. Check first", o.check.length, '#b45309') + tb("now", "2. Order now", nNow, '#b91c1c') + tb("ord", "3. On order", PO.length, '#1d4ed8') + tb("all", "All products", null, '#334155') + '</div>' +
-        '<div class="meta" style="font-size:12.5px;margin-top:6px">' + (tab === "chk" ? 'The stock figure of these cannot be trusted yet, so no quantity is suggested. Upload the purchase bill or count the item, and it moves to its right list by itself.' :
+        '<div class="meta" style="font-size:12.5px;margin-top:6px">' + (tab === "chk" ? 'The stock figure of these cannot be trusted yet, so no quantity is suggested. Match its purchase bill or count the item, and it moves to its right list by itself.' :
           tab === "ord" ? 'Ordered, and the purchase bill has not come into stock yet.' :
           'Order = maximum less free stock less what is already on order, in whole boxes. Type a quantity to change it, 0 to leave a line out.') + '</div>';
       if (tab === "chk") {
-        var miss = []; try { miss = stkRegister().filter(function (b) { return stkRegHas(b) !== "bill"; }); } catch (e) { miss = []; }
+        var miss = []; try { miss = tfMiss(); } catch (e) { miss = []; }
         if ((miss.length || o.check.some(function (x) { return x.wait > 0; })) && roleAny(["admin", "accounts"])) h += '<div style="margin-top:8px;padding:9px 11px;border-radius:10px;background:#fffbeb;border:1.5px solid #f59e0b;font-size:13px"><b style="color:#b45309">Do the bills first.</b> ' +
-          (miss.length ? plural(miss.length, "purchase bill") + ' not uploaded. ' : '') + 'Most of these lines clear when the bills are in. ' +
-          (miss.length ? '<button class="btn sm" style="min-height:44px;margin:2px" data-act="stk-nag-go">Upload bills</button>' : '') + (roleIs("admin") ? '<button class="btn sm ghost" style="min-height:44px;margin:2px" data-act="tb-wait">Match waiting bills</button>' : '') + '</div>';
+          (miss.length ? plural(miss.length, "purchase bill") + ' in Tally not taken in yet. ' : '') + 'Some of these lines clear when the bills are in. ' +
+          (miss.length ? '<button class="btn sm" style="min-height:44px;margin:2px" data-act="stk-nag-go">Take in the Tally bills</button>' : '') + (roleIs("admin") ? '<button class="btn sm ghost" style="min-height:44px;margin:2px" data-act="tb-wait">Match waiting bills</button>' : '') + '</div>';
       } else if (tab === "now" && o.check.length) h += '<div style="margin-top:8px;font-size:13px;color:#92400e"><b>' + plural(o.check.length, "item") + '</b> ' + (o.check.length === 1 ? 'is' : 'are') + ' not here because the stock figure is wrong. Open <b>Check first</b>.</div>';
       var _oc = null; try { _oc = stkCtx(); } catch (e) { }
       h += tab === "ord" ? stkPoHtml() : stkOrdTableHtml(_oc, stkWaitIn());
@@ -72618,7 +72571,7 @@ function viewCatalogue() {
         '<label style="display:flex;gap:6px;align-items:center;min-height:44px;font-size:13px;font-weight:700"><input type="checkbox" data-act="stk-zero"' + (S.stkZero ? ' checked' : '') + ' style="width:20px;height:20px"/> Show zero / minus too</label>' +
         '<button class="btn sm ghost" style="min-height:44px" data-act="stk-sxl">&#8681; Excel of this list</button></div></div>' +
       '<div id="stk_sum">' + stkSimpleSum(list) + '</div><div id="stk_tb">' + stkSimpleTable(list) + '</div>' +
-      '<div class="meta" style="font-size:12px;margin-top:6px"><b>In hand</b> = physical count + purchase bills uploaded from Tally + adjustments &minus; challans dispatched + returns booked in. <b>On challans</b> = on challans made but not yet dispatched. <b>Free</b> = in hand less that. Tap the in-hand number to see how it came to that; tap the picture for the product. Bills to upload, Tally checks and the per-box ordering table are under <b>Ordering sheet</b>.</div>';
+      '<div class="meta" style="font-size:12px;margin-top:6px"><b>In hand</b> = physical count + purchase bills from Tally + adjustments &minus; challans dispatched + returns booked in. <b>On challans</b> = on challans made but not yet dispatched. <b>Free</b> = in hand less that. Tap the in-hand number to see how it came to that; tap the picture for the product. Bills from Tally and the per-box ordering table are under <b>Ordering sheet</b>.</div>';
   }
   function stkSimplePaint() { var all = stkSimpleRows(), list = stkSimpleFilter(all), a = el("stk_tb"), b = el("stk_sum"); if (a) a.innerHTML = stkSimpleTable(list); if (b) b.innerHTML = stkSimpleSum(list); }
   function stkSimpleXlsx() {
@@ -73432,7 +73385,7 @@ function viewCatalogue() {
         del[k] || 0, ret[k] || 0, onh, res[k] || 0, fr, reo[k] || "", rt || "", rt && onh > 0 ? Math.round(onh * rt) : ""]);
     });
     out.push([]);
-    out.push(["On hand = count + purchase bills uploaded from Tally + adjustments - challans dispatched + returns booked in, from each product's count date. Challans not dispatched = made but not yet sent out; Free = on hand less those. A product not counted has no known stock."]);
+    out.push(["On hand = count + purchase bills from Tally + adjustments - challans dispatched + returns booked in, from each product's count date. Challans not dispatched = made but not yet sent out; Free = on hand less those. A product not counted has no known stock."]);
     dlXlsx("Stock_" + today() + ".xlsx", "Stock", out, [14, 34, 16, 9, 12, 8, 10, 11, 10, 10, 9, 13, 8, 10, 12, 12]);
   }
   /* ===== v6.9.605 - ONE PRODUCT'S STOCK LEDGER, UNDER ITS ROW =====
@@ -75841,7 +75794,7 @@ function viewCatalogue() {
     var _mw = ""; try { _mw = moneyWaitStrip(); } catch (eMw) { _mw = ""; }   /* 6.9.723 */
     var _alTop = [], _alT = function (k, tone, label, fn) { try { var x = fn(); if (x) _alTop.push({ k: k, tone: tone, label: label, html: x }); } catch (eT) { } };   /* 6.9.1150 */
     _alT("svccash", "yellow", "Service cash" + (function () { try { var n = svcGiven().filter(function (r) { return r.st === "given" && dkey(r.eng) !== dkey(S.user); }).length; return n ? " \u00b7 " + n : ""; } catch (e) { return ""; } })(), svcWaitCard);   /* 6.9.1183 */
-    if (canBill() && /^(dash|billing|challans|register|payments)$/.test(S.tab)) _alT("salesreg", "red", (function () { try { return salesRegDue() || ""; } catch (e) { return ""; } })() + " not uploaded", salesRegCard);   /* 6.9.1200 */
+    if (tfCan() && /^(dash|tally|stock)$/.test(S.tab)) { try { tfLoad(false); var _tb = tfBar(); if (_tb) _alT("tally", _tb.tone, _tb.label, function () { return _tb.html; }); } catch (eTb) { } }   /* 6.9.1242 - in place of the upload reminders */
     if (S.tab === "dash") _alT("fixlist", "black", "Missing on clients" + (function () { try { var x = fixRows(); return " \u00b7 " + (x.mob.length + x.pap.length); } catch (e) { return ""; } })(), fixCard);
     if (S.tab === "dash" && canBill()) _alT("billask", "yellow", "Sent for billing", billAskDayCard);
     if (S.tab === "dash" || S.tab === "billing" || S.tab === "challans") _alT("billnow", "red", "Bill now", billNowCard);
@@ -77270,7 +77223,7 @@ function viewCatalogue() {
     if (act === "so-po") { if (stkPoAsk(t.getAttribute("data-b") || "")) render(); return; }
     if (act === "so-po-yes") { stkPoYes(); return; }
     if (act === "so-po-close") {
-      if (!t.getAttribute("data-sure")) { t.setAttribute("data-sure", "1"); t.textContent = "Press again to close"; toast("Closing takes it off the On order list. If the goods came, upload the bill or count them too."); return; }
+      if (!t.getAttribute("data-sure")) { t.setAttribute("data-sure", "1"); t.textContent = "Press again to close"; toast("Closing takes it off the On order list. If the goods came, match the bill or count them too."); return; }
       stkPoClose(t.getAttribute("data-id") || ""); return;
     }
     if (act === "so-all") { S.soAll = !!t.getAttribute("data-v"); keepScroll = true; render(); return; }   /* 6.9.1170 */
