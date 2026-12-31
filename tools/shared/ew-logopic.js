@@ -26,7 +26,7 @@
     if (!_elRef) { var z = atob(EW_LOGO_REF); _elRef = []; for (var i = 0; i < z.length; i++) _elRef.push(z.charCodeAt(i)); }
     return ewPicVec(b64).then(function (v) { return ewPicLike(v, _elRef) > 0.85; });
   }
-  function ewLogoMem() { if (!_elBad) { try { _elBad = JSON.parse(localStorage.getItem("ew_logo_bad") || "null"); } catch (e) { } _elBad = _elBad && _elBad.bad ? _elBad : { at: "", bad: {} }; } return _elBad; }
+  function ewLogoMem() { if (!_elBad) { try { _elBad = JSON.parse(localStorage.getItem("ew_logo_bad2") || "null"); } catch (e) { } _elBad = _elBad && _elBad.bad ? _elBad : { at: "", bad: {} }; } return _elBad; }
   function ewLogoBad(id) { return !!(id && ewLogoMem().bad[id]); }
   /* rows: the audit rows of the book. done() is called only when a new one was found. */
   function ewLogoScan(rows, done) {
@@ -38,12 +38,14 @@
       var step = function () {
         var part = L.slice(i, i + 12); i += 12;
         Promise.all(part.map(function (r) {
-          var t = ""; try { t = String(JSON.parse(r.detail || "{}").thumb || ""); } catch (e) { }
+          /* only a receipt filed with its photograph on its own (pic): there the small picture IS that photograph. On six older ones the
+             small picture is the logo but the document holds the real signed paper - opened and looked at, 31 Dec 2026 - so they stand. */
+          var t = ""; try { var dd = JSON.parse(r.detail || "{}"); t = dd.pic ? String(dd.thumb || "") : ""; } catch (e) { }
           _elSeen[r.id] = 1; if (String(r.createdAt || "") > top) top = String(r.createdAt || "");
           return t ? ewIsLogo(t).then(function (y) { if (y) { m.bad[r.id] = 1; found++; } }) : null;
         })).then(function () {
           if (i < L.length) { setTimeout(step, 30); return; }
-          _elOn = false; m.at = top ? new Date(Date.parse(top) - 172800000).toISOString() : ""; try { localStorage.setItem("ew_logo_bad", JSON.stringify(m)); } catch (e) { }
+          _elOn = false; m.at = top ? new Date(Date.parse(top) - 172800000).toISOString() : ""; try { localStorage.setItem("ew_logo_bad2", JSON.stringify(m)); } catch (e) { }
           if (found && done) { try { done(); } catch (e) { } } res(found);
         });
       }; step();
