@@ -507,7 +507,9 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1242";   /* 6.9.1242 (31 Dec 2026) - HIS WORDS: "remove that accounts uploading GST and all bill uploading unnecessary options".
+  var APP_VERSION = "6.9.1243";   /* 6.9.1243 (31 Dec 2026) - HIS WORDS: "for some days ask my approval to adding tally data to crm like purchase bill, sale bill, payment, if everything
+     seems good will go for auto after some days" and, over a bill viewer of his own, "yes build". Every Tally entry now waits for the owner's own press: purchase bills,
+     bill numbers on challans, and payments (each ticked, shown with the client's due before and after). New screen Bills: party by party, view and download. */ /* before: */   /* 6.9.1242 (31 Dec 2026) - HIS WORDS: "remove that accounts uploading GST and all bill uploading unnecessary options".
      Purchase and sales bills now come from Tally by themselves, so nobody is asked to upload GSTR-2B, a register, GSTR-1 or a purchase bill. What was
      uploaded before is kept and can still be opened. The owner keeps one button to add a bill by hand, for the day the Tally computer is off. */ /* before: */   /* 6.9.1241 (31 Dec 2026) - a bill number that ends in the year (FJ-743-2627) is no longer taken for another bill of the same year. */ /* before: */   /* 6.9.1240 (31 Dec 2026) - From Tally: bills and receipts read by the office computer every hour, compared with the CRM; bills go to the waiting list, receipts are only shown. */ /* before: */   /* 6.9.1239 (31 Dec 2026) - Edit on every brand of the Discount pattern: from today or from the start, in red, with the PIN twice. */ /* before: */   /* 6.9.1238 (31 Dec 2026) - the executive beside the client on his hisab; the owner taps it to change. */ /* before: */   /* 6.9.1237 (31 Dec 2026) - Stock to order in three lists; goods already ordered are remembered; never more than the maximum. */ /* before: */   /* 6.9.1233 (30 Dec 2026) - purchase bills reach stock: Huliot codes with a missing "-i" match, one unfinished line no longer stops the rest, and an open screen reads stock again by itself. */ /* before: */   /* 6.9.1230 (30 Dec 2026) - product pictures on every paper: whole, clear, centred. */ /* before: */   /* 6.9.1229 (30 Dec 2026) - a family code (TBV111xxA) in a description goes too. */ /* before: */   /* 6.9.1228 (30 Dec 2026) - one item, one code; the challan on screen and on paper are the same. */ /* before: */   /* 6.9.1227 (29 Dec 2026) - the October changes show their new price in the log. */ /* before: */   /* 6.9.1226 (29 Dec 2026) - price updates from Apple Books: review, approve with PIN, price change log. */ /* before: */   /* 6.9.1225 (29 Dec 2026) - a quote is not sent while an item is at Rs 0. */ /* before: */   /* 6.9.1224 (29 Dec 2026) - a quote line at Rs 0 takes the MRP once the price list has one. */ /* before: */   /* 6.9.1223 (29 Dec 2026) - tap a product's picture to add or change it, admin only. */ /* before: */   /* 6.9.1222 (29 Dec 2026) - one item at an old rate, with the PIN. */ /* before: */   /* 6.9.1221 (29 Dec 2026) - hard approval only when old dues past his days reach his limit. */ /* before: */   /* 6.9.1220 (28 Dec 2026) - hard approval: PIN twice when payment is pending, and the challan says so. */ /* before: */   /* 6.9.1217 (27 Dec 2026) - number, date, maker and passer in one cell; no finalise before the pass. */ /* before: */   /* 6.9.1216 (27 Dec 2026) - every table fits a laptop and an iPad, no scrolling to the side. */ /* before: */   /* 6.9.1215 (27 Dec 2026) - the client's score beside his name on every PDF. */ /* before: */   /* 6.9.1214 (27 Dec 2026) - the credit limit by the client's type, for everybody. */ /* before: */   /* 6.9.1213 (27 Dec 2026) - past credit: the owner is warned at approval, the executive is told. */ /* before: */   /* 6.9.1212 (27 Dec 2026) - our standard days on every health card; the owner sets limit and days there. */ /* before: */   /* 6.9.1211 (27 Dec 2026) - the health pill wears an emoji that changes with the rating. */ /* before: */   /* 6.9.1210 (27 Dec 2026) - a heart icon on the health pill and card. */ /* before: */   /* 6.9.1209 (27 Dec 2026) - the health colour beside every client's name, a tap opens the card. */ /* before: */   /* 6.9.1208 (27 Dec 2026) - an account can be exempted by itself under a master account; health shows what HISAB shows, and what is delivered but not finalised apart. */ /* before: */   /* 6.9.1207 (27 Dec 2026) - Blocked Account and Old Attached Hisab in their own sections; a payment clears the old attached hisab first. */ /* before: */   /* 6.9.1206 (27 Dec 2026) - Client Health: one rating (Good, Watch, Poor, Very Bad) in every app; a warning on quotes and challans, and on the approval of a challan. */ /* before: */   /* 6.9.1205 (27 Dec 2026) - "auto hide after 1 minute if expanded, show only partner name": the owner-only parts close by themselves, closed they name the partners only; the projector switch; a payment in the client view shows its mode only. */ /* before: */   /* 6.9.1204 (27 Dec 2026) - the Hisab safe to show a client: Old Settled Account under its own heading behind a tick, owner-only parts closed until the owner opens them, and a large Client view for the projector. */ /* before: */   /* 6.9.1203 (27 Dec 2026) - "make provision to change , add , remove partner, from date or from starting": on the client's Who earns table and the Client & lead log, with what moves shown before the PIN. */ /* before: */   /* 6.9.1202 (27 Dec 2026) - "apply all suggestion": the item code on the statement PDF; toilets and seat covers of a TOTO challan are checked against each other on Save and on the finalise sheet. */ /* before: */   /* 6.9.1201 (27 Dec 2026) - "must show every item code highlighted": the code in a coloured chip before the name, on every challan, return, finalise and billing item table. */ /* before: */   /* 6.9.1200 (27 Dec 2026) - "apply all suggestions": payments checked against the bank statement, many at once; a suggested credit limit per client to approve in one sheet; a quote shared on WhatsApp marks itself Sent; a red chip when last month\u0027s Tally Sales Register is not in; an item at Rs 0 stops Save; a driver\u0027s trip counts only with the signed paper on file (trips from 27 Dec 2026); each executive sees what is missing on his own clients. */ /* before: */   /* 6.9.1199 (27 Dec 2026) - "apply all suggestion": each challan under Yet to finalise says how many days it has waited (amber from 4, red from 8). And A FAULT OF MINE in 6.9.1198: "Not on price list" counted 9 FIMA finish codes that the price list does carry (a finish is priced from its base code) - it now asks the same lookup the rest of the app uses. */ /* before: */   /* 6.9.1198 (26 Dec 2026) - HIS WORDS, over the challan log: "put all yet to finalized on top, once finalilzed will show as per serial no", then "also apply all suggestions": items typed by hand (not on the price list) are listed with Put right on each, and the Excel / PDF of the log carries the material returns too. And "also make provision to cancel any challan at this stage": Cancel stands beside Finalise on every challan and return still waiting - the same cancel sheet, with its reason, and the Bin. */ /* before: */   /* 6.9.1197 (26 Dec 2026) - HIS WORDS: "apply suggestion 2 and 3". A return that looks wrong says so in red before it is approved and again before it is finalised: no delivery to that client, items he was never given, more back than given, a credit bigger than he owes, or the same items as another return. And "+ Not in the list? Add a new product" now stands under the search box of every picker, not only at the end of a list. */ /* before: */   /* 6.9.1196 (26 Dec 2026) - HIS WORDS, on the Change item sheet: "make provision to add product at this stage also, same as new product register system". The same Add product form opens over the sheet; saved, the new product is already chosen as the right one. */ /* before: */   /* 6.9.1195 (26 Dec 2026) - HIS WORDS: "material return challan also to be shown in challan log for approving and finalizing". They lived only under Deliveries > Material returns. The log now has them above the running series, same columns, with Approve (the same question as Received at godown), Attach and Finalise on the row; "Returns" in the Only line shows every one. */ /* before: */   /* 6.9.1194 (26 Dec 2026) - HIS WORDS: "Today - 10 receipt uploaded, action mention only for 5 challans, why?" The page was closed or refreshed while it was reading a batch of photos; the server kept those five reserved for 15 minutes and nobody was told. A page that closes now notes what it was holding and hands it back at its next check; the reservation itself is 6 minutes (server V196). */ /* before: */   /* 6.9.1193 (26 Dec 2026) - HIS WORDS, over a Telegram photo of a challan that has its receipt: "if its already attached, why showing here, fix this for all". A photo whose number is cut off is now known by the client, the date and the item codes on the sheet: receipt already there = off the list and its red warning deleted; not there = the number is filled in for him to tap Attach. The photos already waiting are looked at once more. */ /* before: */   /* also: HIS WORDS: "when anyone send challan for billing to accounts, show to accounts who marked it for billing, do that for old ones also" - the name, date and time on the red card, the Billing desk, the billing sheet and the Billed list, read from the marks already in the book. */   /* 6.9.1192 (26 Dec 2026) - HIS WORDS: "hisab pdf not downloaded in android, its showing txt file only, fix this for all". A phone maker's own browser cannot save a file made in the page: there the file comes from our server as an ordinary download. */ /* before: */   /* 6.9.1191 (25 Dec 2026) - "its not working": a product picked from the list was refused ("Pick the right product from the list"). 243 products have a line break inside the name; an input box drops it, so the picked text never equalled the label. Picked text is now matched with the spacing evened out, then by the code in front. */ /* before: */   /* 6.9.1190 (25 Dec 2026) - HIS WORDS: "if some item entered wrongly and have to change at this stage then make provision for that". The finalise sheet has Change on every line: another product, the quantity only, or take the line off; what was typed on the sheet stays. ALSO: two saves of one row go one after the other, and an older reply never puts an older row back. */ /* before: */   /* 6.9.1189 (25 Dec 2026) - the tools on the finalise sheet have a Returnable tick each and ONE save: a save for every tap could be overtaken by a slow reply. Finalise waits until the ticks are saved. */ /* before: */   /* 6.9.1188 (25 Dec 2026) - several tools tapped one after another on the finalise sheet: each save waits for the one before, and a late reply cannot put an older line back. */ /* before: */   /* 6.9.1187 (25 Dec 2026) - HIS WORDS: "tools have to be marked returnable if necessary by admin, otherwise its chargeable, change your rule". A tool on a challan is charged like any item. On the finalise sheet the owner has a "Mark returnable" / "Charge it" button on each tool line; Delivered only on the account does the same afterwards. */ /* before: */   /* 6.9.1186 (24 Dec 2026) - HIS WORDS: "tools never sold", "convert tool to deliver only". A tool of ours on a challan carries no charge: it reads "(our tool, to be returned)" and "Returnable" on every paper. The account card and the billing window name the tools of ours still at that client. */ /* before: */   /* 6.9.1185 (24 Dec 2026) - a merged partner's old spelling is now changed on the clients and sites that carry it: the server refuses the rename in
      a merge ("is another partner already"), so 13 rows still carried it. The tools list follows a merge as well, and reads the plumber on the client too. */ /* before: */   /* 6.9.1184 (24 Dec 2026) - HIS WORDS: "some tools are send at site by making challans, include them also in tool tracking app". The names sent to Tool Tracking
@@ -1275,10 +1277,10 @@
   }
 
   var ROLE_TABS = {
-    admin:    ["proformas","codes","profit","salary","dash","wareminder","msgs","clientlist","myday","statements","review","agent","report","scorecard","returns","tools","rates","clients","crlog","partners","pevents","club","quotes","leads","brandfollow","winloss","visits","followups","challans","register","paylog","freight","payments","paidout","billing","discounts","commission","complaints","service","spares","dues","payroll","products","catalogs","brandstory","pricelist","catalogue","rules","teampins","tally","plcheck","pricerev","health","trouble","changelog","booksweep","dups","stock","brief","attendance","brandexec"],
-    accounts: ["proformas","codes","salary","dash","wareminder","clientlist","statements","review","agent","returns","tools","clients","crlog","partners","followups","challans","register","paylog","freight","payments","billing","complaints","service","spares","dues","products","catalogs","rates","pricelist","dups","stock","tally","trouble","attendance"],
+    admin:    ["proformas","bills","codes","profit","salary","dash","wareminder","msgs","clientlist","myday","statements","review","agent","report","scorecard","returns","tools","rates","clients","crlog","partners","pevents","club","quotes","leads","brandfollow","winloss","visits","followups","challans","register","paylog","freight","payments","paidout","billing","discounts","commission","complaints","service","spares","dues","payroll","products","catalogs","brandstory","pricelist","catalogue","rules","teampins","tally","plcheck","pricerev","health","trouble","changelog","booksweep","dups","stock","brief","attendance","brandexec"],
+    accounts: ["proformas","bills","codes","salary","dash","wareminder","clientlist","statements","review","agent","returns","tools","clients","crlog","partners","followups","challans","register","paylog","freight","payments","billing","complaints","service","spares","dues","products","catalogs","rates","pricelist","dups","stock","tally","trouble","attendance"],
     godown:   ["dash","agent","returns","tools","challans","freight","products","stock","trouble"],
-    sales:    ["myday","msgs","clientlist","dash","review","agent","report","returns","tools","clients","crlog","partners","quotes","leads","brandfollow","winloss","visits","followups","challans","register","paylog","freight","billing","payments","complaints","products","catalogs","dups","brief","trouble"],
+    sales:    ["myday","bills","msgs","clientlist","dash","review","agent","report","returns","tools","clients","crlog","partners","quotes","leads","brandfollow","winloss","visits","followups","challans","register","paylog","freight","billing","payments","complaints","products","catalogs","dups","brief","trouble"],
     service:  ["dash","agent","clientlist","tools","complaints","service","spares","dues","followups","products","catalogs","trouble"],
     /* 6.9.1164 - HIS WORDS (22 Dec): "auth imran for stock order, he can check and set qty to order". An ADD-ON role, ticked
        beside his own: it opens the Stock screen (on hand, levels, per box, boxes, the order list and its Excel). The server
@@ -32176,7 +32178,7 @@ function viewCatalogue() {
     var rows = all.filter(function (r) { return !mon || String(r.b.d || "").slice(0, 7) === mon; });
     var h = '<div class="card" id="sr_card" style="padding:10px 12px;border-color:#93c5fd"><h3 style="margin:0">Sales bills from Tally</h3>' +
       '<div style="font-size:12.5px;margin-top:4px;color:' + (_w.bad ? '#b91c1c;font-weight:700' : '#475569') + '">' + esc(_w.say) + '</div>' +
-      '<div class="meta" style="font-size:12.5px">They come by themselves, nothing to upload. Each bill is set against the challans it can be for. Check, then press <b>Record</b>, and the bill number is written on the challan.</div>';
+      '<div class="meta" style="font-size:12.5px">They come by themselves, nothing to upload. Each bill is set against the challans it can be for. The owner checks and approves, and the bill number is written on the challan.</div>';
     if (!all.length) return h + '</div>';
     if (ms.length > 1) h += '<div class="chips" style="margin-top:6px">' + ms.map(function (m) { return '<button class="chip ' + (m === mon ? 'on' : '') + '" data-act="sr-mon" data-m="' + m + '">' + tlMonLabel(m) + '</button>'; }).join("") + '</div>';
     var cnt = { on: 0, sure: 0, check: 0, noclient: 0, nochallan: 0 }, amt = 0, nRec = 0;
@@ -32184,7 +32186,8 @@ function viewCatalogue() {
     h += '<div class="meta" style="font-size:13px;margin:6px 0"><b>' + plural(rows.length, "sales bill") + '</b> &middot; ' + money(amt) + (mon ? ' &middot; ' + tlMonLabel(mon) : '') + '<br>' +
       [cnt.on ? '<span style="color:#0f766e">' + cnt.on + ' already on their challan</span>' : '', cnt.sure ? '<b style="color:#0f766e">' + cnt.sure + ' matched</b>' : '', cnt.check ? '<b style="color:#b45309">' + cnt.check + ' to check</b>' : '',
        cnt.nochallan ? '<span style="color:#b91c1c">' + cnt.nochallan + ' client known, no open challan</span>' : '', cnt.noclient ? '<span style="color:#b91c1c">' + cnt.noclient + ' party not in the CRM</span>' : ''].filter(Boolean).join(' &middot; ') + '</div>';
-    if (nRec) h += '<div class="acts" style="margin:4px 0 8px"><button class="btn" data-act="sr-apply" style="min-height:44px">Record ' + plural(nRec, "bill number") + ' on ' + (nRec === 1 ? 'its challan' : 'their challans') + '</button></div>';
+    if (nRec && !roleIs("admin")) h += '<div style="font-size:13px;font-weight:700;color:#b45309;margin:4px 0 8px">' + plural(nRec, "bill number") + ' waiting for the owner&rsquo;s approval.</div>';
+    else if (nRec) h += '<div class="acts" style="margin:4px 0 8px"><button class="btn" data-act="sr-apply" style="min-height:44px">Approve ' + plural(nRec, "bill number") + ' on ' + (nRec === 1 ? 'its challan' : 'their challans') + '</button></div>';
     var td = function (v, x) { return '<td style="padding:6px 8px;border-top:1px solid #e2e8f0;vertical-align:top' + (x || "") + '">' + v + '</td>'; };
     var order = { check: 0, sure: 1, nochallan: 2, noclient: 3, on: 4 };
     var shown = rows.slice().sort(function (a, b) { return (order[a.st] - order[b.st]) || String(a.b.d).localeCompare(String(b.b.d)); });
@@ -32226,6 +32229,7 @@ function viewCatalogue() {
     return h + '</div>';
   }
   function srApply() {
+    if (!roleIs("admin")) { toast("The owner approves the bill numbers that come from Tally."); return; }   /* 6.9.1243 */
     var M = srMatch(), todo = [];
     var mon = S.srMon || "";
     M.rows.forEach(function (r) {
@@ -56319,7 +56323,7 @@ function viewCatalogue() {
      nothing else could reach it - so the usage counter would have had to keep a second copy
      of the same forty-two names, and a second copy is how the two quietly stop agreeing.
      Hoisted, not duplicated. render() still reads exactly this. */
-  var TAB_TABS = [["proformas", "Proforma log"], ["search", "Search"], ["myday", "My day"], ["dash", "Today"], ["statements", "Statements"], ["review", "Twice-weekly review"], ["wareminder", "WhatsApp reminders"], ["msgs", "Messages & posts"], ["clientlist", "Client list"], ["agent", "Agent"], ["returns", "Material returns"], ["tools", "Tools"], ["report", "Monthly card"], ["scorecard", "Scorecards"], ["rates", "Rate revision"], ["pricelist", "Price list PDF"], ["sites", "Sites"], ["pitch", "Pitch board"], ["winloss", "Win/Loss"], ["leads", "Leads"], ["brandfollow", "Brand follow-up"], ["brandexec", "Brand executives"], ["visits", "Site visits & quotes"], ["customers", "Customers"], ["followups", "Follow-ups"], ["challans", "Challans"], ["register", "Challan log"], ["paylog", "Payment log"], ["freight", "Drivers & freight"], ["deliveries", "Deliveries"], ["collections", "Money in & out"], ["pricing", "Pricing"], ["payrollhub", "Payroll & incentives"], ["clients", "Clients"], ["crlog", "Client & lead log"], ["partners", "Partners"], ["pevents", "Partner events"], ["club", "Partner Club"], ["quotes", "Quotes"], ["commission", "Incentives"], ["complaints", "Complaints"], ["service", "Service"], ["spares", "Spares"], ["dues", "Service dues"], ["payroll", "Payroll"], ["salary", "Salary & staff"], ["profit", "Profit"], ["codes", "Codes & costs"], ["attendance", "Attendance"], ["products", "Products"], ["payments", "Payments"], ["paidout", "Paid out"], ["billing", "HISAB"], ["discounts", "Discounts"], ["catalogue", "Catalogue"], ["catalogs", "Brand catalogues"], ["brandstory", "Brand stories"], ["rules", "Pitch rules"], ["teampins", "Team PINs"], ["pending", "Pending upload"], ["health", "Health check"], ["trouble", "Troubleshoot"], ["changelog", "Change log"], ["booksweep", "Book numbers"], ["dups", "Duplicate check"], ["stock", "Stock"], ["tally", "Tally"], ["plcheck", "Supplier price list"], ["pricerev", "Price updates"], ["brief", "The brief"]];
+  var TAB_TABS = [["proformas", "Proforma log"], ["bills", "Bills"], ["search", "Search"], ["myday", "My day"], ["dash", "Today"], ["statements", "Statements"], ["review", "Twice-weekly review"], ["wareminder", "WhatsApp reminders"], ["msgs", "Messages & posts"], ["clientlist", "Client list"], ["agent", "Agent"], ["returns", "Material returns"], ["tools", "Tools"], ["report", "Monthly card"], ["scorecard", "Scorecards"], ["rates", "Rate revision"], ["pricelist", "Price list PDF"], ["sites", "Sites"], ["pitch", "Pitch board"], ["winloss", "Win/Loss"], ["leads", "Leads"], ["brandfollow", "Brand follow-up"], ["brandexec", "Brand executives"], ["visits", "Site visits & quotes"], ["customers", "Customers"], ["followups", "Follow-ups"], ["challans", "Challans"], ["register", "Challan log"], ["paylog", "Payment log"], ["freight", "Drivers & freight"], ["deliveries", "Deliveries"], ["collections", "Money in & out"], ["pricing", "Pricing"], ["payrollhub", "Payroll & incentives"], ["clients", "Clients"], ["crlog", "Client & lead log"], ["partners", "Partners"], ["pevents", "Partner events"], ["club", "Partner Club"], ["quotes", "Quotes"], ["commission", "Incentives"], ["complaints", "Complaints"], ["service", "Service"], ["spares", "Spares"], ["dues", "Service dues"], ["payroll", "Payroll"], ["salary", "Salary & staff"], ["profit", "Profit"], ["codes", "Codes & costs"], ["attendance", "Attendance"], ["products", "Products"], ["payments", "Payments"], ["paidout", "Paid out"], ["billing", "HISAB"], ["discounts", "Discounts"], ["catalogue", "Catalogue"], ["catalogs", "Brand catalogues"], ["brandstory", "Brand stories"], ["rules", "Pitch rules"], ["teampins", "Team PINs"], ["pending", "Pending upload"], ["health", "Health check"], ["trouble", "Troubleshoot"], ["changelog", "Change log"], ["booksweep", "Book numbers"], ["dups", "Duplicate check"], ["stock", "Stock"], ["tally", "Tally"], ["plcheck", "Supplier price list"], ["pricerev", "Price updates"], ["brief", "The brief"]];
   var TAB_LABEL = (function () {
     var m = {}; TAB_TABS.forEach(function (t) { m[t[0]] = t[1]; }); return m;
   })();
@@ -65235,12 +65239,16 @@ function viewCatalogue() {
   }
   /* each receipt once, each CRM payment once. in = already here; look = perhaps; new = not here; who = client not known; no = not a client's payment */
   function tfReceipts(D, party) {
-    var from = tfDay(D.from) - 12, main = function (n) { return dkey(dupMainName(n) || n); }, used = {};
+    var from = tfDay(D.from) - 12, main = function (n) { return dkey(dupMainName(n) || n); }, used = {}, rsk = tfFacts("tally:rskip");
     var P = ((S.data && S.data.payments) || []).filter(function (p) { return p && !/^(discount|adjustment)$/i.test(String(p.mode || "")) && !/refund/i.test(String(p.kind || "")) && tfDay(p.date || p.createdAt) >= from; })
       .map(function (p) { return { p: p, k: main(p.client), a: Math.round(nAmt(p.amount)), d: tfDay(p.date || p.createdAt), id: String(p.id) }; });
     var R = (D.receipts || []).map(function (r) {
       var mp = party[dkey(r.s)], x = { r: r, d: tfDay(r.d), a: Math.round(r.t), cl: mp ? mp.c : "", st: "", p: null, say: "" };
       var disc = (r.x || []).some(function (g) { return g[1] > 0 && /discount|interest|cashback/i.test(g[0]); });
+      var pid = tfPayId(r), got = P.filter(function (q) { return q.id === pid; })[0];   /* 6.9.1243 - approved from here: never offered twice, and one he set aside later stays aside */
+      if (got) { used[pid] = 1; x.st = "in"; x.p = got.p; x.say = "approved from Tally"; return x; }
+      if (cancelInfo("payments", pid)) { x.st = "no"; x.say = "approved, then set aside"; return x; }
+      if (rsk[String(r.id).toLowerCase()] && rsk[String(r.id).toLowerCase()].d.on !== false) { x.st = "no"; x.say = "marked not needed"; return x; }
       if (disc || /\bbank\b/i.test(r.s) || x.cl === "-") { x.st = "no"; x.say = x.cl === "-" ? "not a CRM client" : "bank cashback or interest"; }
       return x;
     }).sort(function (a, b) { return a.d - b.d; });
@@ -65268,6 +65276,67 @@ function viewCatalogue() {
       if (q) { x.st = "look"; x.p = q.p; x.say = "same amount, other name"; } else x.st = x.cl ? "new" : "who";
     });
     return R;
+  }
+  /* ===== 6.9.1243 - A TALLY RECEIPT BECOMES A PAYMENT ONLY ON THE OWNER'S PRESS =====
+     The row's id is made from Tally's own number for the receipt, and the server keeps one row per id: pressed twice, or on two phones, it is still
+     one payment. Its last six digits are Tally's running number, so the RC- number on the receipt is its own too. */
+  function tfPayId(r) { var h = (/([0-9a-f]{1,8})$/i.exec(String((r && r.id) || "")) || ["", "0"])[1].toLowerCase(); return "P-TLY-" + h + "-" + ("000000" + parseInt(h, 16)).slice(-6); }
+  function tfMode(r) {
+    var w = (r.x || []).filter(function (g) { return g[1] < 0; }).map(function (g) { return g[0]; }).join(" ") || (r.x || []).map(function (g) { return g[0]; }).filter(function (n) { return dkey(n) !== dkey(r.s); }).join(" ");
+    if (/\bcash\b/i.test(w)) return "Cash"; var n = String(r.m || "") + " " + String(r.r || "");
+    return /\bupi\b/i.test(n) ? "UPI" : /cheque|\bchq\b/i.test(n) ? "Cheque" : "Bank transfer";
+  }
+  function tfPayRow(x) {
+    var r = x.r, m = String(r.m || "").replace(/\s+/g, " ").trim();
+    return { id: tfPayId(r), createdBy: S.user, siteId: "", siteName: "", client: x.cl, date: r.d, amount: x.a, mode: tfMode(r), ref: ("Tally receipt " + (r.n || "") + (r.r ? " " + r.r : "")).trim().slice(0, 80),
+      notes: ("From Tally" + (dkey(x.cl) !== dkey(r.s) ? ", party " + r.s : "") + (m ? " - " + m : "")).slice(0, 300) };
+  }
+  /* what must be looked at before this one is approved */
+  function tfPayWarn(x, dueNow) {
+    var p = tfPayRow(x), w = [], c = null;
+    if (payLooksDisc(p) || payIsDisc(p)) w.push("Tally says discount. Enter it by hand as a discount, not here.");
+    try { c = payerClash(p.client, String(x.r.s) + " " + String(p.notes)); } catch (e) { c = null; } if (c) w.push(c.say);
+    if (x.a > dueNow + 1) w.push(dueNow > 0 ? "More than his due. " + money(x.a - dueNow) + " will show as advance." : "He has no due. All of it will show as advance.");
+    if (p.date > today()) w.push("The date has not arrived yet.");
+    return { stop: /discount/.test(w[0] || "") || p.date > today(), w: w };
+  }
+  function tfNewPays() { var z = S.tf || {}; if (!z.d) return []; return tfReceipts(z.d, tfParty(z.d, tfSales(z.d))).filter(function (x) { return x.st === "new"; }); }
+  function tfPaySheet(ids) {
+    var L = tfNewPays().filter(function (x) { return ids.indexOf(String(x.r.id)) >= 0; }).sort(function (a, b) { return a.d - b.d; }); if (!L.length) { toast("Tick a payment first."); return; }
+    var due = {}, stop = 0, rows = L.map(function (x) {
+      var k = dkey(x.cl); if (due[k] == null) { try { due[k] = Math.round(clientDue(x.cl)) || 0; } catch (e) { due[k] = 0; } }
+      var was = due[k], W = tfPayWarn(x, was); due[k] = was - x.a; if (W.stop) stop++;
+      return '<div style="border-top:1px solid #e2e8f0;padding:9px 0;font-size:14px"><div style="display:flex;gap:8px"><b style="flex:1;min-width:0">' + esc(x.cl) + '</b><b style="white-space:nowrap">' + money(x.a) + '</b></div>' +
+        '<div style="font-size:12.5px;color:#475569">' + esc(dmy(x.r.d)) + ' &middot; ' + esc(tfMode(x.r)) + (dkey(x.cl) !== dkey(x.r.s) ? ' &middot; Tally: ' + esc(x.r.s) : '') + '</div>' +
+        '<div style="font-size:12.5px">Due <b>' + (was < 0 ? 'advance ' + money(-was) : money(was)) + '</b> &rarr; <b style="color:' + (due[k] < 0 ? '#b45309' : '#0f766e') + '">' + (due[k] < 0 ? 'advance ' + money(-due[k]) : money(due[k])) + '</b></div>' +
+        W.w.map(function (t) { return '<div style="font-size:12.5px;color:#b91c1c;font-weight:700">' + esc(t) + '</div>'; }).join("") + '</div>'; }).join("");
+    S.tfPay = L.map(function (x) { return String(x.r.id); });
+    S.modal = '<h2>Approve ' + plural(L.length, "payment") + ' from Tally?</h2><p class="sub">Total ' + money(L.reduce(function (a, x) { return a + x.a; }, 0)) + '. They go into each client&rsquo;s account.</p><div style="max-height:52vh;overflow:auto">' + rows + '</div>' +
+      (stop ? '<div style="font-size:13px;color:#b91c1c;font-weight:700;margin-top:8px">Untick the ' + (stop === 1 ? 'one' : stop) + ' marked in red first.</div>' : '') +
+      '<div class="foot"><button class="btn ghost" data-act="close" style="min-height:44px">Not now</button><button class="btn" data-act="tf-pay-go" style="min-height:44px"' + (stop ? ' disabled' : '') + '>Yes, approve</button></div>';
+    render();
+  }
+  function tfPayGo() {
+    var z = S.tf || {}, ids = S.tfPay || []; if (!roleIs("admin") || z.saving || !ids.length) return; S.tfPay = null;
+    var L = tfNewPays().filter(function (x) { return ids.indexOf(String(x.r.id)) >= 0 && !tfPayWarn(x, 1e15).stop; }), ok = 0, amt = 0, bad = [], i = 0;   /* judged again now: one that came in meanwhile is left out */
+    z.saving = 1; S.modal = null; render();
+    var step = function () {
+      if (i >= L.length) {
+        z.saving = 0; z.said = (ok ? plural(ok, "payment") + ", " + money(amt) + ", approved and in the accounts." : "Nothing was saved.") + (bad.length ? " NOT saved: " + bad.join(", ") + ". They stay on the list." : "") + (L.length < ids.length ? " " + (ids.length - L.length) + " had come in already." : "");
+        S.tfPayOn = {}; toast(z.said); keepScroll = true; render(); return;
+      }
+      var x = L[i++], p = tfPayRow(x);
+      save("payments", p, true).then(function (r) { if (r && r !== p) { ok++; amt += x.a; } else bad.push(x.cl.slice(0, 20) + " " + money(x.a)); step(); }, function () { bad.push(x.cl.slice(0, 20) + " " + money(x.a)); step(); });
+    };
+    step();
+  }
+  /* how the trial is going, so he can say when it may run by itself */
+  function tfTrial() {
+    var sk = 0, f1 = tfFacts("tally:skip"), f2 = tfFacts("tally:rskip"); [f1, f2].forEach(function (f) { Object.keys(f).forEach(function (k) { if (f[k].d.on !== false) sk++; }); });
+    var b = (S.stock || []).filter(function (r) { return /^S-TLY-/.test(String(r.id)); }).length, p = ((S.data && S.data.payments) || []).filter(function (r) { return /^P-TLY-/.test(String(r.id)) && !cancelInfo("payments", r.id); }).length, n = 0;
+    ((S.data && S.data.audit) || []).forEach(function (a) { if (a && a.action === "bill:set" && /"file":"Tally"/.test(String(a.detail || ""))) n++; });
+    var c = ((S.cancelled && S.cancelled.payments) || []).filter(function (r) { return /^P-TLY-/.test(String(r.id)); }).length;
+    return { b: b, n: n, p: p, wrong: c, sk: sk };
   }
   function tfLines(b) {
     return (b.l || []).map(function (l, i) {
@@ -65346,10 +65415,11 @@ function viewCatalogue() {
   }
   function tfCard() {
     if (!tfCan()) return ""; tfLoad(false);
+    var Tr = tfTrial(), trial = '<div style="margin:6px 0;padding:8px 10px;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;font-size:13px"><b>Trial: nothing goes in without the owner&rsquo;s approval.</b> So far approved: ' + plural(Tr.b, "purchase bill") + ', ' + plural(Tr.n, "bill number") + ', ' + plural(Tr.p, "payment") + '. Marked not needed: ' + Tr.sk + '. Payments set aside later: ' + Tr.wrong + '.</div>';
     var z = S.tf || {}, tab = S.tfTab || "buy", adm = roleIs("admin");
     var box = function (b) { return '<div class="card" id="tf_card" style="border:1.5px solid #0f766e">' + b + '</div>'; };
     var head = function (w) { return '<div class="acts" style="margin:0;gap:6px;align-items:center;flex-wrap:wrap"><h3 class="grow" style="margin:0;color:#0f766e">From Tally</h3><button class="btn sm ghost" data-act="tf-load" style="min-height:44px"' + (z.busy ? ' disabled' : '') + '>' + (z.busy ? 'Reading…' : 'Look again') + '</button></div>' +
-      '<div style="font-size:13px;margin:4px 0 6px;color:' + (w.bad ? '#b91c1c;font-weight:700' : '#475569') + '">' + esc(w.say) + '</div>' + (z.err ? '<div style="font-size:13px;color:#b91c1c;font-weight:700">' + esc(z.err) + '</div>' : ''); };
+      '<div style="font-size:13px;margin:4px 0 6px;color:' + (w.bad ? '#b91c1c;font-weight:700' : '#475569') + '">' + esc(w.say) + '</div>' + (z.err ? '<div style="font-size:13px;color:#b91c1c;font-weight:700">' + esc(z.err) + '</div>' : '') + trial; };
     if (!z.d) return box(head(z.busy || (!z.got && !z.err) ? { say: "Reading what came from Tally…" } : tfWhen(z)));
     var B = tfBuys(z.d), Sa = tfSales(z.d), M = tfParty(z.d, Sa), R = tfReceipts(z.d, M), nw = B.filter(function (x) { return x.st === "new"; });
     var cnt = function (L, s) { return L.filter(function (x) { return x.st === s; }); }, sum = function (L) { return L.reduce(function (a, x) { return a + (x.a || x.b.t); }, 0); };
@@ -65362,14 +65432,14 @@ function viewCatalogue() {
     if (tab === "buy") {
       var off = S.tfOff || {}, tick = nw.filter(function (x) { return !(x.b.id in off ? off[x.b.id] : !!x.other); });
       h += '<div style="font-size:13px;margin-top:8px"><b>' + plural(nw.length, "bill") + ' in Tally, not in the CRM' + (nw.length ? ', ' + money(sum(nw)) : '') + '.</b> <span style="color:#64748b">' + cnt(B, "in").length + ' in stock, ' + cnt(B, "wait").length + ' waiting to match' + (cnt(B, "skip").length ? ', ' + cnt(B, "skip").length + ' marked not for stock' : '') + ', since ' + esc(dmy(z.d.from)) + '.</span></div>';
-      if (nw.length) h += '<div class="acts" style="margin:6px 0 0;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="tf-put" style="min-height:44px"' + (z.saving || !tick.length ? ' disabled' : '') + '>' + (z.saving ? 'Saving…' : 'Put ' + plural(tick.length, "bill") + ' on Waiting to match') + '</button><span style="font-size:12.5px;color:#64748b">Nothing enters stock until the owner matches each bill.</span></div>' +
+      if (nw.length) h += '<div class="acts" style="margin:6px 0 0;gap:6px;flex-wrap:wrap">' + (adm ? '<button class="btn sm" data-act="tf-put" style="min-height:44px"' + (z.saving || !tick.length ? ' disabled' : '') + '>' + (z.saving ? 'Saving…' : 'Approve ' + plural(tick.length, "bill") + ', send to Waiting to match') + '</button>' : '<b style="font-size:13px;color:#b45309">Waiting for the owner&rsquo;s approval.</b>') + '<span style="font-size:12.5px;color:#64748b">Nothing enters stock until the owner matches each bill.</span></div>' +
         tbl([[""], ["SUPPLIER"], ["BILL NO"], ["AMOUNT", "right"], ["ITEMS KNOWN", "right"], [""]], nw.slice().sort(function (a, b) { return a.b.d < b.b.d ? 1 : -1; }).map(function (x) {
           return '<tr>' + td('<input type="checkbox" class="tf-ck" data-id="' + esc(x.b.id) + '"' + (tick.indexOf(x) >= 0 ? ' checked' : '') + ' aria-label="Take this bill" style="width:22px;height:22px"/>') + td(esc(x.b.s) + '<div style="font-size:12px;color:#64748b">' + esc(dmy(x.b.d)) + '</div>') +
             td('<b>' + esc(x.reg ? x.reg.billNo : x.b.r || x.b.n) + '</b>' + (x.other ? '<div style="font-size:12px;color:#b91c1c;font-weight:700">GSTR-2B says ' + esc(x.other.billNo) + ' for this amount. Check the number.</div>' : '')) + td(money(x.b.t), "right", nb) +
             td('<b style="color:' + (x.m === x.n ? '#0f766e' : '#b45309') + '">' + x.m + ' of ' + x.n + '</b>', "right", nb) + td('<button class="btn sm ghost" data-act="tf-skip" data-id="' + esc(x.b.id) + '" style="min-height:44px">Not for stock</button>', "right") + '</tr>'; }));
       var sk = cnt(B, "skip"); if (sk.length) h += '<details style="margin-top:8px;font-size:13px"><summary style="min-height:32px;cursor:pointer">Marked not for stock (' + sk.length + ')</summary>' + sk.map(function (x) { return '<div style="padding:4px 0">' + esc(x.b.s + " " + (x.b.r || x.b.n)) + ' &middot; ' + money(x.b.t) + ' <button class="btn sm ghost" data-act="tf-skip" data-on="0" data-id="' + esc(x.b.id) + '" style="min-height:44px">Bring back</button></div>'; }).join("") + '</details>';
     } else if (tab === "rcv") {
-      h += '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:13px;color:#1e3a8a"><b>Only to check.</b> Nothing is posted from here. See for two weeks whether each line is judged right.</div>';
+      h += '<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;font-size:13px;color:#1e3a8a"><b>' + (adm ? 'Tick a payment, then Approve.' : 'The owner approves each payment.') + '</b> ' + (adm ? 'Check the client and the due first. ' : '') + 'Nothing goes into an account by itself.</div>';
       var who = {}, wo = []; R.forEach(function (x) { if ((x.st !== "who" && x.st !== "look") || x.cl) return; var k = dkey(x.r.s); if (!who[k]) { who[k] = { s: x.r.s, n: 0, a: 0, p: x.p }; wo.push(k); } who[k].n++; who[k].a += x.a; });
       var hw = ""; if (wo.length) hw = '<div style="margin-top:12px"><b style="font-size:14px">Whose payment is it?</b> <span style="font-size:12.5px;color:#64748b">Tally has another name than the CRM. Choose the client once; it is remembered.</span><datalist id="tf_cls">' + hisabClientNames().map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join("") + '</datalist>' +
         tbl([["NAME IN TALLY"], ["RECEIPTS", "right"], ["CLIENT IN THE CRM"]], wo.map(function (k, i) { var w = who[k];
@@ -65378,8 +65448,10 @@ function viewCatalogue() {
       var sec = function (st, t, c, bg) { var L = cnt(R, st).filter(function (x) { return st !== "look" || x.cl; }).sort(function (a, b) { return b.d - a.d; }); if (!L.length) return "";
         return '<div style="margin-top:12px"><b style="font-size:14px;color:' + c + '">' + t + ' &middot; ' + L.length + ' &middot; ' + money(sum(L)) + '</b>' + tbl([["DATE"], ["CLIENT"], ["AMOUNT", "right"], ["MODE"], ["IN THE CRM"]], L.map(function (x) {
           var due = ""; if (st === "new") { try { due = money(Math.round(clientDue(x.cl))); } catch (e) { } }
-          return '<tr>' + td(esc(dmy(x.r.d)), "", nb) + td((x.cl && x.cl !== "-" ? '<b>' + esc(x.cl) + '</b>' : '') + (dkey(x.cl) !== dkey(x.r.s) ? '<div style="font-size:12px;color:#64748b">Tally: ' + esc(x.r.s) + '</div>' : '')) + td('<b>' + money(x.a) + '</b>', "right", nb) + td(esc(x.r.r || "")) +
-            td(st === "new" ? pill("not here", "#b91c1c", "#fee2e2") + (due ? '<div style="font-size:12px;color:#475569">he shows ' + due + ' due</div>' : '') : x.p ? esc(dmy(x.p.date)) + ' &middot; ' + money(nAmt(x.p.amount)) + ' &middot; ' + esc(x.p.mode || "") + (x.say ? '<div style="font-size:12px;color:#b45309">' + esc(x.say) + (st === "look" && dkey(x.p.client) !== dkey(x.cl) ? ': ' + esc(x.p.client) : '') + '</div>' : '') : esc(x.say)) + '</tr>'; })) + '</div>'; };
+          return '<tr>' + td((st === "new" && adm ? '<label style="display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" class="tf-pk" data-id="' + esc(x.r.id) + '"' + (on[x.r.id] ? ' checked' : '') + ' style="width:22px;height:22px"/>' + esc(dmy(x.r.d)) + '</label>' : esc(dmy(x.r.d))), "", nb) + td((x.cl && x.cl !== "-" ? '<b>' + esc(x.cl) + '</b>' : '') + (dkey(x.cl) !== dkey(x.r.s) ? '<div style="font-size:12px;color:#64748b">Tally: ' + esc(x.r.s) + '</div>' : '')) + td('<b>' + money(x.a) + '</b>', "right", nb) + td(esc(tfMode(x.r)) + (x.r.r ? '<div style="font-size:12px;color:#64748b">' + esc(x.r.r) + '</div>' : '')) +
+            td(st === "new" ? pill("not here", "#b91c1c", "#fee2e2") + (due ? '<div style="font-size:12px;color:#475569">he shows ' + due + ' due</div>' : '') + (adm ? '<button class="btn sm ghost" data-act="tf-rskip" data-id="' + esc(x.r.id) + '" style="min-height:44px;margin-top:4px">Not needed</button>' : '') : x.p ? esc(dmy(x.p.date)) + ' &middot; ' + money(nAmt(x.p.amount)) + ' &middot; ' + esc(x.p.mode || "") + (x.say ? '<div style="font-size:12px;color:' + (x.say === "approved from Tally" ? '#0f766e' : '#b45309') + '">' + esc(x.say) + (st === "look" && dkey(x.p.client) !== dkey(x.cl) ? ': ' + esc(x.p.client) : '') + '</div>' : '') : esc(x.say) + (adm && x.say === "marked not needed" ? '<div><button class="btn sm ghost" data-act="tf-rskip" data-on="0" data-id="' + esc(x.r.id) + '" style="min-height:44px">Bring back</button></div>' : '')) + '</tr>'; })) + '</div>'; };
+      var on = S.tfPayOn || {}, nT = R.filter(function (x) { return x.st === "new" && on[x.r.id]; });
+      if (adm && cnt(R, "new").length) h += '<div class="acts" style="margin:8px 0 0"><button class="btn sm" data-act="tf-pay" style="min-height:44px"' + (z.saving || !nT.length ? ' disabled' : '') + '>' + (z.saving ? 'Saving…' : nT.length ? 'Approve ' + plural(nT.length, "payment") + ', ' + money(sum(nT)) : 'Tick a payment below to approve it') + '</button></div>';
       h += sec("new", "Received in Tally, not in the CRM", "#b91c1c") + sec("look", "Perhaps already here, look at it", "#b45309") + hw +
         '<details style="margin-top:12px"><summary style="min-height:44px;cursor:pointer;font-size:14px;font-weight:700;color:#0f766e">Already in the CRM (' + cnt(R, "in").length + ') and not client payments (' + cnt(R, "no").length + ')</summary>' + sec("in", "Already in the CRM", "#0f766e") + sec("no", "Not a client&rsquo;s payment", "#64748b") + '</details>';
     } else {
@@ -65391,8 +65463,13 @@ function viewCatalogue() {
     return box(h);
   }
   document.addEventListener("change", function (ev) { var t = ev && ev.target; if (!t || !t.classList || !t.classList.contains("tf-ck")) return; S.tfOff = S.tfOff || {}; S.tfOff[t.getAttribute("data-id")] = !t.checked; keepScroll = true; render(); });
+  document.addEventListener("change", function (ev) { var t = ev && ev.target; if (!t || !t.classList || !t.classList.contains("tf-pk")) return; S.tfPayOn = S.tfPayOn || {}; S.tfPayOn[t.getAttribute("data-id")] = t.checked; keepScroll = true; render(); });
   function tfAct(act, t) {
     if (!tfCan()) return;
+    if (/^tf-(put|pay|pay-go|rskip|skip)$/.test(act) && !roleIs("admin")) { toast("The owner approves what comes from Tally."); return; }   /* 6.9.1243 */
+    if (act === "tf-pay") { tfPaySheet(Object.keys(S.tfPayOn || {}).filter(function (k) { return S.tfPayOn[k]; })); return; }
+    if (act === "tf-pay-go") { tfPayGo(); return; }
+    if (act === "tf-rskip") { auditFact("tally:rskip", t.getAttribute("data-id"), { on: t.getAttribute("data-on") !== "0" }); if (S.tfPayOn) delete S.tfPayOn[t.getAttribute("data-id")]; toast(t.getAttribute("data-on") !== "0" ? "Marked not needed. It is under \u201cnot client payments\u201d." : "Back on the list."); keepScroll = true; render(); return; }
     if (act === "tf-load") { tfLoad(true); keepScroll = true; render(); return; }
     if (act === "tf-tab") { S.tfTab = t.getAttribute("data-v"); keepScroll = true; render(); return; }
     if (act === "tf-put") { tfPut([].map.call(document.querySelectorAll(".tf-ck:checked"), function (e) { return e.getAttribute("data-id"); })); return; }
@@ -65403,6 +65480,71 @@ function viewCatalogue() {
         if (!c) { toast("Pick the client from the list."); return; }
       }
       auditFact("tally:party", s2, { party: s2, client: c }); toast(c === "-" ? s2 + ": not a CRM client." : s2 + " in Tally is " + c + "."); keepScroll = true; render();
+    }
+  }
+  /* ===== 6.9.1243 - BILLS, PARTY BY PARTY =====
+     HIS WORDS: "similar to Biz Analyst, that I use only to view and download bills party-wise ... I do not need any other features". Server V200 gives the list (an executive
+     only his own clients) and Tally's own PDF of a bill, as accounts saved it. */
+  function bvLoad(force) {
+    var z = S.bv || (S.bv = {}); if (z.busy || (!force && z.got && Date.now() - z.got < (z.err ? 60000 : 600000))) return;
+    z.busy = 1; api("tallyBills", force ? { fresh: 1 } : {}, 90000).then(function (r) {
+      z.busy = 0; z.got = Date.now(); if (r && r.ok) { z.err = ""; z.L = r.bills || []; z.at = r.at; z.from = r.from; z.all = r.all; } else z.err = /unknown action/i.test(String((r && r.error) || "")) ? "The server does not have the bills yet." : (r && r.error) || "The server did not answer.";
+      if (S.tab === "bills") { keepScroll = true; renderBg(); }
+    }, function (e) { z.busy = 0; z.got = Date.now(); z.err = "The server did not answer (" + apiWhy(e) + ")."; if (S.tab === "bills") { keepScroll = true; renderBg(); } });
+  }
+  /* the CRM's own name for a Tally party, read off the challans that carry its bills */
+  function bvNames(L) {
+    var by = {}, out = {}; ((S.data && S.data.challans) || []).forEach(function (c) { if (c && String(c.status) !== "Cancelled") String(c.billNo || "").split(/[,|&;]+/).forEach(function (b) { var n = tfNo(b); if (n) (by[n] = by[n] || []).push(c); }); });
+    L.forEach(function (b) { var bd = tfDay(b.d); (by[tfNo(b.n)] || []).forEach(function (c) { var x = tfDay(localDay(c.createdAt)); if (x > bd + 20 || x < bd - 200) return; var n = dupMainName(c.customerName) || c.customerName, k = dkey(b.s); if (dkey(n) === k) return; out[k] = out[k] || []; if (out[k].indexOf(n) < 0) out[k].push(n); }); });
+    return out;
+  }
+  function bvParties(L, q) {
+    var nm = bvNames(L), m = {}, o = [], w = String(q || "").trim().toLowerCase();
+    L.forEach(function (b) { var k = dkey(b.s), g = m[k]; if (!g) { g = m[k] = { k: k, s: b.s, L: [], t: 0, d: "", pdf: 0, crm: nm[k] || [] }; o.push(g); } g.L.push(b); g.t += Number(b.t) || 0; if (b.f) g.pdf++; if (b.d > g.d) { g.d = b.d; g.s = b.s; } });
+    return o.filter(function (g) { return !w || (g.s + " " + g.crm.join(" ")).toLowerCase().indexOf(w) >= 0 || (/\d/.test(w) && g.L.some(function (b) { return String(b.n).toLowerCase().slice(-w.length) === w; })); }).sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : a.s < b.s ? -1 : 1; });
+  }
+  function viewBills() {
+    bvLoad(false); var z = S.bv || {}, L = z.L || [], P = bvParties(L, S.bvQ), open = S.bvOpen || "", cur = open ? bvParties(L, "").filter(function (g) { return g.k === open; })[0] : null;
+    var h = '<div class="card"><div class="acts" style="margin:0;gap:6px;align-items:center;flex-wrap:wrap"><h2 class="grow" style="margin:0">Bills</h2><button class="btn sm ghost" data-act="bv-load" style="min-height:44px"' + (z.busy ? ' disabled' : '') + '>' + (z.busy ? 'Reading\u2026' : 'Look again') + '</button></div>' +
+      (z.err ? '<div style="font-size:13px;color:#b91c1c;font-weight:700">' + esc(z.err) + '</div>' : '') +
+      (z.L ? '<div style="font-size:13px;color:#475569;margin-top:2px">' + (z.all ? 'Every sales bill' : 'Sales bills of your clients') + ' since ' + esc(dmy(z.from)) + '. From Tally, ' + esc(dmy(localDay(z.at))) + ' ' + esc(new Date(z.at).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" })) + '.</div>' : '');
+    if (!z.L) return h + (z.busy ? '<div class="empty">Reading the bills\u2026</div>' : '') + '</div>';
+    var td = function (v, al, x) { return '<td style="padding:7px 8px;border-top:1px solid #e2e8f0;vertical-align:middle;text-align:' + (al || 'left') + (x || '') + '">' + v + '</td>'; }, th = function (v, al) { return '<th style="padding:7px 8px;text-align:' + (al || 'left') + ';font-size:12px;white-space:nowrap">' + v + '</th>'; };
+    var tbl = function (hd, rows) { return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#e2e8f0">' + hd + '</tr></thead><tbody>' + rows.join("") + '</tbody></table></div>'; };
+    if (cur) {
+      var B = cur.L.slice().sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : tfNo(b.n) - tfNo(a.n); });
+      return h + '</div><div class="card"><button class="btn sm ghost" data-act="bv-open" data-k="" style="min-height:44px">&larr; All parties</button><h3 style="margin:8px 0 2px">' + esc(cur.s) + '</h3><div style="font-size:13px;color:#475569;margin-bottom:8px">' + (cur.crm.length ? 'In the CRM: ' + esc(cur.crm.join(", ")) + '<br>' : '') + plural(B.length, "bill") + ' &middot; ' + money(Math.round(cur.t)) + '</div>' +
+        tbl(th("BILL") + th("AMOUNT", "right") + th(""), B.map(function (b) {
+          var bz = z.open === b.id;
+          return '<tr>' + td('<b>' + esc(b.n) + '</b><div style="font-size:12.5px;color:#64748b">' + esc(dmy(b.d)) + '</div>') + td(money(Math.round(b.t)), "right", ";white-space:nowrap") +
+            td(b.f ? (bz ? '<span style="font-size:13px;color:#475569">Opening\u2026</span>' : '<div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="btn sm ghost" data-act="bv-pdf" data-v="view" data-id="' + esc(b.id) + '" style="min-height:44px">View</button><button class="btn sm" data-act="bv-pdf" data-v="save" data-id="' + esc(b.id) + '" style="min-height:44px">Download</button></div>')
+              : '<span style="font-size:12.5px;color:#b45309">PDF not saved yet</span>', "right") + '</tr>'; })) + '</div>';
+    }
+    h += '<input id="bv_q" value="' + esc(S.bvQ || "") + '" placeholder="Party name or bill number" style="width:100%;min-height:46px;font-size:16px;margin-top:8px"/></div>';
+    var no = L.length - L.filter(function (b) { return b.f; }).length;
+    return h + '<div class="card" id="bv_list">' + (z.all && no ? '<div style="font-size:12.5px;color:#92400e;margin-bottom:6px">' + no + ' of ' + L.length + ' bills have no PDF yet. Accounts saves it from Tally into Sales bills on Google Drive, named by the bill number.</div>' : '') +
+      (P.length ? tbl(th("PARTY") + th("BILLS", "right") + th("AMOUNT", "right"), P.slice(0, S.bvAll ? 9999 : 60).map(function (g) {
+        return '<tr data-act="bv-open" data-k="' + esc(g.k) + '" style="cursor:pointer">' + td('<b style="color:#0f766e">' + esc(g.s) + '</b><div style="font-size:12.5px;color:#64748b">' + (g.crm.length ? esc(g.crm.join(", ")) + ' &middot; ' : '') + 'last ' + esc(dmy(g.d)) + '</div>') + td(String(g.L.length), "right") + td(money(Math.round(g.t)), "right", ";white-space:nowrap") + '</tr>'; })) : '<div class="empty">No party found.</div>') +
+      (P.length > 60 && !S.bvAll ? '<div class="acts"><button class="btn sm ghost" data-act="bv-all" style="min-height:44px">Show all ' + P.length + '</button></div>' : '') + '</div>';
+  }
+  document.addEventListener("input", function (ev) { var t = ev && ev.target; if (!t || t.id !== "bv_q") return; S.bvQ = t.value; S.bvAll = 0; var o = el("bv_list"); if (!o) return; var d = document.createElement("div"); d.innerHTML = viewBills(); var n = d.querySelector("#bv_list"); if (n) o.innerHTML = n.innerHTML; });
+  function bvAct(act, t) {
+    var z = S.bv || (S.bv = {});
+    if (act === "bv-load") { bvLoad(true); keepScroll = true; render(); return; }
+    if (act === "bv-all") { S.bvAll = 1; keepScroll = true; render(); return; }
+    if (act === "bv-open") { S.bvOpen = t.getAttribute("data-k") || ""; render(); window.scrollTo(0, 0); return; }
+    if (act === "bv-pdf") {
+      var id = t.getAttribute("data-id"), see = t.getAttribute("data-v") === "view", ph = dlIsPhone(), w = null; if (z.open) return;
+      if (see && !ph) { try { w = window.open("", "_blank"); if (w) w.document.write("<title>Bill</title><p style='font-family:sans-serif'>Opening the bill\u2026</p>"); } catch (e) { w = null; } }   /* opened on the tap itself, or the browser blocks it */
+      z.open = id; keepScroll = true; render();
+      var end = function (m) { z.open = ""; if (m) { toast(m); if (w) try { w.close(); } catch (e) { } } keepScroll = true; render(); };
+      api("tallyBillPdf", { bill: id }, 120000).then(function (r) {
+        if (!r || !r.ok) { end((r && r.error) || "The bill did not come. Try again."); return; }
+        var bin = atob(r.b64), a = new Uint8Array(bin.length), i; for (i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+        var bl = new Blob([a], { type: r.mime || "application/pdf" }), nm = r.name + (/image/.test(r.mime) ? ".jpg" : ".pdf");
+        end(""); if (see && w) { w.location = URL.createObjectURL(bl); return; }
+        if (ph) { if (!see && !dlWeak()) dlBlob(bl, nm); dlPanel(bl, nm, see ? "ready" : undefined); } else dlBlob(bl, nm);
+      }, function (e) { end("The bill did not come (" + apiWhy(e) + "). Try again."); });
     }
   }
   function viewTally() {
@@ -75215,7 +75357,7 @@ function viewCatalogue() {
     ["Attendance", ["attendance"]],   /* 6.9.1150 - its own chip: who did what, day by day (owner and accounts) */
     ["Clients",    ["clients", "clientlist", "leads", "quotes", "visits", "pitch", "winloss", "brandfollow", "crlog", "msgs"]],
     ["Deliveries", ["challans", "register", "returns", "freight", "stock"]],
-    ["HISAB",      ["billing", "profit", "payments", "paylog", "paidout", "statements", "wareminder", "dues", "review", "discounts", "proformas"]],
+    ["HISAB",      ["billing", "bills", "profit", "payments", "paylog", "paidout", "statements", "wareminder", "dues", "review", "discounts", "proformas"]],
     ["Partners",   ["partners", "club", "pevents", "commission"]],
     ["Service",    ["complaints", "service"]],
     ["Products",   ["products", "codes", "catalogs", "pricelist", "catalogue", "brandstory", "tally", "plcheck", "pricerev"]],
@@ -75717,7 +75859,7 @@ function viewCatalogue() {
       return;
     }
     if (S.tab === "myday") S.tab = "dash";   /* 6.9.1019 - the old key, the one screen */
-    var views = { proformas: viewProformas, attendance: viewAttendance, statements: viewStatements, agent: viewAgent, search: viewSearch, dossier: viewDossier, brandboard: viewBrandBoard, partners: viewPartners, leads: viewLeadsHub, brandfollow: viewBrandFollow, brandexec: viewBrandExecs, visits: viewVisits, commission: viewIncentives, complaints: viewComplaints, payments: viewPayments, paidout: viewPaidOut, discounts: viewDiscounts, billing: viewBilling, catalogue: viewCatalogue, catalogs: viewCatalogues, brandstory: viewBrandStories, clients: viewClients, crlog: viewCrLog, quotes: viewQuotesHub, service: viewServiceDesk, spares: viewSpares, dues: viewDues, payroll: viewPayroll, salary: viewSalary, profit: viewProfit, codes: viewCodes, dash: viewDash, sites: viewSites, matrix: viewMatrix, winloss: viewWinLoss, rules: viewRules, customers: viewCustomers, followups: viewFollowups, challans: viewChallans, register: viewRegister, paylog: viewPayLog, freight: viewFreight, returns: viewReturns, deliveries: viewDeliveries, collections: viewCollections, pricing: viewPricing, payrollhub: viewPayrollHub, tools: viewTools, rates: viewRates, pricelist: viewPriceList, report: viewReport, scorecard: viewScorecard, products: viewProducts, pitch: viewPitch, teampins: viewTeamPins, pending: viewPending, health: viewHealth, trouble: viewTrouble, changelog: viewChangeLog, booksweep: viewBookSweep, dups: viewDups, stock: viewStock, tally: viewTally, plcheck: viewPlCheck, pricerev: viewPriceRev, pevents: viewPev, club: viewClub, brief: viewBrief, review: viewReview, myday: viewMyDay, wareminder: viewWaRem, msgs: viewMsgs, clientlist: viewClientList };   /* 6.9.739 - myday */
+    var views = { proformas: viewProformas, bills: viewBills, attendance: viewAttendance, statements: viewStatements, agent: viewAgent, search: viewSearch, dossier: viewDossier, brandboard: viewBrandBoard, partners: viewPartners, leads: viewLeadsHub, brandfollow: viewBrandFollow, brandexec: viewBrandExecs, visits: viewVisits, commission: viewIncentives, complaints: viewComplaints, payments: viewPayments, paidout: viewPaidOut, discounts: viewDiscounts, billing: viewBilling, catalogue: viewCatalogue, catalogs: viewCatalogues, brandstory: viewBrandStories, clients: viewClients, crlog: viewCrLog, quotes: viewQuotesHub, service: viewServiceDesk, spares: viewSpares, dues: viewDues, payroll: viewPayroll, salary: viewSalary, profit: viewProfit, codes: viewCodes, dash: viewDash, sites: viewSites, matrix: viewMatrix, winloss: viewWinLoss, rules: viewRules, customers: viewCustomers, followups: viewFollowups, challans: viewChallans, register: viewRegister, paylog: viewPayLog, freight: viewFreight, returns: viewReturns, deliveries: viewDeliveries, collections: viewCollections, pricing: viewPricing, payrollhub: viewPayrollHub, tools: viewTools, rates: viewRates, pricelist: viewPriceList, report: viewReport, scorecard: viewScorecard, products: viewProducts, pitch: viewPitch, teampins: viewTeamPins, pending: viewPending, health: viewHealth, trouble: viewTrouble, changelog: viewChangeLog, booksweep: viewBookSweep, dups: viewDups, stock: viewStock, tally: viewTally, plcheck: viewPlCheck, pricerev: viewPriceRev, pevents: viewPev, club: viewClub, brief: viewBrief, review: viewReview, myday: viewMyDay, wareminder: viewWaRem, msgs: viewMsgs, clientlist: viewClientList };   /* 6.9.739 - myday */
     var tabs = TAB_TABS;
 
     var h = '<div class="top">' +
@@ -77440,6 +77582,7 @@ function viewCatalogue() {
     }
     /* ---- 6.9.706 - the Tally screen ---- */
     if (act.indexOf("tf-") === 0) { tfAct(act, t); return; }   /* 6.9.1240 */
+    if (act.indexOf("bv-") === 0) { bvAct(act, t); return; }   /* 6.9.1243 */
     if (act === "tl-mon") { S.tlMon = t.getAttribute("data-m") || ""; S.tlOpen = ""; keepScroll = true; render(); return; }
     if (act === "tl-bill") { var _tk = t.getAttribute("data-k") || ""; S.tlOpen = S.tlOpen === _tk ? "" : _tk; keepScroll = true; render(); return; }
     if (act.indexOf("prv-") === 0) { prAct(act, t); return; }   /* 6.9.1226 */
