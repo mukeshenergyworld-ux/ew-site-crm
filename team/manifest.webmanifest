@@ -3,6 +3,14 @@
   "short_name": "EW CRM",
   "description": "Energy World: clients, quotes, sites, hisab, service.",
   "start_url": "./",
+  "id": "/ew-site-crm/team/",
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
