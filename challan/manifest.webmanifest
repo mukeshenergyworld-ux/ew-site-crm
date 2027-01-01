@@ -3,6 +3,14 @@
   "short_name": "EW Challan",
   "description": "Delivery challans and material returns for the godown and the accounts desk.",
   "start_url": "./",
+  "id": "/ew-site-crm/challan/",
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
