@@ -57,6 +57,7 @@ node tools/test/t_tallytwice1246.js || fail=1
 node tools/test/t_tallywarn1247.js || fail=1
 node tools/test/t_quotemove1248.js || fail=1
 node tools/test/t_brandst1249.js || fail=1
+node tools/test/t_crosscall1250.js || fail=1
 node tools/test/t_old_first1207.js || fail=1
 node tools/test/t_stockorder.js || fail=1
 node tools/test/t_quote_sent.js || fail=1
