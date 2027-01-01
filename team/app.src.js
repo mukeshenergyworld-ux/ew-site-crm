@@ -507,7 +507,8 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1247";   /* 6.9.1247 (1 Jan 2027) - HIS WORDS: "apply 2 and 3": the Tally computer looks every 15 minutes (reader 1.2), and the CRM says at once, on every screen of
+  var APP_VERSION = "6.9.1248";   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
+     On the quote review every line has its number and two arrows; the number is also a list, so 5 goes to 2 in one step. The paper follows that order. */ /* before: */   /* 6.9.1247 (1 Jan 2027) - HIS WORDS: "apply 2 and 3": the Tally computer looks every 15 minutes (reader 1.2), and the CRM says at once, on every screen of
      the owner and accounts, when Tally is open on another company, is closed in office hours, or the computer is silent. */ /* before: */   /* 6.9.1246 (31 Dec 2026) - found on the live book before a payment was approved twice: a Tally receipt counted as "not here" although the same client has a payment
      of nearly that amount on another day, or of another amount on the same day (one payment put on two accounts). Those now say Check it, and need "It is separate" first. A payment split over
      several accounts (its MR number) is known as the one receipt it was. */ /* before: */   /* 6.9.1245 (31 Dec 2026) - HIS WORDS: "show me options in hisab under client head that i can link tally billing client name to it, once linked all
@@ -15523,6 +15524,29 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     });
     return out;
   }
+  /* 6.9.1248 - MOVE A LINE. Lines are shown brand by brand, so a place is a place inside its brand. The list itself is put in the order
+     of the screen, so what he sees is what is saved and printed. z.mo says "arranged by hand": without it the PDF keeps its old habit
+     of putting the biggest discount first. */
+  function qzByBrand(z) {
+    var out = [], L = z.items || [], B = qzBrands(z);
+    B.forEach(function (b) { L.forEach(function (i) { if ((i.brand || brandByCode(i.code) || "") === b) out.push(i); }); });
+    L.forEach(function (i) { if (out.indexOf(i) < 0) out.push(i); });
+    return out;
+  }
+  function qzMove(z, it, to) {
+    var L = qzByBrand(z), b = it.brand || brandByCode(it.code) || "", own = L.filter(function (i) { return (i.brand || brandByCode(i.code) || "") === b; }), at = own.indexOf(it);
+    to = Math.max(0, Math.min(own.length - 1, Number(to) || 0));
+    if (at < 0 || at === to) return false;
+    var first = L.indexOf(own[0]);
+    own.splice(at, 1); own.splice(to, 0, it);
+    L.splice.apply(L, [first, own.length].concat(own));
+    z.items = L; z.mo = 1; return true;
+  }
+  document.addEventListener("change", function (ev) {
+    var t = ev && ev.target; if (!t || !t.classList || !t.classList.contains("qz-pos") || !S.qz) return;
+    var it = (S.qz.items || [])[Number(t.getAttribute("data-i"))]; if (!it) return;
+    if (qzMove(S.qz, it, Number(t.value))) { keepScroll = true; render(); }
+  });
   /* effective discount for one line given the quote state */
   function lineDisc(i, z) {
     if (i.disc !== "" && i.disc !== undefined && i.disc !== null) return Number(i.disc) || 0;
@@ -25415,7 +25439,10 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
         (_gi ? '&#9745;' : '&#9744;') + ' GST extra (add 18%)</button>' +
         '<button class="btn sm ghost" data-act="qz-netonly" data-b="' + esc(b) + '" title="On the quote PDF, hide Rate and Disc% for ' + esc(b) + ' - show only Qty, Disc. Rate and Amount" style="min-height:44px;font-size:12px;padding:0 10px;background:#fff">' +
         (_no ? '&#9745;' : '&#9744;') + ' Net rate only on quote</button></div></td></tr>';
-      (z.items || []).filter(function (i) { return (i.brand || brandByCode(i.code)) === b; }).forEach(function (i) {
+      (z.items || []).filter(function (i) { return (i.brand || brandByCode(i.code)) === b; }).forEach(function (i, _ix, _bl) {
+        /* 6.9.1248 - the place: number (a list), up, down */
+        var _zi = z.items.indexOf(i), _ar = function (by, ch, off) { return '<button class="btn sm ghost" data-act="qz-mv" data-i="' + _zi + '" data-by="' + by + '"' + (off ? ' disabled' : '') + ' title="Move this item ' + (by < 0 ? 'up' : 'down') + '" aria-label="Move ' + (by < 0 ? 'up' : 'down') + '" style="min-height:44px;min-width:44px;padding:0;font-size:14px;flex:none' + (off ? ';opacity:.3' : '') + '">' + ch + '</button>'; };
+        var _mv = _bl.length < 2 ? '' : '<select class="qz-pos" data-i="' + _zi + '" title="Put this item at number..." aria-label="Item number" style="flex:none;width:58px;min-height:44px;font:700 14px inherit;font-family:inherit;border:1px solid #cbd5e1;border-radius:6px;background:#fff;padding:0 4px">' + _bl.map(function (x, k) { return '<option value="' + k + '"' + (k === _ix ? ' selected' : '') + '>' + (k + 1) + '</option>'; }).join('') + '</select>' + _ar(-1, '&#9650;', _ix === 0) + _ar(1, '&#9660;', _ix === _bl.length - 1);
         var d = lineDisc(i, z);
         var dr = Math.round(i.price * (1 - d / 100));
         var amt = Math.round(dr * i.qty);   /* v6.9.303 */
@@ -25425,7 +25452,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
           /* 6.9.912 - HIS WORDS (31 Oct): "make this compact single liner ... try to make everything single liner".
              One line per product: name and code, the room, then Room and Option as small buttons on the same line.
              The row is one tap target high (44 px) instead of four lines. */
-          '<td ' + tdL + '><div style="display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px">' +
+          '<td ' + tdL + '><div style="display:flex;align-items:center;gap:8px;white-space:nowrap;min-height:44px">' + _mv +
             '<span style="font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;max-width:340px" title="' + esc(i.desc) + '">' + esc(i.desc) + '</span>' +
             '<span style="font-size:12px;color:#94a3b8">' + esc(i.code) + '</span>' +
             (opt ? '<span class="pill" style="background:#fef3c7;color:#92400e;font-weight:700;font-size:12px">Option</span>' : '') +
@@ -27185,7 +27212,7 @@ function viewCatalogue() {
           qty: i.qty, price: i.price, disc: d,
           net: net, gnet: _gi ? Math.round(net * 1.18) : 0, total: Math.round((_gi ? Math.round(net * 1.18) : net) * i.qty) };   /* v6.9.303 */
       });
-      var ordered = rows.filter(function (r) { return r.disc > 0; }).sort(function (a, b) { return b.disc - a.disc; })
+      var ordered = items.some(function (i) { return Number(i.mo) === 1; }) ? rows.slice() /* 6.9.1248 - his own order */ : rows.filter(function (r) { return r.disc > 0; }).sort(function (a, b) { return b.disc - a.disc; })
         .concat(rows.filter(function (r) { return r.disc <= 0; }));
 
       /* ============ ROOM BY ROOM (v6.9.459) ============
@@ -82084,6 +82111,11 @@ function viewCatalogue() {
     }
     if (act === "qz-gstin") { if (S.qz) { var _gb = t.getAttribute("data-b") || ""; S.qz.gstIn = S.qz.gstIn || {}; S.qz.gstIn[_gb] = !S.qz.gstIn[_gb]; } if (S.qz && S.qz.gstIn[_gb] && gstInBrand(_gb)) toast(GST_TWICE); keepScroll = true; render(); return; }   /* 6.9.1103 */
     if (act === "qz-netonly") { if (S.qz) { var _nb = t.getAttribute("data-b") || ""; S.qz.netOnly = S.qz.netOnly || {}; S.qz.netOnly[_nb] = !S.qz.netOnly[_nb]; } render(); return; }   /* 6.9.1091 */
+    if (act === "qz-mv") {   /* 6.9.1248 */
+      var _mi = S.qz && (S.qz.items || [])[Number(t.getAttribute("data-i"))];
+      if (_mi) { var _mb = _mi.brand || brandByCode(_mi.code) || "", _ml = S.qz.items.filter(function (x) { return (x.brand || brandByCode(x.code) || "") === _mb; }); qzMove(S.qz, _mi, _ml.indexOf(_mi) + Number(t.getAttribute("data-by"))); }
+      keepScroll = true; render(); return;
+    }
     if (act === "qz-opt") {
       var _oc = t.getAttribute("data-code");
       var _oi = (S.qz && S.qz.items || []).filter(function (x) { return x.code === _oc; })[0];
@@ -82541,6 +82573,7 @@ function viewCatalogue() {
         version: _sameDay ? (Number(old.version) || 1) : (Number(old.version) || 1) + 1, quoteNo: old.quoteNo,
         editId: _sameDay ? old.id : "", editNo: _sameDay ? qNo(old) : "", rooms: _ro0.length ? _ro0 : undefined,
         rx: (its[0] && its[0].rx && typeof its[0].rx === "object") ? JSON.parse(JSON.stringify(its[0].rx)) : undefined,   /* 6.9.852 */
+        mo: its.some(function (i) { return Number(i.mo) === 1; }) ? 1 : 0,   /* 6.9.1248 */
         gst: its.some(function (i) { return Number(i.gst) === 1; }),
         noTotal: its.some(function (i) { return Number(i.noTotal) === 1; }),
         netOnly: (function () { var m = {}; its.forEach(function (i) { if (Number(i.netOnly) === 1 && i.brand) m[i.brand] = true; }); return m; })(),   /* 6.9.1091 */
@@ -82576,6 +82609,7 @@ function viewCatalogue() {
            so the PDF, the list and a future revision reprice exactly without a separate
            column. i.disc stays the per-line override; discountPct = blended effective. */
         var savedBrands = qzBrands(z);
+        if (z.mo) z.items = qzByBrand(z);   /* 6.9.1248 */
         var savedItems = (z.items || []).map(function (i) {
           var b = i.brand || brandByCode(i.code) || "";
           var bd = (z.brandDiscs && z.brandDiscs[b] != null) ? Number(z.brandDiscs[b]) || 0 : 0;
@@ -82597,6 +82631,7 @@ function viewCatalogue() {
           }
           return o;
         });
+        if (z.mo && savedItems[0]) savedItems[0].mo = 1;   /* 6.9.1248 - arranged by hand */
         /* 6.9.759 - the order he made the rooms in rides on the first line, so the PDF prints them in that order */
         try {
           var _ro = (z.rooms || []).slice();
