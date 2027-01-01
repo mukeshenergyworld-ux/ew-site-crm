@@ -439,7 +439,14 @@
      the first dated rate he writes takes over cleanly from the row that was there before it. */
   function discRowOn(client, brand, onYmd) {
     var rows = discRowsFor(client, brand);
-    if (!rows.length) return null;
+    /* 1 Jan 2027 - ONE RATE FOR EVERYONE ("tece discount is 25%"): a client with no row of his own for the brand reads the row filed under
+       "#STANDARD#", dated like any other, so nothing delivered before its day moves. His own row, a blank or 0 one too, always wins. It is
+       handed over as a copy with no id, so saving a rate for him makes HIS row and never touches the standard one. */
+    if (!rows.length) {
+      var sb = null, sd = /^\d{4}-\d{2}-\d{2}/.test(String(onYmd || "")) ? String(onYmd).slice(0, 10) : (function (n) { return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); })(new Date());
+      if (client && String(client.name || client).charAt(0) !== "#") (dscIndex()["#standard#||" + dkey(brand)] || []).forEach(function (r) { var f = discFrom(r); if (f && f <= sd && (!sb || f >= discFrom(sb))) sb = r; });
+      return sb ? { id: "", client: String(client.name || client), brand: sb.brand, pct: sb.pct, notes: JSON.stringify({ from: discFrom(sb) }), std: 1 } : null;
+    }
     /* same reason as discFrom: no dstr, and no today() either - the two apps build today's date
        their own way and this block must mean one thing in both. */
     var day = String(onYmd || "").slice(0, 10);
@@ -507,7 +514,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1252";   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
+  var APP_VERSION = "6.9.1253";   /* 6.9.1253 (1 Jan 2027) - a brand can have one standard discount for every client without his own (TECE 25%); a quote is Won when 80% of its items have gone on a challan after it. */ /* before: */   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
      says how many Huliot clients each man called, and what was quoted and sent after the calls. */ /* before: */   /* 6.9.1250 (1 Jan 2027) - HIS WORDS: "apply sugg 1 and 2": quotes of several brands marked Won as a whole, asked brand by brand where no challan shows
      the brand went; and a weekly call list for each executive - clients who buy Huliot and were never quoted TOTO or FIMA. */ /* before: */   /* 6.9.1249 (1 Jan 2027) - HIS WORDS: "ye do all 6" (brand tracking). Brand status on the quote's brand step and in the client's HISAB;
      a challan closes the open quote of that brand by itself (Won with the challan no, older ones Replaced); the old ones wait for his approval. */ /* before: */   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
@@ -24357,10 +24364,22 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     return save("audit", { id: "QB-" + (x.ch ? "A-" + q.id + "-" + dkey(b).replace(/\W+/g, "") + "-" + x.ch + "-" + st : Date.now() + "-" + Math.floor(Math.random() * 1e6)), createdAt: now, actor: S.user || "", action: "quote:brand",
       target: String(q.quoteNo || q.id || "") + " / " + b, detail: JSON.stringify(Object.assign({ qId: q.id, no: q.quoteNo || "", client: q.client || "", brand: b, state: st, till: "", why: "", by: S.user || "", at: now }, x)) }, true);
   }
+  /* 6.9.1253 - HIS RULE: "make all quote won, if even 80% of items are in challan after making quote". The share of a quote's items (different
+     codes; of one brand, or of the whole quote) that went on this client's challans on or after the quote's day, and before `till`. */
+  var BW_PART = 0.8;
+  function bwCode(c) { return String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+  function bwShare(q, b, till) {
+    var I = bsIx(); if (!I.gd) { I.gd = {}; (S.data.challans || []).forEach(function (c) { if (!c || isCancelled("challans", c.id) || /cancel|reject/i.test(String(c.status || ""))) return; var k = dkey(c.customerName), m = {}; bsJ(c.itemsJson).forEach(function (i) { if (i && i.code && Number(i.qty) !== 0) m[bwCode(i.code)] = 1; }); (I.gd[k] = I.gd[k] || []).push({ d: bsDay(c.createdAt), m: m }); }); }
+    var one = bsSplit(q.brand).length < 2, from = bsDay(q.createdAt), want = {}, n = 0;
+    bsJ(q.items).forEach(function (i) { if (i && i.code && !i.job && !i.optional && (!b || one || dkey(i.brand) === dkey(b))) want[bwCode(i.code)] = 0; });
+    (I.gd[dkey(q.client)] || []).forEach(function (c) { if (c.d >= from && (!till || c.d < till)) Object.keys(c.m).forEach(function (k) { if (k in want) want[k] = 1; }); });
+    var K = Object.keys(want); K.forEach(function (k) { n += want[k]; }); return K.length ? n / K.length : 0;
+  }
+  function bwEnough(q, b, till) { return Math.max(bwShare(q, b, till), bwShare(q, "", till)) >= BW_PART - 1e-9; }
   /* every brand answered: the quote follows. Any Won = Won; all Lost = Lost; only replaced ones = Revised */
   function bwStatus(q) {
     _bsI = null; var bs = bwReal(q); if (!bs.length) return Promise.resolve();
-    var A = bs.map(function (b) { var a = bsAns(q, b); return a ? a.st : ""; }); if (A.some(function (x) { return !x || x === "Later"; })) return Promise.resolve();
+    var A = bs.map(function (b) { var a = bsAns(q, b); return a ? a.st : ""; }); if (A.some(function (x) { return !x || x === "Later"; }) && !(A.indexOf("Won") >= 0 && bwShare(q, "") >= BW_PART - 1e-9)) return Promise.resolve();   /* 6.9.1253 */
     var to = A.indexOf("Won") >= 0 ? "Won" : A.every(function (x) { return x === "Lost"; }) ? "Lost" : "Revised";
     if (q.status === to) return Promise.resolve(); q.status = to; return save("quotes", q, true);
   }
@@ -24376,9 +24395,11 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       Object.keys(by).forEach(function (k) {
         if (!T[k] || !T[k].net) return;
         var L = by[k].sort(function (x, y) { return String(y.q.createdAt).localeCompare(String(x.q.createdAt)); });
+        /* 6.9.1253 - only a quote with 80% of it sent is Won; an older one counts what went before the next quote, so one order quoted three times is won once */
+        L.forEach(function (x, i) { var nx = i ? bsDay(L[i - 1].q.createdAt) : ""; x.ok = bwEnough(x.q, x.b, nx) || (!!nx && bwEnough(x.q, x.b, "") && !L.slice(0, i).some(function (y) { return y.ok; })); });
         T[k].L.forEach(function (c) {
-          var hit = L.filter(function (x) { return !x.done && bsDay(x.q.createdAt) <= bsDay(c.d); });
-          hit.forEach(function (x, i) { x.done = 1; out.push({ q: x.q, b: x.b, st: i ? "Replaced" : "Won", c: c, old: c.d < BW_FROM }); });
+          var hit = L.filter(function (x) { return !x.done && bsDay(x.q.createdAt) <= bsDay(c.d); }), w = -1; hit.some(function (x, i) { if (x.ok) w = i; return w >= 0; }); if (w < 0) return;
+          hit.slice(w).forEach(function (x, i) { x.done = 1; out.push({ q: x.q, b: x.b, st: i ? "Replaced" : "Won", c: c, old: c.d < BW_FROM }); });
         });
       });
     });
@@ -24388,6 +24409,8 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     var qs = []; return L.reduce(function (p, x) { return p.then(function () { if (qs.indexOf(x.q) < 0) qs.push(x.q); return bwSay(x.q, x.b, x.st, { auto: 1, ch: x.c.id, chNo: x.c.no, on: bsDay(x.c.d), was: String(x.q.status || "Draft") }); }); }, Promise.resolve())
       .then(function () { return qs.reduce(function (p, q) { return p.then(function () { return bwStatus(q); }); }, Promise.resolve()); }).then(function () { return qs.length; });
   }
+  /* 6.9.1253 - a quote with a brand already won that has now reached 80% as a whole */
+  function bwFull() { return (S.data.quotes || []).filter(function (q) { return q && !isCancelled("quotes", q.id) && ["Draft", "Sent", "Negotiating"].indexOf(String(q.status || "Draft")) >= 0 && bwReal(q).some(function (b) { var a = bsAns(q, b); return a && a.st === "Won"; }) && bwShare(q, "") >= BW_PART - 1e-9; }); }
   /* the challan was cancelled, or all of it came back: the quote opens again as it was */
   function bwBack() {
     var I = bsIx(), L = []; (S.data.quotes || []).forEach(function (q) { if (!q || isCancelled("quotes", q.id)) return; bwReal(q).forEach(function (b) { var a = I.a[String(q.id) + "|" + dkey(b)]; if (a && a.st !== "Open" && bsVoid(a, q.client, b)) L.push({ q: q, b: b, a: a }); }); });
@@ -24396,12 +24419,12 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
   function bwTick() {
     if (_bwBusy || document.hidden || !S.data || !roleAny(["admin", "accounts"]) || (S.data.audit || []).length < 200 || !(S.data.quotes || []).length || !(S.data.challans || []).length) return;
     var L = bwPlan().filter(function (x) { return !x.old; }).slice(0, 30); _bwBusy = true;
-    Promise.resolve().then(function () { return L.length ? bwWrite(L) : 0; }).then(function () { return bwBack(); }).then(function () { _bwBusy = false; }, function () { _bwBusy = false; });
+    Promise.resolve().then(function () { return L.length ? bwWrite(L) : 0; }).then(function () { return bwFull().slice(0, 30).reduce(function (p, q) { return p.then(function () { return bwStatus(q); }); }, Promise.resolve()); }).then(function () { return bwBack(); }).then(function () { _bwBusy = false; }, function () { _bwBusy = false; });
   }
   function bwCard() {
     if (!roleIs("admin")) return ""; var L = bwPlan().filter(function (x) { return x.old; }); if (!L.length) return "";
     S.bwOff = S.bwOff || {}; var w = L.filter(function (x) { return x.st === "Won"; }).length, td = 'style="padding:6px 8px;border-top:1px solid #e2e8f0;font-size:13px;vertical-align:middle"', th = function (t) { return '<th style="padding:6px 8px;text-align:left;font-size:12px;background:#f1f5f9">' + t + '</th>'; };
-    return '<div class="card" id="bw_card"><div style="font-size:14px;line-height:1.5"><b>' + plural(L.length, "quoted brand") + ' already sent on a challan, the quote is still open.</b> Close them: ' + w + ' Won (with the challan no), ' + (L.length - w) + ' Replaced by a newer quote. Take the tick off any that should stay open.</div>' +
+    return '<div class="card" id="bw_card"><div style="font-size:14px;line-height:1.5"><b>' + plural(L.length, "quoted brand") + ' with 80% or more of the items already sent, the quote is still open.</b> Close them: ' + w + ' Won (with the challan no), ' + (L.length - w) + ' Replaced by a newer quote. Take the tick off any that should stay open.</div>' +
       '<div class="acts" style="margin:8px 0"><button class="btn" data-act="bw-go" style="min-height:44px">Close the ticked ones</button></div>' +
       '<div style="overflow-x:auto;max-height:60vh;overflow-y:auto"><table style="width:100%;border-collapse:collapse"><thead><tr>' + th("") + th("Client") + th("Brand") + th("Quote") + th("Amount") + th("Challan") + th("Will be") + '</tr></thead><tbody>' +
       L.sort(function (a, b) { return alpha(a.q.client, b.q.client) || alpha(a.b, b.b); }).map(function (x) { var k = x.q.id + "|" + x.b; return '<tr><td ' + td + '><input type="checkbox" class="bw-ck" data-k="' + esc(k) + '"' + (S.bwOff[k] ? '' : ' checked') + ' aria-label="Close this one" style="width:24px;height:24px"/></td><td ' + td + '><b>' + esc(x.q.client) + '</b></td><td ' + td + '>' + esc(x.b) + '</td><td ' + td + '>' + esc(qNo(x.q)) + '<div style="font-size:12px;color:#64748b">' + esc(dmy(bsDay(x.q.createdAt))) + '</div></td><td ' + td + '>' + money(bsAmt(x.q, x.b)) + '</td><td ' + td + '>' + esc(x.c.no) + '<div style="font-size:12px;color:#64748b">' + esc(dmy(bsDay(x.c.d))) + '</div></td><td ' + td + '><span class="pill ' + (x.st === "Won" ? "Won" : "") + '">' + x.st + '</span></td></tr>'; }).join("") + '</tbody></table></div></div>';
@@ -43403,7 +43426,7 @@ function viewCatalogue() {
          anywhere is not shown at all. */
       var agg = {};
       (S.data.discounts || []).forEach(function (d) {
-        if (dkey(d.client) === INC_CARD || retiredBrand(d.brand)) return;   /* 6.9.693 - the card has its own place, above; 6.9.935 - Huliot retired */
+        if (String(d.client || "").charAt(0) === "#" || retiredBrand(d.brand)) return;   /* 6.9.693 - the card has its own place, above; 6.9.935 - Huliot retired */
         /* v6.9.207: skip any row that is not the winner for its client+brand, and file it under the
            client's REAL spelling - so "Sandeep Gupta" and "sandeep  gupta" are one card, not two. */
         var win = discPick(discRowsFor(d.client, d.brand));
@@ -56351,14 +56374,14 @@ function viewCatalogue() {
     hisabClientNames().forEach(function (n) { var d = clientLedger(n).due; if (d < -0.5) neg.push({ name: n, due: d }); });
     var cnames = {};
     (S.data.clients || []).forEach(function (c) { cnames[String(c.name || "").trim().toLowerCase()] = 1; });
-    var orphanDisc = (S.data.discounts || []).filter(function (d) { return dkey(d.client) !== INC_CARD && !cnames[String(d.client || "").trim().toLowerCase()]; });   /* 6.9.693 */
+    var orphanDisc = (S.data.discounts || []).filter(function (d) { return String(d.client || "").charAt(0) !== "#" && !cnames[String(d.client || "").trim().toLowerCase()]; });   /* 6.9.693 */
     /* v6.9.207: more than one discount row for the same client+brand. The app now always reads the
        same winner so pricing is already correct, but the extra rows are shown here so they can be
        cleared away - and so it is obvious if the fault ever comes back. */
     var dgrp = {}, dupDisc = [];
     (S.data.discounts || []).forEach(function (d) {
       var k = dkey(d.client) + "||" + dkey(d.brand);
-      if (!k || k === "||" || dkey(d.client) === INC_CARD) return;   /* 6.9.693 - a card version is not a duplicate */
+      if (!k || k === "||" || String(d.client || "").charAt(0) === "#") return;   /* 6.9.693 - a card version is not a duplicate */
       (dgrp[k] = dgrp[k] || []).push(d);
     });
     Object.keys(dgrp).forEach(function (k) {
