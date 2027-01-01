@@ -507,7 +507,8 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1249";   /* 6.9.1249 (1 Jan 2027) - HIS WORDS: "ye do all 6" (brand tracking). Brand status on the quote's brand step and in the client's HISAB;
+  var APP_VERSION = "6.9.1250";   /* 6.9.1250 (1 Jan 2027) - HIS WORDS: "apply sugg 1 and 2": quotes of several brands marked Won as a whole, asked brand by brand where no challan shows
+     the brand went; and a weekly call list for each executive - clients who buy Huliot and were never quoted TOTO or FIMA. */ /* before: */   /* 6.9.1249 (1 Jan 2027) - HIS WORDS: "ye do all 6" (brand tracking). Brand status on the quote's brand step and in the client's HISAB;
      a challan closes the open quote of that brand by itself (Won with the challan no, older ones Replaced); the old ones wait for his approval. */ /* before: */   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
      On the quote review every line has its number and two arrows; the number is also a list, so 5 goes to 2 in one step. The paper follows that order. */ /* before: */   /* 6.9.1247 (1 Jan 2027) - HIS WORDS: "apply 2 and 3": the Tally computer looks every 15 minutes (reader 1.2), and the CRM says at once, on every screen of
      the owner and accounts, when Tally is open on another company, is closed in office hours, or the computer is silent. */ /* before: */   /* 6.9.1246 (31 Dec 2026) - found on the live book before a payment was approved twice: a Tally receipt counted as "not here" although the same client has a payment
@@ -24390,6 +24391,81 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       bwWrite(L).then(function (n) { _bwBusy = false; toast(plural(L.length, "brand") + " on " + plural(n, "quote") + " closed."); keepScroll = true; render(); }, function (e) { _bwBusy = false; toast("Not all were saved: " + apiWhy(e)); render(); });
     });
   }
+  /* a table that folds on a phone: one row a man, his cells under each other */
+  function xcTable(cols, rows) {
+    if (window.innerWidth >= 700) return pevTable(cols, rows);
+    return '<div style="border:1px solid #e2e8f0;border-radius:10px;margin-top:8px;overflow:hidden">' + rows.map(function (r, i) { return '<div style="padding:8px 10px;font-size:13px;' + (i ? 'border-top:1px solid #e2e8f0;' : '') + 'background:' + (i % 2 ? '#f8fafc' : '#fff') + '">' + r.map(function (v, j) { return '<div style="display:flex;gap:8px;align-items:center;padding:2px 0">' + (j ? '<span style="flex:0 0 84px;font-size:12px;color:#64748b">' + cols[j][0].replace(/:.*/, "") + '</span>' : '') + '<div style="flex:1;min-width:0' + (j ? '' : ';font-size:14px') + '">' + v + '</div></div>'; }).join("") + '</div>'; }).join("") + '</div>';
+  }
+  /* ===== 6.9.1250 - WON AS A WHOLE, BUT DID EVERY BRAND GO? ===== a quote of several brands marked Won, where a brand has no challan and no answer of its own */
+  function bwAskRows() {
+    var out = []; (S.data.quotes || []).forEach(function (q) { if (!q || q.status !== "Won" || isCancelled("quotes", q.id)) return; var bs = bwReal(q); if (bs.length < 2) return;
+      var gone = [], ask = []; bs.forEach(function (b) { var t = bsTaken(q.client)[dkey(b)]; if (t && t.net) gone.push(b); else if (!bsAns(q, b)) ask.push(b); }); if (ask.length) out.push({ q: q, gone: gone, ask: ask }); });
+    return out;
+  }
+  function bwAskCard() {
+    if (!roleIs("admin")) return ""; var L = bwAskRows(); if (!L.length) return "";
+    return '<div class="card" id="bw_ask"><div style="font-size:14px;line-height:1.5"><b>' + plural(L.length, "quote") + ' marked Won as a whole, but some brands on ' + (L.length === 1 ? 'it' : 'them') + ' never went on a challan.</b> Today they all count as sold. Say what happened to each brand.</div>' +
+      xcTable([["Client"], ["Quote"], ["Sent on challan"], ["No challan: what happened?"]], L.map(function (x) {
+        return ['<b>' + esc(x.q.client) + '</b>', esc(qNo(x.q)) + '<div style="font-size:12px;color:#64748b">' + esc(dmy(bsDay(x.q.createdAt))) + '</div>', x.gone.length ? esc(x.gone.join(", ")) : '<span style="color:#b91c1c">none</span>',
+          x.ask.map(function (b) { var B = function (st, t, g) { return '<button class="btn sm' + (g ? ' ghost' : '') + '" data-act="bw-ask" data-id="' + esc(x.q.id) + '" data-b="' + esc(b) + '" data-s="' + st + '" style="min-height:44px;font-size:13px">' + t + '</button>'; };
+            return '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 0"><span style="flex:1 1 130px"><b>' + esc(b) + '</b> <span style="color:#64748b">' + money(bsAmt(x.q, b)) + '</span></span>' + B("Won", "Sold") + B("Later", "Still open", 1) + B("Lost", "Lost", 1) + '</div>'; }).join("")];
+      })) + '</div>';
+  }
+  /* ===== 6.9.1250 - THE WEEKLY CALL LIST: buys Huliot, never quoted TOTO or FIMA ===== his rule of 6.9.800: a Huliot client is the one to bring to the
+     showroom for TOTO and FIMA. Ten for each executive from Monday, the newest Huliot supply first (his bathrooms come next). What he said is kept as
+     cross:call {say}; he leaves the list for four weeks, and "later" / "showroom" / "interested" become a follow-up on the executive's own day. */
+  var XC_N = 10, XC_REST = 28, XC_SAY = { yes: "Interested", show: "Will come to the showroom", later: "Call later", miss: "Did not pick up", no: "Not needed" };
+  function xcMon() { var d = new Date(), k = (d.getDay() + 6) % 7; return addDays(today(), -k); }
+  function xcCalls() { var m = {}; (S.data.audit || []).forEach(function (r) { if (!r || r.action !== "cross:call") return; var k = dkey(r.target), w = String(r.createdAt || ""), d = {}; try { d = JSON.parse(r.detail || "{}") || {}; } catch (e) { } if (!m[k] || w >= m[k].at) m[k] = { at: w, say: String(d.say || ""), by: r.actor || "" }; }); return m; }
+  function xcAll() {
+    var C = xcCalls(), out = [];
+    (S.data.clients || []).forEach(function (c) {
+      if (!c || !c.name || isCancelled("clients", c.id) || (!seesAllClients() && !isMineClient(c.name))) return;
+      var T = bsTaken(c.name), last = "", n = 0; Object.keys(T).forEach(function (k) { if (T[k].net && bsGroupOf(T[k].b) === "Huliot") { n += T[k].L.length; var d = T[k].L[T[k].L.length - 1].d; if (d > last) last = d; } });
+      if (!n) return; var need = bsClient(c.name).none.map(function (z) { return z.g; }).filter(function (g) { return g === "TOTO" || g === "FIMA"; }), call = C[dkey(c.name)] || null, done = !!(call && bsDay(call.at) >= xcMon());
+      if (!need.length && !done) return;
+      out.push({ c: c, ex: String(c.ownedBy || c.createdBy || "No executive"), need: need, last: last, call: call, done: done, rest: !!(call && !done && call.say !== "miss" && bsAge(call.at) < XC_REST) });
+    });
+    return out.sort(function (a, b) { return String(b.last).localeCompare(String(a.last)) || alpha(a.c.name, b.c.name); });
+  }
+  function xcWeek() {   /* {name: {done, todo, all}} */
+    var by = {}; xcAll().forEach(function (r) { var e = by[r.ex] = by[r.ex] || { done: [], todo: [], all: 0 }; if (r.need.length) e.all++; if (r.done) e.done.push(r); else if (!r.rest) e.todo.push(r); });
+    Object.keys(by).forEach(function (k) { by[k].todo = by[k].todo.slice(0, Math.max(0, XC_N - by[k].done.length)); }); return by;
+  }
+  function xcLeft() { var W = xcWeek(); return Object.keys(W).reduce(function (a, k) { return a + W[k].todo.length; }, 0); }
+  function xcCard() {
+    if (!roleAny(["admin", "accounts", "sales"])) return ""; var W = xcWeek(), E = Object.keys(W).sort(alpha); if (!E.length || !E.some(function (k) { return W[k].todo.length || W[k].done.length; })) return "";
+    var f = E.indexOf(S.xcEx) >= 0 ? S.xcEx : "", L = []; E.forEach(function (k) { if (f && f !== k) return; L = L.concat(W[k].todo, W[k].done); });
+    var chip = function (k, t) { return '<button class="chip' + (f === k ? ' on' : '') + '" data-act="xc-ex" data-k="' + esc(k) + '" style="min-height:44px">' + t + '</button>'; };
+    return '<div class="card" id="xc_card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div style="flex:1 1 260px;font-size:14px;line-height:1.5"><b>They buy Huliot, and were never quoted TOTO or FIMA.</b> Up to ' + XC_N + ' for each executive this week (from ' + esc(dmy(xcMon())) + '), newest Huliot supply first.</div><button class="btn sm ghost" data-act="xc-xls" style="min-height:44px">Excel</button></div>' +
+      (E.length > 1 ? '<div class="chips">' + chip("", "All") + E.map(function (k) { return chip(k, esc(k) + ' <b>' + W[k].todo.length + '</b>'); }).join("") + '</div>' : '') +
+      xcTable([["Client"]].concat(E.length > 1 && !f ? [["Executive"]] : []).concat([["Last Huliot"], ["Quote him"], ["Call"]]), L.map(function (r) {
+        var m = phDigits(r.c.mobile).slice(-10), n = esc(r.c.name);
+        var row = ['<b>' + n + '</b>' + (r.c.area || r.c.location ? '<div style="font-size:12px;color:#64748b">' + esc(r.c.area || r.c.location) + '</div>' : '')];
+        if (E.length > 1 && !f) row.push(esc(r.ex));
+        row.push(esc(dmy(bsDay(r.last))), '<div style="display:flex;gap:6px;flex-wrap:wrap">' + r.need.map(function (g) { return '<button class="btn sm ghost" data-act="board-quote" data-n="' + n + '" data-brand="' + g + '" style="min-height:44px">' + g + '</button>'; }).join("") + '</div>',
+          r.done ? '<span class="pill Won">' + esc(XC_SAY[r.call.say] || "Called") + '</span> <span style="font-size:12px;color:#64748b">' + esc(bsDm(r.call.at)) + '</span>' :
+          '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (m.length === 10 ? '<a class="btn sm" href="tel:' + m + '" style="min-height:44px;display:inline-flex;align-items:center">Call</a>' : '<span style="color:#b91c1c;font-size:12px">no mobile</span>') + '<button class="btn sm ghost" data-act="xc-say" data-n="' + n + '" style="min-height:44px">What he said</button></div>');
+        return row;
+      })) + '<div style="font-size:12px;color:#64748b;margin-top:6px">' + E.reduce(function (a, k) { return a + W[k].all; }, 0) + ' such clients in all. A client called leaves the list for four weeks.</div></div>';
+  }
+  function xcSay(n) {
+    var r = xcAll().filter(function (x) { return dkey(x.c.name) === dkey(n); })[0]; if (!r) return;
+    chooseSheet({ title: esc(n), sub: "What did he say about " + r.need.join(" and ") + "?", choices: [{ v: "yes", label: XC_SAY.yes, note: "Follow-up in 3 days" }, { v: "show", label: XC_SAY.show, note: "Follow-up in 7 days" }, { v: "later", label: XC_SAY.later, note: "Follow-up in 14 days" }, { v: "miss", label: XC_SAY.miss, note: "Comes again next week" }, { v: "no", label: XC_SAY.no, note: "Asks the reason; he leaves the list" }] }).then(function (v) {
+      if (!v) return;
+      var fact = function () { return save("audit", { id: "", createdAt: new Date().toISOString(), actor: S.user, action: "cross:call", target: r.c.name, detail: JSON.stringify({ say: v, need: r.need }), ip: "" }, true); };
+      if (v === "no") { promptSheet({ title: "Why does " + esc(n) + " not need " + r.need.join(" / ") + "?", placeholder: "already has it \u00b7 took another brand", ok: "Save" }).then(function (why) { if (why === null) return; r.need.forEach(function (g) { saveBrandStatus(r.c.name, resolveOne(g), "", { status: "Not required", note: why }); }); fact(); toast("Saved."); render(); }); return; }
+      var dd = { yes: 3, show: 7, later: 14 }[v]; fact();
+      if (dd) save("followups", { id: "", createdBy: r.c.ownedBy || S.user, customerId: r.c.id || "", customerName: r.c.name, dueDate: addDays(today(), dd), note: r.need.join(" / ") + ": " + XC_SAY[v].toLowerCase(), status: "Open" }, true);
+      toast(dd ? "Saved. Follow-up on " + dmy(addDays(today(), dd)) + "." : "Saved."); keepScroll = true; render();
+    });
+  }
+  function resolveOne(g) { return groupMembers(g.toUpperCase())[0] || g; }
+  function xcXls() {
+    var W = xcWeek(), out = [["Executive", "Client", "Mobile", "Area", "Last Huliot", "Quote him", "Plumber", "Architect", "Result"].map(function (t) { return { v: t, s: XL.BOLD }; })];
+    Object.keys(W).sort(alpha).forEach(function (k) { if (S.xcEx && W[S.xcEx] && k !== S.xcEx) return; W[k].todo.concat(W[k].done).forEach(function (r) { out.push([k, r.c.name, String(r.c.mobile || ""), String(r.c.area || r.c.location || ""), dmy(bsDay(r.last)), r.need.join(", "), String(r.c.plumber || ""), String(r.c.architect || ""), r.done ? XC_SAY[r.call.say] || "Called" : ""]); }); });
+    dlXlsx("Huliot_clients_to_call_" + xcMon() + ".xlsx", "Call list", out, [16, 30, 13, 20, 12, 14, 18, 18, 24]);
+  }
   /* the Brands card at the side of the account on a wide screen, folded above it on a phone. Never on the client view. */
   function bsBeside(cl, acct) {
     if (S.cview || (typeof _mcDrawing !== "undefined" && _mcDrawing)) return acct;
@@ -30439,7 +30515,7 @@ function viewCatalogue() {
       if (!c || !c.name || isCancelled("clients", c.id)) return;
       if (!seesAllClients() && clientOwner(c.name) !== dkey(S.user)) return;
       var v = sv[dkey(c.name)] || null;
-      var hu = clientBrandState(c.name, "Huliot") === "won", to = clientBrandState(c.name, "TOTO") === "won", fi = clientBrandState(c.name, "FIMA") === "won";
+      var hu = clientGroupState(c.name, "HULIOT") === "won", to = clientBrandState(c.name, "TOTO") === "won", fi = clientBrandState(c.name, "FIMA") === "won";
       var due = !v && hu && !(to && fi);
       if (f === "due" && !due) return; if (f === "came" && !v) return;
       if (f === "all" && !v && !hu) return;
@@ -30447,7 +30523,7 @@ function viewCatalogue() {
     });
     rows.sort(function (a, b) { return (b.v ? b.v.at : "").localeCompare(a.v ? a.v.at : "") || alpha(a.c.name, b.c.name); });
     var nDue = 0, nCame = Object.keys(sv).length;
-    (S.data.clients || []).forEach(function (c) { if (c && c.name && !sv[dkey(c.name)] && (seesAllClients() || clientOwner(c.name) === dkey(S.user)) && clientBrandState(c.name, "Huliot") === "won" && !(clientBrandState(c.name, "TOTO") === "won" && clientBrandState(c.name, "FIMA") === "won")) nDue++; });
+    (S.data.clients || []).forEach(function (c) { if (c && c.name && !sv[dkey(c.name)] && (seesAllClients() || clientOwner(c.name) === dkey(S.user)) && clientGroupState(c.name, "HULIOT") === "won" && !(clientBrandState(c.name, "TOTO") === "won" && clientBrandState(c.name, "FIMA") === "won")) nDue++; });
     var chip = function (k, l) { return '<button class="chip' + (f === k ? ' on' : '') + '" data-act="sr-f" data-k="' + k + '" style="min-height:44px">' + l + '</button>'; };
     var tick = function (x) { return x ? '<span style="color:#047857;font-weight:700">won</span>' : '<span style="color:#94a3b8">&mdash;</span>'; };
     var h = '<div class="card" style="padding:10px 12px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0;font-size:15px;flex:1">Showroom log</h3>' +
@@ -76334,6 +76410,8 @@ function viewCatalogue() {
     var _alTop = [], _alT = function (k, tone, label, fn) { try { var x = fn(); if (x) _alTop.push({ k: k, tone: tone, label: label, html: x }); } catch (eT) { } };   /* 6.9.1150 */
     _alT("svccash", "yellow", "Service cash" + (function () { try { var n = svcGiven().filter(function (r) { return r.st === "given" && dkey(r.eng) !== dkey(S.user); }).length; return n ? " \u00b7 " + n : ""; } catch (e) { return ""; } })(), svcWaitCard);   /* 6.9.1183 */
     if (tfCan()) { try { if (/^(dash|tally|stock)$/.test(S.tab)) tfLoad(false); var _tb = tfBar(); if (_tb) _alT("tally", _tb.tone, _tb.label, function () { return _tb.html; }); } catch (eTb) { } }   /* 6.9.1242 - in place of the upload reminders */
+    if (/^(dash|myday|brandfollow)$/.test(S.tab)) _alT("xcall", "yellow", "Huliot clients to call" + (function () { try { var n = xcLeft(); return n ? " \u00b7 " + n : " \u00b7 all done"; } catch (e) { return ""; } })(), xcCard);   /* 6.9.1250 */
+    if (/^(dash|quotes|winloss)$/.test(S.tab) && roleIs("admin")) _alT("bwask", "yellow", "Won quotes to check" + (function () { try { var n = bwAskRows().length; return n ? " \u00b7 " + n : ""; } catch (e) { return ""; } })(), bwAskCard);
     if (/^(dash|quotes|winloss)$/.test(S.tab) && roleIs("admin")) _alT("bwold", "yellow", "Sent, quote still open" + (function () { try { var n = bwPlan().filter(function (x) { return x.old; }).length; return n ? " \u00b7 " + n : ""; } catch (e) { return ""; } })(), bwCard);   /* 6.9.1249 */
     if (S.tab === "dash") _alT("fixlist", "black", "Missing on clients" + (function () { try { var x = fixRows(); return " \u00b7 " + (x.mob.length + x.pap.length); } catch (e) { return ""; } })(), fixCard);
     if (S.tab === "dash" && canBill()) _alT("billask", "yellow", "Sent for billing", billAskDayCard);
@@ -82323,6 +82401,15 @@ function viewCatalogue() {
     }
     if (act === "bs-quote") { S.cview = ""; S.q = ""; S.tab = "quotes"; S.qCard = t.getAttribute("data-id") || ""; S.modal = null; render(); window.scrollTo(0, 0); return; }
     if (act === "bw-go") { bwApprove(); return; }
+    if (act === "bw-ask") {   /* 6.9.1250 */
+      if (!roleIs("admin")) return; var _aq = (S.data.quotes || []).filter(function (q) { return String(q.id) === id; })[0], _ab = t.getAttribute("data-b"), _as = t.getAttribute("data-s"); if (!_aq) return;
+      var _ago = function (why) { bwSay(_aq, _ab, _as, { why: why || "", till: _as === "Later" ? addDays(today(), 60) : "" }); bwStatus(_aq); toast(_ab + ": " + (_as === "Won" ? "sold." : _as === "Lost" ? "lost." : "still open, it is followed again.")); keepScroll = true; render(); };
+      if (_as !== "Lost") { _ago(""); return; }
+      promptSheet({ title: "Why did we lose " + esc(_ab) + " at " + esc(_aq.client) + "?", placeholder: "price \u00b7 took another brand", ok: "Mark Lost" }).then(function (why) { if (why !== null) _ago(why); }); return;
+    }
+    if (act === "xc-ex") { S.xcEx = t.getAttribute("data-k") || ""; keepScroll = true; render(); return; }
+    if (act === "xc-say") { xcSay(t.getAttribute("data-n")); return; }
+    if (act === "xc-xls") { xcXls(); return; }
     if (act === "qz-opt") {
       var _oc = t.getAttribute("data-code");
       var _oi = (S.qz && S.qz.items || []).filter(function (x) { return x.code === _oc; })[0];
