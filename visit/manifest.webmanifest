@@ -3,6 +3,14 @@
   "short_name": "Visit & Quote",
   "description": "Sales executives - mark visits, log site visits and make quotes in the field",
   "start_url": "./",
+  "id": "/ew-site-crm/visit/",
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
