@@ -514,7 +514,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1253";   /* 6.9.1253 (1 Jan 2027) - a brand can have one standard discount for every client without his own (TECE 25%); a quote is Won when 80% of its items have gone on a challan after it. */ /* before: */   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
+  var APP_VERSION = "6.9.1254";   /* 6.9.1254 (1 Jan 2027) - a payment goes at once and by itself, a second note of it goes with it, and a payment that did not arrive is put in the book by any office device (same id, never twice). */ /* before: */   /* 6.9.1253 (1 Jan 2027) - a brand can have one standard discount for every client without his own (TECE 25%); a quote is Won when 80% of its items have gone on a challan after it. */ /* before: */   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
      says how many Huliot clients each man called, and what was quoted and sent after the calls. */ /* before: */   /* 6.9.1250 (1 Jan 2027) - HIS WORDS: "apply sugg 1 and 2": quotes of several brands marked Won as a whole, asked brand by brand where no challan shows
      the brand went; and a weekly call list for each executive - clients who buy Huliot and were never quoted TOTO or FIMA. */ /* before: */   /* 6.9.1249 (1 Jan 2027) - HIS WORDS: "ye do all 6" (brand tracking). Brand status on the quote's brand step and in the client's HISAB;
      a challan closes the open quote of that brand by itself (Won with the challan no, older ones Replaced); the old ones wait for his approval. */ /* before: */   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
@@ -1578,7 +1578,7 @@
      start while small calls are in flight (up to 20 s), because they are seconds and it is
      minutes. A call that is waiting has not started its clock. */
   var _wireBig = null, _wireSmall = 0, _wireQ = [];
-  var WIRE_FREE = { search: 1, teamStamp: 1 };   /* v6.9.587 */
+  var WIRE_FREE = { search: 1, teamStamp: 1, "teamSave:pay": 1 };   /* v6.9.587 */
   /* v6.9.563 - only a WHOLE document in one POST owns the line. A 64 KB part is no bigger than a
      save and goes beside the small calls; the closing pdfHost of a document sent in parts
      carries no document and is small too (api() passes it as "pdfHost:parts"). */
@@ -2050,7 +2050,7 @@
     return next(null);
   }
   function apiRaw(action, extra, ms) {
-    if (BATCH_ACTS[action] && !_multiOff && !(extra && extra._solo)) return batchPush(action, extra, ms);   /* v6.9.570 */
+    if (BATCH_ACTS[action] && !_multiOff && !(extra && (extra._solo || extra.tab === "payments"))) return batchPush(action, extra, ms);   /* v6.9.570 */
     if (extra && extra._solo) { extra = Object.assign({}, extra); delete extra._solo; }
     if (action === "pdfHost" && extra && extra.pdfBase64 && !extra._whole && String(extra.pdfBase64).length > DOC_PART_MIN) return docParts(extra);   /* V132 - in parts */
     if (extra && extra._whole) { extra = Object.assign({}, extra); delete extra._whole; }
@@ -2075,7 +2075,8 @@
       body: JSON.stringify(body)
     };
     if (ctl) opt.signal = ctl.signal;
-    var _wa = (action === "pdfHost" && !(extra && extra.pdfBase64)) ? "pdfHost:parts"
+    var _money = action === "teamSave" && extra && extra.tab === "payments"; if (_money) opt.keepalive = true;   /* 6.9.1254 - the browser finishes sending it even if the app is closed */
+    var _wa = _money ? "teamSave:pay" : (action === "pdfHost" && !(extra && extra.pdfBase64)) ? "pdfHost:parts"
       : ((action === "pdfHost" && _upKb < 200) ? "pdfHost:small" : action);   /* v6.9.563; v6.9.587 - a photo does not own the line */
     var done = function () { if (timer) { clearTimeout(timer); timer = null; } if (_upOn) upEnd(); wireEnd(_wa); };
     return wireTurn(_wa).then(function () { wireStart(_wa); _t0 = Date.now(); _upOn = _upKb ? upStart(action, _upKb) : false; return new Promise(function (res, rej) {
@@ -2307,7 +2308,7 @@
           if (r && r.ok) {
             var arr = S.data[e.tab] || []; for (var j = 0; j < arr.length; j++) { if (arr[j] && natEq(arr[j], e.row)) { Object.assign(arr[j], r.row); break; } }
             pendDrop(e.pk); okCount++;
-          } else { pendMark(e.pk, (r && r.error) || "server refused"); authRefusedSave(r && r.error); }
+          } else if (psTwin(r, e, pendDrop)) { bustCaches(); } else { pendMark(e.pk, (r && r.error) || "server refused"); authRefusedSave(r && r.error); }
         }).catch(function (err) {
           pendMark(e.pk, (err && err.message) ? String(err.message).slice(0, 120) : "no answer from the server");
         });
@@ -2344,7 +2345,7 @@
         if (r && r.ok) {
           var arr = S.data[e.tab] || []; for (var j = 0; j < arr.length; j++) { if (arr[j] && natEq(arr[j], e.row)) { Object.assign(arr[j], r.row); break; } }
           pendDrop(e.pk); okCount++;          /* list shifted left — same index now holds the next record */
-        } else { pendMark(e.pk, (r && r.error) || "server refused"); authRefusedSave(r && r.error); i++; }
+        } else if (psTwin(r, e, pendDrop)) { bustCaches(); } else { pendMark(e.pk, (r && r.error) || "server refused"); authRefusedSave(r && r.error); i++; }
         step();
       }).catch(function (err) {
         /* v6.9.261 - it used to write the words "network error" whatever had happened, so
@@ -2457,7 +2458,7 @@
       '<button id="ew_backup_btn" style="background:#fde68a;color:#7c2d12;border:0;border-radius:6px;padding:8px 11px;min-height:36px;font-weight:700;cursor:pointer">Save a copy</button>' +
       '<button id="ew_banner_tg" style="background:transparent;color:#fff;border:1px solid #fca5a5;border-radius:6px;padding:8px 11px;min-height:36px;font-weight:700;cursor:pointer">Hide</button>')
       :
-      ('<span id="ew_banner_tg" style="cursor:pointer;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">⚠ ' + plural(n, "item") + ' waiting to upload · ' + esc(ageTxt || "today") + ' · <u>details</u></span>' +
+      ('<span id="ew_banner_tg" style="cursor:pointer;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">⚠ ' + (function () { var m = l0.filter(function (e) { return e && e.tab === "payments"; }); return m.length ? "<b>" + money(m.reduce(function (a, e) { return a + payAmt(e.row); }, 0)) + " payment is NOT in the book yet</b> \u00b7 keep this open \u00b7 " : ""; })() + plural(n, "item") + ' waiting to upload · ' + esc(ageTxt || "today") + ' · <u>details</u></span>' +
        '<button id="ew_retry_btn" style="background:#fff;color:#b91c1c;border:0;border-radius:6px;padding:6px 10px;min-height:32px;font-weight:700;cursor:pointer">Retry</button>');
     var tg = document.getElementById("ew_banner_tg");
     if (tg) tg.onclick = function () { S.bannerOpen = !S.bannerOpen; syncBanner(); };
@@ -3256,6 +3257,7 @@
     S.pending = (S.pending || 0) + 1;
     var pk = "pk" + (++_pkSeq) + "_" + (row.id || row._lid || "x");
     pendPut(pk, tab, fullRow, _chg);  // journal the FULL row so an offline retry is safe too
+    if (tab === "payments" && _chgNew) { try { psNote(fullRow); } catch (ePs) { } }   /* 6.9.1254 */
     _inFlight[pk] = Date.now();   /* 6.9.669 - the tick leaves it alone while this request is open */
     /* A "quiet" save (used by the discount / incentive editor) skips the repaint so the field being
        typed in is never torn down mid-edit and focus can never jump to the search box. The row is
@@ -3274,6 +3276,7 @@
     return _rGo.then(function (r) {
       var _rNew = _rowQ[_rk] === _rMe; if (_rNew) delete _rowQ[_rk];
       if (!r || !r.ok) {
+        if (psTwin(r, { pk: pk, tab: tab, row: fullRow }, pendDrop)) { done(); bustCaches(); renderBg(); return row; }   /* 6.9.1254 */
         done(); pendMark(pk, (r && r.error) || "server refused it");
         toast("Not synced yet - kept safe on this device, will retry.");
         if (!quiet) renderBg(); else syncBanner();
@@ -15820,6 +15823,72 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       O.map(function (k) { if (!by[k].length || (f && f !== k)) return ""; return '<div style="margin:12px 0 4px;font-size:13px;font-weight:700;color:' + ink[k][1] + ';background:' + ink[k][0] + ';border-left:4px solid ' + ink[k][2] + ';border-radius:6px;padding:6px 8px">' + L[k] + '</div><div class="chips">' + by[k].map(function (o) { return chip(o.b, bsNote(o), o); }).join("") + '</div>'; }).join("");
   }
   /* ==EWBRANDST:END== */
+  var PS_APP = "CRM";
+  function psPend() { return pendLoad(); }
+  function psPut(row) { return save("payments", Object.assign({}, row), true).then(function (r) { renderBg(); return !!r; }); }
+  /* ==EWPAYSAFE:START== A PAYMENT CAN NOT BE LOST (1 Jan 2027). HIS WORDS: "how to make sure that such payment issue not happen again ... it can
+     lead to dispute with client". MEASURED that evening: a payment was typed, the device counted it (the health colour even changed), but the
+     payment itself never reached the server, and no other device could know it existed. It was kept only on the device where it was typed.
+     So now, word for word in the CRM and the Payment app:
+       1. the payment goes at once, by itself - not behind a document upload, and the browser finishes sending it even when the app is closed;
+       2. a second, separate note of it ("pay:note", the whole payment inside) goes at the same moment;
+       3. leaving the app sends whatever is still waiting once more;
+       4. any office device that sees a note without its payment for 3 minutes puts the payment in the book, under the SAME id - so when the first
+          device sends it later it is the same row and can never count twice. A payment set aside on purpose is left alone. */
+  var PS_WAIT = 180000, PS_DAYS = 10, _psBusy = 0, _psSent = {};
+  function psFire(extra) {
+    try {
+      var b = Object.assign({ user: S.user, pin: S.pin }, extra); if (S.tok) b.tok = S.tok; try { b.app = PS_APP + " " + APP_VERSION; } catch (e) { }
+      var s = JSON.stringify(b);
+      return fetch(GAS, { method: "POST", keepalive: s.length < 60000, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: s }).then(function (r) { return r.json(); }).then(function (j) { return !!(j && j.ok); }).catch(function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function psRow(row) { var o = {}; Object.keys(row || {}).forEach(function (k) { if (k.charAt(0) !== "_") o[k] = row[k]; }); return o; }
+  function psNote(row) {
+    if (!row || !row.id || !S.user || _psSent[row.id]) return;
+    _psSent[row.id] = 1; var at = new Date().toISOString();
+    var a = { id: "PN-" + row.id, createdAt: at, actor: S.user, action: "pay:note", target: String(row.client || ""), detail: JSON.stringify({ at: at, row: psRow(row) }), ip: "" };
+    psFire({ action: "teamSave", tab: "audit", row: a }).then(function (ok) { if (!ok) delete _psSent[row.id]; });
+  }
+  function psHeld() { var m = {}; psPend().forEach(function (e) { if (e && e.tab === "payments" && e.row && e.row.id) m[String(e.row.id)] = e.row; }); return m; }
+  /* the notes whose payment is not in the book */
+  function psMissing(now) {
+    if (!S.data || !Array.isArray(S.data.payments)) return [];
+    now = now || Date.now(); var have = {}, out = [], held = psHeld();
+    S.data.payments.forEach(function (p) { if (p) have[String(p.id)] = 1; });
+    (S.data.audit || []).forEach(function (a) {
+      if (!a || a.action !== "pay:note") return; var t = Date.parse(a.createdAt) || 0; if (now - t < PS_WAIT || now - t > PS_DAYS * 864e5) return;
+      var d = {}; try { d = JSON.parse(a.detail || "{}"); } catch (e) { return; } var r = d.row;
+      if (!r || !r.id || have[String(r.id)] || held[String(r.id)] || isCancelled("payments", r.id)) return;
+      have[String(r.id)] = 1; out.push({ row: r, by: a.actor || "", at: a.createdAt });
+    });
+    /* typed again later with the same client, day, amount and mode: that one is the payment */
+    return out.filter(function (x) { return !S.data.payments.some(function (p) { return p && dkey(p.client) === dkey(x.row.client) && String(p.date).slice(0, 10) === String(x.row.date).slice(0, 10) && Number(p.amount) === Number(x.row.amount) && String(p.mode || "") === String(x.row.mode || "") && psMade(p) > psMade(x.row); }); });
+  }
+  function psMade(r) { var m = /-(\d{13})-/.exec(String((r && r.id) || "")); return m ? Number(m[1]) : 0; }
+  /* the server (V203) says this is the older copy of a payment that was typed again: it is dropped here, the book already has it */
+  function psTwin(r, e, drop) {
+    if (!r || !r.twin || !e || e.tab !== "payments") return false;
+    drop(e.pk); var id = String((e.row || {}).id); if (S.data && S.data.payments) S.data.payments = S.data.payments.filter(function (p) { return String(p && p.id) !== id; });
+    toast(money(e.row.amount) + " from " + e.row.client + " is already in the book. This older copy was not added again."); return true;
+  }
+  function psTick() {
+    if (!S.data || !S.user || _psBusy) return;
+    var H = psHeld(); Object.keys(H).forEach(function (k) { psNote(H[k]); });   /* its note did not go either: again */
+    if (!roleAny(["admin", "accounts"])) return;
+    var m = psMissing()[0]; if (!m) return; _psBusy = 1;
+    Promise.resolve(psPut(m.row)).then(function (ok) {
+      _psBusy = 0; if (!ok) return;
+      toast(money(m.row.amount) + " from " + m.row.client + ", entered by " + m.by + ", had not reached the book. It is in the book now.");
+      psFire({ action: "teamSave", tab: "audit", row: { id: "PR-" + m.row.id, createdAt: new Date().toISOString(), actor: S.user, action: "pay:rescue", target: String(m.row.client || ""), detail: JSON.stringify({ id: m.row.id, amount: m.row.amount, by: m.by, typed: m.at }), ip: "" } });
+    }, function () { _psBusy = 0; });
+  }
+  function psLeave() { if (!S.user) return; var H = psHeld(); Object.keys(H).slice(0, 8).forEach(function (k) { psFire({ action: "teamSave", tab: "payments", row: psRow(H[k]) }); }); }
+  try {
+    window.addEventListener("pagehide", psLeave); document.addEventListener("visibilitychange", function () { if (document.hidden) psLeave(); });
+    setInterval(psTick, 45000);
+  } catch (e) { }
+  /* ==EWPAYSAFE:END== */
   var _cwbCache = null;
   function clientWonBrands(name) {
     var _wk = "|" + String(name || "").trim().toLowerCase();
@@ -35111,6 +35180,7 @@ function viewCatalogue() {
   /* what moved since the last published answer, in rows of at most 90 accounts. A new rating, or money moved by 5% and Rs 2,000 */
   function hlPublish(force) {
     if (!roleAny(["admin", "accounts"]) || !S.data || !(S.data.challans || []).length || !(S.data.payments || []).length || !hisabBookReady()) return 0;
+    if (pendLoad().some(function (e) { return e && e.tab === "payments"; })) return 0;   /* 6.9.1254 - never a colour worked out from a payment the book does not have */
     if (!force && Date.now() - _hlPubAt < 1800000) return 0;
     _hlPubAt = Date.now();
     var m = hlRowMap(), mv = [], mon = today().slice(0, 7);
@@ -53635,12 +53705,12 @@ function viewCatalogue() {
        the row's own and the receipt is a true statement of money received whatever the wire did. */
     var saving = (synced === "saving");
     var ok = saving || (synced !== false);
-    return '<h2>' + (saving ? 'Payment noted' : ok ? 'Payment recorded' : 'Held on this phone') + '</h2>' +
+    return '<h2>' + (saving ? 'Payment noted' : ok ? 'Payment recorded' : 'NOT in the book yet') + '</h2>' +
       '<p class="sub">' + esc(p.client) + ' &middot; ' + money(p.amount) +
-      (saving ? ' &middot; <span id="pay_state" style="color:#b45309;font-weight:700">Saving to the sheet\u2026</span>' : '') + '</p>' +
+      (saving ? ' &middot; <span id="pay_state" style="color:#b45309;font-weight:700">Saving\u2026 keep this open</span>' : '') + '</p>' +
       '<div class="card"' + (ok ? '' : ' style="border-color:#fcd34d;background:#fffbeb"') + '><div class="meta">Receipt no. <b>' + esc(receiptNo(p)) + '</b><br>' +
       (ok ? 'Send it to him now. It looks professional, and it ends the &ldquo;I already paid that&rdquo; conversation before it starts.'
-          : 'The team sheet did not answer, so this payment is held safely on this phone and goes up by itself when the signal is back. <b>Do not enter it again.</b>') +
+          : 'The server did not answer. This payment is kept on this device and is sent again by itself. <b>Keep the app open until the red bar at the bottom goes. Do not enter it again.</b>') +
       '</div></div>' +
       '<div class="foot"><button class="btn ghost" data-act="close">Later</button>' +
       '<button class="btn ghost" data-act="rc-pdf" data-p="' + esc(p.id) + '">Download</button>' +
