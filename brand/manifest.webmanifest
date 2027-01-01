@@ -3,6 +3,14 @@
   "short_name": "Brand Followup",
   "description": "For brand executives following up Energy World sites",
   "start_url": "./",
+  "id": "/ew-site-crm/brand/",
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
