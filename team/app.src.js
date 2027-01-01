@@ -507,7 +507,8 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1248";   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
+  var APP_VERSION = "6.9.1249";   /* 6.9.1249 (1 Jan 2027) - HIS WORDS: "ye do all 6" (brand tracking). Brand status on the quote's brand step and in the client's HISAB;
+     a challan closes the open quote of that brand by itself (Won with the challan no, older ones Replaced); the old ones wait for his approval. */ /* before: */   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
      On the quote review every line has its number and two arrows; the number is also a list, so 5 goes to 2 in one step. The paper follows that order. */ /* before: */   /* 6.9.1247 (1 Jan 2027) - HIS WORDS: "apply 2 and 3": the Tally computer looks every 15 minutes (reader 1.2), and the CRM says at once, on every screen of
      the owner and accounts, when Tally is open on another company, is closed in office hours, or the computer is silent. */ /* before: */   /* 6.9.1246 (31 Dec 2026) - found on the live book before a payment was approved twice: a Tally receipt counted as "not here" although the same client has a payment
      of nearly that amount on another day, or of another amount on the same day (one payment put on two accounts). Those now say Check it, and need "It is separate" first. A payment split over
@@ -2385,7 +2386,7 @@
     try { rcvStartAuto(); } catch (e) { }   /* 6.9.1131 */
     try { wfStart(); } catch (e) { }   /* 6.9.1136 - the widget feed */
     if (_flushTick) return;
-    _flushTick = setInterval(function () { flushSoon(); try { rcvStartAuto(); } catch (e) { } try { if (!document.hidden && S.data) tfLoad(false); } catch (e) { } }, 45000);   /* 6.9.1244 - asked again until somebody who may do it is signed in */
+    _flushTick = setInterval(function () { flushSoon(); try { rcvStartAuto(); } catch (e) { } try { if (!document.hidden && S.data) tfLoad(false); } catch (e) { } try { bwTick(); } catch (e) { } }, 45000);   /* 6.9.1244 - asked again until somebody who may do it is signed in */
     try {
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) flushSoon();
@@ -3626,7 +3627,7 @@ window.addEventListener("beforeunload", function (ev) {
     _rpgCache = null;      /* v6.9.489 - the preset gap is money; a stale count is the worst of them */
     /* v6.9.373 - the three new per-paint indexes. A cache that is not dropped here shows
        yesterday's money, which is the worst thing this app can do. */
-    _ledCache = null; _cqCache = null; _cwbCache = null; _dscIdx = null; _dscFam = null; _whoIx = null; _pbCalled = null;
+    _ledCache = null; _cqCache = null; _cwbCache = null; _bsI = null; _dscIdx = null; _dscFam = null; _whoIx = null; _pbCalled = null;
     /* v6.9.485 - the register's four are per-PAINT indexes, busted here with the ledger's. That
        is the whole job: renderCore runs on every render and every caller of splitCancelled
        renders straight afterwards, so a second bust inside splitCancelled bought nothing - and
@@ -7142,7 +7143,7 @@ window.addEventListener("beforeunload", function (ev) {
     rvByExec(D).forEach(function (x) { wk[x.exec] = x; });
     var from = addDays(t, -6), decided = {};
     (S.data.quotes || []).forEach(function (q) {
-      var st = String(q.status || ""), d = dstr(q.updatedAt || q.createdAt);
+      var st = String(q.status || ""), d = dstr(bwDay(q));
       if ((st !== "Won" && st !== "Lost") || d < from || d > t) return;
       var e = rvQExec(q), x = decided[e] = decided[e] || { won: 0, lost: 0, wonAmt: 0 };
       if (st === "Won") { x.won++; x.wonAmt += nAmt(q.net) || nAmt(q.total); } else x.lost++;
@@ -8375,7 +8376,7 @@ window.addEventListener("beforeunload", function (ev) {
      today has no such row, so qBrandOf() returns null and every reader falls back to exactly
      the rule it used yesterday. Money must never move because a feature was deployed. */
   var _qbCache = null;
-  var QB_STATES = ["Won", "Later", "Lost"];
+  var QB_STATES = ["Won", "Later", "Lost", "Replaced"];   /* 6.9.1249 - Replaced: an older quote of a brand that was sold on a newer one */
   function qBrandMap() {
     if (_qbCache) return _qbCache;
     var m = {};
@@ -8393,6 +8394,7 @@ window.addEventListener("beforeunload", function (ev) {
       }
     });
     Object.keys(m).forEach(function (k) { if (m[k].state === "Open") delete m[k]; });   /* 6.9.944 */
+    try { var _ba = bsIx().a; Object.keys(m).forEach(function (k) { if (_ba[k] && bsVoid(_ba[k], _ba[k].cl, k.slice(k.indexOf("|") + 1))) delete m[k]; }); } catch (eBv) { }   /* 6.9.1249 */
     _qbCache = m;
     return m;
   }
@@ -8880,7 +8882,7 @@ window.addEventListener("beforeunload", function (ev) {
     try { stgRulesFix(); stgApply(true); } catch (eStg) { }   /* 6.9.1090 - eight stages, forward from his challans */
     /* v6.9.373 - and the money ones. This function MOVES CHALLANS out of S.data, so a ledger
        memoised before it ran counts goods that have just been cancelled. */
-    _ledCache = null; _cqCache = null; _cwbCache = null;
+    _ledCache = null; _cqCache = null; _cwbCache = null; _bsI = null;
   }
 
   /* 6.9.977 - where a row of this kind is found. Cancelled ones are included, because the Bin
@@ -15048,6 +15050,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     return S.data.brands
       .filter(function (b) { return String(b.active).toUpperCase() !== "N" && (live[b.brand] || isRealBrandName(b.brand)); })
       .map(function (b) { return b.brand; })
+      .filter(function (b, i, a) { return a.map(dkey).indexOf(dkey(b)) === i; })   /* 6.9.1249 - Geberit had three rows, so it stood three times on the quote */
       .sort(alpha);                     /* v6.9.300 - was sheet-row order */
   }
   /* ============ A REAL BRAND PARKED IN A BUCKET (v6.9.255) ============
@@ -15654,21 +15657,8 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     }
     return _plcCache[String(code == null ? "" : code)] || ((fimaFinGet(code) || {}).price || 0);   /* 6.9.943 */
   }
-  function challanWonBrands(name) {
-    var set = {}, t = String(name || "").trim().toLowerCase();
-    (S.data.challans || []).forEach(function (c) {
-      if (String(c.customerName || "").trim().toLowerCase() !== t) return;
-      /* 6.9.670 - any delivery on the book (cancelled ones are held out of S.data), not only one
-         with the signed paper in: his first challan marks its brands Won, as he asked */
-      if (c.brand) String(c.brand).split(/,\s*/).forEach(function (b) { b = b.trim(); if (b) set[b] = 1; });
-      var lines = []; try { lines = JSON.parse(c.itemsJson || "[]"); } catch (e) { lines = []; }
-      (lines || []).forEach(function (i) {
-        if (!i) return;
-        var b2 = String(i.brand || productBrandByCode(i.code) || "").trim();
-        if (b2) set[b2] = 1;
-      });
-    });
-    return set;
+  function challanWonBrands(name) {   /* 6.9.1249 - any challan from the first one (6.9.670), less what came back; a tool of ours is not a brand he buys */
+    var set = {}, m = bsTaken(name); Object.keys(m).forEach(function (k) { if (m[k].net) set[m[k].b] = 1; }); return set;
   }
   function clientDelivered(name) {
     var t = String(name || "").trim().toLowerCase();
@@ -15681,6 +15671,138 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
      the site list and the pitch list. clientBrandState calls it for every brand of every client,
      so the same four walks and the same JSON.parse ran twenty times over for one client. Every
      caller only reads the result - none sorts it or pushes into it - so one instance is safe. */
+  /* ==EWBRANDST:START== WHERE EACH BRAND STANDS WITH ONE CLIENT (1 Jan 2027, CRM 6.9.1249 / Visit 1.70.0 / Payment 1.125.0).
+     HIS WORDS: "for each client, the system should show which brands they buy from us, which brands we quoted but did not win, and
+     which brands we have not yet quoted. Brand status should update automatically when a challan is generated."
+     Nothing is stored twice: the status is read off the challans, returns, quotes, per-brand answers and the follow-up rows each time.
+       won   on a challan (less what came back; a tool of ours does not count), or won on a quote, or marked Won by hand
+       nr    marked Not required          live  an open quote, or being talked about
+       lost  quoted and not taken         none  never quoted
+     THIS BLOCK IS THE SAME, BYTE FOR BYTE, IN THE CRM, THE VISIT APP AND THE PAYMENT APP (tools/shared/ew-brandstat.js). */
+  var BS_OLD = 60, BS_TX = /^(PRESS(ELEC|MANUAL)|PC\d{3,}|PR\d{3,}|[IE]BS\d{2,})$/i, BS_TD = /\b(punching (tool|machine|jaw)|press(ing)? (tool|machine|jaw)|pipe cutter|reamer|bending spring)s?\b/i;
+  var BS_GROUPS = [["Adani", ["adani"]], ["CPVC", ["cpvc"]], ["FIMA", ["fima"]], ["Geberit", ["geberit"]], ["Green Heat", ["green heat", "greenheat"]], ["Grundfos", ["grundfos"]],
+    ["Heliroma", ["heliroma", "drp", "ppr"]], ["Huliot", ["huliot", "ht pro", "htpro", "ultra silent", "ultrasilent"]], ["INAIR", ["inair", "lunos"]], ["LEO", ["leo"]], ["MEA", ["mea"]],
+    ["Oyster", ["oyster"]], ["Pentair", ["pentair"]], ["Stellar", ["stellar", "sanitaar", "sanitar"]], ["TOTO", ["toto"]]];
+  var BS_RANK = { won: 5, live: 4, lost: 3, none: 2, nr: 1 }, BS_LBL = { won: "Buys from us", live: "Quoted, not won", none: "Yet to quote", lost: "Lost", nr: "Not needed" };
+  var BS_INK = { won: ["#dcfce7", "#166534", "#16a34a"], live: ["#fef9c3", "#854d0e", "#eab308"], none: ["#f8fafc", "#334155", "#94a3b8"], lost: ["#fee2e2", "#991b1b", "#dc2626"], nr: ["#f1f5f9", "#64748b", "#cbd5e1"] };
+  var _bsI = null, _bsSig = "";
+  function bsT(k) { return (S.bsD && S.bsD[k]) || (S.data && S.data[k]) || []; }
+  function bsJ(x) { try { return JSON.parse(x || "[]") || []; } catch (e) { return []; } }
+  function bsSplit(x) { return String(x || "").split(/,\s*/).map(function (s) { return s.trim(); }).filter(Boolean); }
+  function bsDay(v) { var t = Date.parse(String(v || "")); if (!t) return String(v || "").slice(0, 10); var d = new Date(t); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function bsAge(v) { var t = Date.parse(String(v || "")); return t ? Math.max(0, Math.floor((Date.now() - t) / 864e5)) : 0; }
+  function bsDm(v) { var s = bsDay(v).split("-"); return s.length === 3 ? Number(s[2]) + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(s[1]) - 1] + (s[0] !== String(new Date().getFullYear()) ? " " + s[0].slice(2) : "") : ""; }
+  function bsGroupOf(b) {
+    var s = " " + String(b == null ? "" : b).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() + " ";
+    for (var i = 0; i < BS_GROUPS.length; i++) for (var j = 0; j < BS_GROUPS[i][1].length; j++) if (s.indexOf(" " + BS_GROUPS[i][1][j] + " ") > -1) return BS_GROUPS[i][0];
+    return "";
+  }
+  function bsIx() {
+    var sig = ["challans", "returns", "quotes", "pitch", "audit"].map(function (k) { var a = bsT(k), z = a[a.length - 1] || {}; return a.length + ":" + (z.id || ""); }).join("|") + "|" + PRODUCTS.length;
+    if (_bsI && _bsSig === sig) return _bsI;
+    var I = { ch: {}, q: {}, p: {}, a: {} }, at = function (m, k, z) { return m[k] || (m[k] = z); }, site = {};
+    bsT("challans").forEach(function (c) {
+      if (!c || isCancelled("challans", c.id) || /cancel|reject/i.test(String(c.status || ""))) return;
+      var m = at(I.ch, dkey(c.customerName), {}), L = bsJ(c.itemsJson), here = {}, hb = bsSplit(c.brand);
+      var add = function (b, code, q) { var k = dkey(b); if (!k) return; var e = at(m, k, { b: b, codes: {}, L: [], net: 0 }); e.codes[code] = (e.codes[code] || 0) + q; if (!here[k]) { here[k] = 1; e.L.push({ id: String(c.id), no: String(c.challanNo || ""), d: String(c.createdAt || "") }); } };
+      if (!L.length) { hb.forEach(function (b) { add(b, "#" + c.id, 1); }); return; }
+      L.forEach(function (i) {
+        if (!i || i.job === true || BS_TX.test(String(i.code || "").trim()) || BS_TD.test(String(i.desc || i.name || ""))) return;
+        add(String(i.brand || productBrandByCode(i.code) || (hb.length === 1 ? hb[0] : "")).trim(), String(i.code || i.desc || "?").trim(), Number(i.qty) || 0);
+      });
+    });
+    bsT("returns").forEach(function (r) {
+      if (!r || isCancelled("returns", r.id) || String(r.status || "").trim().toLowerCase() !== "received") return;
+      var m = I.ch[dkey(r.customerName)]; if (!m) return;
+      bsJ(r.itemsJson).forEach(function (i) {
+        if (!i) return; var c = String(i.code || i.desc || "?").trim(), q = Number(i.qty) || 0;
+        Object.keys(m).forEach(function (k) { if (q > 0 && m[k].codes[c] > 0) { var t = Math.min(q, m[k].codes[c]); m[k].codes[c] -= t; q -= t; } });
+      });
+    });
+    Object.keys(I.ch).forEach(function (n) { Object.keys(I.ch[n]).forEach(function (k) { var e = I.ch[n][k]; e.L.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }); e.net = Object.keys(e.codes).some(function (c) { return e.codes[c] > 0; }) ? 1 : 0; }); });
+    bsT("quotes").forEach(function (q) { if (q && !isCancelled("quotes", q.id)) at(I.q, dkey(q.client), []).push(q); });
+    bsT("sites").forEach(function (s) { if (s && s.id) site[s.id] = s.client || s.name; });
+    bsT("pitch").forEach(function (p) { if (!p || !p.brand) return; var n = dkey(p.clientName) || dkey(site[p.siteId]); if (n) { var m = at(I.p, n, {}); at(m, dkey(p.brand), []).push(p); } });
+    bsT("audit").forEach(function (r) {
+      if (!r || String(r.action || "") !== "quote:brand") return;
+      var d = null; try { d = JSON.parse(r.detail || "{}"); } catch (e) { } if (!d || !d.qId || !d.brand) return;
+      var k = String(d.qId) + "|" + dkey(d.brand), w = String(r.createdAt || "");
+      if (!I.a[k] || w >= I.a[k].at) I.a[k] = { st: String(d.state || ""), at: w, by: r.actor || d.by || "", why: String(d.why || ""), auto: !!d.auto, ch: String(d.ch || ""), no: String(d.chNo || ""), on: String(d.on || ""), was: String(d.was || ""), cl: String(d.client || "") };
+    });
+    _bsSig = sig; return (_bsI = I);
+  }
+  function bsTaken(cl) { return bsIx().ch[dkey(cl)] || {}; }
+  function bsQuotes(cl) { return bsIx().q[dkey(cl)] || []; }
+  /* an answer the app gave by itself falls when its challan is cancelled or everything of it came back */
+  function bsVoid(a, cl, b) { if (!a || !a.auto || !a.ch) return false; if (isCancelled("challans", a.ch)) return true; var t = bsTaken(cl)[dkey(b)]; return !!(t && !t.net); }
+  function bsAns(q, b) { var a = bsIx().a[String(q.id) + "|" + dkey(b)]; return a && a.st && a.st !== "Open" && !bsVoid(a, q.client, b) ? a : null; }
+  function bsOpenQ(q, b) { var a = bsAns(q, b); return a ? a.st === "Later" : ["Draft", "Sent", "Negotiating", "Revised"].indexOf(String(q.status || "Draft")) >= 0; }
+  function bsAmt(q, b) {
+    var L = bsJ(q.items), one = bsSplit(q.brand).length < 2, t = 0, hit = 0;
+    L.forEach(function (i) { if (!i || i.optional || (!one && dkey(i.brand) !== dkey(b))) return; hit = 1; var d = i.disc != null && i.disc !== "" ? i.disc : (i.bd != null ? i.bd : q.discountPct); t += Math.round(Math.round((Number(i.price) || 0) * (1 - (Number(d) || 0) / 100)) * (Number(i.qty) || 0)); });
+    return hit ? t : one ? Number(q.net) || 0 : 0;
+  }
+  function bsOne(cl, b) {
+    var k = dkey(b), t = bsTaken(cl)[k], qs = bsQuotes(cl).filter(function (q) { return bsSplit(q.brand).some(function (x) { return dkey(x) === k; }); }), P = (bsIx().p[dkey(cl)] || {})[k] || [], ps = String((P[0] || {}).status || "");
+    var open = qs.filter(function (q) { return bsOpenQ(q, b); }).sort(function (x, y) { return String(y.createdAt).localeCompare(String(x.createdAt)); });
+    var o = { b: b, st: "none", n: 0, last: "", no: "", hand: 0, back: t && !t.net ? 1 : 0, open: open, qn: qs.length, why: String((P[0] || {}).note || "") };
+    var wq = qs.some(function (q) { var a = bsAns(q, b); return a ? a.st === "Won" : q.status === "Won"; });
+    if (t && t.net) { o.st = "won"; o.n = t.L.length; o.ids = t.L.map(function (x) { return x.id; }); o.last = t.L[t.L.length - 1].d; o.no = t.L[t.L.length - 1].no; }
+    else if (wq || P.some(function (p) { return p.status === "Won"; })) { o.st = "won"; o.hand = 1; }
+    else if (ps === "Not required" || ps === "Not applicable") o.st = "nr";
+    else if (open.length || ["Pitched", "Negotiating", "Ongoing"].indexOf(ps) >= 0 || (ps === "Quoted" && !qs.length)) o.st = "live";
+    else if (ps === "Lost" || qs.length) o.st = "lost";
+    return o;
+  }
+  /* the client, brand by brand as he speaks of them: Huliot is one, HT PRO and ULTRA SILENT under it */
+  function bsClient(cl) {
+    var mem = {}, out = { won: [], live: [], none: [], lost: [], nr: [] }, add = function (b) { var g = bsGroupOf(b); if (g) { mem[g] = mem[g] || {}; if (!mem[g][dkey(b)]) mem[g][dkey(b)] = b; } };
+    Object.keys(bsTaken(cl)).forEach(function (k) { add(bsTaken(cl)[k].b); }); bsQuotes(cl).forEach(function (q) { bsSplit(q.brand).forEach(add); });
+    Object.keys(bsIx().p[dkey(cl)] || {}).forEach(function (k) { add(bsIx().p[dkey(cl)][k][0].brand); });
+    bsT("brands").forEach(function (b) { if (b && b.brand && String(b.active || "Y").toUpperCase() !== "N") add(b.brand); });
+    BS_GROUPS.forEach(function (G) {
+      var L = Object.keys(mem[G[0]] || {}).map(function (k) { return bsOne(cl, mem[G[0]][k]); }), z = { g: G[0], st: "none", L: L, n: 0, last: "", no: "", hand: 0, open: [], back: 0, why: "" }, ids = {};
+      L.forEach(function (o, i) { if (!i || BS_RANK[o.st] > BS_RANK[z.st]) z.st = o.st; });
+      L.forEach(function (o) {
+        (o.ids || []).forEach(function (x) { ids[x] = 1; }); if (o.last > z.last) { z.last = o.last; z.no = o.no; } if (o.back) z.back = 1;
+        o.open.forEach(function (q) { z.open.push({ q: q, b: o.b }); }); if (o.st === z.st && o.why && !z.why) z.why = o.why;
+      });
+      z.n = Object.keys(ids).length; z.hand = z.st === "won" && !z.n ? 1 : 0; z.open.sort(function (x, y) { return String(y.q.createdAt).localeCompare(String(x.q.createdAt)); });
+      out[z.st].push(z);
+    });
+    return out;
+  }
+  function bsNote(o) {
+    if (o.st === "won") return o.hand ? "marked by hand" : o.n + (o.n === 1 ? " challan" : " challans") + " \u00b7 " + bsDm(o.last);
+    var q = o.open && o.open[0]; if (q && q.q) { var a = bsAmt(q.q, q.b); } else if (q) { a = bsAmt(q, o.b); }
+    if (o.st === "live") { if (!q) return "talked about, no quote"; var d = bsAge((q.q || q).createdAt); return money(a) + " \u00b7 " + (d ? d + (d === 1 ? " day" : " days") : "today") + (d > BS_OLD ? " \u00b7 old" : ""); }
+    if (o.back) return "bought before, returned";
+    return o.st === "lost" || o.st === "nr" ? String(o.why || "").slice(0, 40) : "";
+  }
+  /* the card in a client's account. btn(z) gives the buttons of a row; none in an app that only looks. */
+  function bsPanel(cl, btn, wide) {
+    var C = bsClient(cl), say = ["won", "live", "none"].map(function (k) { return { won: "buys ", live: "quoted ", none: "yet to quote " }[k] + C[k].length; }).join(" \u00b7 ");
+    var sec = function (k) {
+      if (!C[k].length) return k === "lost" || k === "nr" ? "" : '<div style="margin-top:10px;font-size:13px;font-weight:700;color:' + BS_INK[k][1] + '">' + BS_LBL[k] + ' \u00b7 none</div>';
+      var ink = BS_INK[k], rows = C[k].map(function (z) {
+        var nt = bsNote(z), nq = k === "won" && z.open.length ? ' <span style="font-size:12px;color:#854d0e;background:#fef9c3;border-radius:6px;padding:1px 6px">new quote open</span>' : "", bt = btn ? btn(z) : "";
+        return '<div style="display:flex;align-items:center;gap:8px;min-height:' + (bt ? 48 : 36) + 'px;border-top:1px solid #e2e8f0;padding:2px 0;flex-wrap:wrap"><span style="flex:1 1 110px;min-width:0;font-size:14px"><b>' + esc(z.g) + '</b>' + nq + (nt ? '<div style="font-size:12px;color:' + (/old$/.test(nt) ? '#b45309' : '#64748b') + '">' + esc(nt) + '</div>' : '') + '</span>' + bt + '</div>';
+      }).join("");
+      return '<div class="bs-sec" style="margin-top:10px"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:' + ink[1] + ';background:' + ink[0] + ';border-left:4px solid ' + ink[2] + ';border-radius:6px;padding:6px 8px">' + BS_LBL[k] + ' \u00b7 ' + C[k].length + '</div>' + rows + '</div>';
+    };
+    return '<details id="bs_panel" class="card" style="margin:0 0 10px"' + (wide ? ' open' : '') + '><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;list-style:none"><b style="font-size:15px">Brands</b><span style="font-size:13px;color:#475569">' + say + '</span></summary>' + ["won", "live", "none", "lost", "nr"].map(sec).join("") + '</details>';
+  }
+  /* the brand step of a quote: what he buys first, then what is quoted, then what was never quoted */
+  function bsPicker(cl, brands, f, chip) {
+    var seen = {}, by = { won: [], live: [], none: [], lost: [], nr: [], oth: [] };
+    brands.forEach(function (b) { var k = dkey(b); if (!k || seen[k]) return; seen[k] = 1; var o = bsOne(cl, b); by[o.st === "none" && !bsGroupOf(b) ? "oth" : o.st].push(o); });
+    var O = ["won", "live", "none", "lost", "nr", "oth"], L = Object.assign({ oth: "Other items" }, BS_LBL), ink = Object.assign({ oth: BS_INK.none }, BS_INK);
+    if (f && !(by[f] || []).length) f = "";
+    var fb = function (k, t, n) { var on = (f || "") === k; return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-act="bs-f" data-k="' + k + '" style="min-height:44px">' + t + ' <b>' + n + '</b></button>'; };
+    return '<div class="chips" id="bs_f">' + fb("", "All", Object.keys(seen).length) + O.map(function (k) { return by[k].length ? fb(k, L[k], by[k].length) : ""; }).join("") + '</div>' +
+      O.map(function (k) { if (!by[k].length || (f && f !== k)) return ""; return '<div style="margin:12px 0 4px;font-size:13px;font-weight:700;color:' + ink[k][1] + ';background:' + ink[k][0] + ';border-left:4px solid ' + ink[k][2] + ';border-radius:6px;padding:6px 8px">' + L[k] + '</div><div class="chips">' + by[k].map(function (o) { return chip(o.b, bsNote(o), o); }).join("") + '</div>'; }).join("");
+  }
+  /* ==EWBRANDST:END== */
   var _cwbCache = null;
   function clientWonBrands(name) {
     var _wk = "|" + String(name || "").trim().toLowerCase();
@@ -15745,21 +15867,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
 
   /* Board state blends quotes + delivered challans + a manual per-brand status (clientPitch), so
      old clients with pre-app history can be recorded directly. Priority: won > live > lost > none. */
-  function clientBrandState(name, brand) {
-    if (clientWonBrands(name).indexOf(brand) >= 0) return "won";
-    var ps = (clientPitch(name, brand) || {}).status || "";
-    if (ps === "Not required") return "nr";
-    var qs = clientQuotes(name).filter(function (q) { return quoteBrands(q).indexOf(brand) >= 0; });
-    /* v6.9.343 - "will install another after some time" is NOT a loss and must not read as one.
-       A brand answered Later is live: the client has said yes in principle and named no date to
-       walk away. Checked BEFORE the open-quote test, because by then the quote it sits on has
-       usually been marked Won for the OTHER brand and would fall straight through to "lost". */
-    if (qs.some(function (q) { var d = qBrandOf(q.id, brand); return d && d.state === "Later"; })) return "live";
-    var hasOpen = qs.some(function (q) { return ["Draft", "Sent", "Negotiating", "Revised"].indexOf(q.status) >= 0; });
-    if (hasOpen || ["Pitched", "Quoted", "Negotiating", "Ongoing"].indexOf(ps) >= 0) return "live";
-    if (ps === "Lost" || qs.length) return "lost";
-    return "none";
-  }
+  function clientBrandState(name, brand) { return bsOne(name, brand).st; }   /* 6.9.1249 - one rule for every screen and app: the EWBRANDST block */
   /* ---------- BRAND GROUPS (v6.9.176) ----------
      The catalogue must keep its sub-brands: Huliot HT PRO and Huliot ULTRA SILENT carry
      different price lists, preset discounts and stock, so a QUOTE can never merge them.
@@ -15985,7 +16093,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       '<div class="acts" style="flex-wrap:wrap">' +
       '<button class="btn sm" data-act="board-status" data-n="' + esc(name) + '" data-brand="' + esc(brand) + '" data-s="Won">Mark Won</button>' +
       '<button class="btn sm ghost" data-act="board-status" data-n="' + esc(name) + '" data-brand="' + esc(brand) + '" data-s="Ongoing">Ongoing</button>' +
-      '<button class="btn sm ghost" data-act="board-status" data-n="' + esc(name) + '" data-brand="' + esc(brand) + '" data-s="Lost">Lost</button>' +
+      '<button class="btn sm ghost" data-act="bs-lost" data-n="' + esc(name) + '" data-brand="' + esc(brand) + '">Lost</button>' +
       '<button class="btn sm ghost" data-act="board-nr" data-n="' + esc(name) + '" data-brand="' + esc(brand) + '">Not required</button>' +
       (pstat && pstat !== "Not pitched" ? '<button class="btn sm ghost" data-act="board-status" data-n="' + esc(name) + '" data-brand="' + esc(brand) + '" data-s="">Clear</button>' : "") +
       '</div>' +
@@ -24212,12 +24320,94 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
   var QCAT_COLOR = { "Won": "#047857", "Lost": "#b91c1c", "In play": "#0f766e" };
   function qCatOf(q) { return q.status === "Won" ? "Won" : (q.status === "Lost" ? "Lost" : "In play"); }
 
+  /* ===== 6.9.1249 - A CHALLAN CLOSES THE QUOTE OF THAT BRAND =====
+     HIS WORDS: "if a brand was quoted to a client and a challan is later generated for that brand for that client, automatically mark that
+     brand as Won for that client". The client's status was already read off the challan; the QUOTE stayed open and was chased on.
+     Same client, same exact brand, quotes made on or before the challan's day: the newest is Won with the challan no, the older ones are
+     Replaced. Worked out from the book, not at the press of Save, so a challan made in the Challan app counts the same. The owner's or
+     accounts' CRM writes it (every 45 s while open). Challans before BW_FROM wait on a list for his approval. */
+  var BW_FROM = "2027-01-01T09:00:00Z", _bwBusy = false, _bwC = null, _bwK = "";
+  function bwReal(q) { return bsSplit(q.brand).filter(isRealBrandName); }
+  function bwSay(q, b, st, x) {
+    var now = new Date().toISOString(); _qbCache = null; _bsI = null; x = x || {};
+    return save("audit", { id: "QB-" + (x.ch ? "A-" + q.id + "-" + dkey(b).replace(/\W+/g, "") + "-" + x.ch + "-" + st : Date.now() + "-" + Math.floor(Math.random() * 1e6)), createdAt: now, actor: S.user || "", action: "quote:brand",
+      target: String(q.quoteNo || q.id || "") + " / " + b, detail: JSON.stringify(Object.assign({ qId: q.id, no: q.quoteNo || "", client: q.client || "", brand: b, state: st, till: "", why: "", by: S.user || "", at: now }, x)) }, true);
+  }
+  /* every brand answered: the quote follows. Any Won = Won; all Lost = Lost; only replaced ones = Revised */
+  function bwStatus(q) {
+    _bsI = null; var bs = bwReal(q); if (!bs.length) return Promise.resolve();
+    var A = bs.map(function (b) { var a = bsAns(q, b); return a ? a.st : ""; }); if (A.some(function (x) { return !x || x === "Later"; })) return Promise.resolve();
+    var to = A.indexOf("Won") >= 0 ? "Won" : A.every(function (x) { return x === "Lost"; }) ? "Lost" : "Revised";
+    if (q.status === to) return Promise.resolve(); q.status = to; return save("quotes", q, true);
+  }
+  function bwGone(q) { var bs = bwReal(q); return String(q.status) === "Revised" && bs.length > 0 && bs.every(function (b) { var a = bsAns(q, b); return !!a && a.st === "Replaced"; }); }
+  function bwDay(q) { var d = ""; if (String(q.status) === "Won") bwReal(q).forEach(function (b) { var a = bsAns(q, b); if (a && a.auto && a.st === "Won" && a.on > d) d = a.on; }); return d || q.updatedAt || q.createdAt; }
+  /* what is still to be written: [{q, b, st, c}] */
+  function bwPlan() {
+    var I = bsIx(); if (_bwC === I && _bwK === String((S.data.quotes || []).length)) return _bwC.bw;
+    var out = [];
+    Object.keys(I.q).forEach(function (n) {
+      var T = I.ch[n]; if (!T) return;
+      var by = {}; I.q[n].forEach(function (q) { if (["Draft", "Sent", "Negotiating"].indexOf(String(q.status || "Draft")) < 0) return; bwReal(q).forEach(function (b) { if (!bsAns(q, b) || bsOpenQ(q, b)) (by[dkey(b)] = by[dkey(b)] || []).push({ q: q, b: b }); }); });
+      Object.keys(by).forEach(function (k) {
+        if (!T[k] || !T[k].net) return;
+        var L = by[k].sort(function (x, y) { return String(y.q.createdAt).localeCompare(String(x.q.createdAt)); });
+        T[k].L.forEach(function (c) {
+          var hit = L.filter(function (x) { return !x.done && bsDay(x.q.createdAt) <= bsDay(c.d); });
+          hit.forEach(function (x, i) { x.done = 1; out.push({ q: x.q, b: x.b, st: i ? "Replaced" : "Won", c: c, old: c.d < BW_FROM }); });
+        });
+      });
+    });
+    I.bw = out; _bwC = I; _bwK = String((S.data.quotes || []).length); return out;
+  }
+  function bwWrite(L) {
+    var qs = []; return L.reduce(function (p, x) { return p.then(function () { if (qs.indexOf(x.q) < 0) qs.push(x.q); return bwSay(x.q, x.b, x.st, { auto: 1, ch: x.c.id, chNo: x.c.no, on: bsDay(x.c.d), was: String(x.q.status || "Draft") }); }); }, Promise.resolve())
+      .then(function () { return qs.reduce(function (p, q) { return p.then(function () { return bwStatus(q); }); }, Promise.resolve()); }).then(function () { return qs.length; });
+  }
+  /* the challan was cancelled, or all of it came back: the quote opens again as it was */
+  function bwBack() {
+    var I = bsIx(), L = []; (S.data.quotes || []).forEach(function (q) { if (!q || isCancelled("quotes", q.id)) return; bwReal(q).forEach(function (b) { var a = I.a[String(q.id) + "|" + dkey(b)]; if (a && a.st !== "Open" && bsVoid(a, q.client, b)) L.push({ q: q, b: b, a: a }); }); });
+    return L.reduce(function (p, x) { return p.then(function () { return bwSay(x.q, x.b, "Open", { why: "challan " + x.a.no + " cancelled or returned" }); }).then(function () { if (/^(Won|Revised)$/.test(String(x.q.status)) && x.a.was && !bwReal(x.q).some(function (b) { var a = bsAns(x.q, b); return a && a.st === "Won"; })) { x.q.status = x.a.was; return save("quotes", x.q, true); } }); }, Promise.resolve()).then(function () { return L.length; });
+  }
+  function bwTick() {
+    if (_bwBusy || document.hidden || !S.data || !roleAny(["admin", "accounts"]) || (S.data.audit || []).length < 200 || !(S.data.quotes || []).length || !(S.data.challans || []).length) return;
+    var L = bwPlan().filter(function (x) { return !x.old; }).slice(0, 30); _bwBusy = true;
+    Promise.resolve().then(function () { return L.length ? bwWrite(L) : 0; }).then(function () { return bwBack(); }).then(function () { _bwBusy = false; }, function () { _bwBusy = false; });
+  }
+  function bwCard() {
+    if (!roleIs("admin")) return ""; var L = bwPlan().filter(function (x) { return x.old; }); if (!L.length) return "";
+    S.bwOff = S.bwOff || {}; var w = L.filter(function (x) { return x.st === "Won"; }).length, td = 'style="padding:6px 8px;border-top:1px solid #e2e8f0;font-size:13px;vertical-align:middle"', th = function (t) { return '<th style="padding:6px 8px;text-align:left;font-size:12px;background:#f1f5f9">' + t + '</th>'; };
+    return '<div class="card" id="bw_card"><div style="font-size:14px;line-height:1.5"><b>' + plural(L.length, "quoted brand") + ' already sent on a challan, the quote is still open.</b> Close them: ' + w + ' Won (with the challan no), ' + (L.length - w) + ' Replaced by a newer quote. Take the tick off any that should stay open.</div>' +
+      '<div class="acts" style="margin:8px 0"><button class="btn" data-act="bw-go" style="min-height:44px">Close the ticked ones</button></div>' +
+      '<div style="overflow-x:auto;max-height:60vh;overflow-y:auto"><table style="width:100%;border-collapse:collapse"><thead><tr>' + th("") + th("Client") + th("Brand") + th("Quote") + th("Amount") + th("Challan") + th("Will be") + '</tr></thead><tbody>' +
+      L.sort(function (a, b) { return alpha(a.q.client, b.q.client) || alpha(a.b, b.b); }).map(function (x) { var k = x.q.id + "|" + x.b; return '<tr><td ' + td + '><input type="checkbox" class="bw-ck" data-k="' + esc(k) + '"' + (S.bwOff[k] ? '' : ' checked') + ' aria-label="Close this one" style="width:24px;height:24px"/></td><td ' + td + '><b>' + esc(x.q.client) + '</b></td><td ' + td + '>' + esc(x.b) + '</td><td ' + td + '>' + esc(qNo(x.q)) + '<div style="font-size:12px;color:#64748b">' + esc(dmy(bsDay(x.q.createdAt))) + '</div></td><td ' + td + '>' + money(bsAmt(x.q, x.b)) + '</td><td ' + td + '>' + esc(x.c.no) + '<div style="font-size:12px;color:#64748b">' + esc(dmy(bsDay(x.c.d))) + '</div></td><td ' + td + '><span class="pill ' + (x.st === "Won" ? "Won" : "") + '">' + x.st + '</span></td></tr>'; }).join("") + '</tbody></table></div></div>';
+  }
+  document.addEventListener("change", function (ev) { var t = ev && ev.target; if (t && t.classList && t.classList.contains("bw-ck")) { S.bwOff = S.bwOff || {}; S.bwOff[t.getAttribute("data-k")] = t.checked ? 0 : 1; } });
+  function bwApprove() {
+    if (!roleIs("admin") || _bwBusy) return; var L = bwPlan().filter(function (x) { return x.old && !(S.bwOff || {})[x.q.id + "|" + x.b]; }); if (!L.length) { toast("Nothing is ticked."); return; }
+    askSheet({ title: "Close " + plural(L.length, "quoted brand") + "?", sub: "Each is marked with its challan no. A quote closes when every brand on it has its answer. The win counts on the challan's day, not today.", yes: "Yes, close them", no: "Not now" }).then(function (yes) {
+      if (!yes) return; _bwBusy = true; toast("Closing " + L.length + "\u2026");
+      bwWrite(L).then(function (n) { _bwBusy = false; toast(plural(L.length, "brand") + " on " + plural(n, "quote") + " closed."); keepScroll = true; render(); }, function (e) { _bwBusy = false; toast("Not all were saved: " + apiWhy(e)); render(); });
+    });
+  }
+  /* the Brands card at the side of the account on a wide screen, folded above it on a phone. Never on the client view. */
+  function bsBeside(cl, acct) {
+    if (S.cview || (typeof _mcDrawing !== "undefined" && _mcDrawing)) return acct;
+    var wide = window.innerWidth >= 1400, pn = bsPanel(cl, function (z) {
+      var A = function (act, x, t, g) { return '<button class="btn sm' + (g ? ' ghost' : '') + '" data-act="' + act + '" data-n="' + esc(cl) + '" ' + x + ' style="min-height:44px;font-size:13px">' + t + '</button>'; }, b = z.open[0] ? z.open[0].b : z.L.length === 1 ? z.L[0].b : z.g.toUpperCase(), br = 'data-brand="' + esc(b) + '"';
+      if (z.st === "live") return (z.open[0] ? A("bs-quote", 'data-id="' + esc(z.open[0].q.id) + '"', "Open quote") : A("board-quote", br, "Make quote")) + A("bs-lost", br, "Lost", 1);
+      if (z.st === "none") return A("board-quote", br, "Make quote") + A("board-nr", br, "Not needed", 1);
+      return A("board-menu", br, "Change", 1);
+    }, wide);
+    return wide ? '<div id="bs_wrap" style="display:flex;gap:12px;align-items:flex-start"><div style="flex:1 1 auto;min-width:0">' + acct + '</div><div style="flex:0 0 340px">' + pn + '</div></div>' : pn + acct;
+  }
+
   /* quoteCardHtml is a hoisted declaration, so the compact tree borrows the same card. */
   /* v6.9.343 - the chip. Grey means nobody has answered for this brand yet, and grey is the
      commonest state on the day a quote goes out; it is deliberately quiet rather than a red
      flag on every open quote in the book. */
   var QB_INK = { "Won": ["#dcfce7", "#166534"], "Later": ["#fef3c7", "#92400e"],
-                 "Lost": ["#fee2e2", "#b91c1c"], "": ["#f1f5f9", "#64748b"] };
+                 "Lost": ["#fee2e2", "#b91c1c"], "Replaced": ["#e2e8f0", "#475569"], "": ["#f1f5f9", "#64748b"] };
   function qbChip(q, r) {
     var ink = QB_INK[r.state] || QB_INK[""];
     var lab = r.state === "Later" ? ("later" + (r.till ? " \u00b7 " + d10(r.till) : ""))
@@ -24675,7 +24865,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       if (Math.min.apply(null, dd) < STALE_DAYS) fresh[dkey(f.client || "")] = 1;
     });
     return Object.keys(fam).map(function (k) { return fam[k]; }).filter(function (q) {
-      if (q.status === "Won" || q.status === "Lost") return false;
+      if (q.status === "Won" || q.status === "Lost" || bwGone(q)) return false;
       if (!qMine(q)) return false;
       if (qSilentDays(q) < STALE_DAYS) return false;
       if (quoteSnoozed(q)) return false;
@@ -25195,12 +25385,13 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       /* the client's preset discount stays on the chip: on THIS screen it is the thing that
          decides which brand to open. */
       var _qzB = brandList().slice(); pickerBrands().forEach(function (b) { if (_qzB.indexOf(b) < 0) _qzB.push(b); }); _qzB.sort(alpha);   /* v6.9.766 */
-      h += '<div class="chips">' + _qzB.map(function (b) {
+      /* 6.9.1249 - by where each brand stands with this client */
+      h += bsPicker(z.client, _qzB, S.bsF, function (b, nt) {
         var d = clientDiscount(z.client, b);
         return '<button class="chip bchip" data-act="qz-brand" data-brand="' + esc(b) + '">' +
           brandDot(b) + esc(b) + '<b>' + brandProducts(b).length + '</b>' +
-          (d ? '<b style="color:#b45309">' + esc(pctTxt(d)) + '</b>' : '') + '</button>';
-      }).join("") + '</div>';
+          (d ? '<b style="color:#b45309">' + esc(pctTxt(d)) + '</b>' : '') + (nt ? '<span style="font-size:12px;font-weight:500;color:#64748b">' + esc(nt) + '</span>' : '') + '</button>';
+      });
       return h;
     }
 
@@ -47708,6 +47899,7 @@ function viewCatalogue() {
     h += blkAcct(cl);   /* 6.9.1207 */
     try { var _yh = hlNow(cl); if (_yh && _yh.y && _yh.y[dkey(cl)] && _yh.y[dkey(cl)][1] > 0.5) h += oaCard(cl, _yh); } catch (eOa) { }
     var _acct = hisabSummaryCard(cl);           /* v6.9.424 - the account, before the cards */
+    try { _acct = bsBeside(cl, _acct); } catch (eBs) { h += '<div class="card" style="font-size:13px;color:#b91c1c">The Brands card could not be drawn: ' + esc(String((eBs && eBs.message) || eBs)) + '</div>'; }   /* 6.9.1249 */
     if (mstSites(cl).length) {                  /* 6.9.1149 - a master opens on the whole account */
       h += mstCard(cl, "top");
       h += '<div style="margin:16px 0 6px;padding-top:10px;border-top:2px dashed #c7d2fe;font-weight:800;font-size:13.5px;color:#334155">' + esc(cl) +
@@ -63664,11 +63856,11 @@ function viewCatalogue() {
         if (!q || isCancelled("quotes", q.id)) return false;
         if (!seesAllClients() && q.createdBy !== S.user && !isMineClient(q.client)) return false;
         var st = String(q.status || "");
-        if (isW) return (st === "Won" || st === "Lost") && stIn(dstr(q.updatedAt || q.createdAt), R);
+        if (isW) return (st === "Won" || st === "Lost") && stIn(dstr(bwDay(q)), R);
         return stIn(dstr(q.createdAt), R);
       }).map(function (q) {
         var l = isW && String(q.status) === "Lost" ? (lossOf(q.id) || {}) : {};
-        var d = dstr(isW ? (q.updatedAt || q.createdAt) : q.createdAt);
+        var d = dstr(isW ? bwDay(q) : q.createdAt);
         return { d: d, no: qNo(q) || "", cl: q.client || "", ex: rvQExec(q) || "(no executive)", br: (function () { try { return quoteBrands(q).join(", "); } catch (e) { return q.brand || ""; } })(),
           amt: nAmt(q.net) || nAmt(q.total), st: String(q.status || "Open"), why: l.reason || "", to: l.lostTo || "", note: l.note || "", age: d ? Math.max(0, -daysTo(dstr(q.createdAt))) : 0 };
       }).filter(function (r) { return stExOk(r.ex); });
@@ -63710,7 +63902,7 @@ function viewCatalogue() {
         (S.data.quotes || []).forEach(function (q) {
           if (!q || isCancelled("quotes", q.id)) return;
           var d = dstr(q.createdAt); if (stIn(d, R)) ev.push({ d: d, ex: rvQExec(q), k: "newQ", amt: nAmt(q.net) || nAmt(q.total) });
-          var st = String(q.status || ""), d2 = dstr(q.updatedAt || q.createdAt);
+          var st = String(q.status || ""), d2 = dstr(bwDay(q));
           if ((st === "Won" || st === "Lost") && stIn(d2, R)) ev.push({ d: d2, ex: rvQExec(q), k: st === "Won" ? "won" : "lost" });
         });
         (S.data.sitevisits || []).forEach(function (v) { var d = dstr(v.date || v.createdAt); if (stIn(d, R)) ev.push({ d: d, ex: v.createdBy || "", k: "visit" }); });
@@ -67748,7 +67940,7 @@ function viewCatalogue() {
     /* C. quotations */
     var qs = (S.data.quotes || []).filter(function (q) { return briefMine(q.client); });
     var raised = qs.filter(function (q) { return briefIn(q.createdAt, w); });
-    var won = qs.filter(function (q) { return q.status === "Won" && briefIn(q.updatedAt || q.createdAt, w); });
+    var won = qs.filter(function (q) { return q.status === "Won" && briefIn(bwDay(q), w); });
     var lost = qs.filter(function (q) { return q.status === "Lost" && briefIn(q.updatedAt || q.createdAt, w); });
     var quotes = { raised: raised.length, lost: lost.length, won: won.length,
       raisedAmt: raised.reduce(function (a, q) { return a + (Number(q.net) || 0); }, 0),
@@ -76142,6 +76334,7 @@ function viewCatalogue() {
     var _alTop = [], _alT = function (k, tone, label, fn) { try { var x = fn(); if (x) _alTop.push({ k: k, tone: tone, label: label, html: x }); } catch (eT) { } };   /* 6.9.1150 */
     _alT("svccash", "yellow", "Service cash" + (function () { try { var n = svcGiven().filter(function (r) { return r.st === "given" && dkey(r.eng) !== dkey(S.user); }).length; return n ? " \u00b7 " + n : ""; } catch (e) { return ""; } })(), svcWaitCard);   /* 6.9.1183 */
     if (tfCan()) { try { if (/^(dash|tally|stock)$/.test(S.tab)) tfLoad(false); var _tb = tfBar(); if (_tb) _alT("tally", _tb.tone, _tb.label, function () { return _tb.html; }); } catch (eTb) { } }   /* 6.9.1242 - in place of the upload reminders */
+    if (/^(dash|quotes|winloss)$/.test(S.tab) && roleIs("admin")) _alT("bwold", "yellow", "Sent, quote still open" + (function () { try { var n = bwPlan().filter(function (x) { return x.old; }).length; return n ? " \u00b7 " + n : ""; } catch (e) { return ""; } })(), bwCard);   /* 6.9.1249 */
     if (S.tab === "dash") _alT("fixlist", "black", "Missing on clients" + (function () { try { var x = fixRows(); return " \u00b7 " + (x.mob.length + x.pap.length); } catch (e) { return ""; } })(), fixCard);
     if (S.tab === "dash" && canBill()) _alT("billask", "yellow", "Sent for billing", billAskDayCard);
     if (S.tab === "dash" || S.tab === "billing" || S.tab === "challans") _alT("billnow", "red", "Bill now", billNowCard);
@@ -81901,7 +82094,8 @@ function viewCatalogue() {
           body: _bd.slice(0, 6).map(function (x) {
             return '<div style="margin:0 0 8px"><b>' + esc(qNo(x) || "") + '</b> \u00b7 ' + esc(String(x.status || "Draft").toLowerCase()) + '<br>' +
               'by <b>' + esc(x.createdBy || "?") + '</b> on ' + esc(dmy(String(x.createdAt || "").slice(0, 10)) || "?") +
-              ' \u00b7 ' + money(x.total) + (dkey(x.client) !== dkey(_bq.client) ? '<br><span style="color:#64748b">under the name ' + esc(x.client) + '</span>' : '') + '</div>';
+              ' \u00b7 ' + money(x.total) + (dkey(x.client) !== dkey(_bq.client) ? '<br><span style="color:#64748b">under the name ' + esc(x.client) + '</span>' : '') +
+              (qMineFn()(x) ? '<div style="margin-top:4px"><button class="btn sm" data-act="qz-revise" data-id="' + esc(x.id) + '" style="min-height:44px">Revise this quote</button></div>' : '') + '</div>';
           }).join("") + (_bd.length > 6 ? '<div class="meta">and ' + (_bd.length - 6) + ' more</div>' : '') })
         .then(function (yes) {
           if (!yes || S.qz !== _bq) return;
@@ -82116,6 +82310,19 @@ function viewCatalogue() {
       if (_mi) { var _mb = _mi.brand || brandByCode(_mi.code) || "", _ml = S.qz.items.filter(function (x) { return (x.brand || brandByCode(x.code) || "") === _mb; }); qzMove(S.qz, _mi, _ml.indexOf(_mi) + Number(t.getAttribute("data-by"))); }
       keepScroll = true; render(); return;
     }
+    if (act === "bs-f") { S.bsF = t.getAttribute("data-k") || ""; keepScroll = true; render(); return; }   /* 6.9.1249 */
+    if (act === "bs-lost") {
+      var _bl = resolveBrand(t.getAttribute("data-n"), t.getAttribute("data-brand"), "bs-lost", ""), _bn = t.getAttribute("data-n"); if (_bl === null) return;
+      promptSheet({ title: "Why did we lose " + esc(_bl) + " at " + esc(_bn) + "?", placeholder: "price \u00b7 took another brand \u00b7 delivery time", ok: "Mark Lost" }).then(function (why) {
+        if (why === null) return;
+        var _op = bsOne(_bn, _bl).open.slice(); S.modal = null;
+        _op.forEach(function (q) { bwSay(q, _bl, "Lost", { why: why }); bwStatus(q); });
+        saveBrandStatus(_bn, _bl, "", { status: "Lost", note: why }); toast(_bl + " marked Lost."); render();
+      });
+      return;
+    }
+    if (act === "bs-quote") { S.cview = ""; S.q = ""; S.tab = "quotes"; S.qCard = t.getAttribute("data-id") || ""; S.modal = null; render(); window.scrollTo(0, 0); return; }
+    if (act === "bw-go") { bwApprove(); return; }
     if (act === "qz-opt") {
       var _oc = t.getAttribute("data-code");
       var _oi = (S.qz && S.qz.items || []).filter(function (x) { return x.code === _oc; })[0];
@@ -82552,6 +82759,7 @@ function viewCatalogue() {
     if (act === "qz-revise") {
       var old = S.data.quotes.filter(function (q) { return q.id === id; })[0];
       if (!old) return;
+      if (_ask) { _ask = null; S.modal = null; }   /* 6.9.1249 - pressed from the "already quoted" question */
       var its = [];
       try { its = JSON.parse(old.items || "[]"); } catch (e) {}
       /* Rebuild the per-brand discount map from the saved items. Older quotes were
