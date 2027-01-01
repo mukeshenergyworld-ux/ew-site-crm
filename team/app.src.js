@@ -507,7 +507,9 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1245";   /* 6.9.1245 (31 Dec 2026) - HIS WORDS: "show me options in hisab under client head that i can link tally billing client name to it, once linked all
+  var APP_VERSION = "6.9.1246";   /* 6.9.1246 (31 Dec 2026) - found on the live book before a payment was approved twice: a Tally receipt counted as "not here" although the same client has a payment
+     of nearly that amount on another day, or of another amount on the same day (one payment put on two accounts). Those now say Check it, and need "It is separate" first. A payment split over
+     several accounts (its MR number) is known as the one receipt it was. */ /* before: */   /* 6.9.1245 (31 Dec 2026) - HIS WORDS: "show me options in hisab under client head that i can link tally billing client name to it, once linked all
      bills and billing details to client hisab section, show matched, not matched in hisab section". Every client on HISAB has a Tally card: his Tally names, the bills and
      payments under them, and which of them agree with the CRM. */ /* before: */   /* 6.9.1244 (31 Dec 2026) - HIS WORDS: "i have marked 644 challan in telegram, its neither attached nor its shown not identified, double check all again
      and fix all issues". Two faults. (1) The Telegram check every 10 minutes was started before the sign-in was known, so it gave up at once and never started: photos and
@@ -65258,7 +65260,7 @@ function viewCatalogue() {
   }
   /* each receipt once, each CRM payment once. in = already here; look = perhaps; new = not here; who = client not known; no = not a client's payment */
   function tfReceipts(D, party) {
-    var from = tfDay(D.from) - 12, main = function (n) { return dkey(dupMainName(n) || n); }, used = {}, rsk = tfFacts("tally:rskip"), rcl = tfFacts("tally:rcl");
+    var from = tfDay(D.from) - 12, main = function (n) { return dkey(dupMainName(n) || n); }, used = {}, rsk = tfFacts("tally:rskip"), rcl = tfFacts("tally:rcl"), sep = tfFacts("tally:rsep");
     var P = ((S.data && S.data.payments) || []).filter(function (p) { return p && !/^(discount|adjustment)$/i.test(String(p.mode || "")) && !/refund/i.test(String(p.kind || "")) && tfDay(p.date || p.createdAt) >= from; })
       .map(function (p) { return { p: p, k: main(p.client), a: Math.round(nAmt(p.amount)), d: tfDay(p.date || p.createdAt), id: String(p.id) }; });
     var R = (D.receipts || []).map(function (r) {
@@ -65276,6 +65278,12 @@ function viewCatalogue() {
       var b = null; P.forEach(function (q) { if (used[q.id] || Math.abs(q.d - x.d) > days || !ok(q)) return; if (!b || Math.abs(q.d - x.d) < Math.abs(b.d - x.d)) b = q; }); return b;
     };
     var near = function (a, b) { return Math.abs(a - b) <= 1; }, open = function () { return R.filter(function (x) { return !x.st; }); };
+    /* 6.9.1246 - one payment put on several accounts carries the whole amount in every part: "Part of 4,54,106 from ... (MR-..)" */
+    var G = {}; P.forEach(function (q) { var m = MR_RE.exec(String(q.p.notes || "")); if (!m) return; var g = G[m[4]] = G[m[4]] || { t: nAmt(m[1]), L: [] }; g.L.push(q); });
+    Object.keys(G).forEach(function (k) {
+      var g = G[k], b = null; open().forEach(function (x) { if (!near(g.t, x.a) || Math.abs(g.L[0].d - x.d) > 10 || (x.cl && !g.L.some(function (q) { return q.k === main(x.cl); }))) return; if (!b || Math.abs(g.L[0].d - x.d) < Math.abs(g.L[0].d - b.d)) b = x; });
+      if (b) { b.st = "in"; b.p = g.L[0].p; b.ps = g.L.map(function (q) { used[q.id] = 1; return q.id; }); b.say = "one payment on " + g.L.length + " accounts"; }
+    });
     [2, 10].forEach(function (days) { open().forEach(function (x) { if (!x.cl) return; var k = main(x.cl), q = best(x, function (q) { return q.k === k && near(q.a, x.a); }, days); if (q) { used[q.id] = 1; x.st = "in"; x.p = q.p; } }); });
     /* Tally often splits one cash payment into several receipts of Rs 10,000: a run of them against one CRM payment */
     var by = {}; open().forEach(function (x) { if (x.cl) (by[main(x.cl)] = by[main(x.cl)] || []).push(x); });
@@ -65291,8 +65299,12 @@ function viewCatalogue() {
       if (!x.cl) return; var k = main(x.cl), q = best(x, function (q) { return q.k === k && Math.abs(q.a - x.a) <= Math.max(200, x.a * 0.05); }, 4);
       if (q) { used[q.id] = 1; x.st = "look"; x.p = q.p; x.say = "amount differs"; }
     });
+    /* 6.9.1246 - the same client, nearly the same amount on another day; then the same day and another amount. Unless he said it is separate. */
+    [function (x) { return best(x, function (q) { return q.k === main(x.cl) && Math.abs(q.a - x.a) <= Math.max(500, x.a * 0.02); }, 45); }, function (x) { return best(x, function (q) { return q.k === main(x.cl); }, 3); }].forEach(function (f, i) {
+      open().forEach(function (x) { if (!x.cl || (sep[String(x.r.id).toLowerCase()] || { d: {} }).d.on) return; var q = f(x); if (q) { used[q.id] = 1; x.st = "look"; x.p = q.p; x.say = i ? "same days, other amount" : "nearly the same amount, other date"; } });
+    });
     open().forEach(function (x) {
-      var q = best(x, function (q) { return near(q.a, x.a); }, 3);
+      var q = (sep[String(x.r.id).toLowerCase()] || { d: {} }).d.on ? null : best(x, function (q) { return near(q.a, x.a); }, 3);
       if (q) { x.st = "look"; x.p = q.p; x.say = "same amount, other name"; } else x.st = x.cl ? "new" : "who";
     });
     return R;
@@ -65469,7 +65481,7 @@ function viewCatalogue() {
         return '<div style="margin-top:12px"><b style="font-size:14px;color:' + c + '">' + t + ' &middot; ' + L.length + ' &middot; ' + money(sum(L)) + '</b>' + tbl([["DATE"], ["CLIENT"], ["AMOUNT", "right"], ["MODE"], ["IN THE CRM"]], L.map(function (x) {
           var due = ""; if (st === "new") { try { due = money(Math.round(clientDue(x.cl))); } catch (e) { } }
           return '<tr>' + td((st === "new" && adm ? '<label style="display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" class="tf-pk" data-id="' + esc(x.r.id) + '"' + (on[x.r.id] ? ' checked' : '') + ' style="width:22px;height:22px"/>' + esc(dmy(x.r.d)) + '</label>' : esc(dmy(x.r.d))), "", nb) + td((x.cl && x.cl !== "-" ? '<b>' + esc(x.cl) + '</b>' : '') + (dkey(x.cl) !== dkey(x.r.s) ? '<div style="font-size:12px;color:#64748b">Tally: ' + esc(x.r.s) + '</div>' : '')) + td('<b>' + money(x.a) + '</b>', "right", nb) + td(esc(tfMode(x.r)) + (x.r.r ? '<div style="font-size:12px;color:#64748b">' + esc(x.r.r) + '</div>' : '')) +
-            td(st === "new" ? pill("not here", "#b91c1c", "#fee2e2") + (due ? '<div style="font-size:12px;color:#475569">he shows ' + due + ' due</div>' : '') + (adm ? '<button class="btn sm ghost" data-act="tf-rskip" data-id="' + esc(x.r.id) + '" style="min-height:44px;margin-top:4px">Not needed</button>' : '') : x.p ? esc(dmy(x.p.date)) + ' &middot; ' + money(nAmt(x.p.amount)) + ' &middot; ' + esc(x.p.mode || "") + (x.say ? '<div style="font-size:12px;color:' + (x.say === "approved from Tally" ? '#0f766e' : '#b45309') + '">' + esc(x.say) + (st === "look" && dkey(x.p.client) !== dkey(x.cl) ? ': ' + esc(x.p.client) : '') + '</div>' : '') : esc(x.say) + (adm && x.say === "marked not needed" ? '<div><button class="btn sm ghost" data-act="tf-rskip" data-on="0" data-id="' + esc(x.r.id) + '" style="min-height:44px">Bring back</button></div>' : '')) + '</tr>'; })) + '</div>'; };
+            td(st === "new" ? pill("not here", "#b91c1c", "#fee2e2") + (due ? '<div style="font-size:12px;color:#475569">he shows ' + due + ' due</div>' : '') + (adm ? '<button class="btn sm ghost" data-act="tf-rskip" data-id="' + esc(x.r.id) + '" style="min-height:44px;margin-top:4px">Not needed</button>' : '') : x.p ? esc(dmy(x.p.date)) + ' &middot; ' + money(nAmt(x.p.amount)) + ' &middot; ' + esc(x.p.mode || "") + (x.say ? '<div style="font-size:12px;color:' + (x.say === "approved from Tally" ? '#0f766e' : '#b45309') + '">' + esc(x.say) + (st === "look" && dkey(x.p.client) !== dkey(x.cl) ? ': ' + esc(x.p.client) : '') + '</div>' : '') + (st === "look" && adm ? '<button class="btn sm ghost" data-act="tf-rsep" data-id="' + esc(x.r.id) + '" style="min-height:44px">It is separate</button>' : '') : esc(x.say) + (adm && x.say === "marked not needed" ? '<div><button class="btn sm ghost" data-act="tf-rskip" data-on="0" data-id="' + esc(x.r.id) + '" style="min-height:44px">Bring back</button></div>' : '')) + '</tr>'; })) + '</div>'; };
       var on = S.tfPayOn || {}, nT = R.filter(function (x) { return x.st === "new" && on[x.r.id]; });
       if (adm && cnt(R, "new").length) h += '<div class="acts" style="margin:8px 0 0"><button class="btn sm" data-act="tf-pay" style="min-height:44px"' + (z.saving || !nT.length ? ' disabled' : '') + '>' + (z.saving ? 'Saving…' : nT.length ? 'Approve ' + plural(nT.length, "payment") + ', ' + money(sum(nT)) : 'Tick a payment below to approve it') + '</button></div>';
       h += sec("new", "Received in Tally, not in the CRM", "#b91c1c") + sec("look", "Perhaps already here, look at it", "#b45309") + hw +
@@ -65492,6 +65504,7 @@ function viewCatalogue() {
     /* 6.9.1245 - on the client's HISAB */
     var cn = t.getAttribute("data-n") || "", sn = t.getAttribute("data-s") || "";
     if (/^tf-(pay1|bill|bill-go)$/.test(act) && !roleIs("admin")) { toast("The owner approves what comes from Tally."); return; }
+    if (act === "tf-rsep") { if (!roleIs("admin")) return; auditFact("tally:rsep", t.getAttribute("data-id"), { on: true }); _tfAll = null; toast("Marked as a separate payment. It can be approved now."); keepScroll = true; render(); return; }
     if (act === "tf-pay1") { tfPaySheet([t.getAttribute("data-id")]); return; }
     if (act === "tf-bill") { tfBillSheet(t.getAttribute("data-id"), cn); return; }
     if (act === "tf-bill-go") { tfBillGo(); return; }
@@ -65541,7 +65554,7 @@ function viewCatalogue() {
     var A = tfAll(); if (!A) return null; var me = A.mk(cl), names = Object.keys(A.N).map(function (q) { return A.N[q]; }).filter(function (o) { return o.to.some(function (c) { return A.mk(c) === me; }); }), mine = {}; names.forEach(function (o) { mine[o.k] = o; });
     var B = A.Sa.filter(function (x) { return x.ch.length ? x.mk[me] : !!mine[dkey(x.b.s)]; }).map(function (x) { return { x: x, st: tfBillSt(x), sh: !x.ch.length && mine[dkey(x.b.s)].to.length > 1 }; }).sort(function (a, b) { return a.x.b.d < b.x.b.d ? 1 : a.x.b.d > b.x.b.d ? -1 : tfNo(b.x.b.n) - tfNo(a.x.b.n); });
     var R = A.R.filter(function (x) { if (x.st === "no") return false; if (x.cl) return A.mk(x.cl) === me; return !!(x.many && x.many.some(function (c) { return A.mk(c) === me; })); }).sort(function (a, b) { return b.d - a.d; });
-    var seen = {}; A.R.forEach(function (x) { if (x.p) seen[String(x.p.id)] = 1; });
+    var seen = {}; A.R.forEach(function (x) { if (x.p) (x.ps || [x.p.id]).forEach(function (i) { seen[String(i)] = 1; }); });
     var from = tfDay(S.tf.d.from), P = ((S.data && S.data.payments) || []).filter(function (p) { return p && A.mk(p.client) === me && !seen[String(p.id)] && !payIsDisc(p) && !/adjust/i.test(String(p.mode || "")) && nAmt(p.amount) > 0 && tfDay(p.date || p.createdAt) >= from; });
     var C = ((S.data && S.data.challans) || []).filter(function (c) { return c && !c._isReturn && !isCancelled("challans", c.id) && A.mk(c.customerName) === me && /^(Dispatched|Received)$/.test(String(c.status || "")) && !String(c.billNo || "").trim() && tfDay(localDay(c.createdAt)) >= from; });
     var n = function (L, f) { return L.filter(f).length; };
@@ -65581,7 +65594,7 @@ function viewCatalogue() {
       var sh = !x.cl;
       return '<tr>' + td(esc(dmy(x.r.d)) + sm(esc(tfMode(x.r))) + (many || dkey(x.r.s) !== dkey(cl) ? sm(esc(x.r.s)) : '')) + td('<b>' + money(x.a) + '</b>', "right", nb) +
         td(x.st === "in" ? tfPill("ok") + sm(esc(dmy(x.p.date)) + ' &middot; ' + money(nAmt(x.p.amount)) + (x.say ? ' &middot; ' + esc(x.say) : '')) : (x.st === "look" ? tfPill("diff", "Check it") : tfPill("no")) + (x.st === "look" && x.p ? sm(esc(x.say) + ': ' + esc(dmy(x.p.date)) + ' &middot; ' + money(nAmt(x.p.amount)) + ' &middot; ' + esc(x.p.client), '#b45309') : '') + (sh ? sm('This name is shared. Say whose it is.', '#b45309') : '')) +
-        td(sh ? '<button class="btn sm" data-act="tf-rcl" data-id="' + esc(x.r.id) + '" data-n="' + esc(cl) + '" style="min-height:44px">It is his</button>' : x.st === "new" && adm ? '<button class="btn sm" data-act="tf-pay1" data-id="' + esc(x.r.id) + '" style="min-height:44px">Approve</button>' : '', "right") + '</tr>'; }));
+        td(sh ? '<button class="btn sm" data-act="tf-rcl" data-id="' + esc(x.r.id) + '" data-n="' + esc(cl) + '" style="min-height:44px">It is his</button>' : x.st === "new" && adm ? '<button class="btn sm" data-act="tf-pay1" data-id="' + esc(x.r.id) + '" style="min-height:44px">Approve</button>' : x.st === "look" && x.cl && adm ? '<button class="btn sm ghost" data-act="tf-rsep" data-id="' + esc(x.r.id) + '" style="min-height:44px">It is separate</button>' : '', "right") + '</tr>'; }));
     var lst = function (t, L, f) { return L.length ? '<details style="margin-top:10px"><summary style="min-height:44px;cursor:pointer;font-size:14px;font-weight:700;color:#b45309;display:flex;align-items:center">&#9656; ' + t + '</summary>' + L.map(function (r) { return '<div style="font-size:13px;padding:6px 0;border-top:1px solid #e2e8f0">' + f(r) + '</div>'; }).join("") + '</details>' : ''; };
     h += lst('Paid in the CRM, not in Tally &middot; ' + T.P.length + ' &middot; ' + money(Math.round(T.P.reduce(function (a, p) { return a + nAmt(p.amount); }, 0))), T.P, function (p) { return esc(dmy(p.date)) + ' &middot; <b>' + money(nAmt(p.amount)) + '</b> &middot; ' + esc(p.mode || ""); }) +
       lst('Challans with no Tally bill &middot; ' + T.C.length, T.C, function (c) { return '<b>' + esc(chShort(c)) + '</b> &middot; ' + esc(dmy(localDay(c.createdAt))); });
