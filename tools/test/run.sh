@@ -187,6 +187,7 @@ node tools/test/t_stkbill1233.js || fail=1
 node tools/test/t_docparts1233.js || fail=1
 node tools/test/t_payslab1121.js || fail=1
 node tools/test/t_three1252.js || fail=1
+node tools/test/t_std1253.js || fail=1
 
 echo ""
 if [ "$fail" = "0" ]; then echo "ALL CLEAR — safe to build and upload"; else echo "SOMETHING FAILED — do not upload"; fi
