@@ -507,7 +507,8 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1250";   /* 6.9.1250 (1 Jan 2027) - HIS WORDS: "apply sugg 1 and 2": quotes of several brands marked Won as a whole, asked brand by brand where no challan shows
+  var APP_VERSION = "6.9.1251";   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
+     says how many Huliot clients each man called, and what was quoted and sent after the calls. */ /* before: */   /* 6.9.1250 (1 Jan 2027) - HIS WORDS: "apply sugg 1 and 2": quotes of several brands marked Won as a whole, asked brand by brand where no challan shows
      the brand went; and a weekly call list for each executive - clients who buy Huliot and were never quoted TOTO or FIMA. */ /* before: */   /* 6.9.1249 (1 Jan 2027) - HIS WORDS: "ye do all 6" (brand tracking). Brand status on the quote's brand step and in the client's HISAB;
      a challan closes the open quote of that brand by itself (Won with the challan no, older ones Replaced); the old ones wait for his approval. */ /* before: */   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
      On the quote review every line has its number and two arrows; the number is also a list, so 5 goes to 2 in one step. The paper follows that order. */ /* before: */   /* 6.9.1247 (1 Jan 2027) - HIS WORDS: "apply 2 and 3": the Tally computer looks every 15 minutes (reader 1.2), and the CRM says at once, on every screen of
@@ -7149,31 +7150,33 @@ window.addEventListener("beforeunload", function (ev) {
       var e = rvQExec(q), x = decided[e] = decided[e] || { won: 0, lost: 0, wonAmt: 0 };
       if (st === "Won") { x.won++; x.wonAmt += nAmt(q.net) || nAmt(q.total); } else x.lost++;
     });
+    var xc = {}; try { xc = xcStats(from, t); } catch (eXc) { xc = {}; }   /* 6.9.1251 */
     var list = scExecs().map(function (e) {
       var m = scExecMetrics(e, month), a = {}; (m.areas || []).forEach(function (x) { a[x.key] = x; });
       var w = wk[e] || {}, dq = decided[e] || {};
       return { exec: e, score: Math.round(m.score), band: scBand(m.score).t, a: a,
         disp: w.disp || 0, coll: w.coll || 0, newCl: w.newCl || 0, newQ: w.newQ || 0, wait: w.wait || 0, due: w.due || 0, d90: w.d90 || 0,
-        won: dq.won || 0, lost: dq.lost || 0, wonAmt: dq.wonAmt || 0 };
+        won: dq.won || 0, lost: dq.lost || 0, wonAmt: dq.wonAmt || 0, xc: xc[e] || { called: 0, yes: 0, quoted: 0, won: 0 } };
     }).sort(function (x, y) { return y.score - x.score; });
     return { month: month, from: from, to: t, list: list };
   }
+  function xcLine(x) { return "Huliot clients called for TOTO / FIMA: " + x.xc.called + " | quoted " + x.xc.quoted + " | won " + x.xc.won; }   /* 6.9.1251 */
   function rsExecReport() {
-    var X = rsExecData(), W = 19, out = [];
+    var X = rsExecData(), W = 22, out = [];
     var M = function (n, st) { return { v: Math.round(Number(n) || 0), s: st || XL.MONEY }; };
     out.push(rsFill("Energy World – executive scorecard", XL.TITLE, W));
     out.push([rsMadeLine("Score: " + scMonLabel(X.month) + " to date.   This week: " + d10(X.from) + " to " + d10(X.to) + ".")]);
     out.push(rsKey([{ v: "Executive", s: XL.EXECC }]));
     out.push([]);
     out.push(rsHead(["#", "Executive", "Score (month)", "Band", "Sales booked (month)", "Collections %", "Overdue %", "New clients (month)", "Service / AMC (month)",
-      "Dispatched (week)", "Collected (week)", "New clients (week)", "New quotes (week)", "Won (week)", "Lost (week)", "Quotes to follow", "Total due", "90+ days", "Won value (week)"]));
+      "Dispatched (week)", "Collected (week)", "New clients (week)", "New quotes (week)", "Won (week)", "Lost (week)", "Quotes to follow", "Total due", "90+ days", "Won value (week)", "Huliot clients called (week)", "TOTO/FIMA quoted after call", "TOTO/FIMA won after call"]));
     X.list.forEach(function (x, i) {
       var bs = x.score >= 75 ? XL.G : x.score >= 60 ? XL.A : XL.R, a = x.a;
       var pc = function (k) { var y = a[k] || {}; return { v: Math.round((Number(y.actual) || 0) * 100), s: rsAch(y.ach || 0) }; };
       var nm = function (k, money) { var y = a[k] || {}; return money ? M(y.actual, rvM(rsAch(y.ach || 0))) : { v: Math.round(Number(y.actual) || 0), s: rsAch(y.ach || 0) }; };
       out.push([i + 1, { v: x.exec, s: XL.EXECC }, { v: x.score, s: bs }, { v: x.band, s: bs }, nm("sales", true), pc("coll"), pc("over"), nm("new"), nm("svc"),
         M(x.disp), M(x.coll, x.coll > 0 ? XL.G_M : XL.MONEY), { v: x.newCl, s: x.newCl ? XL.G : XL.PLAIN }, x.newQ,
-        { v: x.won, s: x.won ? XL.G : XL.PLAIN }, { v: x.lost, s: x.lost ? XL.R : XL.PLAIN }, x.wait, M(x.due, XL.MONEYB), M(x.d90, x.d90 > 0.5 ? XL.R_M : XL.MONEY), M(x.wonAmt)]);
+        { v: x.won, s: x.won ? XL.G : XL.PLAIN }, { v: x.lost, s: x.lost ? XL.R : XL.PLAIN }, x.wait, M(x.due, XL.MONEYB), M(x.d90, x.d90 > 0.5 ? XL.R_M : XL.MONEY), M(x.wonAmt), { v: x.xc.called, s: x.xc.called ? XL.G : XL.R }, x.xc.quoted, { v: x.xc.won, s: x.xc.won ? XL.G : XL.PLAIN }]);
     });
     if (!X.list.length) out.push(["No sales executives found (Team PINs, role sales)."]);
     out.push([]);
@@ -7185,10 +7188,11 @@ window.addEventListener("beforeunload", function (ev) {
     X.list.forEach(function (x, i) {
       L.push((i + 1) + ". " + b(x.exec) + " – " + x.score + " (" + x.band + ")");
       L.push("   Week: dispatched " + A(x.disp) + " | collected " + A(x.coll) + " | " + x.newCl + " new clients | " + x.newQ + " new quotes | won " + x.won + ", lost " + x.lost);
+      L.push("   " + xcLine(x));
       L.push("   Due " + A(x.due) + (x.d90 > 0.5 ? " (90+ " + A(x.d90) + ")" : "") + " | " + x.wait + " quotes to follow");
     });
     L.push(""); L.push("Detailed sheet attached.");
-    return { text: L.join("\n"), rows: out, cols: [5, 20, 12, 18, 16, 12, 11, 12, 12, 15, 15, 12, 12, 10, 10, 12, 15, 14, 15], opts: rsOpts(out, W, 5),
+    return { text: L.join("\n"), rows: out, cols: [5, 20, 12, 18, 16, 12, 11, 12, 12, 15, 15, 12, 12, 10, 10, 12, 15, 14, 15, 14, 14, 14], opts: rsOpts(out, W, 5),
       file: "Executive_scorecard_" + today() + ".xlsx", caption: "Executive scorecard – detailed sheet" };
   }
 
@@ -7410,6 +7414,7 @@ window.addEventListener("beforeunload", function (ev) {
   function rsExecLines(x, A) {
     return [x.score + " (" + x.band + ")",
       "Week: dispatched " + A(x.disp) + " | collected " + A(x.coll) + " | " + x.newCl + " new clients | " + x.newQ + " new quotes | won " + x.won + ", lost " + x.lost,
+      xcLine(x),
       "Due " + A(x.due) + (x.d90 > 0.5 ? " (90+ " + A(x.d90) + ")" : "") + " | " + x.wait + " quotes to follow"];
   }
   /* his Excel: the same colours as every other sheet */
@@ -7659,7 +7664,8 @@ window.addEventListener("beforeunload", function (ev) {
       "   Total due     " + rsPadR(rsNum(x.due), 10),
       (x.d90 > 0.5 ? RS_DOT.R : RS_DOT.G) + " 90+ days      " + rsPadR(rsNum(x.d90), 10),
       (x.wait ? RS_DOT.A : RS_DOT.G) + " To follow     " + rsPadR(x.wait, 10),
-      "   Won / lost    " + rsPadR(x.won + " / " + x.lost, 10)]);
+      "   Won / lost    " + rsPadR(x.won + " / " + x.lost, 10),
+      (x.xc && x.xc.called ? RS_DOT.G : RS_DOT.R) + " Huliot calls  " + rsPadR((x.xc || {}).called || 0, 10)]);
   }
   /* the client scorecard, as a table */
   function rsClientTable(list, by, execs) {
@@ -8032,7 +8038,9 @@ window.addEventListener("beforeunload", function (ev) {
           rows: X.list.map(function (x, i) { return [i + 1, rsC(x.exec, "B"), rsC(x.score, scSt(x), true), rsC(rsInr((x.a.sales || {}).actual), ach(x.a.sales)),
             rsC(Math.round(((x.a.coll || {}).actual || 0) * 100) + "%", ach(x.a.coll)), rsC(Math.round(((x.a.over || {}).actual || 0) * 100) + "%", ach(x.a.over)), rsC(rsInr(x.d90), x.d90 > 0.5 ? "R" : "G")]; }) },
         { h: "The last 7 days" }, { cols: [["Executive", 24, "l"], ["Dispatched", 19, "r"], ["Collected", 19, "r"], ["New clients", 13, "r"], ["New quotes", 13, "r"], ["Won / lost", 12, "c"]],
-          rows: X.list.map(function (x) { return [rsC(x.exec, "B"), rsInr(x.disp), rsC(rsInr(x.coll), x.coll > 0 ? "G" : "R"), rsC(x.newCl, x.newCl ? "G" : ""), x.newQ, rsC(x.won + " / " + x.lost, x.won ? "G" : x.lost ? "R" : "")]; }) }] },
+          rows: X.list.map(function (x) { return [rsC(x.exec, "B"), rsInr(x.disp), rsC(rsInr(x.coll), x.coll > 0 ? "G" : "R"), rsC(x.newCl, x.newCl ? "G" : ""), x.newQ, rsC(x.won + " / " + x.lost, x.won ? "G" : x.lost ? "R" : "")]; }) },
+        { h: "Huliot clients called for TOTO / FIMA – the last 7 days" }, { cols: [["Executive", 24, "l"], ["Called", 19, "r"], ["Interested", 19, "r"], ["Quoted after", 19, "r"], ["Won after", 19, "r"]],
+          rows: X.list.map(function (x) { return [rsC(x.exec, "B"), rsC(x.xc.called, x.xc.called ? "G" : "R"), x.xc.yes, x.xc.quoted, rsC(x.xc.won, x.xc.won ? "G" : "")]; }) }] },
       text: rsExecTable(X), xlsx: { sheet: "Executive scorecard", rows: full.rows, cols: full.cols, opts: full.opts, file: full.file } };
     var men = X.list.map(function (x) {
       var C = rsExecCard(x, D), a = x.a, sh = rsExecSheet(C);
@@ -8046,7 +8054,8 @@ window.addEventListener("beforeunload", function (ev) {
           ["New clients", rsC(x.newCl, x.newCl ? "G" : ""), "New quotes", x.newQ],
           ["Won", rsC(x.won, x.won ? "G" : ""), "Lost", rsC(x.lost, x.lost ? "R" : "")],
           ["Total due", rsC(rsInr(x.due), "", true), "90+ days", rsC(rsInr(x.d90), x.d90 > 0.5 ? "R" : "G", true)],
-          ["Quotes to follow", rsC(x.wait, x.wait ? "A" : ""), "Won value", rsInr(x.wonAmt)]] }];
+          ["Quotes to follow", rsC(x.wait, x.wait ? "A" : ""), "Won value", rsInr(x.wonAmt)],
+          ["Huliot clients called", rsC(x.xc.called, x.xc.called ? "G" : "R"), "TOTO / FIMA quoted / won", x.xc.quoted + " / " + x.xc.won]] }];
       if (C.dues.length) blocks.push({ h: "Money to chase – 90+ first" }, { cols: [["Client", 40, "l"], ["Due", 20, "r"], ["90+ days", 20, "r"], ["Oldest (days)", 20, "r"]],
         rows: C.dues.slice(0, 12).map(function (r) { var st = rsAgeSt(r.oldest); return [rsC(r.name, st), rsInr(r.due), rsC(rsInr(r.b.d90 || 0), (r.b.d90 || 0) > 0.5 ? "R" : ""), rsC(r.oldest, st)]; }) });
       if (C.wait.length) blocks.push({ h: "Quotes to follow – oldest first" }, { cols: [["Client", 40, "l"], ["Quote", 20, "l"], ["Value", 20, "r"], ["Days", 20, "r"]],
@@ -24411,18 +24420,22 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
             return '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:4px 0"><span style="flex:1 1 130px"><b>' + esc(b) + '</b> <span style="color:#64748b">' + money(bsAmt(x.q, b)) + '</span></span>' + B("Won", "Sold") + B("Later", "Still open", 1) + B("Lost", "Lost", 1) + '</div>'; }).join("")];
       })) + '</div>';
   }
-  /* ===== 6.9.1250 - THE WEEKLY CALL LIST: buys Huliot, never quoted TOTO or FIMA ===== his rule of 6.9.800: a Huliot client is the one to bring to the
-     showroom for TOTO and FIMA. Ten for each executive from Monday, the newest Huliot supply first (his bathrooms come next). What he said is kept as
-     cross:call {say}; he leaves the list for four weeks, and "later" / "showroom" / "interested" become a follow-up on the executive's own day. */
-  var XC_N = 10, XC_REST = 28, XC_SAY = { yes: "Interested", show: "Will come to the showroom", later: "Call later", miss: "Did not pick up", no: "Not needed" };
-  function xcMon() { var d = new Date(), k = (d.getDay() + 6) % 7; return addDays(today(), -k); }
-  function xcCalls() { var m = {}; (S.data.audit || []).forEach(function (r) { if (!r || r.action !== "cross:call") return; var k = dkey(r.target), w = String(r.createdAt || ""), d = {}; try { d = JSON.parse(r.detail || "{}") || {}; } catch (e) { } if (!m[k] || w >= m[k].at) m[k] = { at: w, say: String(d.say || ""), by: r.actor || "" }; }); return m; }
+  /* ==EWXCALL:START== THE WEEKLY CALL LIST: buys Huliot, never quoted TOTO or FIMA (1 Jan 2027, CRM 6.9.1250; one block with the Visit app since 6.9.1251 / 1.71.0).
+     His rule of 6.9.800: a Huliot client is the one to bring to the showroom for TOTO and FIMA. Ten for each executive from Monday, the newest Huliot
+     supply first (his bathrooms come next). What he said is kept as cross:call {say, need}; he leaves the list for four weeks, and "later", "showroom" and
+     "interested" become a follow-up on the executive's own day. THIS BLOCK IS THE SAME, BYTE FOR BYTE, IN THE CRM AND THE VISIT APP (tools/shared/ew-crosscall.js). */
+  var XC_N = 10, XC_REST = 28, XC_DD = { yes: 3, show: 7, later: 14 }, XC_SAY = { yes: "Interested", show: "Will come to the showroom", later: "Call later", miss: "Did not pick up", no: "Not needed" };
+  var XC_NOTE = { yes: "Follow-up in 3 days", show: "Follow-up in 7 days", later: "Follow-up in 14 days", miss: "Comes again next week", no: "Asks the reason; he leaves the list" };
+  function xcDay(n) { var d = new Date(); d.setDate(d.getDate() + n); return bsDay(d.toISOString()); }
+  function xcMon() { return xcDay(-((new Date().getDay() + 6) % 7)); }
+  function xcRows() { return ((S.data && S.data.audit) || []).filter(function (r) { return r && r.action === "cross:call"; }).map(function (r) { var d = {}; try { d = JSON.parse(r.detail || "{}") || {}; } catch (e) { } return { k: dkey(r.target), at: String(r.createdAt || ""), say: String(d.say || ""), by: r.actor || "" }; }); }
+  function xcCalls() { var m = {}; xcRows().forEach(function (r) { if (!m[r.k] || r.at >= m[r.k].at) m[r.k] = r; }); return m; }
   function xcAll() {
-    var C = xcCalls(), out = [];
+    var C = xcCalls(), out = [], mon = xcMon();
     (S.data.clients || []).forEach(function (c) {
       if (!c || !c.name || isCancelled("clients", c.id) || (!seesAllClients() && !isMineClient(c.name))) return;
       var T = bsTaken(c.name), last = "", n = 0; Object.keys(T).forEach(function (k) { if (T[k].net && bsGroupOf(T[k].b) === "Huliot") { n += T[k].L.length; var d = T[k].L[T[k].L.length - 1].d; if (d > last) last = d; } });
-      if (!n) return; var need = bsClient(c.name).none.map(function (z) { return z.g; }).filter(function (g) { return g === "TOTO" || g === "FIMA"; }), call = C[dkey(c.name)] || null, done = !!(call && bsDay(call.at) >= xcMon());
+      if (!n) return; var need = bsClient(c.name).none.map(function (z) { return z.g; }).filter(function (g) { return g === "TOTO" || g === "FIMA"; }), call = C[dkey(c.name)] || null, done = !!(call && bsDay(call.at) >= mon);
       if (!need.length && !done) return;
       out.push({ c: c, ex: String(c.ownedBy || c.createdBy || "No executive"), need: need, last: last, call: call, done: done, rest: !!(call && !done && call.say !== "miss" && bsAge(call.at) < XC_REST) });
     });
@@ -24433,6 +24446,30 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     Object.keys(by).forEach(function (k) { by[k].todo = by[k].todo.slice(0, Math.max(0, XC_N - by[k].done.length)); }); return by;
   }
   function xcLeft() { var W = xcWeek(); return Object.keys(W).reduce(function (a, k) { return a + W[k].todo.length; }, 0); }
+  function xcOf(n) { return xcAll().filter(function (x) { return dkey(x.c.name) === dkey(n); })[0] || null; }
+  /* what came of the calls, by executive, between two days: clients spoken to, those who said yes, then TOTO / FIMA quoted or sent AFTER the call */
+  function xcStats(from, to) {
+    var out = {}, first = {}, inR = function (d) { d = bsDay(d); return d >= from && d <= to; }, E = function (n) { return out[n] = out[n] || { called: 0, yes: 0, quoted: 0, won: 0 }; }, seen = {};
+    xcRows().sort(function (a, b) { return a.at < b.at ? 1 : -1; }).forEach(function (r) { if (!first[r.k] || r.at < first[r.k]) first[r.k] = r.at; if (!inR(r.at)) return; (seen[r.k] = seen[r.k] || { say: r.say }); });
+    (S.data.clients || []).forEach(function (c) {
+      var k = c && dkey(c.name); if (!k || !first[k] || isCancelled("clients", c.id)) return; var o = E(String(c.ownedBy || c.createdBy || "No executive")), f = bsDay(first[k]), T = bsTaken(c.name);
+      if (seen[k]) { o.called++; if (seen[k].say === "yes" || seen[k].say === "show") o.yes++; }
+      if (bsQuotes(c.name).some(function (q) { return bsDay(q.createdAt) >= f && inR(q.createdAt) && bsSplit(q.brand).some(function (b) { return /^(TOTO|FIMA)$/.test(bsGroupOf(b)); }); })) o.quoted++;
+      if (Object.keys(T).some(function (b) { return T[b].net && /^(TOTO|FIMA)$/.test(bsGroupOf(T[b].b)) && bsDay(T[b].L[0].d) >= f && inR(T[b].L[0].d); })) o.won++;
+    });
+    return out;
+  }
+  function xcWrite(r, v, why) {
+    var day = XC_DD[v] ? xcDay(XC_DD[v]) : "", c = r.c;
+    if (v === "no") r.need.forEach(function (g) {
+      var b = groupMembers(g.toUpperCase())[0] || g, p = clientPitch(c.name, b) || {}, st = siteForClient(c.name) || {};
+      save("pitch", { id: p.id || "", createdBy: p.createdBy || S.user, siteId: p.siteId || st.id || "", siteName: p.siteName || st.name || "", clientId: c.id || "", clientName: c.name, brand: b, status: "Not required", quoted: p.quoted || "", won: p.won || "", lostTo: p.lostTo || "", note: why || "" }, true);
+    });
+    save("audit", { id: "", createdAt: new Date().toISOString(), actor: S.user, action: "cross:call", target: c.name, detail: JSON.stringify({ say: v, need: r.need }), ip: "" }, true);
+    if (day) save("followups", { id: "", createdBy: c.ownedBy || S.user, customerId: c.id || "", customerName: c.name, dueDate: day, note: r.need.join(" / ") + ": " + XC_SAY[v].toLowerCase(), status: "Open" }, true);
+    _bsI = null; return day;
+  }
+  /* ==EWXCALL:END== */
   function xcCard() {
     if (!roleAny(["admin", "accounts", "sales"])) return ""; var W = xcWeek(), E = Object.keys(W).sort(alpha); if (!E.length || !E.some(function (k) { return W[k].todo.length || W[k].done.length; })) return "";
     var f = E.indexOf(S.xcEx) >= 0 ? S.xcEx : "", L = []; E.forEach(function (k) { if (f && f !== k) return; L = L.concat(W[k].todo, W[k].done); });
@@ -24447,20 +24484,20 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
           r.done ? '<span class="pill Won">' + esc(XC_SAY[r.call.say] || "Called") + '</span> <span style="font-size:12px;color:#64748b">' + esc(bsDm(r.call.at)) + '</span>' :
           '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (m.length === 10 ? '<a class="btn sm" href="tel:' + m + '" style="min-height:44px;display:inline-flex;align-items:center">Call</a>' : '<span style="color:#b91c1c;font-size:12px">no mobile</span>') + '<button class="btn sm ghost" data-act="xc-say" data-n="' + n + '" style="min-height:44px">What he said</button></div>');
         return row;
-      })) + '<div style="font-size:12px;color:#64748b;margin-top:6px">' + E.reduce(function (a, k) { return a + W[k].all; }, 0) + ' such clients in all. A client called leaves the list for four weeks.</div></div>';
+      })) + '<div style="font-size:12px;color:#64748b;margin-top:6px">' + E.reduce(function (a, k) { return a + W[k].all; }, 0) + ' such clients in all. A client called leaves the list for four weeks.' + xcSum() + '</div></div>';
   }
   function xcSay(n) {
-    var r = xcAll().filter(function (x) { return dkey(x.c.name) === dkey(n); })[0]; if (!r) return;
-    chooseSheet({ title: esc(n), sub: "What did he say about " + r.need.join(" and ") + "?", choices: [{ v: "yes", label: XC_SAY.yes, note: "Follow-up in 3 days" }, { v: "show", label: XC_SAY.show, note: "Follow-up in 7 days" }, { v: "later", label: XC_SAY.later, note: "Follow-up in 14 days" }, { v: "miss", label: XC_SAY.miss, note: "Comes again next week" }, { v: "no", label: XC_SAY.no, note: "Asks the reason; he leaves the list" }] }).then(function (v) {
+    var r = xcOf(n); if (!r) return;
+    chooseSheet({ title: esc(n), sub: "What did he say about " + r.need.join(" and ") + "?", choices: Object.keys(XC_SAY).map(function (v) { return { v: v, label: XC_SAY[v], note: XC_NOTE[v] }; }) }).then(function (v) {
       if (!v) return;
-      var fact = function () { return save("audit", { id: "", createdAt: new Date().toISOString(), actor: S.user, action: "cross:call", target: r.c.name, detail: JSON.stringify({ say: v, need: r.need }), ip: "" }, true); };
-      if (v === "no") { promptSheet({ title: "Why does " + esc(n) + " not need " + r.need.join(" / ") + "?", placeholder: "already has it \u00b7 took another brand", ok: "Save" }).then(function (why) { if (why === null) return; r.need.forEach(function (g) { saveBrandStatus(r.c.name, resolveOne(g), "", { status: "Not required", note: why }); }); fact(); toast("Saved."); render(); }); return; }
-      var dd = { yes: 3, show: 7, later: 14 }[v]; fact();
-      if (dd) save("followups", { id: "", createdBy: r.c.ownedBy || S.user, customerId: r.c.id || "", customerName: r.c.name, dueDate: addDays(today(), dd), note: r.need.join(" / ") + ": " + XC_SAY[v].toLowerCase(), status: "Open" }, true);
-      toast(dd ? "Saved. Follow-up on " + dmy(addDays(today(), dd)) + "." : "Saved."); keepScroll = true; render();
+      if (v === "no") { promptSheet({ title: "Why does " + esc(n) + " not need " + r.need.join(" / ") + "?", placeholder: "already has it \u00b7 took another brand", ok: "Save" }).then(function (why) { if (why === null) return; xcWrite(r, v, why); toast("Saved."); render(); }); return; }
+      var day = xcWrite(r, v); toast(day ? "Saved. Follow-up on " + dmy(day) + "." : "Saved."); keepScroll = true; render();
     });
   }
-  function resolveOne(g) { return groupMembers(g.toUpperCase())[0] || g; }
+  function xcSum() {   /* 6.9.1251 - the last 7 days, under the list */
+    var Z = xcStats(xcDay(-6), today()), K = Object.keys(Z).filter(function (k) { return Z[k].called || Z[k].quoted || Z[k].won; }).sort(alpha);
+    return K.length ? '<br><b>Last 7 days:</b> ' + K.map(function (k) { var z = Z[k]; return esc(k) + ' called ' + z.called + ', quoted ' + z.quoted + ', won ' + z.won; }).join(' \u00b7 ') : '';
+  }
   function xcXls() {
     var W = xcWeek(), out = [["Executive", "Client", "Mobile", "Area", "Last Huliot", "Quote him", "Plumber", "Architect", "Result"].map(function (t) { return { v: t, s: XL.BOLD }; })];
     Object.keys(W).sort(alpha).forEach(function (k) { if (S.xcEx && W[S.xcEx] && k !== S.xcEx) return; W[k].todo.concat(W[k].done).forEach(function (r) { out.push([k, r.c.name, String(r.c.mobile || ""), String(r.c.area || r.c.location || ""), dmy(bsDay(r.last)), r.need.join(", "), String(r.c.plumber || ""), String(r.c.architect || ""), r.done ? XC_SAY[r.call.say] || "Called" : ""]); }); });
