@@ -2,6 +2,14 @@
   "name": "Energy World — Service",
   "short_name": "Service",
   "start_url": "./",
+  "id": "/ew-site-crm/service/",
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "scope": "./",
   "display": "standalone",
   "background_color": "#f8fafc",
