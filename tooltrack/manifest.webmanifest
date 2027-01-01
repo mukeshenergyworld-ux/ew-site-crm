@@ -3,6 +3,14 @@
   "short_name": "Tools",
   "description": "Who is holding which Energy World tool",
   "start_url": "./",
+  "id": "/ew-site-crm/tooltrack/",
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
