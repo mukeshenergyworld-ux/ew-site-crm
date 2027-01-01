@@ -507,7 +507,8 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1246";   /* 6.9.1246 (31 Dec 2026) - found on the live book before a payment was approved twice: a Tally receipt counted as "not here" although the same client has a payment
+  var APP_VERSION = "6.9.1247";   /* 6.9.1247 (1 Jan 2027) - HIS WORDS: "apply 2 and 3": the Tally computer looks every 15 minutes (reader 1.2), and the CRM says at once, on every screen of
+     the owner and accounts, when Tally is open on another company, is closed in office hours, or the computer is silent. */ /* before: */   /* 6.9.1246 (31 Dec 2026) - found on the live book before a payment was approved twice: a Tally receipt counted as "not here" although the same client has a payment
      of nearly that amount on another day, or of another amount on the same day (one payment put on two accounts). Those now say Check it, and need "It is separate" first. A payment split over
      several accounts (its MR number) is known as the one receipt it was. */ /* before: */   /* 6.9.1245 (31 Dec 2026) - HIS WORDS: "show me options in hisab under client head that i can link tally billing client name to it, once linked all
      bills and billing details to client hisab section, show matched, not matched in hisab section". Every client on HISAB has a Tally card: his Tally names, the bills and
@@ -2383,7 +2384,7 @@
     try { rcvStartAuto(); } catch (e) { }   /* 6.9.1131 */
     try { wfStart(); } catch (e) { }   /* 6.9.1136 - the widget feed */
     if (_flushTick) return;
-    _flushTick = setInterval(function () { flushSoon(); try { rcvStartAuto(); } catch (e) { } }, 45000);   /* 6.9.1244 - asked again until somebody who may do it is signed in */
+    _flushTick = setInterval(function () { flushSoon(); try { rcvStartAuto(); } catch (e) { } try { if (!document.hidden && S.data) tfLoad(false); } catch (e) { } }, 45000);   /* 6.9.1244 - asked again until somebody who may do it is signed in */
     try {
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) flushSoon();
@@ -65226,9 +65227,12 @@ function viewCatalogue() {
     api("tallyFeed", {}, 60000).then(function (r) {
       z.busy = 0; z.got = Date.now();
       if (r && r.ok) { z.err = ""; z.st = r.status || null; z.d = r.data || null; z.now = r.now || ""; } else z.err = (r && r.error) || "The server did not answer.";
-      if (force || el("tf_card") || el("sr_card") || /^(dash|tally|stock|billing)$/.test(S.tab)) renderBg();
-    }, function (e) { z.busy = 0; z.got = Date.now(); z.err = "The server did not answer (" + apiWhy(e) + ")."; if (force || el("tf_card") || el("sr_card") || /^(dash|tally|stock|billing)$/.test(S.tab)) renderBg(); });
+      if (force || tfBarNew() || el("tf_card") || el("sr_card") || /^(dash|tally|stock|billing)$/.test(S.tab)) renderBg();
+    }, function (e) { z.busy = 0; z.got = Date.now(); z.err = "The server did not answer (" + apiWhy(e) + ")."; if (force || tfBarNew() || el("tf_card") || el("sr_card") || /^(dash|tally|stock|billing)$/.test(S.tab)) renderBg(); });
   }
+  /* 6.9.1247 - the warning came or went: only then is another screen drawn again */
+  var _tfBarWas = "";
+  function tfBarNew() { var b = null; try { b = tfBar(); } catch (e) { } var k = b && /silent|closed|Energy World|not reading/.test(b.label) ? b.label : "", d = k !== _tfBarWas; _tfBarWas = k; return d; }
   function tfFacts(action) {
     var m = {}; ((S.data && S.data.audit) || []).forEach(function (a) {
       if (!a || a.action !== action) return; var d = {}; try { d = JSON.parse(a.detail || "{}") || {}; } catch (e) { return; }
@@ -65428,9 +65432,11 @@ function viewCatalogue() {
     return _tfMissMemo.L;
   }
   function tfMissAmt() { return tfMiss().reduce(function (a, x) { return a + x.b.t; }, 0); }
+  function tfFast(st) { return Number((st && st.v) || 0) >= 1.2; }   /* reader 1.2 looks every 15 minutes, the ones before it every hour */
   function tfBar() {
     var z = S.tf || {}; if (!z.got || z.err) return null; var w = tfWhen(z), n = tfMiss().length;
-    if (!w.bad && (!n || S.tab === "tally")) return null;
+    if (w.bad || w.soft) return { tone: w.bad ? "red" : "yellow", label: w.label || "Tally not reading", html: '<div class="card" style="font-size:14px;line-height:1.5"><b style="color:' + (w.bad ? '#b91c1c' : '#92400e') + '">' + esc(w.say) + '</b><div class="acts" style="margin-top:8px"><button class="btn sm ghost" data-act="tf-load" style="min-height:44px">Look again</button></div></div>' };   /* 6.9.1247 */
+    if (!/^(dash|stock)$/.test(S.tab) || !n) return null;
     var go = '<div class="acts" style="margin-top:8px"><button class="btn sm" data-act="stk-nag-go" style="min-height:44px">Open the Tally screen</button></div>';
     return { tone: w.bad ? "red" : "yellow", label: w.bad ? "Tally not reading" : "New Tally bills \u00b7 " + n,
       html: '<div class="card" style="font-size:13px;line-height:1.5">' + (w.bad ? '<b style="color:#b91c1c">' + esc(w.say) + '</b>' : '<b>' + plural(n, "purchase bill") + ' from Tally, ' + money(tfMissAmt()) + ', not taken into the CRM yet.</b> Their goods are not in stock until they are taken and matched.') + go + '</div>' };
@@ -65439,10 +65445,13 @@ function viewCatalogue() {
     var st = z.st, at = (z.d && z.d.at) || "", seen = (st && st.at) || at, h = seen ? (Date.now() - Date.parse(seen)) / 36e5 : 1e9;
     var t = function (v) { var d = new Date(v); return isNaN(d) ? "" : dmy(localDay(v)) + " " + d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" }); };
     if (!z.d) return { bad: 1, say: "Nothing has come from Tally yet. Install the Tally reader on the office computer." };
-    if (h > TF_OLD_H) return { bad: 1, say: "Nothing has come from the Tally computer since " + t(seen) + ". Check that it is on, and that Google Drive is open on it. Bills below are of " + t(at) + "." };
-    if (st && st.state === "closed") return { bad: h > 0 && (Date.now() - Date.parse(at)) / 36e5 > TF_OLD_H, say: "Tally was closed at the last look, " + t(seen) + ". Bills below are of " + t(at) + "." };
-    if (st && st.state === "company") return { bad: 1, say: "Tally is open on another company. Open Energy World in it. Bills below are of " + t(at) + "." };
-    if (st && st.state === "error") return { bad: 1, say: "The last reading did not finish (" + st.say + "). Bills below are of " + t(at) + "." };
+    if (h > TF_OLD_H) return { bad: 1, label: "Tally not reading", say: "Nothing has come from the Tally computer since " + t(seen) + ". Check that it is on, and that Google Drive is open on it. Bills below are of " + t(at) + "." };
+    /* 6.9.1247 - office hours, Monday to Saturday 10 to 7: Tally should be open and the computer heard from */
+    var nw = new Date(), hr = nw.getHours() + nw.getMinutes() / 60, off = nw.getDay() !== 0 && hr >= 10.5 && hr < 19, op = new Date(nw.getFullYear(), nw.getMonth(), nw.getDate(), 10).getTime(), quiet = (nw.getTime() - Math.max(Date.parse(seen) || 0, op)) / 36e5, lim = tfFast(st) ? 1 : 2.5;
+    if (off && quiet > lim) return { bad: 0, soft: 1, label: "Tally computer silent", say: "The Tally computer has not been heard from since " + t(seen) + ". Check that it is on and awake, and that Google Drive is open on it. Bills are of " + t(at) + "." };
+    if (st && st.state === "closed") return { soft: off ? 1 : 0, label: "Tally is closed", bad: h > 0 && (Date.now() - Date.parse(at)) / 36e5 > TF_OLD_H, say: "Tally was closed at the last look, " + t(seen) + ". Bills below are of " + t(at) + "." };
+    if (st && st.state === "company") return { bad: 1, label: "Tally: open Energy World", say: "Tally is open without the company Energy World. Open Energy World in it. Bills below are of " + t(at) + "." };
+    if (st && st.state === "error") return { bad: 1, label: "Tally not reading", say: "The last reading did not finish (" + st.say + "). Bills below are of " + t(at) + "." };
     return { bad: 0, say: "Tally last read: " + t(seen) + (st && st.v === "test" ? " (from the test file, the hourly reader is not installed yet)" : "") };
   }
   function tfCard() {
@@ -65721,7 +65730,7 @@ function viewCatalogue() {
     var h = '<div class="card"><div class="acts" style="align-items:center;margin:0;flex-wrap:wrap;gap:6px"><h2 class="grow" style="margin:0">Tally</h2>' +
       '<button class="btn sm ghost" data-act="tl-xlsx">&#8681; Excel</button>' +
       '<button class="btn sm ghost" data-act="stock-refresh">Refresh</button></div>' +
-      '<div class="meta" style="font-size:12.5px;margin-top:4px">Bills come from Tally <b>by themselves, every hour</b>. Nothing has to be uploaded. <b>1.</b> Take the new bills below. <b>2.</b> The owner matches their items. <b>3.</b> The goods are in stock.</div></div>';
+      '<div class="meta" style="font-size:12.5px;margin-top:4px">Bills come from Tally <b>by themselves, every ' + (tfFast((S.tf || {}).st) ? '15 minutes' : 'hour') + '</b>. Nothing has to be uploaded. <b>1.</b> Take the new bills below. <b>2.</b> The owner matches their items. <b>3.</b> The goods are in stock.</div></div>';
     if (!STOCK_LOADED && !(S.stock && S.stock.length)) return h + '<div class="empty">Loading the bills&hellip;</div>';
     try { h += tfCard(); } catch (eTf) { h += '<div class="card" style="border-color:#fca5a5;font-size:13px;color:#b91c1c">The Tally list could not be drawn: ' + esc(String((eTf && eTf.message) || eTf)) + '</div>'; }   /* 6.9.1240 */
     h += tlDupCard();   /* 6.9.963 - the same bill twice; 6.9.1242 - under what is new */
@@ -76105,7 +76114,7 @@ function viewCatalogue() {
     var _mw = ""; try { _mw = moneyWaitStrip(); } catch (eMw) { _mw = ""; }   /* 6.9.723 */
     var _alTop = [], _alT = function (k, tone, label, fn) { try { var x = fn(); if (x) _alTop.push({ k: k, tone: tone, label: label, html: x }); } catch (eT) { } };   /* 6.9.1150 */
     _alT("svccash", "yellow", "Service cash" + (function () { try { var n = svcGiven().filter(function (r) { return r.st === "given" && dkey(r.eng) !== dkey(S.user); }).length; return n ? " \u00b7 " + n : ""; } catch (e) { return ""; } })(), svcWaitCard);   /* 6.9.1183 */
-    if (tfCan() && /^(dash|tally|stock)$/.test(S.tab)) { try { tfLoad(false); var _tb = tfBar(); if (_tb) _alT("tally", _tb.tone, _tb.label, function () { return _tb.html; }); } catch (eTb) { } }   /* 6.9.1242 - in place of the upload reminders */
+    if (tfCan()) { try { if (/^(dash|tally|stock)$/.test(S.tab)) tfLoad(false); var _tb = tfBar(); if (_tb) _alT("tally", _tb.tone, _tb.label, function () { return _tb.html; }); } catch (eTb) { } }   /* 6.9.1242 - in place of the upload reminders */
     if (S.tab === "dash") _alT("fixlist", "black", "Missing on clients" + (function () { try { var x = fixRows(); return " \u00b7 " + (x.mob.length + x.pap.length); } catch (e) { return ""; } })(), fixCard);
     if (S.tab === "dash" && canBill()) _alT("billask", "yellow", "Sent for billing", billAskDayCard);
     if (S.tab === "dash" || S.tab === "billing" || S.tab === "challans") _alT("billnow", "red", "Bill now", billNowCard);
