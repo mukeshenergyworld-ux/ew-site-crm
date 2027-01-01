@@ -13,7 +13,7 @@ var ctx = { hlBanner: function () { return ""; }, hlOf: function () { return nul
   brandTotals: function () { return { gross: 1000, net: 600 }; }, fd: function (s) { return s; }, qShow: function (n) { return String(n); },
   xpLimitHtml: function () { return ""; }, brandByCode: function () { return "Geberit"; }, totCard: function (t) { return "<!--tot " + t.net + "-->"; },
   lineDisc: function (i, zz) { return i.disc != null && i.disc !== "" ? Number(i.disc) : (Number(zz.brandDiscs[i.brand]) || 0); },
-  _bsI: null, bsPicker: function () { return "<!--brands-->"; },   /* Visit 1.70.0, tested in t_brandst1249.js */
+  _bsI: null, msSites: function () { return []; }, bsPicker: function () { return "<!--brands-->"; },   /* Visit 1.70.0, tested in t_brandst1249.js */
   viewQuotes: function () { return "quotes"; }, qzProdHits: function () { return ""; },
   stkDotWrap: function (c, w, h) { return h; }   /* 10 Dec 2026 - the stock circle, tested in t_stkdot.js */
 };

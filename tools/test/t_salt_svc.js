@@ -30,6 +30,6 @@ H.ok("finalise refuses until the charge is in or the reason is given", /put the 
 H.ok("both answers are audited", /challan:svc-add/.test(src) && /challan:svc-none/.test(src));
 H.ok("the question is on the finalise screen", /hsbSaltSvcHtml\(c\)/.test(src));
 H.ok("master card: each site's owner, changed by the owner's PIN-checked sheet", /\['SITE', 'OWNER', 'AREA'/.test(src) && /data-act="crl-edit"[^]{0,200}data-r="exec" title="Change whose site this is"/.test(src));
-H.ok("a new site under a master asks whose it is", /id="ms_own"/.test(src) && /msOpenSite\(_mm, _mt, String\(val\("ms_own"\)/.test(src) && /ownedBy: String\(owner \|\| m\.ownedBy/.test(src));
+H.ok("a new site under a master asks whose it is", /id="ms_own"/.test(src) && /msOpenSite\(_mm, _mt, String\(val\("ms_own"\)/.test(src) && /api\("siteOpen", \{ master: master, site: [^}]*owner: owner/.test(src));
 H.ok("HISAB list: a site owned by someone else says whose", /sites also: /.test(src));
 H.done();
