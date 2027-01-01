@@ -507,7 +507,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1251";   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
+  var APP_VERSION = "6.9.1252";   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
      says how many Huliot clients each man called, and what was quoted and sent after the calls. */ /* before: */   /* 6.9.1250 (1 Jan 2027) - HIS WORDS: "apply sugg 1 and 2": quotes of several brands marked Won as a whole, asked brand by brand where no challan shows
      the brand went; and a weekly call list for each executive - clients who buy Huliot and were never quoted TOTO or FIMA. */ /* before: */   /* 6.9.1249 (1 Jan 2027) - HIS WORDS: "ye do all 6" (brand tracking). Brand status on the quote's brand step and in the client's HISAB;
      a challan closes the open quote of that brand by itself (Won with the challan no, older ones Replaced); the old ones wait for his approval. */ /* before: */   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
@@ -23233,8 +23233,8 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
         '<div class="acts" style="margin-top:6px"><button class="btn sm ghost" data-act="ms-undo">Pick a site again</button></div></div>';
     }
     return '<div class="card" style="border-color:#f59e0b;background:#fffbeb;padding:9px 11px;margin-top:6px">' +
-      '<b style="color:#92400e">' + esc(name) + ' is a builder with ' + plural(sites.length, "site") + '. Which site is this delivery for?</b>' +
-      '<div class="meta" style="font-size:12.5px;margin:2px 0 6px;color:#92400e">Each site keeps its own hisab. Pick it, so the bill and the receipt go on the right one.</div>' +
+      '<b style="color:#92400e">' + esc(name) + ' is a master account with ' + plural(sites.length, "site") + '. Which site is this delivery for?</b>' +
+      '<div class="meta" style="font-size:12.5px;margin:2px 0 6px;color:#92400e">A master only clubs its sites. The challan is made on one of them, so the bill and the receipt go on the right one.</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:6px">' + sites.map(function (n) {
         return '<button class="btn sm" data-act="ms-pick" data-n="' + esc(n) + '" style="min-height:44px;white-space:normal;text-align:left">' + esc(n) + '</button>';
       }).join("") + '</div>' +
@@ -23243,7 +23243,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
           (roleIs("admin") ? (function () { var mo = String(((clientByName(name) || {}).ownedBy) || ((clientByName(name) || {}).createdBy) || ""), L = [mo].concat(execTeam().map(function (u) { return u.name; })).filter(function (v, i, a) { return v && a.indexOf(v) === i; });   /* 6.9.1069 */
             return '<label style="margin-top:6px">Whose site is it</label><select id="ms_own">' + L.map(function (n) { return '<option value="' + esc(n) + '"' + (n === mo ? ' selected' : '') + '>' + esc(n) + (n === mo ? ' (as ' + esc(name) + ')' : '') + '</option>'; }).join("") + '</select>'; })() : '') +
           '<div class="acts" style="margin-top:6px;gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="ms-go" data-n="' + esc(name) + '">' +
-            (roleIs("admin") ? 'Open this site and pick it' : 'Carry on with this site') + '</button>' +
+            'Open this site and pick it' + '</button>' +
           '<button class="btn sm ghost" data-act="ms-new" data-off="1">Back to the list</button></div>'
         : '<div class="acts" style="margin-top:8px"><button class="btn sm ghost" data-act="ms-new" style="border-color:#f59e0b;color:#92400e">+ Not in the list \u2014 a new site</button></div>') +
       '</div>';
@@ -23256,33 +23256,36 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     try { e2.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) { }
     msAskPaint();
   }
-  /* the owner opens a site: a client under the builder, priced as the builder */
-  function msOpenSite(master, site, owner) {   /* 6.9.1069 - owner: whose site it is (the master's when not said) */
-    var m = clientByName(master); if (!m) { toast(master + " is not on this device - refresh."); return Promise.resolve(null); }
-    var nm = String(m.name).trim() + " - " + String(site).trim();
-    var have = clientByName(nm); if (have) return Promise.resolve(have.name);
-    var rates = {}, pp = mstPreset(m.name);
-    if (pp && Object.keys(pp.rates || {}).length) rates = pp.rates;
-    else mstBrands(m.name).forEach(function (b) { var d = discRow(m.name, b); if (d && d.pct !== "" && d.pct != null) rates[b] = Number(d.pct) || 0; });
-    return save("clients", {
-      id: "", createdBy: S.user, name: nm, shortName: shortNameOf(nm, m.mobile || ""),
-      location: m.location || "", area: m.area || "", mobile: m.mobile || "", mobile2: m.mobile2 || "",
-      address: "", type: m.type || "Builder", segment: m.segment || "",
-      architect: "", plumber: "", builder: m.builder || "", pmc: "",
-      notes: "Site of " + m.name + " - opened " + today() + " by " + S.user,
-      billingJson: m.billingJson || "[]", openingAmt: "", openingAsOn: "", leadType: "Old",
-      creditLimit: "", creditDays: m.creditDays || "", stage: "",
-      ownedBy: String(owner || m.ownedBy || m.createdBy || S.user), billedThrough: m.name
-    }).then(function (r) {
-      if (!r) return null;
-      var made = r.name || nm;
-      var cc = clientByName(made); if (cc) cc.billedThrough = m.name;
-      try { save("audit", { action: "client:master", actor: S.user, recId: (r && r.id) || "", detail: JSON.stringify({ site: made, master: m.name, why: "opened as a site of " + m.name }) }, true); } catch (e) { }
-      try { save("audit", { action: "site:open", actor: S.user, recId: mstKey(m.name), detail: JSON.stringify({ master: m.name, site: String(site).trim(), name: made }) }, true); } catch (e) { }
-      bustCaches();
-      try { if (Object.keys(rates).length) mstPPApply(m.name, rates, [made]); } catch (e) { }
-      return made;
-    });
+  /* 6.9.1252 - HIS RULE: "a challan or quote must never be created directly under a master account". The server opens the site (V201 siteOpen):
+     "<master> - <site>", billed through the master, his executive and HIS rates copied there - so the godown and an executive can open one too,
+     and no phone can set a price. */
+  function msMerge(tab, row) {
+    if (!row || !row.id) return; var L = S.data[tab] = S.data[tab] || [], i;
+    for (i = 0; i < L.length; i++) if (String(L[i].id) === String(row.id)) { L[i] = Object.assign({}, L[i], row); return; }
+    L.push(row);
+  }
+  function msOpenSite(master, site, owner) {
+    return api("siteOpen", { master: master, site: String(site).trim(), owner: owner || "" }, 60000).then(function (r) {
+      if (!r || !r.ok || !r.row) { toast((r && r.error) || "The site could not be opened. Try again."); return null; }
+      msMerge("clients", r.row); (r.discounts || []).forEach(function (d) { msMerge("discounts", d); }); (r.audit || []).forEach(function (x) { msMerge("audit", x); });
+      bustCaches(); return r.row.name;
+    }, function () { toast("No signal. The site is opened on the server - try again when the signal is back."); return null; });
+  }
+  /* a master account with sites under it, met anywhere a challan or a quote is about to be made */
+  function msStop(name, what) { var n = mstSites(name).length; return n ? name + " is a master account with " + plural(n, "site") + ". A " + what + " is made on a site \u2014 pick one, or add a new site." : ""; }
+  function qzMsHtml(z) {
+    var sites = mstSites(z.client);
+    return '<div class="card" style="border-color:#f59e0b;background:#fffbeb"><h3 style="margin:0 0 4px;color:#92400e">' + esc(z.client) + ' is a master account. Which site is this quote for?</h3>' +
+      '<div class="meta" style="font-size:12.5px;color:#92400e">A master only clubs its sites. The quote is made on one of them.</div>' +
+      '<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">' + sites.map(function (n) {
+        return '<button class="btn sm ghost" data-act="qms-pick" data-n="' + esc(n) + '" style="min-height:44px;white-space:normal;text-align:left;background:#fff">' + esc(n) + '</button>'; }).join("") + '</div>' +
+      '<label for="qms_new" style="margin-top:10px">Not in the list? The new site\u2019s name</label><input id="qms_new" placeholder="e.g. Tower B, Sector 18" autocomplete="off"/>' +
+      '<div class="acts" style="margin-top:6px"><button class="btn sm" data-act="qms-go" style="min-height:44px">Open this site and quote it</button></div></div>';
+  }
+  function qzMsPick(n) {
+    var z = S.qz; if (!z) return; var c = clientByName(n); z.client = n; z.clientObj = c || null;
+    if (z.msFrom1) { z.step = 1; z.location = z.location || (c && c.location) || "*"; z.askStage = true; delete z.msFrom1; }
+    render();
   }
   /* what the counter typed and the office has not opened yet */
   function msAsks() {
@@ -23565,14 +23568,25 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     return '<div class="ppk" style="display:flex;gap:8px;flex-wrap:wrap;flex:1 1 300px;min-width:0">' + qbox + dsel + psel +
       '<div class="ppk-who" data-for="' + esc(o.id) + '" style="flex:1 1 100%;min-width:0">' + ppkWhoHtml(o.cur) + '</div></div>';   /* 6.9.1075 */
   }
+  function ppkWhole(t, typed) {
+    var q = String(typed || "").replace(/\s+/g, " ").trim().toLowerCase(), d = q.replace(/\D/g, ""); if (!q) return false;
+    var role = String(t.getAttribute("data-ppk-role") || "");
+    return (S.data.associates || []).some(function (a) {
+      if (partnerGone(a) || ppkTrade(a) !== role) return false;
+      if (d.length >= 10 && /^[\d\s+\-]+$/.test(q)) return String(a.mobile || "").replace(/\D/g, "").slice(-10) === d.slice(-10);
+      return q === String(a.code || "").trim().toLowerCase() || q === String(a.name || "").replace(/\s+/g, " ").trim().toLowerCase();
+    });
+  }
   /* the district box changed, or the search box: the partner box is rebuilt from them */
   function ppkRefill(dsel) {
     var id = dsel.getAttribute("data-for"), t = el(id); if (!t) return;
     var d = document.querySelector('.ppk-d[data-for="' + id + '"]'), qb = document.querySelector('.ppk-q[data-for="' + id + '"]');
     var cur = t.value === "__new__" ? "" : t.value;
     t.innerHTML = ppkOptions(t.getAttribute("data-ppk-role"), d ? d.value : "", cur, t.getAttribute("data-ppk-add") === "1", t.getAttribute("data-ppk-empty"), t.getAttribute("data-ppk-mode"), qb ? qb.value : "");
-    /* one match for what was typed: it is picked, so a number typed whole is one keystroke from done */
-    if (qb && String(qb.value || "").trim() && !cur) { var live = Array.prototype.filter.call(t.options, function (op) { return op.value && op.value !== "__new__" && !op.disabled; }); if (live.length === 1) { t.value = live[0].value; try { t.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) { } } }
+    /* 6.9.1252 - HIS WORDS: "when i add builder it adds PMC name as well". MEASURED on his book: two PMCs, and only one has a "j" in his name, so
+       the first letter of a builder's name typed in the PMC box picked that PMC and kept him. Part of a name never picks anybody now: a tap
+       does, or the whole mobile / number / name typed out and belonging to one man. */
+    if (qb && !cur && ppkWhole(t, qb.value)) { var live = Array.prototype.filter.call(t.options, function (op) { return op.value && op.value !== "__new__" && !op.disabled; }); if (live.length === 1) { t.value = live[0].value; try { t.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) { } } }
   }
   /* put a partner into a picker - its district switched to his - after he has just been added */
   function ppkSelect(id, name, loc) {
@@ -25388,6 +25402,8 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     ensureCompactCss();
     /* every step, not just step 1 - the number has to still be there when the discount is set */
     if (z.client) h += qzDueBanner(z.client);
+    /* 6.9.1252 - a new quote never sits on a master account. A quote already made on one can still be revised or corrected. */
+    if (z.client && z.step > 1 && !z.parentId && !z.editId && mstSites(z.client).length) return h + qzMsHtml(z);
 
     if (z.step === 1) {
       var all = z.location === "*";
@@ -82187,6 +82203,7 @@ function viewCatalogue() {
       var c1 = clientByName(nm);
       if (!c1) { toast("Not found - register the client."); S.qz.client = nm; render(); return; }
       S.qz.client = c1.name; S.qz.clientObj = c1;
+      if (mstSites(c1.name).length) { S.qz.msFrom1 = 1; S.qz.step = 2; render(); return; }   /* 6.9.1252 */
       /* Pause exactly once to confirm the stage. Never twice, and never a block - the second
          press goes through whatever the answer is. */
       if (!S.qz.askStage) { S.qz.askStage = true; render(); return; }
@@ -87145,19 +87162,21 @@ function viewCatalogue() {
       if (_mt.length < 2) { toast("Type the new site\u2019s name first."); return; }
       var _mk = mstKey(_mt), _hit = mstSites(_mm).filter(function (n) { var l = mstKey(n); return l === _mk || l === mstKey(_mm + " - " + _mt) || l.slice(-(_mk.length + 3)) === " - " + _mk; })[0];
       if (_hit) { msPickClient(_hit); toast("That site is already on the book \u2014 picked " + _hit + "."); return; }
-      if (roleIs("admin")) {
-        t.disabled = true;
-        msOpenSite(_mm, _mt, String(val("ms_own") || "").trim()).then(function (made) {
-          t.disabled = false; if (!made) return;
-          var _sel = el("m_client");
-          if (_sel && !Array.prototype.some.call(_sel.options, function (o) { return o.value === made; })) { var _o = document.createElement("option"); _o.value = made; _o.textContent = made; _sel.appendChild(_o); }
-          msPickClient(made); toast(made + " is opened under " + _mm + " and picked.");
-        });
-        return;
-      }
-      S.ch = S.ch || {}; S.ch.siteAsk = _mt; S.ch.siteAskFor = _mm; S.ch.msNew = false;
-      var _ms1 = el("m_site"); if (_ms1) _ms1.value = _mt;
-      msAskPaint(); toast("Carry on. The office will open " + _mt + " under " + _mm + ".");
+      t.disabled = true;   /* 6.9.1252 - everybody opens the site at once; nothing goes on the master's own account */
+      msOpenSite(_mm, _mt, String(val("ms_own") || "").trim()).then(function (made) {
+        t.disabled = false; if (!made) return;
+        var _sel = el("m_client");
+        if (_sel && _sel.options && !Array.prototype.some.call(_sel.options, function (o) { return o.value === made; })) { var _o = document.createElement("option"); _o.value = made; _o.textContent = made; _sel.appendChild(_o); }
+        msPickClient(made); toast(made + " is opened under " + _mm + " and picked.");
+      });
+      return;
+    }
+    if (act === "qms-pick") { qzMsPick(t.getAttribute("data-n") || ""); return; }
+    if (act === "qms-go") {
+      var _qm = (S.qz && S.qz.client) || "", _qt = String(val("qms_new") || "").trim().replace(/\s+/g, " ");
+      if (!_qm) return; if (_qt.length < 2) { toast("Type the new site\u2019s name first."); return; }
+      t.disabled = true;
+      msOpenSite(_qm, _qt, "").then(function (made) { t.disabled = false; if (!made || !S.qz || S.qz.client !== _qm) return; qzMsPick(made); toast(made + " is opened under " + _qm + "."); });
       return;
     }
     if (act === "ms-open") {
@@ -87259,6 +87278,7 @@ function viewCatalogue() {
       var ocl = val("o_client"), odate = val("o_date");
       if (!ocl) { toast("Pick a registered client from the list, or tap + Register new."); return; }
       if (!clientByName(ocl)) { toast("“" + ocl + "” isn’t a registered client — register it first."); return; }
+      if (mstSites(ocl).length) { toast(msStop(ocl, "challan")); return; }   /* 6.9.1252 */
       if (!odate) { toast("Give the date it was actually delivered."); return; }
       if (!(S.oc.items || []).length) { toast("Pick at least one product."); return; }
       var _lbl = t.textContent; t.disabled = true; t.textContent = "Saving...";
@@ -87481,9 +87501,9 @@ function viewCatalogue() {
       /* 6.9.917 - the 6.9.915 guard that refused MPS as a client is gone: EW -> MPS is a normal challan again (his rule, 2 Nov) */
       if (!clientByName(cn)) { toast("“" + cn + "” isn’t a registered client — register it first so the preset discount applies."); return; }
       /* 6.9.863 - a builder with sites: which site, before anything else */
-      var _msAsk = (S.ch && !S.ch.editId && msAsked(S.ch, cn)) ? String(S.ch.siteAsk) : "";
-      if (S.ch && !S.ch.editId && mstSites(cn).length && !_msAsk) {
-        toast(cn + " is a builder with sites \u2014 pick which site this is for, or add a new one.");
+      var _msAsk = "";   /* 6.9.1252 - no challan on a master, whatever an old draft says */
+      if (S.ch && !S.ch.editId && mstSites(cn).length) {
+        S.ch.siteAsk = ""; S.ch.siteAskFor = ""; msAskPaint(); toast(msStop(cn, "challan"));
         var _mb = el("m_client_mst"); if (_mb) _mb.scrollIntoView({ block: "center" });
         return;
       }
