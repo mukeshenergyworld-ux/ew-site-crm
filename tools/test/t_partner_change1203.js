@@ -23,7 +23,7 @@ var G = H.lift("team", ["stableJson", "rowPrint"], {}, []);
 var st = function (n) { return { action: "challan:hisab", createdAt: String(Math.random()), detail: JSON.stringify({ chId: "b", at: String(Math.random()), inc: [{ role: "plumber", name: n }] }) }; };
 H.ok("the double-tap guard: the same line-up is one row, another name is another row", G.rowPrint("audit", st("A")) === G.rowPrint("audit", st("A")) && G.rowPrint("audit", st("A")) !== G.rowPrint("audit", st("B")));
 var s = fs.readFileSync(path.join(__dirname, "..", "..", "team", "app.src.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, " ");
-H.ok("the who-earns table carries Add, Change and Remove; the executive has no Remove", /btn\(role, "add"/.test(s) && /btn\(m\.role, "change"/.test(s) && /m\.role === "exec" \? "" : btn\(m\.role, "remove"/.test(s));
+H.ok("the who-earns table carries Add, Change and Remove; the executive has no Remove", /data-m="add">\+ /.test(s) && /bt\(m, "change", "Change"\)/.test(s) && /m\.role === "exec" \? "" : bt\(m, "remove"/.test(s));
 H.ok("from a day re-lines the finalised ones from that day, after the PIN", /teamAuth[\s\S]{0,3000}ptnPassOn\(_nm, _role, _was, _nw, _fromStart \? "" : _on\)/.test(s));
 H.ok("the preview puts the book back whatever happens", /finally \{ S\.data = hold;/.test(s));
 H.done();
