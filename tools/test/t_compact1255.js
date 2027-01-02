@@ -9,4 +9,7 @@ H.eq("the client's own name as the site is left out", G.stSite("Test  Ji - Sec 1
 H.eq("a real site prints", G.stSite("Plot 5", "Test Ji", "Test Ji"), " \u00b7 Plot 5"); H.eq("no site, nothing", G.stSite("", "a", "a"), "");
 H.ok("the account line uses it", (T.match(/stSite\(\w+\.site/g) || []).length === 1);
 H.ok("the save buttons keep what their handlers read", /class="hltb" data-n/.test(T) && /class="hltb-l"/.test(T) && /class="hltb-e"/.test(T) && /data-act="adm-save" data-cl/.test(T));
+var K = H.lift("team", ["resumeWork"], {}, []);
+H.ok("a quote begun or a form open is unfinished work", K.resumeWork({ st: { qz: { client: "A", items: [] } } }) && K.resumeWork({ modal: "<x>", st: {} })); H.ok("just a page is not", !K.resumeWork({ st: { tab: "proformas", qz: { items: [], client: "" } } }) && !K.resumeWork(null));
+H.ok("after a minute only unfinished work comes back", /if \(!resumeWork\(r\) && Date\.now\(\) - \(Number\(r\.at\) \|\| 0\) > 60000\) return "";/.test(T));
 H.done();

@@ -4,7 +4,7 @@ var ctx = { S: { data: { challans: [{ id: "C1", challanNo: "14/11/2026/408", cus
   esc: function (s) { return String(s == null ? "" : s); }, dmy: function (s) { return s; }, money: function (n) { return "Rs " + n; }, chValue: function () { return 1000; },
   /* 6.9.1052 - the sheet now carries the name picker and the fetched delivery */
   billProfiles: function () { return []; }, billVehSrc: function () { return { v: "", from: "" }; }, billVehNeed: function () { return true; }, localDay: function (s) { return String(s).slice(0, 10); }, _bmkKey: "", _bmkMap: null };
-var F = H.lift("team", ["billMarkMap", "billMarkWhen", "billMarkSay", "billMarkLine", "billAskMap", "billAskOf", "billAskBox", "billPick", "billAskDrv", "billAskDrvLine", "modalBillAsk"], ctx);
+var F = H.lift("team", ["billMarkMap", "billMarkWhen", "billMarkSay", "billMarkWho", "billRemark", "billRemarkBox", "billMarkLine", "billAskMap", "billAskOf", "billAskBox", "billPick", "billAskDrv", "billAskDrvLine", "modalBillAsk"], ctx);
 var c1 = ctx.S.data.challans[0], c2 = ctx.S.data.challans[1];
 H.ok("nothing sent: nothing shown", !F.billAskOf(c1));
 ctx.S.data.audit.push({ action: "bill:ask", target: "C1", actor: "Mukesh", createdAt: "2026-11-16T05:00:00Z", detail: JSON.stringify({ on: 1, note: "Bill to Maa Collection, GSTIN 06ABC" }) });
@@ -31,15 +31,15 @@ H.ok("the billing sheet opens with the remarks", /billAskBox\(billAskOf\(c\), c\
 
 /* 6.9.1004 - once billed, the row shows the bill */
 var ctx2 = { S: { data: { challans: [], audit: [{ action: "bill:ask", target: "C9", actor: "Mukesh", createdAt: "2026-11-16T05:00:00Z", detail: JSON.stringify({ on: 1, note: "Bill to Maa Collection" }) }] } },
-  esc: function (s) { return String(s == null ? "" : s); }, canBill: function () { return true; }, canHisabRole: function () { return true; }, billAskOf: function () { return null; } };
-var G = H.lift("team", ["billAskMap", "miniBillCell"], ctx2);
+  esc: function (s) { return String(s == null ? "" : s); }, localDay: function (s) { return s; }, dmy: function (s) { return s; }, canBill: function () { return true; }, canHisabRole: function () { return true; }, billAskOf: function () { return null; } };
+var G = H.lift("team", ["billAskMap", "billRemark", "billMarkWhen", "miniBillCell"], ctx2);
 var cell = G.miniBillCell({ kind: "ch", id: "C9", bill: { no: "295", at: "15/10/2026", to: "Maa Collection GST 06ABC", by: "Ashish Jha", st: "Billed" } });
 H.ok("billed: the number and date", /Bill 295<\/b>/.test(cell) && /15\/10\/2026/.test(cell));
 H.ok("billed: the name it was billed under", /Maa Collection GST 06ABC/.test(cell));
 H.ok("billed: who billed it", /by Ashish/.test(cell));
 H.ok("billed: the remarks it was sent with", /Bill to Maa Collection/.test(cell));
 ctx2.canBill = function () { return false; };
-var G2 = H.lift("team", ["billAskMap", "miniBillCell"], ctx2);
+var G2 = H.lift("team", ["billAskMap", "billRemark", "billMarkWhen", "miniBillCell"], ctx2);
 var cell2 = G2.miniBillCell({ kind: "ch", id: "C9", bill: { no: "295", at: "15/10/2026", to: "Maa Collection GST 06ABC", by: "Ashish Jha", st: "Billed" } });
 H.ok("someone who does not bill sees the number, not the billing name", /Bill 295/.test(cell2) && !/GST 06ABC/.test(cell2));
 H.done();

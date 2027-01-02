@@ -84,6 +84,7 @@ node tools/test/t_pass_steps.js || fail=1
 node tools/test/t_bx_auto.js || fail=1
 node tools/test/t_master_tag.js || fail=1
 node tools/test/t_bill_ask.js || fail=1
+node tools/test/t_billremark1259.js || fail=1
 node tools/test/t_bill_vehicle.js || fail=1
 node tools/test/t_bill_pick.js || fail=1
 node tools/test/t_salary_history.js || fail=1
@@ -190,6 +191,8 @@ node tools/test/t_three1252.js || fail=1
 node tools/test/t_std1253.js || fail=1
 node tools/test/t_paysafe1254.js || fail=1
 node tools/test/t_compact1255.js || fail=1
+node tools/test/t_quoted1256.js || fail=1
+node tools/test/t_presetfin1258.js || fail=1
 
 echo ""
 if [ "$fail" = "0" ]; then echo "ALL CLEAR — safe to build and upload"; else echo "SOMETHING FAILED — do not upload"; fi
