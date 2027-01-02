@@ -514,7 +514,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1255";   /* 6.9.1255 (2 Jan 2027) - the CRM always opens on HISAB; the owner-only part of an account is one compact block; a small table is no longer stretched over the whole screen. */ /* before: */   /* 6.9.1254 (1 Jan 2027) - a payment goes at once and by itself, a second note of it goes with it, and a payment that did not arrive is put in the book by any office device (same id, never twice). */ /* before: */   /* 6.9.1253 (1 Jan 2027) - a brand can have one standard discount for every client without his own (TECE 25%); a quote is Won when 80% of its items have gone on a challan after it. */ /* before: */   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
+  var APP_VERSION = "6.9.1256";   /* 6.9.1256 (2 Jan 2027) - what was quoted, at what discount and by whom, on top of Finalise and of the discount change; opened again after a minute away, the CRM starts on HISAB; only a refresh, or work left half done, comes back to its own page. */ /* before: */   /* 6.9.1255 (2 Jan 2027) - the CRM always opens on HISAB; the owner-only part of an account is one compact block; a small table is no longer stretched over the whole screen. */ /* before: */   /* 6.9.1254 (1 Jan 2027) - a payment goes at once and by itself, a second note of it goes with it, and a payment that did not arrive is put in the book by any office device (same id, never twice). */ /* before: */   /* 6.9.1253 (1 Jan 2027) - a brand can have one standard discount for every client without his own (TECE 25%); a quote is Won when 80% of its items have gone on a challan after it. */ /* before: */   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
      says how many Huliot clients each man called, and what was quoted and sent after the calls. */ /* before: */   /* 6.9.1250 (1 Jan 2027) - HIS WORDS: "apply sugg 1 and 2": quotes of several brands marked Won as a whole, asked brand by brand where no challan shows
      the brand went; and a weekly call list for each executive - clients who buy Huliot and were never quoted TOTO or FIMA. */ /* before: */   /* 6.9.1249 (1 Jan 2027) - HIS WORDS: "ye do all 6" (brand tracking). Brand status on the quote's brand step and in the client's HISAB;
      a challan closes the open quote of that brand by itself (Won with the challan no, older ones Replaced); the old ones wait for his approval. */ /* before: */   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
@@ -1337,10 +1337,14 @@
   }
   window.addEventListener("pagehide", resumeSave);
   var _resumeForm = null, _resumeY = 0, _resumeUndo = null, _resumeAt = 0;
+  /* 6.9.1256 - HIS WORDS: "change it to hisab only permanently". The last page came back for two hours, so the Proforma log opened again and again. It comes
+     back now only within a minute (a refresh, a new version), or when something was open and not finished: his earlier "mid of a quote" rule. */
+  function resumeWork(r) { return !!(r && (r.modal || (r.st && r.st.qz && ((r.st.qz.items || []).length || r.st.qz.client)))); }
   function resumeTake() {
     var r = null;
     try { r = JSON.parse(sessionStorage.getItem(RESUME_KEY) || "null"); sessionStorage.removeItem(RESUME_KEY); } catch (e) { r = null; }
     if (!r || !r.st || r.user !== S.user || Date.now() - (Number(r.at) || 0) > 2 * 3600 * 1000) return "";
+    if (!resumeWork(r) && Date.now() - (Number(r.at) || 0) > 60000) return "";   /* 6.9.1256 */
     var _free = { dash: 1, brandboard: 1, matrix: 1, customers: 1, pitch: 1 };   /* the nav's FREE_TAB, which is not in scope here */
     if (!r.tab || (!_free[r.tab] && !canSee(r.tab))) return "";
     _resumeUndo = {};
@@ -20006,6 +20010,38 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     var rest = words.slice(i).join(" ");
     return { cw: cw, L: [a].concat(rest ? doc.splitTextToSize(rest, w) : []) };
   }
+  /* 6.9.1256 - HIS WORDS: "at the time of finalizing show on top that which brand is quoted at what discount and by whom, so that while presetting
+     discount we can check what we quoted earlier". Every quote of this client (all his names, and his master account), brand by brand: the newest
+     quote's discount, who made it and when; older ones only when the figure was different. Beside it the preset now. Red: they are not the same. */
+  function qtdRows(cl) {
+    var nm = {}, by = {}, L = [cl]; try { L = L.concat(dupFamily(cl)); } catch (e) { } try { if (mstOf(cl)) L.push(mstOf(cl)); } catch (e) { } L.forEach(function (n) { nm[dkey(n)] = 1; });
+    (S.data.quotes || []).forEach(function (q) {
+      if (!q || !nm[dkey(q.client)] || isCancelled("quotes", q.id)) return; var g = {}, bs = bsSplit(q.brand);
+      bsJ(q.items).forEach(function (i) { if (!i || i.job || i.optional) return; var b = i.brand || (bs.length === 1 ? bs[0] : ""); if (!b || !presRealBrand(b)) return;
+        var d = i.disc != null && i.disc !== "" ? i.disc : i.bd != null && i.bd !== "" ? i.bd : bs.length < 2 ? q.discountPct : 0, k = dkey(b); (g[k] = g[k] || { b: b, d: {} }).d[Number(d) || 0] = 1; });
+      Object.keys(g).forEach(function (k) { var D = Object.keys(g[k].d).map(Number).sort(function (x, y) { return x - y; }); (by[k] = by[k] || { b: g[k].b, q: [] }).q.push({ lo: D[0], hi: D[D.length - 1], by: String(q.createdBy || ""), no: qNo(q), at: String(q.createdAt || ""), st: String(q.status || "Draft") }); });
+    });
+    Object.keys(by).forEach(function (k) { by[k].q.sort(function (x, y) { return y.at.localeCompare(x.at); }); });
+    return by;
+  }
+  function qtdPct(x) { return pctTxt(x.lo) + (x.hi !== x.lo ? '\u2013' + pctTxt(x.hi) : ''); }
+  function qtdBox(cl, brands, day) {
+    var by = qtdRows(cl), on = {}, K = []; (brands || []).forEach(function (b) { var k = dkey(b); if (b && presRealBrand(b) && !on[k]) { on[k] = b; K.push(k); } });
+    var rest = Object.keys(by).filter(function (k) { return !on[k]; }), head = '<div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#475569"><b>What we quoted him</b></div>';
+    if (!K.length && !rest.length) return "";
+    if (!Object.keys(by).length) return '<div class="card" style="padding:9px 11px">' + head + '<div style="font-size:13px;color:#64748b;margin-top:3px">No quote on file for ' + esc(cl) + '.</div></div>';
+    var td = function (x, c) { return '<td style="padding:5px 8px 5px 0;vertical-align:top;' + (c || '') + '">' + x + '</td>'; };
+    var row = function (k) {
+      var o = by[k], nm = on[k] || o.b, q = o && o.q[0], d = discRowOn(cl, nm, day || today()), p = d ? Number(d.pct) || 0 : null, bad = q && (p === null || p < q.lo - 0.001 || p > q.hi + 0.001);
+      var old = q ? o.q.slice(1).filter(function (x, i, a) { return (x.lo !== q.lo || x.hi !== q.hi) && !a.slice(0, i).some(function (y) { return y.lo === x.lo && y.hi === x.hi && y.by === x.by; }); }).slice(0, 2) : [];
+      return '<tr style="border-top:1px solid #e2e8f0">' + td('<b>' + esc(nm) + '</b>') + (q ? td('<b style="font-size:15px;color:#0f766e">' + qtdPct(q) + '</b>') + td('<b>' + esc(q.by || "?") + '</b><div style="font-size:12px;color:#64748b">' + esc(q.no) + ' \u00b7 ' + esc(dmy(localDay(q.at))) + ' \u00b7 ' + esc(q.st === "Revised" ? "replaced" : q.st) + '</div>' +
+          old.map(function (x) { return '<div style="font-size:12px;color:#92400e">earlier ' + qtdPct(x) + ' \u00b7 ' + esc(x.by || "?") + ' \u00b7 ' + esc(dmy(localDay(x.at))) + '</div>'; }).join("")) : td('<span style="color:#64748b">not quoted</span>') + td("")) +
+        td(p === null ? '<b style="color:#b91c1c">not set</b>' : '<b style="color:' + (bad ? '#b91c1c' : '#0f172a') + '">' + pctTxt(p) + '</b>' + (bad ? '<div style="font-size:12px;color:#b91c1c">not as quoted</div>' : ''), 'padding-right:0') + '</tr>';
+    };
+    var tbl = function (A) { return '<table data-nofit="1" style="width:100%;border-collapse:collapse;font-size:13px;margin-top:4px"><tr style="color:#64748b;text-align:left;font-size:12px"><th style="font-weight:600;padding:2px 8px 2px 0">Brand</th><th style="font-weight:600;padding:2px 8px 2px 0">Quoted</th><th style="font-weight:600;padding:2px 8px 2px 0">By</th><th style="font-weight:600;padding:2px 0">Preset</th></tr>' + A.map(row).join("") + '</table>'; };
+    return '<div class="card" id="qtd_box" style="padding:9px 11px;border-color:#99f6e4">' + head + (K.length ? tbl(K) : "") +
+      (rest.length ? '<details' + (K.length ? '' : ' open') + ' style="margin-top:4px"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:12.5px;font-weight:600;color:#475569">&#9656; ' + plural(rest.length, "other brand") + ' quoted to him</summary>' + tbl(rest) + '</details>' : '') + '</div>';
+  }
   function modalAddToHisab(id) {
     var c = (S.data.challans || []).filter(function (x) { return x.id === id; })[0];
     if (!c) return '<h2>Not found</h2><div class="foot"><button class="btn" data-act="close">Close</button></div>';
@@ -20019,6 +20055,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       '. ' + (p.has ? 'Check the paper first &mdash; this' : 'This') +
       ' is the last look before the delivery counts as part of his hisab.</p>' +
       hsbWhoStrip(c, cl) +   /* 6.9.862 */
+      (function () { try { return qtdBox(cl, pricedLines(c, cl).filter(function (x) { return !x.job; }).map(function (x) { return x.brand; }), localDay(c.createdAt)); } catch (eQ) { return ""; } })() +   /* 6.9.1256 */
       hisabStandingHtml(c, cl) + hisabReceiptPic(p) + chTrailBox(c) + hisabGapBox(c) +
       totoPairBox(chItems(c), totoKb()) +   /* 6.9.1202 */
       hsbSaltSvcHtml(c);   /* 6.9.1069 - salt: the service charge, asked every time */
@@ -22261,7 +22298,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     var rad = function (v, b, t) { return '<label style="display:flex;gap:9px;align-items:center;min-height:44px;font-weight:500;text-transform:none;letter-spacing:0;font-size:14px;color:#0f172a"><input type="radio" name="dpe_mode" value="' + v + '" style="width:20px;height:20px;flex:0 0 auto"/><span><b>' + b + '</b> &mdash; ' + t + '</span></label>'; };
     var pin = function (n, l) { return '<div style="flex:1 1 130px;min-width:0"><label for="' + n + '" style="color:#991b1b">' + l + '</label><input id="' + n + '" type="password" inputmode="numeric" autocomplete="off" style="width:100%;min-height:46px;font-size:18px;letter-spacing:.3em;text-align:center;border-color:#dc2626" placeholder="\u2022\u2022\u2022\u2022"/></div>'; };
     setTimeout(dpeDraw, 0);
-    return '<h2 style="color:#991b1b">Change the discount: ' + esc(brand) + '</h2><p class="sub"><b>' + esc(cl) + '</b><br>Now: <b>' + (was > 0 ? was + '%' : '0%, approved') + '</b></p>' +
+    return '<h2 style="color:#991b1b">Change the discount: ' + esc(brand) + '</h2><p class="sub"><b>' + esc(cl) + '</b><br>Now: <b>' + (was > 0 ? was + '%' : '0%, approved') + '</b></p>' + (function () { try { return qtdBox(cl, [brand]); } catch (eQ) { return ""; } })() +   /* 6.9.1256 */
       '<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap"><div style="flex:0 0 130px"><label for="dpe_pct">New discount %</label><input id="dpe_pct" inputmode="decimal" autocomplete="off" style="min-height:46px;font-size:18px;font-weight:700;text-align:center"/></div>' +
       '<label style="display:flex;gap:8px;align-items:center;min-height:46px;margin:0;font-size:14px;text-transform:none;letter-spacing:0"><input id="dpe_zero" type="checkbox" style="width:20px;height:20px"/> 0%, no discount</label></div>' +
       '<div style="margin-top:6px">' + rad("today", "From today", 'only new deliveries. Old challans stay as they are') + rad("start", "From the start", 'every old challan and return of this brand too') + '</div>' +
