@@ -514,7 +514,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1256";   /* 6.9.1256 (2 Jan 2027) - what was quoted, at what discount and by whom, on top of Finalise and of the discount change; opened again after a minute away, the CRM starts on HISAB; only a refresh, or work left half done, comes back to its own page. */ /* before: */   /* 6.9.1255 (2 Jan 2027) - the CRM always opens on HISAB; the owner-only part of an account is one compact block; a small table is no longer stretched over the whole screen. */ /* before: */   /* 6.9.1254 (1 Jan 2027) - a payment goes at once and by itself, a second note of it goes with it, and a payment that did not arrive is put in the book by any office device (same id, never twice). */ /* before: */   /* 6.9.1253 (1 Jan 2027) - a brand can have one standard discount for every client without his own (TECE 25%); a quote is Won when 80% of its items have gone on a challan after it. */ /* before: */   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
+  var APP_VERSION = "6.9.1259";   /* 6.9.1259 (2 Jan 2027) - the remarks sent for billing are shown in full to accounts on every billing screen, and on the HISAB row; the red preset box on Finalise keeps what was typed. */   /* 6.9.1258 (2 Jan 2027) - the preset of each brand on the bill at Finalise, with Change: from today or from the start, by PIN, and back to the same Finalise. */ /* before: */   /* 6.9.1257 (2 Jan 2027) - the quoted discount is a column of the Discount pattern; a new challan or return never keeps the name of the client as its site. */ /* before: */   /* 6.9.1256 (2 Jan 2027) - what was quoted, at what discount and by whom, on top of Finalise and of the discount change; opened again after a minute away, the CRM starts on HISAB; only a refresh, or work left half done, comes back to its own page. */ /* before: */   /* 6.9.1255 (2 Jan 2027) - the CRM always opens on HISAB; the owner-only part of an account is one compact block; a small table is no longer stretched over the whole screen. */ /* before: */   /* 6.9.1254 (1 Jan 2027) - a payment goes at once and by itself, a second note of it goes with it, and a payment that did not arrive is put in the book by any office device (same id, never twice). */ /* before: */   /* 6.9.1253 (1 Jan 2027) - a brand can have one standard discount for every client without his own (TECE 25%); a quote is Won when 80% of its items have gone on a challan after it. */ /* before: */   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
      says how many Huliot clients each man called, and what was quoted and sent after the calls. */ /* before: */   /* 6.9.1250 (1 Jan 2027) - HIS WORDS: "apply sugg 1 and 2": quotes of several brands marked Won as a whole, asked brand by brand where no challan shows
      the brand went; and a weekly call list for each executive - clients who buy Huliot and were never quoted TOTO or FIMA. */ /* before: */   /* 6.9.1249 (1 Jan 2027) - HIS WORDS: "ye do all 6" (brand tracking). Brand status on the quote's brand step and in the client's HISAB;
      a challan closes the open quote of that brand by itself (Won with the challan no, older ones Replaced); the old ones wait for his approval. */ /* before: */   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
@@ -3171,7 +3171,16 @@
     return p;
   }
   var _rowQ = {};   /* 6.9.1190 */
+  /* 6.9.1257 - "warn when a challan is saved with the client name as the site". The site box is filled from his site list, where a site can carry his own
+     name; on his statement it read as a second client. A NEW challan or return is saved without it, and the man saving it is told. */
+  function siteNotSelf(tab, row) {
+    if ((tab !== "challans" && tab !== "returns") || !row || !row.site) return false;
+    var k = hlNorm(row.site); if (!k || k !== hlNorm(row.customerName)) return false;
+    if (row.id && ((S.data && S.data[tab]) || []).some(function (x) { return x && String(x.id) === String(row.id); })) return false;
+    row.site = ""; setTimeout(function () { toast("Site left blank: it was only the client\u2019s own name. Write the address or plot if he has more than one site."); }, 3500); return true;
+  }
   function saveCore_(tab, row, quiet) {
+    try { siteNotSelf(tab, row); } catch (eSn) { }
     var _lk = null; try { _lk = lockRefusal(tab, row); } catch (eLk) { _lk = null; }
     if (_lk) { try { toast(_lk); S.lockSay = _lk; setTimeout(function () { if (S.lockSay === _lk) { S.lockSay = ""; } }, 12000); } catch (e) { } return Promise.resolve(null); }   /* 6.9.744 */
     /* 6.9.690 - FOUND BUILDING THE ENGINEER'S JOB LIST. The audit sheet's columns are id, createdAt,
@@ -4295,21 +4304,31 @@ window.addEventListener("beforeunload", function (ev) {
      Now a box holds only a figure above zero. Blank means "nothing typed here" - the lines keep what
      they carry, and a line stored at 0% takes the rate on file when the delivery is finalised, as it
      has since 6.9.682. The grey figure in a blank box is that rate on file. pre(brand) gives it. */
-  function hsbBrandBlock(priced, edit, pre) {
+  /* 6.9.1258 - HIS WORDS over the bill on Finalise: "show here preset discount also, and option to change with pin, from today or from start". The preset
+     as it is now; when it was another figure on the day of this delivery, that too. Change opens the one sheet that changes a preset (sheetDpe) and
+     brings him back here, with what he had typed. */
+  function hsbPresetCell(b, ps, edit) {
+    if (b.job) return ''; var d = discRowOn(ps.cl, b.name, today()), o = discRowOn(ps.cl, b.name, ps.day), now = d ? Number(d.pct) || 0 : null, then = o ? Number(o.pct) || 0 : null, real = presRealBrand(b.name);
+    if (!d && !real) return '<span style="color:#94a3b8">&mdash;</span>';
+    return '<div style="display:flex;flex-wrap:wrap;gap:2px 7px;justify-content:flex-end;align-items:center"><div>' + (now === null ? '<b style="color:#b91c1c;white-space:nowrap">not set</b>' : '<b style="white-space:nowrap;color:' + (b.disc != null && Math.abs(b.disc - now) >= 0.05 ? '#b45309' : '#0f172a') + '">' + pctTxt(now) + '</b>') +
+      (then !== now && now !== null ? '<div style="font-size:12px;color:#64748b;white-space:nowrap">' + (then === null ? 'not set' : pctTxt(then)) + ' that day</div>' : '') + '</div>' +
+      (edit ? '<button class="btn sm ghost" data-act="dpe-open" data-n="' + esc(ps.cl) + '" data-brand="' + esc(b.name) + '" data-back="' + esc(ps.id) + '" style="min-height:36px;padding:2px 9px;font-size:12px;color:#b91c1c;border-color:#fca5a5" title="' + (now === null ? 'Set' : 'Change') + ' the preset: from today or from the start, with your PIN">' + (now === null ? 'Set' : 'Change') + '</button>' : '') + '</div>';
+  }
+  function hsbBrandBlock(priced, edit, pre, ps) {
     var bs = brandSplit(priced);
     if (!bs.length) return "";
-    var td = 'padding:5px 6px;text-align:right';
+    var td = 'padding:5px ' + (ps ? 4 : 6) + 'px;text-align:right';
     return '<div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:12.5px">' +
       '<tr style="color:#64748b;text-align:right"><th style="text-align:left;font-weight:600;padding:3px 6px 5px 0">Brand</th>' +
-      '<th style="font-weight:600;padding:3px 6px 5px">Items</th><th style="font-weight:600;padding:3px 6px 5px">MRP</th>' +
-      '<th style="font-weight:600;padding:3px 6px 5px">Disc</th><th style="font-weight:600;padding:3px 0 5px 6px">Amount</th></tr>' +
+      (ps ? '' : '<th style="font-weight:600;padding:3px 6px 5px">Items</th>') + '<th style="font-weight:600;padding:3px 6px 5px">MRP</th>' +
+      (ps ? '<th style="font-weight:600;padding:3px 6px 5px">Preset</th>' : '') + '<th style="font-weight:600;padding:3px 6px 5px">' + (ps ? 'This bill' : 'Disc') + '</th><th style="font-weight:600;padding:3px 0 5px 6px">Amount</th></tr>' +
       bs.map(function (b, n) {
         var dTxt = b.job ? '&mdash;' : (b.disc == null ? 'mixed' : (b.disc > 0 ? b.disc + '%' : '&mdash;'));   /* 6.9.700 */
         var _pre = 0; try { _pre = pre && !b.job ? (Number(pre(b.name)) || 0) : 0; } catch (e) { _pre = 0; }
         return '<tr style="border-top:1px solid #e2e8f0">' +
-          '<td style="padding:5px 6px 5px 0;font-weight:700">' + esc(b.name) + '</td>' +
-          '<td style="' + td + '">' + b.n + '</td>' +
-          '<td style="' + td + ';color:#64748b">' + money(b.mrp) + '</td>' +
+          '<td style="padding:5px 6px 5px 0;font-weight:700">' + esc(b.name) + (ps ? ' <span style="font-weight:500;color:#64748b;font-size:12px;white-space:nowrap">' + plural(b.n, "item") + '</span>' : '') + '</td>' +
+          (ps ? '' : '<td style="' + td + '">' + b.n + '</td>') +
+          '<td style="' + td + ';color:#64748b">' + money(b.mrp) + '</td>' + (ps ? '<td style="' + td + '">' + hsbPresetCell(b, ps, edit) + '</td>' : '') +
           '<td style="' + td + ';font-weight:700;color:#0f766e;white-space:nowrap">' +
             (edit && !b.job
               ? '<input data-bdisc="' + n + '" data-bname="' + esc(b.name) + '" data-was="' + (b.disc == null ? '' : b.disc) + '" inputmode="decimal" ' +
@@ -20088,7 +20107,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     h += '<div class="card" style="padding:10px 12px">' +
       '<div class="meta" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#475569">' +
       '<b>The bill, as this client is priced</b></div>' +
-      hsbBrandBlock(priced, roleIs("admin"), function (b) { return rateOnFileOn(cl, b, c.createdAt); }) +   /* 6.9.700 - the rate on file, grey in a blank box */
+      hsbBrandBlock(priced, roleIs("admin"), function (b) { return rateOnFileOn(cl, b, c.createdAt); }, { cl: cl, id: c.id, day: localDay(c.createdAt) }) +   /* 6.9.700 - the rate on file, grey in a blank box */
       /* v6.9.569 - the save sits under the brand boxes it saves (his ask) */
       (roleIs("admin") && priced.some(function (x) { return !x.job; })
         ? '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px">' +
@@ -22256,8 +22275,9 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     var o = { mode: mq ? mq.value : "", all: !!(el("dpe_all") || {}).checked, pct: z ? 0 : Number(raw), err: "" };
     if (!z && (!/^\d+(\.\d+)?$/.test(raw) || Number(raw) > 100)) o.err = "Type the new discount, a number from 0 to 100.";
     else if (!z && !(Number(raw) > 0)) o.err = "For no discount, tick 0%.";
+    else if (discOverCeil(P.brand, o.pct)) o.err = brandSay(P.brand) + " is " + discCeil(P.brand) + "% at most.";   /* 6.9.1258 - the same ceiling as every other place a preset is typed */
     else if (!o.mode) o.err = "Choose: from today, or from the start.";
-    else if (o.mode === "today" && o.pct === P.was) o.err = brandSay(P.brand) + " is already at " + P.was + "%.";
+    else if (o.mode === "today" && !P.none && o.pct === P.was) o.err = brandSay(P.brand) + " is already at " + P.was + "%.";
     return o;
   }
   function brandSay(b) { return String(b || "This brand"); }
@@ -22277,7 +22297,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     var W = p.W, d = Math.round(p.dueB - p.dueA), mv = W.ch.filter(function (x) { return x.moves; }), mr = W.rt.filter(function (x) { return x.moves; }), bl = mv.filter(function (x) { return x.bill; }), fn = mv.filter(function (x) { return x.fin; }).length;
     var pc = function (L) { var s = {}; L.forEach(function (l) { s[l.was] = 1; }); return Object.keys(s).join("/") + "%"; };
     var tr = function (a, b, c, e, f) { return '<tr style="border-top:1px solid #e2e8f0"><td style="padding:6px 5px">' + a + '</td><td style="padding:6px 4px">' + b + '</td><td style="padding:6px 5px;text-align:right;white-space:nowrap">' + c + '</td><td style="padding:6px 5px;text-align:right;white-space:nowrap;font-weight:700">' + e + (f || '') + '</td></tr>'; };
-    if (o.mode === "today") return '<div style="margin-top:8px;padding:9px 11px;border:1px solid #99f6e4;background:#f0fdfa;border-radius:10px;font-size:13.5px"><b>' + P.was + '% &rarr; ' + o.pct + '%, from ' + esc(dmy(today())) + '.</b> Nothing already delivered or returned changes. What he owes stays ' + money(Math.round(p.dueA)) + (Math.abs(d) >= 1 ? ' <span style="color:#b91c1c">(' + money(Math.round(p.dueB)) + ' after: lines delivered today take the new rate)</span>' : '') + '.</div>';
+    if (o.mode === "today") return '<div style="margin-top:8px;padding:9px 11px;border:1px solid #99f6e4;background:#f0fdfa;border-radius:10px;font-size:13.5px"><b>' + (P.none ? 'Not set' : P.was + '%') + ' &rarr; ' + o.pct + '%, from ' + esc(dmy(today())) + '.</b> Nothing already delivered or returned changes. What he owes stays ' + money(Math.round(p.dueA)) + (Math.abs(d) >= 1 ? ' <span style="color:#b91c1c">(' + money(Math.round(p.dueB)) + ' after: lines delivered today take the new rate)</span>' : '') + '.' + (P.back && Math.abs(d) < 1 ? ' <b>This bill stays as it is:</b> change its own % on the Finalise sheet.' : '') + '</div>';
     var h = '<div style="margin-top:8px;padding:9px 11px;border:1.5px solid #fca5a5;background:#fff;border-radius:10px;font-size:13.5px">' +
       '<b style="color:#991b1b">' + (mv.length + mr.length ? plural(mv.length, "challan") + (mr.length ? ' and ' + plural(mr.length, "return") : '') + ' will be priced again at ' + o.pct + '%.' : 'No delivery or return changes.') + '</b>' +
       '<div style="margin:5px 0;font-size:14.5px">He owes <b>' + money(Math.round(p.dueA)) + '</b> &rarr; <b>' + money(Math.round(p.dueB)) + '</b>' + (d ? ' <b style="color:' + (d > 0 ? '#0f766e' : '#b91c1c') + '">(' + money(Math.abs(d)) + (d > 0 ? ' more' : ' less') + ')</b>' : '') + '</div>';
@@ -22292,13 +22312,13 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     if (p.who.length) h += '<div style="margin-top:7px"><b>Incentive on this client changes:</b> ' + p.who.map(function (x) { return esc(x.n) + ' ' + money(Math.round(x.a)) + ' &rarr; ' + money(Math.round(x.b)); }).join('; ') + '</div>';
     return h + '</div>';
   }
-  function sheetDpe(cl, brand) {
+  function sheetDpe(cl, brand, back) {
     var row = discRow(cl, brand), was = row ? Number(row.pct) || 0 : 0;
-    S.dpe = { cl: cl, brand: brand, was: was };
+    S.dpe = { cl: cl, brand: brand, was: was, none: !row, back: back || "", hold: back ? formHold() : null };   /* 6.9.1258 - none: no preset yet; back: the challan being finalised */
     var rad = function (v, b, t) { return '<label style="display:flex;gap:9px;align-items:center;min-height:44px;font-weight:500;text-transform:none;letter-spacing:0;font-size:14px;color:#0f172a"><input type="radio" name="dpe_mode" value="' + v + '" style="width:20px;height:20px;flex:0 0 auto"/><span><b>' + b + '</b> &mdash; ' + t + '</span></label>'; };
     var pin = function (n, l) { return '<div style="flex:1 1 130px;min-width:0"><label for="' + n + '" style="color:#991b1b">' + l + '</label><input id="' + n + '" type="password" inputmode="numeric" autocomplete="off" style="width:100%;min-height:46px;font-size:18px;letter-spacing:.3em;text-align:center;border-color:#dc2626" placeholder="\u2022\u2022\u2022\u2022"/></div>'; };
     setTimeout(dpeDraw, 0);
-    return '<h2 style="color:#991b1b">Change the discount: ' + esc(brand) + '</h2><p class="sub"><b>' + esc(cl) + '</b><br>Now: <b>' + (was > 0 ? was + '%' : '0%, approved') + '</b></p>' + (function () { try { return qtdBox(cl, [brand]); } catch (eQ) { return ""; } })() +   /* 6.9.1256 */
+    return '<h2 style="color:#991b1b">Change the discount: ' + esc(brand) + '</h2><p class="sub"><b>' + esc(cl) + '</b><br>Now: <b>' + (was > 0 ? was + '%' : row ? '0%, approved' : 'not set') + '</b></p>' + (function () { try { return qtdBox(cl, [brand]); } catch (eQ) { return ""; } })() +   /* 6.9.1256 */
       '<div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap"><div style="flex:0 0 130px"><label for="dpe_pct">New discount %</label><input id="dpe_pct" inputmode="decimal" autocomplete="off" style="min-height:46px;font-size:18px;font-weight:700;text-align:center"/></div>' +
       '<label style="display:flex;gap:8px;align-items:center;min-height:46px;margin:0;font-size:14px;text-transform:none;letter-spacing:0"><input id="dpe_zero" type="checkbox" style="width:20px;height:20px"/> 0%, no discount</label></div>' +
       '<div style="margin-top:6px">' + rad("today", "From today", 'only new deliveries. Old challans stay as they are') + rad("start", "From the start", 'every old challan and return of this brand too') + '</div>' +
@@ -22308,7 +22328,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       '<label for="dpe_why">Why (kept in the record)</label><input id="dpe_why" maxlength="160" placeholder="e.g. rate agreed with him on site"/>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' + pin("dpe_p1", "Your PIN") + pin("dpe_p2", "Your PIN again") + '</div>' +
       '<div id="dpe_err" role="alert" style="color:#b91c1c;font-size:13px;font-weight:700;min-height:20px;margin-top:4px"></div></div>' +
-      '<div class="foot"><button class="btn" data-act="dpe-go" style="background:#b91c1c;border-color:#b91c1c">Change the discount</button><button class="btn ghost" data-act="close">Cancel</button></div>';
+      '<div class="foot"><button class="btn" data-act="dpe-go" style="background:#b91c1c;border-color:#b91c1c">Change the discount</button><button class="btn ghost" data-act="' + (back ? 'dpe-back' : 'close') + '">' + (back ? 'Back to Finalise' : 'Cancel') + '</button></div>';
   }
   function dpeGo(btn) {
     var P = S.dpe, er = el("dpe_err"), say = function (t) { if (er) er.textContent = t; if (btn) { btn.disabled = false; btn.textContent = "Change the discount"; } };
@@ -22345,8 +22365,9 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     });
     rows.forEach(function (r) { save("discounts", r, true); });
     _hsbCache = null; _incPsC = null; bustCaches();
-    toast(P.brand + ": " + P.was + "% \u2192 " + o.pct + "% for " + P.cl + (o.mode === "start" ? ", from the start. " + plural(n, "paper") + " priced again; he owes " + money(Math.round(pv.dueB)) + "." : ", from today."));
+    toast(P.brand + ": " + (P.none ? "not set" : P.was + "%") + " \u2192 " + o.pct + "% for " + P.cl + (o.mode === "start" ? ", from the start. " + plural(n, "paper") + " priced again; he owes " + money(Math.round(pv.dueB)) + "." : ", from today."));
     keepScroll = true; render();
+    if (P.back && P.hold) { P.hold.modal = modalAddToHisab(P.back); formBack(P.hold); try { hsbDiscPaint(); } catch (eHp) { } }   /* 6.9.1258 - priced afresh; a box whose figure did not move keeps what he typed */
   }
   /* the last change made here or on a return, for the red note under the % */
   function dpeLast(cl) {
@@ -22365,7 +22386,8 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
     var none = rows.filter(function (r) { return r.st === "none"; });
     var loss = rows.reduce(function (a, r) { return a + r.lossRet; }, 0), over = rows.reduce(function (a, r) { return a + r.overCh; }, 0);
     var own = roleIs("admin"), red = none.length > 0 || loss > 0, _last = own ? dpeLast(cl) : {};
-    var cols = [{ k: "brand", t: "BRAND", w: "140px" }, { k: "pct", t: "PRESET", n: 1, r: 1 }, { k: "from", t: "SINCE" }, { k: "bought", t: "BOUGHT", n: 1, r: 1 }, { k: "retd", t: "RETURNED", n: 1, r: 1 }, { k: "chk", t: "CHECK" }, { k: "go", t: "" }];
+    var cols = [{ k: "brand", t: "BRAND", w: "140px" }, { k: "pct", t: "PRESET", n: 1, r: 1 }, { k: "from", t: "SINCE" }, { k: "qtd", t: "QUOTED", n: 1 }, { k: "bought", t: "BOUGHT", n: 1, r: 1 }, { k: "retd", t: "RETURNED", n: 1, r: 1 }, { k: "chk", t: "CHECK" }, { k: "go", t: "" }], _qt = {};
+    try { _qt = qtdRows(cl); } catch (eQt) { _qt = {}; }   /* 6.9.1257 - the newest quote of the brand: its discount and who gave it; red when the preset is another figure */
     var body = xlTable("dpat", cols, rows.map(function (r) {
       var pctH = r.st === "na" ? '<span style="color:#94a3b8">n/a</span>'
         : r.st === "none" ? '<b style="color:#b91c1c">NOT SET</b>'
@@ -22384,8 +22406,10 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       if (own && (r.st === "set" || r.st === "zero")) go = '<button class="btn sm ghost" data-act="dpe-open" data-n="' + esc(cl) + '" data-brand="' + esc(r.brand) + '" title="Change this discount: from today or from the start" style="min-height:44px;color:#b91c1c;border-color:#fca5a5">&#9998; Edit</button>';   /* 6.9.1239 */
       var _lc = _last[dkey(r.brand)];
       if (_lc && r.st !== "na" && r.st !== "none") pctH += '<div style="font-size:12px;color:#b91c1c;font-weight:600;white-space:nowrap">was ' + esc(String(_lc.was)) + '%, ' + esc(dmy(localDay(_lc.at))) + (_lc.from === "start" ? ', from start' : '') + '</div>';
-      return { v: { brand: r.brand, pct: r.pct == null ? -1 : r.pct, from: r.from, bought: r.bought, retd: r.retd, chk: chk.join(" ").replace(/<[^>]+>/g, "") },
+      var _q = ((_qt[dkey(r.brand)] || {}).q || [])[0], _qb = _q && r.st !== "na" && (r.pct == null || r.pct < _q.lo - 0.001 || r.pct > _q.hi + 0.001);
+      return { v: { brand: r.brand, pct: r.pct == null ? -1 : r.pct, qtd: _q ? _q.hi : -1, from: r.from, bought: r.bought, retd: r.retd, chk: chk.join(" ").replace(/<[^>]+>/g, "") },
         cells: { brand: '<b' + (r.st === "none" ? ' style="color:#b91c1c"' : '') + '>' + esc(r.brand) + '</b>', pct: pctH, from: r.from === DPE_DAY1 ? 'the start' : r.from ? esc(dmy(r.from)) : '<span style="color:#94a3b8">—</span>',
+          qtd: _q ? '<span style="white-space:nowrap" title="' + esc(_q.no + " \u00b7 " + dmy(localDay(_q.at)) + " \u00b7 " + _q.st) + '"><b style="color:' + (_qb ? '#b91c1c' : '#0f766e') + '">' + qtdPct(_q) + '</b> <span style="font-size:12px;color:#64748b">' + esc(String(_q.by || "?").split(" ")[0]) + ', ' + esc(dmy(localDay(_q.at))) + '</span></span>' : '<span style="color:#94a3b8">—</span>',
           bought: r.bought ? money(r.bought) : '<span style="color:#94a3b8">—</span>', retd: r.retd ? '<span style="color:#b91c1c">&minus;' + money(r.retd) + '</span>' : '<span style="color:#94a3b8">—</span>',
           chk: '<span style="white-space:nowrap">' + chk.join(' &middot; ') + '</span>', go: go } };
     }), "bought, returned and the check");
@@ -32369,7 +32393,25 @@ function viewCatalogue() {
     return dmy(localDay(at)) + ", " + d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
   }
   function billMarkSay(c) { var x = c && billMarkMap()[String(c.id)]; return x && x.by ? x.by + (x.at ? " \u00b7 " + billMarkWhen(x.at) : "") : ""; }
-  function billMarkLine(c, none) {
+  /* ===== 6.9.1259 - THE REMARKS, BY THEMSELVES =====
+     HIS WORDS: "remarks not shown to accounts, also make provision for us to see here what we put in remarks".
+     MEASURED: the note is "Bill to" + "Delivery" + remarks. The HISAB row cut it at 60 letters, so the remarks - always
+     last - were never reached; the "+ bill" sheet did not show the note at all; and every screen dropped it the moment
+     a bill number was saved. Now one reader, used by all of them. */
+  function billRemark(c, m) {
+    var x = c && (m || billAskMap())[String(c.id)]; if (!x || !x.on) return null;
+    var t = String(x.note || "");
+    if (x.billTo) t = t.split("\n").filter(function (l) { return !/^(Bill to|Delivery): /.test(l); }).join("\n");   /* before 6.9.1052 the whole note was typed */
+    t = t.trim();
+    return t ? { text: t, by: x.by, at: x.at } : null;
+  }
+  function billRemarkBox(c, m) {
+    var r = billRemark(c, m); if (!r) return "";
+    return '<div style="margin-top:4px;padding:6px 9px;border-radius:8px;border:1.5px solid #f59e0b;background:#fef3c7;color:#78350f;font-size:13.5px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere"><b>Remarks: ' + esc(r.text) + '</b>' +
+      '<span style="display:block;font-size:12px;color:#92400e">' + esc(r.by || "") + (r.at ? ' &middot; ' + esc(billMarkWhen(r.at)) : '') + '</span></div>';
+  }
+  function billMarkLine(c, none) { return billMarkWho(c, none) + billRemarkBox(c); }
+  function billMarkWho(c, none) {
     var x = c && billMarkMap()[String(c.id)];
     if (x && x.by) return '<div style="font-size:12.5px;color:#334155;margin-top:2px">&#128228; Sent for billing by <b style="color:#1e3a8a">' + esc(x.by) + '</b>' + (x.at ? ' &middot; ' + esc(billMarkWhen(x.at)) : '') + '</div>';
     return none ? '<div style="font-size:12.5px;color:#64748b;margin-top:2px">Not sent by anyone yet' + (c && c.createdBy ? ' &middot; challan made by ' + esc(c.createdBy) : '') + '</div>' : '';
@@ -32378,7 +32420,11 @@ function viewCatalogue() {
     if (!x) return "";
     var mk = c && billMarkMap()[String(c.id)]; if (mk && mk.by) x = Object.assign({}, x, { by: mk.by, at: mk.at });
     return '<div style="margin:6px 0;padding:8px 10px;border-radius:8px;background:#fffbeb;border:1px solid #fcd34d;font-size:13px;color:#78350f;white-space:pre-wrap">' +
-      '<b>Sent for billing</b> by <b>' + esc(x.by || "") + '</b> &middot; ' + esc(billMarkWhen(x.at)) + (x.note ? '\n' + esc(x.note) : '') + '</div>';
+      '<b>Sent for billing</b> by <b>' + esc(x.by || "") + '</b> &middot; ' + esc(billMarkWhen(x.at)) + (function () {   /* 6.9.1259 - the remarks stand out from the name and the delivery */
+        var n = String(x.note || ""), r = c ? billRemark(c) : null; if (!r) return n ? '\n' + esc(n) : '';
+        var top = x.billTo ? n.split("\n").filter(function (l) { return /^(Bill to|Delivery): /.test(l); }).join("\n") : '';
+        return (top ? '\n' + esc(top) : '') + billRemarkBox(c);
+      })() + '</div>';
   }
   /* on Today, for accounts and the owner: how many wait, one tap to the desk */
   function billAskDayCard() {
@@ -32386,7 +32432,7 @@ function viewCatalogue() {
     if (!L.length) return "";
     return '<div class="card" style="border-left:4px solid #f59e0b;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px">' +
       '<div style="font-weight:700">&#128228; ' + plural(L.length, "challan") + ' sent for billing</div><div class="meta" style="font-size:13px">' +
-      esc(L.slice(0, 4).map(function (c) { return (c.challanNo || "") + " \u00b7 " + (c.customerName || "") + " (by " + (billAskOf(c, m).by || "?") + ")"; }).join("; ")) + (L.length > 4 ? ' and ' + (L.length - 4) + ' more' : '') + '</div></div>' +
+      esc(L.slice(0, 4).map(function (c) { return (c.challanNo || "") + " \u00b7 " + (c.customerName || "") + " (by " + (billAskOf(c, m).by || "?") + ")" + (billRemark(c, m) ? " \u2014 " + billRemark(c, m).text : ""); }).join("; ")) + (L.length > 4 ? ' and ' + (L.length - 4) + ' more' : '') + '</div></div>' +
       '<button class="btn sm" data-act="del-sub" data-s="bill" style="min-height:44px">Open the Billing desk</button></div>';
   }
   /* 6.9.1052 - the driver, his vehicle and the freight, as the bill will carry them (billVehSrc: challan, register, his nearest challan) */
@@ -32896,9 +32942,9 @@ function viewCatalogue() {
     var out = [];
     out.push([{ v: "Billed challans – " + dmy(today()), s: XL.TITLE }]);
     out.push([]);
-    out.push(rsHead(["Bill no", "Bill date", "Challan no", "Challan date", "Client", "Billed to (name - GSTIN)", "Billed by", "Sent for billing by"]));
-    billedRows().forEach(function (c) { out.push([String(c.billNo || ""), d10(c.billedAt), String(c.challanNo || ""), d10(c.createdAt), String(c.customerName || ""), String(c.billTo || ""), String(c.billedBy || ""), billMarkSay(c)]); });
-    dlXlsx("Billed_challans_" + today() + ".xlsx", "Billed", out, [14, 12, 22, 12, 28, 40, 16, 34], { freeze: { r: 3, c: 0 } });
+    out.push(rsHead(["Bill no", "Bill date", "Challan no", "Challan date", "Client", "Billed to (name - GSTIN)", "Billed by", "Sent for billing by", "Remarks sent"]));
+    billedRows().forEach(function (c) { out.push([String(c.billNo || ""), d10(c.billedAt), String(c.challanNo || ""), d10(c.createdAt), String(c.customerName || ""), String(c.billTo || ""), String(c.billedBy || ""), billMarkSay(c), (billRemark(c) || {}).text || ""]); });
+    dlXlsx("Billed_challans_" + today() + ".xlsx", "Billed", out, [14, 12, 22, 12, 28, 40, 16, 34, 44], { freeze: { r: 3, c: 0 } });
   }
   function billDoneHtml() {
     var h = "";
@@ -37354,7 +37400,7 @@ function viewCatalogue() {
   }
   /* 6.9.1190 - what is typed and ticked on the finalise sheet, kept while one line is put right. skip(el) = not kept */
   function hsbKeyOf(e) { return e.id || JSON.stringify([e.name, e.type, e.dataset]); }
-  function hsbKeep() {
+  function hsbSnap() {   /* 6.9.1258 - was a second hsbKeep: it took the place of the one above, and saving a preset or a rate on the sheet ended in "_pkeep is not a function" with everything typed lost */
     var o = {};
     Array.prototype.forEach.call(document.querySelectorAll(".modal input, .modal select, .modal textarea"), function (e) { if (!e.classList.contains("hsbret")) o[hsbKeyOf(e)] = [e.value, e.checked]; });
     return o;
@@ -38286,7 +38332,7 @@ function viewCatalogue() {
     var profiles = [];
     try { profiles = JSON.parse(cl.billingJson || "[]"); } catch (e) { profiles = []; }
     var cnt = challanCount(c);
-    var curTo = c.billTo || "";
+    var curTo = c.billTo || (billAskOf(c) || {}).billTo || "";   /* 6.9.1259 - the name it was sent with, as the billing sheet */
     var profOpts = profiles.map(function (p) {
       var v = p.gstin ? p.name + " - " + p.gstin : p.name;
       return '<option value="' + esc(v) + '"' + (v === curTo ? ' selected' : '') + '>' + esc(v) + '</option>';
@@ -38295,6 +38341,7 @@ function viewCatalogue() {
     return '<h2>Billing detail</h2>' +
       '<p class="sub">' + esc(c.challanNo) + ' &middot; ' + esc(c.customerName || "") + (c.site ? ' &middot; ' + esc(c.site) : "") +
       ' &middot; ' + cnt.lines + ' item' + (cnt.lines > 1 ? 's' : '') + ' / ' + cnt.units + ' units</p>' +
+      (billAskOf(c) ? billAskBox(billAskOf(c), c) : billMarkLine(c)) +   /* 6.9.1259 - this sheet never showed what it was sent with */
       billPick(c, "b", curTo) +   /* 6.9.1033 */
       '<label>Bill number</label><input id="b_no" value="' + esc(c.billNo || "") + '" placeholder="Invoice / bill no."/>' +
       billDrvHtml(c) +   /* 6.9.1034 - the pop-up asked nothing and then refused the save for the vehicle */
@@ -45523,11 +45570,13 @@ function viewCatalogue() {
     if (!b || r.kind !== "ch") return "";
     var may = canBill() && !!r.id;
     var open = may ? ' data-act="bill-detail" data-id="' + esc(r.id) + '"' : "";
+    var _rem = ""; try { var _rr = may ? billRemark({ id: r.id }) : null;   /* 6.9.1259 - in full, never cut */
+      if (_rr) _rem = '<span style="display:block;margin-top:3px;padding:3px 6px;border-radius:6px;background:#fef3c7;border:1px solid #fcd34d;color:#78350f;font-size:12px;font-weight:600;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere" title="' + esc('Remarks sent with billing, by ' + (_rr.by || "") + ', ' + billMarkWhen(_rr.at)) + '">Remarks: ' + esc(_rr.text) + '</span>';
+    } catch (eR) { _rem = ""; }
     if (b.no) {
       /* 6.9.1004 - HIS WORDS: "once billing raised show billing details here also". The bill as a small block, in the
          cell he already reads: the bill number and date, the name it was billed under, who billed it, and the remarks
          it was sent with. The billing name stays with accounts and the owner (6.9.818) - others see the number only. */
-      var _askN = ""; try { var _am = billAskMap()[String(r.id || "")]; _askN = _am && _am.note ? _am.note : ""; } catch (eA) { _askN = ""; }
       return '<div style="display:flex;flex-direction:column;gap:1px;line-height:1.3">' +
         '<span' + open + ' title="' + esc(may ? 'Tap to edit the bill.' : 'GST bill number') + '" style="white-space:nowrap">' +
           '<span class="tk y" style="display:inline-flex;vertical-align:middle"><i>\u2713</i></span> ' +
@@ -45535,18 +45584,18 @@ function viewCatalogue() {
           (b.at ? '<span style="color:#64748b"> \u00b7 ' + esc(b.at) + '</span>' : '') + '</span>' +
         (b.to && may ? '<span style="font-size:12px;color:#334155;white-space:normal" title="Billed under">' + esc(b.to) + '</span>' : '') +
         (b.by && may ? '<span style="font-size:12px;color:#64748b">by ' + esc(String(b.by).split(" ")[0]) + '</span>' : '') +
-        (_askN && may ? '<span style="font-size:12px;color:#92400e;white-space:normal" title="The remarks it was sent for billing with">&#128228; ' + esc(_askN.length > 60 ? _askN.slice(0, 60) + "\u2026" : _askN) + '</span>' : '') +
+        (may ? _rem : '') +
         '</div>';
     }
     if (/^sent/i.test(b.st)) {
       return '<span' + open + ' title="' + esc('With accounts for billing' + (b.to && may ? ' \u2014 ' + b.to : '') + (may ? '. Tap to record the bill.' : '')) + '"' +
-        ' style="color:#b45309;font-weight:600' + (may ? ';cursor:pointer' : '') + '">with accounts</span>';   /* the name only in the title, and only for billers below */
+        ' style="color:#b45309;font-weight:600' + (may ? ';cursor:pointer' : '') + '">with accounts</span>' + _rem;   /* the name only in the title, and only for billers below */
     }
     /* 6.9.1003 - sent for billing, with the remarks; and the button that sends it */
     var _ba = null; try { _ba = r.id ? billAskOf((S.data.challans || []).filter(function (x) { return String(x.id) === String(r.id); })[0]) : null; } catch (eBa) { _ba = null; }
     if (_ba) return '<span data-act="ba-open" data-id="' + esc(r.id) + '" title="' + esc('Sent for billing by ' + _ba.by + (_ba.note ? ': ' + _ba.note : '') + '. Tap to see or change the remarks.') + '" ' +
       'style="color:#b45309;font-weight:700;cursor:pointer;white-space:nowrap">&#128228; with accounts</span>' +
-      (may ? ' <button class="btn sm" data-act="bill-detail" data-id="' + esc(r.id) + '" style="padding:1px 8px;font-size:12px;font-weight:700;background:#fff;color:#b45309;border:1px dashed #cbd5e1;border-radius:6px;white-space:nowrap">+ bill</button>' : '');
+      (may ? ' <button class="btn sm" data-act="bill-detail" data-id="' + esc(r.id) + '" style="padding:1px 8px;font-size:12px;font-weight:700;background:#fff;color:#b45309;border:1px dashed #cbd5e1;border-radius:6px;white-space:nowrap">+ bill</button>' : '') + _rem;
     var _send = (canHisabRole() && r.id) ? '<button class="btn sm" data-act="ba-open" data-id="' + esc(r.id) + '" title="Send this delivery to accounts for billing, with the billing details" ' +
       'style="padding:1px 8px;font-size:12px;font-weight:700;font-family:inherit;background:#fff;color:#1d4ed8;border:1px solid #bfdbfe;border-radius:6px;white-space:nowrap">&#128228; Send for billing</button>' : '';
     if (!may) return _send || '<span style="color:#94a3b8">not billed</span>';
@@ -81522,9 +81571,10 @@ function viewCatalogue() {
     if (act === "disc-edit") { S.q = t.getAttribute("data-n"); render(); return; }
     if (act === "dpe-open") {   /* 6.9.1239 */
       if (!roleIs("admin")) { toast("Changing a client\u2019s discount is the owner\u2019s."); return; }
-      S.modal = sheetDpe(t.getAttribute("data-n") || "", t.getAttribute("data-brand") || ""); render(); return;
+      S.modal = sheetDpe(t.getAttribute("data-n") || "", t.getAttribute("data-brand") || "", t.getAttribute("data-back") || ""); render(); return;
     }
     if (act === "dpe-go") { dpeGo(t); return; }
+    if (act === "dpe-back") { var _dpb0 = S.dpe; S.dpe = null; if (_dpb0 && _dpb0.hold) { formBack(_dpb0.hold); try { hsbDiscPaint(); } catch (eHb) { } } else { S.modal = null; render(); } return; }   /* 6.9.1258 */
     if (act === "dpat-save") {   /* 6.9.729 - set a missing preset from the Discount pattern card */
       if (!roleIs("admin")) { toast("Setting a client\u2019s discount is the owner\u2019s."); return; }
       var _dpc = t.getAttribute("data-n") || "", _dpb = t.getAttribute("data-brand") || "";
@@ -84001,13 +84051,13 @@ function viewCatalogue() {
       if (!roleIs("admin")) { toast("Only the owner changes an item here."); return; }
       if (hsbRetDirty()) { toast("Press \u201cSave returnable ticks\u201d first \u2014 a tick has changed and is not saved."); return; }
       var _hc = (S.data.challans || []).filter(function (x) { return x.id === t.getAttribute("data-id"); })[0]; if (!_hc) { toast("That delivery is no longer in the book."); return; }
-      S._hsbKeep = hsbKeep();
+      S._hsbKeep = hsbSnap();
       S.modal = modalItemFix(_hc.id, _hc.customerName || "", Number(t.getAttribute("data-ix")), 1); render(); return;
     }
     if (act === "or-open") {   /* 6.9.1222 - from the line on the finalise sheet, or from Change an item (the line chosen there) */
       if (!roleIs("admin")) { toast("Only the owner changes a rate here."); return; }
       var _orh = t.getAttribute("data-hsb") === "1", _orx = t.getAttribute("data-ix");
-      if (_orh && _orx != null) { if (hsbRetDirty()) { toast("Press \u201cSave returnable ticks\u201d first \u2014 a tick has changed and is not saved."); return; } S._hsbKeep = hsbKeep(); }
+      if (_orh && _orx != null) { if (hsbRetDirty()) { toast("Press \u201cSave returnable ticks\u201d first \u2014 a tick has changed and is not saved."); return; } S._hsbKeep = hsbSnap(); }
       var _ork = _orx != null ? Number(_orx) : Number(val("if_line")) || 0, _orc = (S.data.challans || []).filter(function (x) { return x.id === t.getAttribute("data-id"); })[0], _orl = _orc && chItems(_orc)[_ork];
       if (!_orl) { toast("That delivery is no longer in the book."); return; }
       if (_orl.incl || isJobLine(_orl)) { toast(_orl.incl ? "This item is delivered only: it has no rate to change." : "A job work line is not changed here."); return; }
@@ -84045,7 +84095,7 @@ function viewCatalogue() {
       var _tn = Object.assign({}, _tc, { itemsJson: JSON.stringify(_tr.items), amount: _tr.items.reduce(function (a, l) { return a + (Number(l.qty) || 0) * (Number(l.rate) || 0); }, 0) });
       var _tno = lockRefusal("challans", _tn); if (_tno) { toast(_tno); return; }
       var _tsum = function (z) { return pricedLines(z, z.customerName).reduce(function (a, x) { return a + x.amt; }, 0); }, _tb = _tsum(_tc), _ta = _tsum(_tn);
-      var _tkeep = hsbKeep();
+      var _tkeep = hsbSnap();
       save("challans", _tn, true);
       try { auditFact("hisab:incl", String(_tc.id), { challan: String(_tc.challanNo || ""), client: _tc.customerName || "", delivered_only: _tr.add, charged_again: _tr.back, before: Math.round(_tb), after: Math.round(_ta) }).catch(function () { }); } catch (e) { }
       hsbBack(_tc.id, _tkeep);
@@ -87395,7 +87445,7 @@ function viewCatalogue() {
       if (!(S.oc.items || []).length) { toast("Pick at least one product."); return; }
       var _lbl = t.textContent; t.disabled = true; t.textContent = "Saving...";
       api("historicChallan", {
-        client: ocl, date: odate, challanNo: val("o_no"), site: val("o_site"),
+        client: ocl, date: odate, challanNo: val("o_no"), site: hlNorm(val("o_site")) === hlNorm(ocl) ? "" : val("o_site"),
         billNo: val("o_bill"), brand: S.oc.brand, items: S.oc.items
       }).then(function (r) {
         if (!r || !r.ok) { toast((r && r.error) || "Could not save."); render(); return; }
