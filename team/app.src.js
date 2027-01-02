@@ -514,7 +514,7 @@
 /* ==EWCORE:drivers:END== */
   /* ==EW-CORE:END== */
 
-  var APP_VERSION = "6.9.1254";   /* 6.9.1254 (1 Jan 2027) - a payment goes at once and by itself, a second note of it goes with it, and a payment that did not arrive is put in the book by any office device (same id, never twice). */ /* before: */   /* 6.9.1253 (1 Jan 2027) - a brand can have one standard discount for every client without his own (TECE 25%); a quote is Won when 80% of its items have gone on a challan after it. */ /* before: */   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
+  var APP_VERSION = "6.9.1255";   /* 6.9.1255 (2 Jan 2027) - the CRM always opens on HISAB; the owner-only part of an account is one compact block; a small table is no longer stretched over the whole screen. */ /* before: */   /* 6.9.1254 (1 Jan 2027) - a payment goes at once and by itself, a second note of it goes with it, and a payment that did not arrive is put in the book by any office device (same id, never twice). */ /* before: */   /* 6.9.1253 (1 Jan 2027) - a brand can have one standard discount for every client without his own (TECE 25%); a quote is Won when 80% of its items have gone on a challan after it. */ /* before: */   /* 6.9.1252 (1 Jan 2027) - a name is picked only by a tap (or a whole number); a master account takes no challan and no quote, its sites do; one app, one window. */ /* before: */   /* 6.9.1251 (1 Jan 2027) - HIS WORDS: "yes do": the weekly call list is in the Visit app too (one shared block), and the executive scorecard
      says how many Huliot clients each man called, and what was quoted and sent after the calls. */ /* before: */   /* 6.9.1250 (1 Jan 2027) - HIS WORDS: "apply sugg 1 and 2": quotes of several brands marked Won as a whole, asked brand by brand where no challan shows
      the brand went; and a weekly call list for each executive - clients who buy Huliot and were never quoted TOTO or FIMA. */ /* before: */   /* 6.9.1249 (1 Jan 2027) - HIS WORDS: "ye do all 6" (brand tracking). Brand status on the quote's brand step and in the client's HISAB;
      a challan closes the open quote of that brand by itself (Won with the challan no, older ones Replaced); the old ones wait for his approval. */ /* before: */   /* 6.9.1248 (1 Jan 2027) - HIS WORDS: "if we want to change place of any item show arrow to do, like we want to put item no 5 at item no 2".
@@ -1359,7 +1359,7 @@
     if (!_resumeUndo || Date.now() - _resumeAt > 8000) return false;
     var u = _resumeUndo; _resumeUndo = null; _resumeForm = null; _resumeY = 0;
     Object.keys(u).forEach(function (k) { S[k] = u[k]; });
-    S.tab = myTabs()[0] || "dash"; _resumeTab = "";
+    S.tab = homeTab(); _resumeTab = "";
     return true;
   }
   var _resumeTab = "";
@@ -1369,8 +1369,11 @@
     if (_rt) { _resumeTab = _rt; return _rt; }
     var h = ""; try { h = String(location.hash || "").replace(/^#/, ""); } catch (e) { }
     if (h === "visits" && canSee("visits")) { try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) { } return "visits"; }
-    return myTabs()[0] || "dash";
+    return homeTab();
   }
+  /* 6.9.1255 - HIS WORDS: "by default crm and payment will be hisab page always for everyone". It was the FIRST name in ROLE_TABS, so every new
+     screen put at the front of that list (My day, Bills, Proforma log) silently became the page the CRM opens on. A role with no HISAB keeps its own. */
+  function homeTab() { return canSee("billing") ? "billing" : myTabs()[0] || "dash"; }
   function myTabs() {
     var mine = myRoles();
     if (!mine.length) return ["dash"];
@@ -22354,8 +22357,7 @@ function visitPending(v, ins) { return Math.max(0, visitDue(v, ins) - num(v.coll
       (none.length ? ' <span class="pill due">' + plural(none.length, "brand") + ' not set</span>' : ' <span class="pill Won">every brand set</span>') +
       (loss > 0 ? ' <span class="pill due">&minus;' + money(loss) + ' returned at MRP</span>' : '') +
       (over > 0 ? ' <span class="pill" style="background:#fef3c7;color:#92400e">' + money(over) + ' billed at MRP</span>' : '') + '</h3>' +
-      '<div class="meta" style="font-size:12.5px;margin:3px 0 6px;color:' + (red ? '#7f1d1d' : '#475569') + '">Every brand this client was delivered or returned, and the preset it is priced at. ' +
-      (red ? '<b>Red means money can go wrong</b>: a brand with no preset takes nothing off and credits a return at MRP. Set it here, or approve 0% if that is right.' : 'Nothing is out of line.') + '</div>' + body + '</div>';
+      (red ? '<div class="meta" style="font-size:12.5px;margin:3px 0 6px;color:#7f1d1d"><b>Red means money can go wrong</b>: a brand with no preset takes nothing off and credits a return at MRP. Set it here, or approve 0% if that is right.</div>' : '') + body + '</div>';
   }
 
   /* ================= THE OLD HISABS STILL TO ATTACH, AS A WORK LIST  (v6.9.463) ============
@@ -35053,6 +35055,15 @@ function viewCatalogue() {
       }
       if (over(t, w)) { P.stop = 1; t.parentElement.style.overflowX = "auto"; }   /* never cut off: the last resort can be slid */
     }
+    /* 6.9.1255 - HIS WORDS: "now have to look all four corners of page, do also check other areas". A table whose figures need 700 px was drawn 1680 px wide,
+       so a name and its amount stood a screen apart. Where the figures need less than 7/10 of the room the table takes their width and a quarter more, in
+       steps of 150, so tables one under the other still line up. Measured once per table; a statement, a grid of rate boxes and a sheet keep their own. */
+    function tight(t) {
+      if (t.__tw || t.__fit || t.classList.contains("fit1") || t.closest("#cview,.modal,[data-nofit],[data-wide]")) return; t.__tw = 1;
+      var w = room(t), o = t.style.cssText; if (w < 900 || !t.rows.length || t.offsetWidth < w * 0.9 || t.parentElement.closest("table")) return;
+      t.style.setProperty("width", "max-content", "important"); t.style.setProperty("min-width", "0", "important"); var n = t.offsetWidth; t.style.cssText = o;
+      if (n >= w * 0.7) return; n = Math.ceil(n * 1.25 / 150) * 150; if (n < w * 0.92) { t.style.setProperty("width", Math.max(450, n) + "px", "important"); t.style.setProperty("min-width", "0", "important"); }
+    }
     var WAS = window.innerWidth;
     function undo(t) {   /* the window got wider (an iPad turned, a window pulled open): every column goes back to its own place, then it is fitted afresh */
       var P = t.__fit; if (!P || P.m) return; t.__fit = null; t.classList.remove("fit1");
@@ -35064,7 +35075,7 @@ function viewCatalogue() {
     function all() {
       if (window.innerWidth !== WAS) { if (window.innerWidth > WAS) Array.prototype.forEach.call(document.querySelectorAll("table.fit1"), function (t) { try { undo(t); } catch (e) { } }); WAS = window.innerWidth; }
       if (window.innerWidth < MIN) return; if (!css.isConnected) document.head.appendChild(css);
-      var L = document.querySelectorAll("table"), i; for (i = 0; i < L.length; i++) { try { if (L[i].offsetWidth && !L[i].closest("[data-nofit]")) fit(L[i]); } catch (e) { } }
+      var L = document.querySelectorAll("table"), i; for (i = 0; i < L.length; i++) { try { if (L[i].offsetWidth && !L[i].closest("[data-nofit]")) { fit(L[i]); tight(L[i]); } } catch (e) { } }
       L = document.querySelectorAll('.chips,[style*="overflow-x:auto"],[style*="overflow-x: auto"],[data-strip]'); for (i = 0; i < L.length; i++) { var e = L[i]; if (e.classList.contains("ewstrip") || e.scrollWidth <= e.clientWidth + 2 || e.querySelector("table")) continue; if (getComputedStyle(e).display === "flex") e.classList.add("ewstrip"); }
     }
     var ob = null, run = function () { try { all(); } catch (e) { } if (ob) ob.takeRecords(); };
@@ -39962,37 +39973,42 @@ function viewCatalogue() {
     if (!has) { col = "#b91c1c"; txt += " \u00b7 no rate on file"; }
     return '<div style="font-size:12px;color:' + col + ';margin-top:1px">' + esc(txt) + '</div>';
   }
-  function admGrid(cl, brands, line, ro, tk) {
-    var h = '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">' +
-      '<tr style="color:#475569;text-align:center">' +
-      '<th style="text-align:left;font-weight:600;padding:2px 6px 4px 0">Brand</th>' +
-      '<th style="font-weight:600;padding:2px 5px 4px">Disc %</th>' +
+  /* 6.9.1255 - HIS WORDS: "make owner only compact one, so that visible just at glimpse, now have to look all four corners of page". One table as wide as
+     its figures: brand, discount, each man's rate, and under his own column what he earned here with Change and Remove. The note that took a second row
+     is a word beside the brand, and only what needs a look is red. `foot` is the first table only. */
+  function admNote(cl, b, e) {
+    var d = discRow(cl, b), f = discFrom(d), L = [], tip = admFromNote(cl, b).replace(/<[^>]+>/g, "");
+    if (e) {
+      var nums = Object.keys(e.discs).filter(function (x) { return x !== "?"; }).map(Number).sort(function (x, y) { return x - y; }), p = d ? Number(d.pct) || 0 : 0;
+      L.push('<span style="color:#64748b">' + e.n + ' challan' + (e.n === 1 ? '' : 's') + '</span>');
+      if (nums.length && (nums[0] !== p || nums[nums.length - 1] !== p)) L.push('<span style="color:#b45309">billed at ' + pctTxt(nums[0]) + (nums[nums.length - 1] !== nums[0] ? '\u2013' + pctTxt(nums[nums.length - 1]) : '') + '</span>');
+      if (!d) L.push('<b style="color:#b91c1c">no rate</b>');
+    }
+    if (f) L.push('<span style="color:#64748b">from ' + esc(dmy(f)) + '</span>');
+    return L.length ? ' <span' + (tip ? ' title="' + esc(tip) + '"' : '') + ' style="font-size:12px;font-weight:500;white-space:nowrap">' + L.join(" \u00b7 ") + '</span>' : "";
+  }
+  function admGrid(cl, brands, line, ro, tk, foot) {
+    var adm = roleIs("admin"), rec = clientByName(cl) || {}, td = function (x, c) { return '<td style="padding:3px 9px;' + (c || '') + '">' + x + '</td>'; };
+    var h = '<div style="overflow-x:auto"><table data-nofit="1" class="regtbl admt" style="border-collapse:collapse;font-size:13px;width:auto;max-width:100%"><tr style="color:#475569;background:#f8fafc;vertical-align:bottom">' +
+      '<th style="text-align:left;font-weight:700;padding:4px 9px 4px 4px">Brand</th><th style="font-weight:700;padding:4px 9px">Disc %</th>' +
       line.map(function (m) {
-        return '<th style="font-weight:600;padding:2px 5px 4px;white-space:nowrap">' +
-          esc(incRoleLabel(m.role)) + '<br><span style="font-weight:500;color:#94a3b8;font-size:12px">' +
-          esc(m.name) + '</span></th>';
+        var ch = incChanges(cl, m.role), l = ch[ch.length - 1];
+        return '<th style="font-weight:700;padding:4px 9px;white-space:nowrap"' + (l && l.on > ptnStartDay(cl) ? ' title="from ' + esc(dmy(l.on)) + '"' : '') + '>' + esc(incRoleLabel(m.role)) + ' %<div style="font-weight:600;color:#0f172a;font-size:12.5px">' + esc(m.name) + '</div></th>';
       }).join("") + '</tr>';
     brands.forEach(function (b) {
       var d = discRow(cl, b);
-      /* v6.9.418 - THE NOTES GO ON THEIR OWN ROW, and this took three looks at a photograph.
-         The brand cell carried white-space:nowrap from the days it held nothing but a name;
-         inherited by a line of prose it made the first column as wide as the whole sentence and
-         pushed Disc % and every incentive column off a 390px screen. Letting the name wrap
-         fixed that and created the next one: the sentence then ran to five lines inside a
-         column as narrow as the word "Accessory", and one brand cost half a screen. A note
-         about a row belongs UNDER the row. */
-      h += '<tr style="border-top:1px solid #e2e8f0;text-align:center">' +
-        '<td style="text-align:left;padding:4px 6px 2px 0;font-weight:600">' + esc(b) + '</td>' +
-        '<td style="padding:3px 5px">' + admCell(cl, b, "disc", d ? (Number(d.pct) || 0) : 0, ro) + '</td>' +
-        line.map(function (m) {
-          return '<td style="padding:3px 5px">' + admCell(cl, b, m.role, admRateOf(cl, b, m.role), ro) + '</td>';
-        }).join("") + '</tr>';
-      var note = admFromNote(cl, b) + (tk ? admTookNote(cl, b, tk[dkey(b)]) : "");
-      if (note) {
-        h += '<tr><td colspan="' + (2 + line.length) + '" style="padding:0 0 4px 0;text-align:left">' +
-          note + '</td></tr>';
-      }
+      h += '<tr style="border-top:1px solid #e2e8f0;text-align:center"><td style="text-align:left;padding:3px 9px 3px 4px;font-weight:700">' + esc(b) + admNote(cl, b, tk ? tk[dkey(b)] : null) + '</td>' +
+        td(admCell(cl, b, "disc", d ? (Number(d.pct) || 0) : 0, ro)) + line.map(function (m) { return td(admCell(cl, b, m.role, admRateOf(cl, b, m.role), ro)); }).join("") + '</tr>';
     });
+    if (foot && line.length) {
+      var all = admClientBrands(cl), bt = function (m, k, t, red) { return '<button class="btn sm ghost" data-act="crl-edit" data-id="' + esc(rec.id || "") + '" data-n="' + esc(cl) + '" data-r="' + esc(m.role) + '" data-m="' + k + '" style="margin:1px 2px' + (red ? ';color:#b91c1c;border-color:#fecaca' : '') + '">' + t + '</button>'; };
+      h += '<tr style="border-top:2px solid #0f766e;text-align:center;background:#f0fdfa"><td colspan="2" style="text-align:left;padding:5px 4px;font-weight:700">Earned on this client</td>' + line.map(function (m) {
+        var bk = admEarnedOnClient(cl, m.name, m.role === "exec" ? "exec" : "partner"), amt = bk ? Math.round(bk.earned || 0) : 0, rated = all.some(function (b) { return admRateOf(cl, b, m.role) > 0; });
+        /* v6.9.344 - a confident zero is never printed for a man whose rate nobody decided */
+        return td(!bk ? "\u2014" : !rated ? '<span style="color:#b45309">no rate set</span>' : '<b style="font-size:14px;color:' + (amt > 0 ? '#0f766e' : '#64748b') + '">' + money(amt) + '</b>') + '';
+      }).join("") + '</tr>';
+      if (adm) h += '<tr style="text-align:center"><td colspan="2"></td>' + line.map(function (m) { return td(bt(m, "change", "Change") + (m.role === "exec" ? "" : bt(m, "remove", "Remove", 1)), 'white-space:nowrap'); }).join("") + '</tr>';
+    }
     return h + '</table></div>';
   }
   /* ================= THE PAPER THAT FIXED THE RATE  (v6.9.436, 7 Sep 2026) ==========
@@ -40287,92 +40303,27 @@ function viewCatalogue() {
     return h;
   }
   function admBrandTable(cl, ro) {
-    var sp = admBrandSplit(cl), line = admLineup(cl);
-    if (!sp.took.length && !sp.other.length) {
-      /* v6.9.436 - the paper still belongs here. A client with no brand priced yet is exactly
-         the one whose signed quotation is the only rate anybody has. */
-      return docStrip(cl) + '<div class="meta" style="font-size:12px;color:#64748b">Nothing delivered to this ' +
-        'client yet, so there is no brand to price.</div>';
-    }
-    /* v6.9.436 - ABOVE the rates, because it is the answer to "what did we agree" and the
-       table below is only the answer to "what do we charge".
-       v6.9.460 - and the old hisab beside it, which this screen never mentioned at all. */
-    var h = docStrip(cl);
-    try { h += incOvrStrip(cl); } catch (eOv) { }   /* 6.9.1104 */
-    if (sp.took.length) {
-      h += '<div style="font-size:12px;font-weight:700;color:#0f766e;margin:0 0 3px">' +
-        'What he has taken \u00b7 ' + sp.took.length + ' brand' + (sp.took.length === 1 ? '' : 's') +
-        ' on his challans</div>' + admGrid(cl, sp.took, line, ro, sp.map);
-    } else {
-      h += '<div class="meta" style="font-size:12px;color:#64748b;margin-bottom:4px">' +
-        'Nothing delivered to this client yet \u2014 every rate below was set ahead of a first order.</div>';
-    }
-    /* BEHIND A FOLD, and counted on the fold itself. On Ajay Kansal ji this holds 24 rows
-       against one real brand, and on Rajesh Kalra - Orlov 23 against two. Nothing is removed:
-       176 of these 222 rows across his book carry a number he typed on purpose, so that a quote
-       for a brand not yet bought is priced right. They are simply not the same question. */
-    if (sp.other.length) {
-      h += '<details style="margin-top:8px"' + (sp.took.length ? '' : ' open') + '>' +
-        '<summary style="cursor:pointer;font-size:12px;font-weight:600;color:#475569">' +
-        'Other brands \u00b7 ' + sp.other.length + ' \u2014 a rate on file, nothing taken yet' +
-        '</summary><div style="margin-top:5px">' + admGrid(cl, sp.other, line, ro, null) + '</div></details>';
-    }
-    if (ro) return h;                        /* v6.9.395 - the list view: no Save, no note */
-    return h +
-      '<div class="acts" style="margin-top:7px;gap:6px"><div class="grow"></div>' +
-      '<button class="btn sm ghost" data-act="disc-jump" data-n="' + esc(cl) + '" data-back="statement" ' +
-      'title="The full discount screen, where every brand can be priced - including ones he has never taken">' +
-      'All brands\u2026</button>' +
-      '<button class="btn sm" data-act="adm-save" data-cl="' + esc(cl) + '">Save rates</button></div>' +
-      '<div class="meta" style="font-size:12px;color:#94a3b8;margin-top:3px">An amber box is a rate ' +
-      'nobody has set: that man earns <b>nothing</b> on that brand. A blank saves as 0, which is a ' +
-      'decision and is remembered as one. Saving reads both parts, open or folded.</div>';
+    var sp = admBrandSplit(cl), line = admLineup(cl), ov = [], h = "";
+    try { ov = incOvrList(cl); } catch (eOv) { }   /* 6.9.1104 - each one is red in the table, with the card's figure beside it */
+    if (!sp.took.length && !sp.other.length) return '<div class="meta" style="font-size:12.5px;color:#64748b">Nothing delivered to this client yet, so there is no brand to price.</div>' + admGrid(cl, [], line, ro, null, 1);
+    h += sp.took.length ? admGrid(cl, sp.took, line, ro, sp.map, 1)
+      : '<div class="meta" style="font-size:12.5px;color:#64748b;margin-bottom:4px">Nothing delivered yet: every rate below was set ahead of a first order.</div>' + admGrid(cl, [], line, ro, null, 1);
+    /* BEHIND A FOLD, and counted on the fold itself: a rate typed ahead for a brand not bought yet. Nothing is removed. */
+    if (sp.other.length) h += '<details style="margin-top:6px"' + (sp.took.length ? '' : ' open') + '><summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:#475569;min-height:30px;display:flex;align-items:center">&#9656; Other brands \u00b7 ' + sp.other.length + ', rate on file, nothing taken yet</summary>' + admGrid(cl, sp.other, line, ro, null) + '</details>';
+    if (ro) return h;
+    return h + '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px"><button class="btn sm" data-act="adm-save" data-cl="' + esc(cl) + '">Save rates</button>' +
+      '<button class="btn sm ghost" data-act="disc-jump" data-n="' + esc(cl) + '" data-back="statement" title="The full discount screen, where every brand can be priced - including ones he has never taken">All brands\u2026</button>' +
+      '<span style="font-size:12px;color:#64748b;flex:1 1 200px;min-width:0">' + (ov.length ? '<b style="color:#b91c1c">\u26a0 ' + ov.length + ' rate' + (ov.length === 1 ? '' : 's') + ' not as the incentive card.</b> Type the card figure and Save to go back. ' : '') +
+      'Amber: not set, he earns nothing. Blank saves as 0.</span></div>';
   }
   /* Who earns, and what he has actually earned on this client - through incentiveBook itself, so
      this and his incentive card can never print two different figures for one man. */
+  /* under the table: a role nobody holds yet, and men who earned here before. 6.9.1203 - "make provision to change , add , remove partner, from date or from starting" */
   function admEarnRows(cl) {
-    var line = admLineup(cl), h = "", rec = clientByName(cl) || {}, adm = roleIs("admin"), taken = {};
-    line.forEach(function (m) { taken[m.role] = 1; });
-    /* 6.9.1203 - HIS WORDS: "make provision to change , add , remove partner, from date or from starting". Every role has its own
-       row: Change and Remove on a man, Add on an empty one. Each opens the one sheet that asks from when, and shows what moves. */
-    var btn = function (role, m, txt, red) {
-      return !adm ? "" : '<button class="btn sm ghost" data-act="crl-edit" data-id="' + esc(rec.id || "") + '" data-n="' + esc(cl) + '" data-r="' + esc(role) + '" data-m="' + m + '" ' +
-        'style="min-height:44px;padding:2px 10px;font-size:12.5px;margin:2px 0 2px 5px' + (red ? ';color:#b91c1c;border-color:#fecaca' : '') + '">' + txt + '</button>'; };
-    h += '<div style="overflow-x:auto;margin-top:9px"><table style="width:100%;border-collapse:collapse;font-size:12.5px">' +
-      '<tr style="color:#475569"><th style="text-align:left;font-weight:600;padding:2px 6px 4px 0">Who earns</th>' +
-      '<th style="text-align:right;font-weight:600;padding:2px 0 4px 6px">Earned on this client</th>' + (adm ? '<th></th>' : '') + '</tr>';
-    var _brs = admClientBrands(cl);
-    var past = ptnPast(cl);
-    INC_ROLES.concat(["exec"]).forEach(function (role) {
-      var men = line.filter(function (m) { return m.role === role; });
-      if (!men.length) {
-        h += '<tr style="border-top:1px solid #e2e8f0"><td style="padding:4px 6px 4px 0"><b>' + esc(incRoleLabel(role)) + '</b> <span style="color:#64748b">nobody</span></td><td></td>' +
-          (adm ? '<td style="text-align:right">' + btn(role, "add", "+ Add") + '</td>' : '') + '</tr>';
-      }
-      men.forEach(function (m) {
-        var bk = admEarnedOnClient(cl, m.name, m.role === "exec" ? "exec" : "partner");
-        var amt = bk ? Math.round(bk.earned || 0) : 0;
-        /* v6.9.344 - A CONFIDENT ZERO IS THE ONE THING THIS PANEL MUST NOT PRINT. "Rs.0" reads
-           as "we owe this man nothing", and for a man with no rate anywhere it is really
-           "nobody has ever decided what he earns" - which is a job to do, not a settled fact.
-           The two are worth different actions, so they read differently. */
-        var rated = _brs.some(function (b) { return admRateOf(cl, b, m.role) > 0; });
-        var cell = !bk ? "\u2014"
-                 : (!rated ? '<span style="color:#b45309">no rate set</span>' : money(amt));
-        var ch = incChanges(cl, m.role), l = ch[ch.length - 1];
-        h += '<tr style="border-top:1px solid #e2e8f0">' +
-          '<td style="padding:4px 6px 4px 0"><b>' + esc(incRoleLabel(m.role)) + '</b> ' +
-          '<span style="color:#475569">' + esc(m.name) + '</span>' + (l && l.on > ptnStartDay(cl) ? '<div style="font-size:12px;color:#64748b">from ' + esc(dmy(l.on)) + '</div>' : '') + '</td>' +
-          '<td style="padding:4px 0 4px 6px;text-align:right;font-weight:700;color:' +
-          (amt > 0 && rated ? '#0f766e' : '#64748b') + '">' + cell + '</td>' +
-          (adm ? '<td style="text-align:right;white-space:nowrap">' + btn(m.role, "change", "Change") + (m.role === "exec" ? "" : btn(m.role, "remove", "Remove", 1)) + '</td>' : '') + '</tr>';
-      });
-      past.filter(function (p) { return p.role === role; }).forEach(function (p) {   /* a man no longer on the client keeps what he earned: say so */
-        h += '<tr><td style="padding:2px 6px 4px 12px;color:#64748b;font-size:12px">earlier: ' + esc(p.name) + '</td>' +
-          '<td style="padding:2px 0 4px 6px;text-align:right;color:#64748b;font-size:12px">' + money(Math.round(p.amt)) + '</td>' + (adm ? '<td></td>' : '') + '</tr>';
-      });
-    });
-    h += '</table></div>';
+    var line = admLineup(cl), rec = clientByName(cl) || {}, adm = roleIs("admin"), on = {}, h = ""; line.forEach(function (m) { on[m.role] = 1; });
+    var miss = INC_ROLES.concat(["exec"]).filter(function (r) { return !on[r]; }), past = ptnPast(cl);
+    if (adm && miss.length) h += '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px">' + miss.map(function (r) { return '<button class="btn sm ghost" data-act="crl-edit" data-id="' + esc(rec.id || "") + '" data-n="' + esc(cl) + '" data-r="' + esc(r) + '" data-m="add">+ ' + esc(incRoleLabel(r)) + '</button>'; }).join("") + '</div>';
+    if (past.length) h += '<div style="font-size:12.5px;color:#64748b;margin-top:5px">Earlier: ' + past.map(function (p) { return esc(incRoleLabel(p.role)) + ' ' + esc(p.name) + ' <b>' + money(Math.round(p.amt)) + '</b>'; }).join(" \u00b7 ") + '</div>';
     if (line.length) { try { h += ogapNote(cl); } catch (eOg) { } }   /* 6.9.1079 */
     return h;
   }
@@ -40398,13 +40349,39 @@ function viewCatalogue() {
       '<span style="font-size:12px;color:#7f1d1d;font-weight:600">Never on a client statement. ' +
       'Do not send this to a client.</span></div>';
   }
+  /* his health, as small boxes that fill the width, and the limit on one line */
+  function hlMini(h) {
+    if (!h) return "";
+    var c = HL_COL[h.r], tr = hlTrend(h), bx = function (k, v, red) { return '<div style="min-width:0"><div style="font-size:12px;color:#64748b">' + k + '</div><div style="font-size:13.5px;font-weight:700' + (red ? ';color:#b91c1c' : '') + '">' + v + '</div></div>'; };
+    var cl = clientByName(h.key), sg = h.x || !HL_RULE[h.k] ? 0 : HL_RULE[h.k].lim, ol = cl ? Math.max(0, Number(cl.creditLimit) || 0) : 0, od = cl ? Math.max(0, Number(cl.creditDays) || 0) : 0;
+    var ib = 'min-height:36px;font-size:14px;font-weight:700;padding:3px 8px;border:1px solid #94a3b8;border-radius:8px;background:#fff;color:#0f172a;box-sizing:border-box;', tb = function (k, t) { return '<button class="btn sm ghost" data-act="hl-term" data-k="' + k + '" data-n="' + esc(h.key) + '">' + t + '</button>'; };
+    return '<div style="border:1px solid #e2e8f0;border-left:5px solid ' + (h.r === "D" ? c[0] : c[1]) + ';border-radius:10px;padding:7px 11px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' + hlIcon(h, 18) + '<b style="font-size:14px">Client health</b>' + hlChip(h) + ' <span><b style="font-size:15px">' + h.s + '</b><span style="color:#64748b;font-size:12px"> / 100</span></span>' +
+      (h.n > 1 ? '<span style="font-size:12px;color:#64748b">' + esc(h.key) + ', ' + h.n + ' accounts</span>' : '') + (h.x ? '<span style="font-size:12px;color:#475569">exempt from warnings</span>' : '') + '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:5px 12px;margin-top:6px">' +
+      bx("Owes on HISAB", money(h.e == null ? h.d : h.e)) + (h.e != null && h.d - h.e > 500 ? bx("Not finalised yet", money(h.d - h.e)) : "") + bx("Past credit days", money(h.v), h.v > 0.5) + bx("Oldest unpaid", h.o ? h.o + " days" : "\u2014") + bx("Last payment", h.p ? hlDay(h.p) : "none") +
+      bx("Usually pays in", h.a == null ? "not known yet" : h.a + " days") + bx("Dates missed", String(h.b || 0), h.b > 0) + '</div>' +
+      '<div style="font-size:12.5px;margin-top:6px;line-height:1.45"><b>Why:</b> ' + (h.w && h.w.length ? h.w.map(esc).join(" &middot; ") : "Buying and paying well.") + (tr ? ' <b>Trend:</b> ' + esc(tr) + '.' : '') + ' <b>Next:</b> ' + esc(hlTip(h)) + '</div>' +
+      (cl ? '<div class="hltb" data-n="' + esc(h.key) + '" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:7px;padding-top:7px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#475569"><span>Limit \u20b9</span><input class="hltb-l" inputmode="numeric" aria-label="Credit limit" value="' + (ol || "") + '" placeholder="' + (sg || "no limit") + '" style="width:96px;text-align:right;' + ib + '"/>' +
+        '<span>Days</span><input class="hltb-d" inputmode="numeric" aria-label="Credit days" value="' + (od || "") + '" placeholder="' + HL_DAYS + '" style="width:54px;text-align:center;' + ib + '"/>' +
+        '<button type="button" class="btn sm" data-hltb="go">Save</button><button type="button" class="btn sm ghost" data-hltb="s" title="Blank is the standard' + (sg ? ': ' + money(sg) + ', ' + HL_DAYS + ' days' : '') + '">Standard</button>' + tb("x", h.x ? "Warn again" : "Exempt") + tb("k", h.k === "trade" ? "Treat as client" : "Treat as builder") +
+        '<span class="hltb-e" style="color:#b91c1c;font-weight:700"></span></div>' : '') +
+      '<details style="margin-top:4px"><summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:#475569;min-height:28px;display:flex;align-items:center">&#9656; Our standard rules</summary>' + hlStd(h) + '</details></div>';
+  }
+  /* the statement from the old books, in one line */
+  function hdMini(cl) {
+    var c = clientByName(cl); if (!c || !c.id) return ""; var hd = hisabDoc(c.id), op = nAmt(c.openingAmt), on = hd && hd.url, due = !on && op > 0 && clientDue(c.name) > 0.5;
+    return '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;border:1px ' + (due ? 'solid #fde68a;background:#fffbeb' : 'dashed #cbd5e1') + ';border-radius:9px;padding:4px 10px;margin-top:7px"><b>Old hisab</b><span style="color:' + (due ? '#b45309' : '#64748b') + ';flex:1 1 130px;min-width:0">' +
+      (on ? 'on file' + (hd.note ? ' \u00b7 ' + esc(hd.note) : '') : due ? 'not attached, came over with ' + money(op) : 'nothing attached') + '</span>' + (on ? '<a href="' + esc(hd.url) + '" target="_blank" rel="noopener" class="btn sm" style="text-decoration:none">Open &#8599;</a>' : '') +
+      '<button class="btn sm ghost" data-act="hd-open" data-id="' + esc(c.id) + '">' + (on ? 'Attach a newer one' : 'Attach') + '</button></div>';
+  }
   function admLedgerPanel(cl) {
     if (!roleIs("admin")) return "";
-    return '<div style="flex:1 1 330px;min-width:min(100%,300px);border:1px solid #fecaca;' +
-      'background:#fff;border-radius:10px;padding:9px 11px">' + admSeal() +
-      '<div class="meta" style="font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#475569;margin-bottom:5px">' +
-      '<b>Discount &amp; incentive \u2014 ' + esc(cl) + '</b></div>' +
-      admBrandTable(cl) + admEarnRows(cl) + '</div>';
+    var H = null; try { H = hlFull(hlNow(cl)); } catch (e) { H = null; }
+    return '<div style="border:1px solid #fecaca;background:#fff;border-radius:10px;padding:8px 11px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">' +
+      '<span class="pill" style="background:#7f1d1d;color:#fff;font-weight:700;letter-spacing:.05em">OWNER ONLY</span><b style="font-size:14px">' + esc(cl) + '</b><span style="font-size:12px;color:#7f1d1d;font-weight:600;flex:1 1 150px;min-width:0">Never send this to a client.</span>' +
+      '<button class="btn sm ghost" data-act="own-open" data-cl="">\u25be Hide</button></div>' +
+      '<div style="display:flex;gap:10px 18px;flex-wrap:wrap;align-items:flex-start"><div style="flex:0 1 auto;min-width:0;max-width:100%">' + admBrandTable(cl) + admEarnRows(cl) + '</div>' +
+      '<div style="flex:1 1 340px;min-width:0;max-width:760px">' + hlMini(H) + hdMini(cl) + '</div></div></div>';
   }
   /* ---- THE SAME QUESTION, ABOUT ONE DELIVERY ----
      The frozen line-up where the delivery has been stamped, the client's presets where it has
@@ -45082,6 +45059,12 @@ function viewCatalogue() {
      ONE BUILDER BEHIND ALL THREE. This produces the rows once; the screen, the Excel file and
      the PDF all render the same array. Three functions each walking the challan book would be
      three chances for a screen and a file he sends a customer to disagree about one account. */
+  /* 6.9.1255 - HIS WORDS over a statement: "why client detail shown at middle of sheet ?". One challan had the client's own name typed as its site, so the line
+     read "5 items + freight . <client>" with his health beside it. A site that is only his own name says nothing: left out. A real site still prints. */
+  function stSite(site, own, cl) {
+    var t = String(site || "").replace(/\s+/g, " ").trim(), k = hlNorm(t); if (!t) return "";
+    return k && (k === hlNorm(own) || k === hlNorm(cl)) ? "" : " \u00b7 " + t;
+  }
   function hisabMiniRows(cl) {
     /* v6.9.480 - the gated list. This builder feeds the table on screen, the Excel file and the
        mini PDF, and its closing line is asserted to equal clientLedger. It was reading the
@@ -45274,7 +45257,7 @@ function viewCatalogue() {
         run += v;
         out.push({ kind: "ch", date: d10(c.createdAt), no: String(c.challanNo || ""), veh: ewVehType(c),   /* 6.9.1236 */
           ptrs: nIt + " item" + (nIt === 1 ? "" : "s") + (chFreight(c) > 0 ? " + freight" : "") +
-                (c.site && String(c.site).trim() ? " · " + String(c.site).trim() : ""),
+                stSite(c.site, c.customerName, cl),
           type: v < -0.5 ? "Credit note" : "Supply", book: String(manualNoFor(c) || ""),
           /* v6.9.440 - through chProofAny, the same reader the challan list and the statement
              PDF use, so the column and the paper can never disagree about one delivery. */
@@ -47890,9 +47873,9 @@ function viewCatalogue() {
     _acctCards = {};                                /* v6.9.451 - filled below, one card per received row */
     var billNames = hisabClientNames();
     if (!seesAllClients()) billNames = billNames.filter(function (n) { return isMineClient(n); });
-    var h = '<div class="row">' +
+    var h = '<div class="row" style="flex-wrap:wrap">' +
       (S.q ? '<button class="btn sm ghost" data-act="bill-clear">\u2190 All clients</button>' : '') +
-      '<input class="grow" id="q" placeholder="Type a client to bill (then Enter)..." list="billclients" value="' + esc(S.q) + '"/><button class="btn" data-act="bill-go">Show</button></div>' +
+      '<input class="grow" id="q" style="flex:1 1 200px" placeholder="Type a client to bill (then Enter)..." list="billclients" value="' + esc(S.q) + '"/><button class="btn" data-act="bill-go">Show</button>' + (!S.q && canSee("payments") ? advNewBtn() : '') + '</div>' +   /* 6.9.665; 6.9.1255 beside the box */
       '<datalist id="billclients">' + billNames.concat((S.data.clients || []).filter(function (c) {   /* 6.9.687 - every client on the book can be found */
         return c && c.name && billNames.indexOf(c.name) < 0 && !dupIsAlias(c.name) && (seesAllClients() || isMineClient(c.name)); }).map(function (c) { return c.name; }))
         .map(function (n) { return '<option value="' + esc(n) + '"></option>'; }).join("") + '</datalist>' +
@@ -47900,7 +47883,6 @@ function viewCatalogue() {
       (S.q ? alPush("day", "black", "Today, besides the money", hisabDayBand()) + alNotStamped() : "");   /* 6.9.727 - on the home these sit under their tiles; 6.9.1150 - a chip each */
     if (cl && !isMineClient(cl)) return h + '<div class="empty"><b>' + esc(cl) + '</b> is assigned to another sales executive, so their hisab is not open to you. You can view and follow up on the clients assigned to you.</div>';
     if (!S.q) {
-      if (canSee("payments")) h += '<div class="acts" style="margin:8px 0">' + advNewBtn() + '</div>';   /* 6.9.665 */
       var outs = hisabOutstanding();
       if (!seesAllClients()) outs = outs.filter(function (r) { return isMineClient(r.name); });
       /* v6.9.463 - the age is worked out HERE, before the tag filter, because two of the tags
@@ -48131,11 +48113,12 @@ function viewCatalogue() {
       h += mstCard(cl, "rest");
     } else {
     h += _acct;
-    h += offPresetBanner(chs, cl);
-    h += mstCard(cl);                           /* 6.9.683 - master account / billed through */
+    var _opb = offPresetBanner(chs, cl), _msc = mstCard(cl);   /* 6.9.683 - master account / billed through; 6.9.1255 - two short lines stand side by side */
+    h += _opb && /^<div class="meta"/.test(_msc) ? '<div class="hsb2">' + _opb + _msc + '</div>' : _opb + _msc;
     }
-    try { h += tfHisab(cl); } catch (eTh) { h += '<div class="card" style="font-size:13px;color:#b91c1c">The Tally card could not be drawn: ' + esc(String((eTh && eTh.message) || eTh)) + '</div>'; }   /* 6.9.1245 */
-    h += hisabNewBar(cl, chs);
+    var _tfc = "", _nbr = hisabNewBar(cl, chs), _hs2 = !(S.tfHis && S.tfHis === dkey(cl));
+    try { _tfc = tfHisab(cl); } catch (eTh) { _tfc = '<div class="card" style="font-size:13px;color:#b91c1c">The Tally card could not be drawn: ' + esc(String((eTh && eTh.message) || eTh)) + '</div>'; }   /* 6.9.1245 */
+    h += _tfc && _nbr && _hs2 ? '<div class="hsb2">' + _tfc + _nbr + '</div>' : _tfc + _nbr;
     h += hisabPendingCard(cl);
     if (!chs.length) {
       /* No receipt-confirmed challan yet. Still show the client if they carry an opening balance, a
@@ -59781,13 +59764,13 @@ function viewCatalogue() {
     }
     /* 6.9.831 - the rows this sheet shows, kept for its Excel button (sorted as shown) */
     try { _xlReg[screen] = { cols: cols, rows: rows }; } catch (e) { }
-    var h = '<div style="display:flex;justify-content:flex-end;margin:0 0 4px"><button class="btn sm ghost" data-act="xl-xlsx" data-s="' + esc(screen) + '" style="min-height:36px;padding:4px 10px">&#8681; Excel</button></div>';
+    var h = '<div class="xlbar" style="display:flex;justify-content:flex-end;margin:0 0 4px"><button class="btn sm ghost" data-act="xl-xlsx" data-s="' + esc(screen) + '" style="min-height:36px;padding:4px 10px">&#8681; Excel</button></div>';
     /* ONE LINE, AND NO FLOAT. The first draft put "tap a heading to sort" in a float:right span;
        rendered at 390px and looked at, the float escaped the hint and squeezed the table's own
        box to 263px of the 390 available, so four of the seven columns were unreachable by a
        swipe that had nowhere to go. Two messages do not fit on a 390px line - so it is one. */
     if (swipe) {
-      h += '<div class="meta" style="font-size:12px;margin:0 0 4px;white-space:normal">' +
+      h += '<div class="meta xlhint" style="font-size:12px;margin:0 0 4px;white-space:normal">' +
         'Tap a heading to sort<span class="swp"> &middot; swipe sideways for ' + esc(swipe) + ' &rarr;</span></div>';
     }
     /* v6.9.593 - FIT THE LAPTOP. His words, 24 Sep: "work on compacting all for laptop, not to
@@ -62637,10 +62620,7 @@ function viewCatalogue() {
     /* 6.9.1204 - closed, it names nobody and no figure: one grey button, and only the owner has it */
     if (!ownOn(cl)) return '<div style="flex:1 1 100%;min-width:0">' + ownBtn(cl) + '</div>';
     if (ownOn(cl)) {
-      return '<div style="flex:1 1 100%;min-width:0">' +
-        '<div class="acts" style="margin:0 0 6px"><button class="btn sm ghost" data-act="own-open" data-cl="">▾ Hide owner only</button></div>' +
-        (function () { try { var _h = hlNow(cl); return _h ? hlCard(hlFull(_h), _h.n > 1 ? _h.key + " and his sites" : "") + hlOwnerRow(_h) : ""; } catch (e) { return ""; } })() +   /* 6.9.1206 */
-        admLedgerPanel(cl) + '</div>';
+      return '<div style="flex:1 1 100%;min-width:0">' + admLedgerPanel(cl) + '</div>';   /* 6.9.1206 his health is inside it; 6.9.1255 */
     }
     var sp = admBrandSplit(cl), line = admLineup(cl);
     var noDisc = sp.took.filter(function (b) { return !(clientDiscount(cl, b) > 0); }).length;
@@ -66021,7 +66001,7 @@ function viewCatalogue() {
   var TF_PILL = { ok: ["Matched", "#0f766e", "#ccfbf1"], diff: ["Amount differs", "#92400e", "#fef3c7"], no: ["Not matched", "#b91c1c", "#fee2e2"] };
   function tfPill(st, t) { var p = TF_PILL[st]; return '<span style="display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;color:' + p[1] + ';background:' + p[2] + '">' + (t || p[0]) + '</span>'; }
   function tfHisab(cl) {
-    if (!tfCan() || S.cview) return ""; tfLoad(false); var z = S.tf || {}, box = function (b) { return '<div class="card" id="tf_hisab" style="border:1.5px solid #0f766e"><h3 style="margin:0;color:#0f766e">Tally</h3>' + b + '</div>'; };
+    if (!tfCan() || S.cview) return ""; tfLoad(false); var z = S.tf || {}, box = function (b) { return '<div class="card" id="tf_hisab" style="border:1.5px solid #0f766e">' + (S.tfHis === dkey(cl) ? '<h3 style="margin:0;color:#0f766e">Tally</h3>' + b : '<div style="display:flex;gap:4px 14px;flex-wrap:wrap;align-items:center"><h3 style="margin:0;color:#0f766e">Tally</h3>' + b + '</div>') + '</div>'; };
     if (!z.d) return z.err ? box('<div style="font-size:13px;color:#b91c1c">' + esc(z.err) + '</div>') : "";
     var T = tfOf(cl), adm = roleIs("admin"), open = S.tfHis === dkey(cl), link = '<button class="btn sm ghost" data-act="tf-link" data-n="' + esc(cl) + '" style="min-height:44px">+ Link a Tally name</button>';
     var h = '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px">' + (T.names.length ? T.names.map(function (o) {
@@ -76386,6 +76366,8 @@ function viewCatalogue() {
       "}" +
       /* the register's maker/passer cell stays on one line only where the window is wide; narrower, it folds rather than slide */
       "@media(min-width:1200px) and (pointer:fine){.regwrap{white-space:nowrap!important}}" +
+      "@media(min-width:900px){#dpat_card{position:relative}#dpat_card .xlbar{position:absolute;top:7px;right:12px;gap:6px}#dpat_card .xlhint{display:none}#dpat_card table{margin-top:7px}}" +   /* 6.9.1255 */
+      ".hsb2{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:stretch}.hsb2>*{flex:1 1 430px;min-width:0;margin:0!important}.hsb2{margin:6px 0}" +
       /* v6.9.401 THE 40px FLOOR. On a phone, anything a thumb taps is at least 40px tall
          and 40px wide: .btn.sm was 29-31px (about 170 of them across the app), the
          popup's Close 27px, the compact/expand switch 36px, the amber "Set district"
